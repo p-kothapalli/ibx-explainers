@@ -1,0 +1,19 @@
+{
+  "title": "HTML fixture",
+  "slug": "html-fixture",
+  "file": "html-fixture.html",
+  "summary": "A durable HTML explainer fixture.",
+  "updated": "2026-11-08",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "illustrative": false,
+  "steps": ["one", "two", "three", "four", "five"],
+  "sources": [
+    {
+      "label": "Fixture source",
+      "path": "tests/fixtures/content/pages/html-fixture.html",
+      "checked": "2026-11-08"
+    }
+  ]
+}

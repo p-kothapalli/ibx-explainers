@@ -1,0 +1,143 @@
+/* Design tokens. Each colour is light-dark(<light>, <dark>); the theme
+   toggle only flips color-scheme on :root. tests/tokens.test.js parses
+   the light-dark() pairs below to check contrast, so keep them literal. */
+
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fonts/geist/geist-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fonts/geist/geist-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fonts/geist-mono/geist-mono-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fonts/geist-mono/geist-mono-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: light dark;
+  --accent-src: oklch(58% 0.19 270);
+
+  /* Neutrals */
+  --bg: light-dark(oklch(98.5% 0.004 90), oklch(17% 0.015 260));
+  --bg-elev: light-dark(oklch(100% 0 0), oklch(21% 0.016 260));
+  --bg-sunken: light-dark(oklch(96.5% 0.005 90), oklch(14.5% 0.014 260));
+  --surface-2: light-dark(oklch(94.5% 0.007 260), oklch(25% 0.018 260));
+  --border: light-dark(oklch(90.5% 0.008 260), oklch(29% 0.018 260));
+  --border-strong: light-dark(oklch(83% 0.01 260), oklch(38% 0.02 260));
+  --text: light-dark(oklch(22% 0.02 260), oklch(95.5% 0.005 260));
+  --text-muted: light-dark(oklch(44% 0.02 260), oklch(76% 0.012 260));
+  --text-subtle: light-dark(oklch(50% 0.018 260), oklch(68% 0.014 260));
+
+  /* Accent: one brand colour, light/dark variants derived from it */
+  --accent: light-dark(oklch(from var(--accent-src) min(l, 0.55) c h), oklch(from var(--accent-src) 0.76 calc(c * 0.85) h));
+  --accent-strong: light-dark(oklch(from var(--accent-src) min(l, 0.48) c h), oklch(from var(--accent-src) 0.84 calc(c * 0.7) h));
+  --on-accent: light-dark(oklch(99% 0 0), oklch(17% 0.02 260));
+  --accent-soft: color-mix(in oklch, var(--accent) 13%, transparent);
+  --accent-softer: color-mix(in oklch, var(--accent) 7%, transparent);
+  --accent-ring: color-mix(in oklch, var(--accent) 45%, transparent);
+
+  /* Semantic */
+  --success: light-dark(oklch(52% 0.13 155), oklch(76% 0.14 155));
+  --warning: light-dark(oklch(58% 0.14 70), oklch(82% 0.14 80));
+  --danger: light-dark(oklch(54% 0.19 25), oklch(72% 0.16 25));
+  --info: light-dark(oklch(54% 0.13 240), oklch(76% 0.11 240));
+
+  /* Categorical palette for nodes and diagrams (Okabe-Ito, colour-blind safe) */
+  --cat-1: light-dark(#0072b2, #56b4e9);
+  --cat-2: light-dark(#d55e00, #f08a4b);
+  --cat-3: light-dark(#009e73, #2fc59a);
+  --cat-4: light-dark(#cc79a7, #e19bc4);
+  --cat-5: light-dark(#e69f00, #f2bb3d);
+  --cat-6: light-dark(#7a5cc4, #a990e6);
+
+  /* Card art */
+  --art-bg: light-dark(oklch(97% 0.008 260), oklch(20% 0.02 260));
+  --art-glow: light-dark(color-mix(in oklch, var(--accent-src) 16%, oklch(98% 0.005 260)), color-mix(in oklch, var(--accent-src) 28%, oklch(18% 0.02 260)));
+  --art-line: light-dark(oklch(80% 0.015 260), oklch(38% 0.025 260));
+
+  /* Stage and hero atmosphere */
+  --stage-glow-a: light-dark(color-mix(in oklch, var(--accent-src) 10%, transparent), color-mix(in oklch, var(--accent-src) 16%, transparent));
+  --stage-glow-b: light-dark(color-mix(in oklch, var(--cat-1) 7%, transparent), color-mix(in oklch, var(--cat-1) 10%, transparent));
+  --stage-grid: light-dark(oklch(60% 0.02 260), oklch(70% 0.02 260));
+  --mesh-opacity: 0.5;
+
+  /* Type */
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --fs-display: clamp(2.5rem, 1.6rem + 3.6vw, 5.5rem);
+  --fs-h1: clamp(2.25rem, 1.8rem + 1.6vw, 3.5rem);
+  --fs-h2: clamp(1.6rem, 1.35rem + 0.9vw, 2.25rem);
+  --fs-h3: clamp(1.2rem, 1.1rem + 0.35vw, 1.4rem);
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
+  --fs-body: clamp(1.0625rem, 1.02rem + 0.15vw, 1.1875rem);
+  --fs-small: 0.875rem;
+  --fs-xs: 0.78rem;
+  --lh-tight: 1.08;
+  --lh-snug: 1.3;
+  --lh-body: 1.65;
+  --tracking-tight: -0.02em;
+  --tracking-display: -0.035em;
+  --measure: 68ch;
+
+  /* Spacing (4px grid) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
+  --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --page-max: 1320px;
+
+  /* Radius */
+  --r-1: 6px; --r-2: 10px; --r-3: 16px; --r-4: 24px; --r-full: 999px;
+
+  /* Elevation: shadows in light mode, glow rings in dark mode */
+  --shadow-color: light-dark(oklch(25% 0.03 260 / 0.08), oklch(0% 0 0 / 0.45));
+  --glow: light-dark(transparent, color-mix(in oklch, var(--accent-src) 18%, transparent));
+  --ring: light-dark(transparent, oklch(100% 0 0 / 0.06));
+  --shadow-1: 0 1px 2px var(--shadow-color), 0 0 0 1px var(--ring);
+  --shadow-2: 0 2px 6px var(--shadow-color), 0 10px 24px -8px var(--shadow-color), 0 0 0 1px var(--ring);
+  --shadow-3: 0 6px 16px var(--shadow-color), 0 28px 60px -18px var(--shadow-color), 0 0 0 1px var(--ring), 0 18px 48px -16px var(--glow);
+
+  /* Motion */
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 400ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --topbar-h: 60px;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; --mesh-opacity: 0.62; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { --mesh-opacity: 0.62; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+  }
+}

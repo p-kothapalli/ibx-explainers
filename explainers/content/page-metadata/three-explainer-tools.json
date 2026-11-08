@@ -1,0 +1,42 @@
+{
+  "title": "Three explainer tools, and the one we built from them",
+  "slug": "three-explainer-tools",
+  "file": "three-explainer-tools.html",
+  "summary": "How one router combines fast local visuals, durable HTML publishing, interactive simulations, and IBX safety controls.",
+  "eyebrow": "Tooling architecture",
+  "order": 1,
+  "updated": "2026-11-08",
+  "draft": true,
+  "classification": "internal",
+  "mode": "simulation",
+  "illustrative": true,
+  "steps": ["overview", "mechanism", "quality", "meaning", "try", "remember"],
+  "badOutcome": "bad",
+  "sources": [
+    {
+      "label": "visual-explainer",
+      "url": "https://github.com/nicobailon/visual-explainer",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Explainer Kit local source record",
+      "path": ".cursor/skills/project-explainer/SOURCE.txt",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Headless Toolkit: How these explainers are built",
+      "url": "https://h360-explainers-69ebf296b71a.herokuapp.com/how-its-built",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Unified explainer audit",
+      "path": "requirements/Explainers/01_Audit.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Unified explainer design",
+      "path": "requirements/Explainers/03_Design.md",
+      "checked": "2026-11-08"
+    }
+  ]
+}

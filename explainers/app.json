@@ -1,0 +1,29 @@
+{
+  "name": "Explainer Kit",
+  "description": "Rich, interactive project explainers written in Markdown and served by a small Express app.",
+  "keywords": ["explainer", "documentation", "three.js", "mermaid", "express"],
+  "buildpacks": [{ "url": "heroku/nodejs" }],
+  "env": {
+    "NODE_ENV": {
+      "description": "Runtime environment.",
+      "value": "production"
+    },
+    "ASSET_SOURCE": {
+      "description": "Where three.js and Mermaid load from: \"cdn\" (jsDelivr) or \"local\" (served by this app).",
+      "required": false,
+      "value": "cdn"
+    },
+    "SITE_PASSWORD": {
+      "description": "Optional password visitors must enter (any username). Leave empty for a public site.",
+      "required": false
+    },
+    "FRAME_ANCESTORS": {
+      "description": "Space-separated sites allowed to embed explainers (e.g. https://customer.atlassian.net). Leave empty to block embedding.",
+      "required": false,
+      "value": ""
+    }
+  },
+  "formation": {
+    "web": { "quantity": 1, "size": "basic" }
+  }
+}

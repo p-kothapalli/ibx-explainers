@@ -1,0 +1,151 @@
+/* Page layout. The story area switches between three modes based on its own
+   width (container queries), and story.js reads --story-mode to match:
+     deck   (< 700px, and always when embedded): stage on top, swipeable cards
+     pinned (700-1099px): stage pinned under the top bar, cards scroll beneath
+     split  (>= 1100px): sticky stage beside the scrolling narrative */
+
+:root { --chrome-h: var(--topbar-h); }
+:root[data-embed] { --chrome-h: 44px; }
+
+.topbar-inner, .hero-inner, .section, .section-narrow, .intro, .story, .footer-inner, .not-found {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.topbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+
+.hero-inner { padding-block: clamp(72px, 12vw, 168px) clamp(56px, 8vw, 112px); }
+.section { padding-block: clamp(48px, 7vw, 96px); }
+.section-narrow { max-width: 920px; padding-block: var(--sp-10); }
+.footer-inner { padding-block: var(--sp-8); }
+
+.card-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+
+/* Intro */
+.intro {
+  display: grid; gap: var(--sp-10);
+  padding-block: clamp(40px, 7vw, 96px) clamp(24px, 4vw, 48px);
+}
+@media (min-width: 960px) {
+  .intro { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; gap: var(--sp-16); }
+}
+@media (max-width: 959px) {
+  .intro-art { max-height: 220px; aspect-ratio: auto; height: 34vw; min-height: 150px; }
+}
+
+/* Story: deck mode is the default */
+.story { container: story / inline-size; padding-bottom: var(--sp-8); }
+:root[data-embed] .story { padding: 0; max-width: none; }
+
+.story-grid {
+  --story-mode: deck;
+  display: flex; flex-direction: column; gap: var(--sp-2);
+  height: calc(100svh - var(--chrome-h));
+  min-height: 440px;
+  padding-block: var(--sp-3);
+}
+:root[data-embed] .story-grid { padding: var(--sp-3); min-height: 360px; }
+.stage-shell { display: flex; flex-direction: column; gap: var(--sp-1); flex: 0 0 auto; height: 46%; min-height: 200px; }
+.stage { flex: 1; min-height: 0; }
+.deck-nav { flex: none; }
+
+.steps {
+  list-style: none; padding: 0; margin: 0;
+  flex: 1; min-height: 0;
+  display: flex; gap: var(--sp-3);
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  outline: none;
+}
+.steps::-webkit-scrollbar { display: none; }
+.step {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: var(--sp-4) var(--sp-1) var(--sp-6);
+}
+.step .step-title { font-size: var(--fs-h3); }
+
+/* Pinned mode */
+@container story (min-width: 700px) {
+  :root:not([data-embed]) .story-grid {
+    --story-mode: pinned;
+    display: block;
+    height: auto; min-height: 0;
+    padding: 0;
+  }
+  :root:not([data-embed]) .stage-shell {
+    position: sticky; top: var(--chrome-h); z-index: 5;
+    height: 48svh; min-height: 300px;
+    padding-block: var(--sp-3) var(--sp-1);
+    background: linear-gradient(var(--bg) 85%, transparent);
+  }
+  :root:not([data-embed]) .steps {
+    display: block; overflow: visible;
+    padding-block: var(--sp-6) 24svh;
+  }
+  :root:not([data-embed]) .step {
+    min-height: 46svh;
+    overflow: visible;
+    padding: var(--sp-8) 0;
+    display: flex; align-items: flex-start;
+  }
+  :root:not([data-embed]) .step .step-title { font-size: var(--fs-h2); }
+  :root:not([data-embed]) .step-card { transition: transform var(--dur-3) var(--ease-out-expo); }
+  :root:not([data-embed]) .step-card :is(p, li, strong, em, a, .step-title, .step-num, .step-of, :not(pre) > code) { transition: color var(--dur-3) var(--ease-out-expo); }
+  /* Inactive steps dim by colour, not opacity, so their text still meets AA contrast. */
+  :root:not([data-embed]) .step:not(.is-active) .step-card :is(p, li, strong, em, a, .step-title, .step-num, .step-of, :not(pre) > code) { color: var(--text-subtle); }
+}
+
+/* Split mode */
+@container story (min-width: 1100px) {
+  :root:not([data-embed]) .story-grid {
+    --story-mode: split;
+    display: grid;
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    gap: clamp(32px, 4vw, 72px);
+    align-items: start;
+  }
+  :root:not([data-embed]) .stage-shell {
+    order: 2;
+    top: calc(var(--chrome-h) + var(--sp-5));
+    height: calc(100svh - var(--chrome-h) - var(--sp-10));
+    min-height: 480px;
+    padding: 0;
+    background: none;
+    gap: var(--sp-2);
+  }
+  :root:not([data-embed]) .steps { order: 1; padding-block: 12svh 40svh; }
+  :root:not([data-embed]) .step { min-height: 82svh; align-items: center; padding: 0; }
+  :root:not([data-embed]) .step-card { transform: translateY(12px); }
+  :root:not([data-embed]) .step.is-active .step-card { transform: none; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .kbd { display: none; }
+}
+
+/* Up next */
+@media (max-width: 640px) {
+  .up-next .card { flex-direction: column; }
+  .up-next .card-art { width: 100%; aspect-ratio: 16 / 7; border-right: 0; border-bottom: 1px solid var(--border); }
+}
+
+/* Top bar on small screens */
+@media (max-width: 720px) {
+  .search-label, .search-btn .kbd, .footer-hint { display: none; }
+  .search-btn { width: 40px; padding: 0; justify-content: center; border-color: transparent; background: none; }
+  .crumb, .crumb-sep { display: none; }
+}
+@media (max-width: 420px) {
+  :root[data-page='explainer'] .brand-name {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+  }
+  .variant-picker select { max-width: 120px; }
+}

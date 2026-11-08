@@ -1,0 +1,16 @@
+{
+  "brand": {
+    "name": "IBX Explainers",
+    "tagline": "Step by Step Explainer",
+    "logo": "",
+    "accent": "oklch(58% 0.19 270)",
+    "credit": ""
+  },
+  "home": {
+    "eyebrow": "Architecture and process",
+    "title": "See how it works, one step at a time",
+    "subtitle": "Short, visual walkthroughs of the system: what each part does, how the parts connect, and why it's built that way."
+  },
+  "variants": [],
+  "pages": []
+}

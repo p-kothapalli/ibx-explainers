@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="ek-base" content="../" />
+    <title>Three explainer tools, and the one we built from them</title>
+    <link rel="stylesheet" href="../kit/tokens.css" />
+    <link rel="stylesheet" href="../kit/theme.css" />
+    <link rel="stylesheet" href="../kit/ibx/page.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#story">Skip to the story</a>
+    <header class="page-topbar">
+      <a href="../" class="page-brand">IBX Explainers</a>
+      <button type="button" data-action="theme" aria-label="Theme: system">
+        Theme
+      </button>
+    </header>
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">Tooling architecture</p>
+        <h1>Three explainer tools, and the one we built from them</h1>
+        <p class="lead">
+          The unified router keeps A’s speed, B’s durable site, and C’s
+          simulation pattern while adding IBX safety controls.
+        </p>
+        <details class="references">
+          <summary>Reference material</summary>
+          <ul>
+            <li>
+              <a href="https://github.com/nicobailon/visual-explainer"
+                >A — visual-explainer</a
+              >, commit <code>9d5f880</code>, checked 2026-11-08
+            </li>
+            <li>
+              B — Explainer Kit, commit <code>a472fd5</code>, recorded in
+              <code>.cursor/skills/project-explainer/SOURCE.txt</code>
+            </li>
+            <li>
+              <a
+                href="https://h360-explainers-69ebf296b71a.herokuapp.com/how-its-built"
+                >C — How these explainers are built</a
+              >, checked 2026-11-08
+            </li>
+            <li>
+              <code>requirements/Explainers/01_Audit.md</code> and
+              <code>03_Design.md</code>
+            </li>
+          </ul>
+        </details>
+      </section>
+      <section class="page-story" id="story" aria-label="Explainer steps">
+        <div class="steps">
+          <article class="step" data-step="overview">
+            <p class="step-label">Three sources</p>
+            <h2>Each source solves a different explainer problem</h2>
+            <p>
+              <strong>A</strong> makes a fast, self-contained visual and exports
+              slides or video. <strong>B</strong> turns structured content into
+              a checked, navigable site. <strong>C</strong> proves that a Try-it
+              trace can make a technical choice tangible.
+            </p>
+            <p>
+              No source covers quick delivery, durable publishing, simulation,
+              and IBX confidentiality by itself.
+            </p>
+          </article>
+          <article class="step" data-step="mechanism">
+            <p class="step-label">Authoring</p>
+            <h2>The authoring models trade speed for durability</h2>
+            <p>
+              A renders one HTML source. B starts from Markdown and schema. C
+              hand-writes each HTML page on a shared kit.
+            </p>
+            <p>
+              The selected design makes HTML primary for durable pages,
+              delegates one-off work to A, and keeps B’s Express host and
+              checks.
+            </p>
+          </article>
+          <article class="step" data-step="quality">
+            <p class="step-label">Quality</p>
+            <h2>The strongest checker comes from B</h2>
+            <p>
+              B checks three widths, two themes, accessibility, overflow, label
+              overlap, and embeds. C adds one missing behavior: run every Try-it
+              option. A adds a contact sheet that makes the whole result
+              reviewable at once.
+            </p>
+            <p>
+              The browser checks remain unverified in the agent sandbox because
+              Chromium cannot start there.
+            </p>
+          </article>
+          <article class="step" data-step="meaning">
+            <p class="step-label">Gap matrix</p>
+            <h2>No source wins across every capability</h2>
+            <p>
+              A leads quick visuals and exports. B leads publishing and
+              assurance. C leads simulation behavior but lacks a verified
+              license. The gaps justify a router, not a forced merger.
+            </p>
+            <p>
+              IBX adds the controls all three lack: Salesforce-aware research,
+              confidentiality validation, source freshness, and an artifact
+              index.
+            </p>
+          </article>
+          <article class="step" data-step="try">
+            <p class="step-label">Try the router</p>
+            <h2>The request chooses the mode, and unsafe content stops</h2>
+            <fieldset data-scenario-group="request">
+              <legend>What do you need?</legend>
+              <button
+                type="button"
+                data-value="quick"
+                data-mode="quick"
+                data-result="A creates one local self-contained page."
+                aria-pressed="true"
+              >
+                Quick visual
+              </button>
+              <button
+                type="button"
+                data-value="published"
+                data-mode="published"
+                data-result="B creates an indexed HTML walkthrough."
+                aria-pressed="false"
+              >
+                Published walkthrough
+              </button>
+              <button
+                type="button"
+                data-value="simulation"
+                data-mode="simulation"
+                data-result="B adds choices, a trace, and one bad path."
+                aria-pressed="false"
+              >
+                Interactive simulation
+              </button>
+              <button
+                type="button"
+                data-value="confidential"
+                data-result="A Salesforce Id or internal hostname blocks publication."
+                data-outcome="bad"
+                aria-pressed="false"
+              >
+                Confidential content
+              </button>
+            </fieldset>
+            <button type="button" data-run>Run it</button>
+            <ol data-trace aria-live="polite"></ol>
+            <p class="note">
+              The request and trace are illustrative. The confidentiality guard
+              is real and is covered by unit tests.
+            </p>
+          </article>
+          <article class="step" data-step="remember">
+            <p class="step-label">Decision rule</p>
+            <h2>Use one entry point and keep each engine in its lane</h2>
+            <p>
+              Ask for an explainer. The router chooses quick, published,
+              simulation, slides, or video. The outline still needs approval,
+              and every commit, push, or deploy needs a separate yes.
+            </p>
+            <p>
+              C contributes observed behavior only. No C code, CSS, or markup
+              was copied because its archive has no verified license.
+            </p>
+          </article>
+        </div>
+        <aside class="stage" aria-label="Visual stage" tabindex="0">
+          <figure data-visual-for="overview">
+            <ibx-flow label="Three source tools feed one IBX router">
+              <ibx-node id="a" label="A · quick"></ibx-node>
+              <ibx-node id="router" label="Unified router"></ibx-node>
+              <ibx-node id="b" label="B · durable"></ibx-node>
+              <ibx-node id="c" label="C · behavior"></ibx-node>
+              <ibx-edge from="a" to="router" label="exports"></ibx-edge>
+              <ibx-edge from="router" to="b" label="publishes"></ibx-edge>
+              <ibx-edge from="b" to="c" label="rebuilds"></ibx-edge>
+            </ibx-flow>
+            <figcaption>
+              Each source contributes one distinct strength.
+            </figcaption>
+          </figure>
+          <figure data-visual-for="mechanism" hidden>
+            <pre data-mermaid>
+flowchart LR
+  Ask["One request"] --> Route{"Router"}
+  Route -->|quick, review, slides, video| A["A engine"]
+  Route -->|published| B["B HTML kit"]
+  Route -->|simulation| S["B + Try-it"]
+  A --> Local["Local manifest"]
+  B --> Draft["Draft site"]
+  S --> Draft
+          </pre
+            >
+            <figcaption>One skill routes to two maintained engines.</figcaption>
+          </figure>
+          <figure data-visual-for="quality" hidden>
+            <ibx-bars label="Confirmed quality-check families: A 3, B 8, C 3">
+              <ibx-bar label="A" value="3"></ibx-bar>
+              <ibx-bar label="B" value="8"></ibx-bar>
+              <ibx-bar label="C" value="3"></ibx-bar>
+            </ibx-bars>
+            <figcaption>
+              B has the broadest automated browser assurance; the unified
+              checker adds C’s option coverage and A’s contact sheet.
+            </figcaption>
+          </figure>
+          <figure class="gap-map" data-visual-for="meaning" hidden>
+            <div class="gap-head">
+              <span>Capability</span><b>A</b><b>B</b><b>C</b>
+            </div>
+            <div>
+              <span>Quick visual</span><i class="yes">Built in</i
+              ><i class="part">Partial</i><i class="part">Manual</i>
+            </div>
+            <div>
+              <span>Durable site</span><i class="no">Absent</i
+              ><i class="yes">Built in</i><i class="yes">Built in</i>
+            </div>
+            <div>
+              <span>Try-it trace</span><i class="part">Partial</i
+              ><i class="no">Absent</i><i class="yes">Built in</i>
+            </div>
+            <div>
+              <span>Accessibility matrix</span><i class="no">Absent</i
+              ><i class="yes">Built in</i><i class="no">Absent</i>
+            </div>
+            <div>
+              <span>Confidentiality enforcement</span><i class="no">Absent</i
+              ><i class="no">Absent</i><i class="no">Absent</i>
+            </div>
+            <figcaption>
+              The unified tool fills the bottom row and routes to each existing
+              strength.
+            </figcaption>
+          </figure>
+          <figure data-visual-for="try" hidden>
+            <ibx-flow
+              label="A request routes through research, validation, and the selected engine"
+            >
+              <ibx-node id="request" label="Request"></ibx-node>
+              <ibx-node id="research" label="Ground facts"></ibx-node>
+              <ibx-node id="validate" label="Validate"></ibx-node>
+              <ibx-node id="engine" label="Select mode"></ibx-node>
+              <ibx-edge
+                from="request"
+                to="research"
+                label="classify"
+              ></ibx-edge>
+              <ibx-edge from="research" to="validate" label="check"></ibx-edge>
+              <ibx-edge from="validate" to="engine" label="allow"></ibx-edge>
+            </ibx-flow>
+            <figcaption>
+              Confidential content stops at validation instead of reaching an
+              engine.
+            </figcaption>
+          </figure>
+          <figure data-visual-for="remember" hidden>
+            <ibx-flow label="One entry point preserves specialized engines">
+              <ibx-node id="ask" label="Ask once"></ibx-node>
+              <ibx-node id="route" label="Route"></ibx-node>
+              <ibx-node id="draft" label="Draft"></ibx-node>
+              <ibx-node id="approve" label="Approve"></ibx-node>
+              <ibx-edge from="ask" to="route" label="classify"></ibx-edge>
+              <ibx-edge from="route" to="draft" label="author"></ibx-edge>
+              <ibx-edge from="draft" to="approve" label="review"></ibx-edge>
+            </ibx-flow>
+            <figcaption>
+              Approval remains a human decision at the outline and publication
+              gates.
+            </figcaption>
+          </figure>
+        </aside>
+      </section>
+      <section class="implications" aria-labelledby="implications-title">
+        <h2 id="implications-title">What it means for IBX teams</h2>
+        <div class="implication-grid">
+          <article>
+            <h3>Ask once</h3>
+            <p>
+              The router chooses the mode. Developers do not need to memorize
+              three skills.
+            </p>
+          </article>
+          <article>
+            <h3>Publish deliberately</h3>
+            <p>
+              Draft and classification metadata keep internal work out of
+              production.
+            </p>
+          </article>
+          <article>
+            <h3>Keep upstream pullable</h3>
+            <p>
+              IBX extensions stay in bounded modules and recorded adapter
+              patches.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="implications" aria-labelledby="myths-title">
+        <h2 id="myths-title">Three things people get wrong</h2>
+        <div class="implication-grid">
+          <article>
+            <h3>“One engine should do everything”</h3>
+            <p>
+              The router preserves specialized engines and one user entry point.
+            </p>
+          </article>
+          <article>
+            <h3>“Draft means safe to publish”</h3>
+            <p>
+              A draft stays local. Public classification and approval are
+              separate gates.
+            </p>
+          </article>
+          <article>
+            <h3>“Behavior means code can be copied”</h3>
+            <p>
+              C’s ideas are reimplemented clean-room because its license is
+              unverified.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section data-feedback aria-labelledby="feedback-title">
+        <h2 id="feedback-title">Comment on the explainer</h2>
+        <p>Select text first if your comment applies to a phrase.</p>
+        <form>
+          <label for="feedback-text">Comment</label
+          ><textarea id="feedback-text"></textarea
+          ><button type="submit">Add comment</button>
+        </form>
+        <pre data-feedback-reply></pre>
+        <button type="button" data-feedback-copy>Copy reply</button>
+      </section>
+    </main>
+    <footer>
+      <p>
+        The router choices and traces are illustrative. Audit results and
+        implementation status are grounded in the cited files and checks.
+      </p>
+    </footer>
+    <script type="module" src="../kit/ibx/page.js"></script>
+  </body>
+</html>

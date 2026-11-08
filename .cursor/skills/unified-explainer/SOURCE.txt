@@ -1,0 +1,25 @@
+unified-skill: IBX clean-room composition
+created: 2026-11-08
+
+source-a: https://github.com/nicobailon/visual-explainer
+commit-a: 9d5f880b7e8e0a9a80c890b8e1bb6918b68481ad
+license-a: MIT
+use-a: delegated local quick visuals, reviews, slides, PPTX, and MP4
+
+source-b: https://git.soma.salesforce.com/lvenkatarajulu/explainers
+branch-b: main
+commit-b: a472fd55928e1d9f36562d805c5aa7b1ff89c79e
+license-b: MIT
+use-b: Express host, static export, themes, schema/checking foundation
+
+source-c: https://h360-explainers-69ebf296b71a.herokuapp.com/downloads/building-interactive-explainers.zip
+downloaded-c: 2026-11-08T17:31:33Z
+sha256-c: b965a1e1c4e3e9358183c0b74e94a4a6e730e89b89141570b3dbfd261f43b8a6
+license-c: UNVERIFIED — downloaded archive contains no license
+use-c: behavior specification only; no code, CSS, or markup copied
+
+local-patches:
+- Narrow visual-explainer and project-explainer skill descriptions to explicit legacy-engine requests.
+- Keep Explainer Kit extensions in public/kit/ibx, scripts/ibx, and separate schema files.
+- Limit core Explainer Kit edits to adapters needed to discover, validate, serve, check, and export HTML pages.
+

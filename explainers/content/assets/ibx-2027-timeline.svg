@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 788" width="960" height="788" role="img" aria-labelledby="t d">
+<title id="t">2027 Delivery Timeline and Sequencing</title>
+<desc id="d">Seven workstream rows across four 2027 quarters (Foundations, Build, Scale, Harden and Cut Over), a continuous maintenance band, planned days and capacity use per quarter, and three summary bullets.</desc>
+<style>
+  .bg{fill:#ffffff}
+  .title{font:700 26px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:#0b2f7a}
+  .rule{fill:#0b2f7a}
+  .head{fill:#0b2f7a}
+  .head-t{font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:#ffffff}
+  .ws{fill:#e3ecf9}
+  .ws-t{font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:#0b2f7a}
+  .cell{fill:#ffffff}
+  .alt{fill:#f2f6fc}
+  .cell-t{font:400 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:#1f2937}
+  .band{fill:#fdf3d3}
+  .band-h{font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:#a34a08}
+  .band-t{font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:#a34a08}
+  .cap{fill:#e3ecf9}
+  .cap-h{font:700 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:#0b2f7a}
+  .cap-t{font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:#0b2f7a}
+  .grid{stroke:#c5d3ea;stroke-width:1}
+  .frame{fill:none;stroke:#c5d3ea;stroke-width:1}
+  .dot{fill:#1f2937}
+  .b-t{font:400 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:#1f2937}
+  .b-h{font-weight:700;fill:#0b4fb3}
+  .note{font:italic 400 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:#4b5563}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#12151c}
+    .title{fill:#c7d7ff}.rule{fill:#4f7be0}
+    .head{fill:#1e3a8a}
+    .ws,.cap{fill:#1c2740}.ws-t,.cap-h,.cap-t{fill:#c7d7ff}
+    .cell{fill:#171b24}.alt{fill:#1b2130}.cell-t{fill:#e5e7eb}
+    .band{fill:#3a2e10}.band-h,.band-t{fill:#f6c453}
+    .grid,.frame{stroke:#2f3a52}
+    .dot{fill:#e5e7eb}.b-t{fill:#e5e7eb}.b-h{fill:#8fb4ff}
+    .note{fill:#9ca3af}
+  }
+</style>
+<rect class="bg" width="960" height="788"/>
+<text class="title" x="20" y="46">2027 Delivery Timeline &amp; Sequencing</text>
+<rect class="rule" x="20" y="60" width="920" height="3"/>
+<rect class="head" x="20" y="80" width="920" height="44"/>
+<text class="head-t" x="30" y="107">Workstream</text>
+<text class="head-t" x="198" y="107">Q1 · Foundations</text>
+<text class="head-t" x="386" y="107">Q2 · Build</text>
+<text class="head-t" x="574" y="107">Q3 · Scale</text>
+<text class="head-t" x="762" y="107">Q4 · Harden &amp; Cut Over</text>
+<rect class="ws" x="20" y="124" width="168" height="41"/>
+<text class="ws-t" x="30" y="148">Cred Agent</text>
+<rect class="cell" x="188" y="124" width="188" height="41"/>
+<text class="cell-t" x="198" y="148">E01 missing-doc policy</text>
+<rect class="cell" x="376" y="124" width="188" height="41"/>
+<text class="cell-t" x="386" y="148">E01 agent + retrieval</text>
+<rect class="cell" x="564" y="124" width="188" height="41"/>
+<text class="cell-t" x="574" y="148">E01 comms + SDS</text>
+<rect class="cell" x="752" y="124" width="188" height="41"/>
+<text class="cell-t" x="762" y="148">E01 agent go-live</text>
+<rect class="ws" x="20" y="165" width="168" height="58"/>
+<text class="ws-t" x="30" y="189">Guided Tiles</text>
+<rect class="cell alt" x="188" y="165" width="188" height="58"/>
+<text class="cell-t" x="198" y="189">E04 tile shell</text>
+<text class="cell-t" x="198" y="206">E05 tile list (D-6)</text>
+<rect class="cell alt" x="376" y="165" width="188" height="58"/>
+<text class="cell-t" x="386" y="189">E04 flow switch</text>
+<rect class="cell alt" x="564" y="165" width="188" height="58"/>
+<text class="cell-t" x="574" y="189">E05 merged tiles</text>
+<rect class="cell alt" x="752" y="165" width="188" height="58"/>
+<text class="cell-t" x="762" y="189">E05 QC cutover</text>
+<rect class="ws" x="20" y="223" width="168" height="58"/>
+<text class="ws-t" x="30" y="247">Mass Update</text>
+<rect class="cell" x="188" y="223" width="188" height="58"/>
+<text class="cell-t" x="198" y="247">E02 format spike</text>
+<text class="cell-t" x="198" y="264">E03A grid shell</text>
+<rect class="cell" x="376" y="223" width="188" height="58"/>
+<text class="cell-t" x="386" y="247">E02 delegated expansion</text>
+<text class="cell-t" x="386" y="264">E03B network types (D-8)</text>
+<rect class="cell" x="564" y="223" width="188" height="58"/>
+<text class="cell-t" x="574" y="247">E03C identity roster</text>
+<text class="cell-t" x="574" y="264">E03D contact types</text>
+<rect class="cell" x="752" y="223" width="188" height="58"/>
+<text class="cell-t" x="762" y="247">—</text>
+<rect class="ws" x="20" y="281" width="168" height="41"/>
+<text class="ws-t" x="30" y="305">High Volume</text>
+<rect class="cell alt" x="188" y="281" width="188" height="41"/>
+<text class="cell-t" x="198" y="305">E06 engine gap (D-7)</text>
+<rect class="cell alt" x="376" y="281" width="188" height="41"/>
+<text class="cell-t" x="386" y="305">E06 PAR + Off-Cycle</text>
+<rect class="cell alt" x="564" y="281" width="188" height="41"/>
+<text class="cell-t" x="574" y="305">E06 change + PDM</text>
+<rect class="cell alt" x="752" y="281" width="188" height="41"/>
+<text class="cell-t" x="762" y="305">E06 regression cutover</text>
+<rect class="ws" x="20" y="322" width="168" height="58"/>
+<text class="ws-t" x="30" y="346">Case / Report</text>
+<rect class="cell" x="188" y="322" width="188" height="58"/>
+<text class="cell-t" x="198" y="346">E10 assign + duplicates</text>
+<text class="cell-t" x="198" y="363">E11 channel spike</text>
+<rect class="cell" x="376" y="322" width="188" height="58"/>
+<text class="cell-t" x="386" y="346">E11 Cred-PDM handoff</text>
+<text class="cell-t" x="386" y="363">E07 case sub-status</text>
+<rect class="cell" x="564" y="322" width="188" height="58"/>
+<text class="cell-t" x="574" y="346">E07 dashboards</text>
+<text class="cell-t" x="574" y="363">E13 audit history</text>
+<rect class="cell" x="752" y="322" width="188" height="58"/>
+<text class="cell-t" x="762" y="346">E11 conversation harden</text>
+<rect class="ws" x="20" y="380" width="168" height="41"/>
+<text class="ws-t" x="30" y="404">Versioning</text>
+<rect class="cell alt" x="188" y="380" width="188" height="41"/>
+<text class="cell-t" x="198" y="404">E12A fit-gap (D-5)</text>
+<rect class="cell alt" x="376" y="380" width="188" height="41"/>
+<text class="cell-t" x="386" y="404">E12A version contract</text>
+<rect class="cell alt" x="564" y="380" width="188" height="41"/>
+<text class="cell-t" x="574" y="404">E12B core objects (D-5)</text>
+<rect class="cell alt" x="752" y="380" width="188" height="41"/>
+<text class="cell-t" x="762" y="404">E12C read + backfill</text>
+<rect class="ws" x="20" y="421" width="168" height="58"/>
+<text class="ws-t" x="30" y="445">Intake &amp; Feeds</text>
+<rect class="cell" x="188" y="421" width="188" height="58"/>
+<text class="cell-t" x="198" y="445">E14 intake contract (D-9)</text>
+<text class="cell-t" x="198" y="462">E15 LN contract (D-10)</text>
+<rect class="cell" x="376" y="421" width="188" height="58"/>
+<text class="cell-t" x="386" y="445">E08 PEAR status fields</text>
+<text class="cell-t" x="386" y="462">E14 PAR intake</text>
+<rect class="cell" x="564" y="421" width="188" height="58"/>
+<text class="cell-t" x="574" y="445">E14 remaining forms</text>
+<text class="cell-t" x="574" y="462">E15 match + apply</text>
+<rect class="cell" x="752" y="421" width="188" height="58"/>
+<text class="cell-t" x="762" y="445">E14 failure queue</text>
+<text class="cell-t" x="762" y="462">E15 exception cutover</text>
+<rect class="band" x="20" y="479" width="920" height="58"/>
+<text class="band-h" x="30" y="503">Maintenance</text>
+<text class="band-h" x="30" y="520">(E09A–C)</text>
+<text class="band-t" x="198" y="503">Continuous across the year. Q1 confirms the leftover list (D-4). Q3 builds the named PEAR and PDM</text>
+<text class="band-t" x="198" y="520">leftovers. Q4 holds the 238-day reserve (E09C): capacity held, not a feature list.</text>
+<rect class="cap" x="20" y="537" width="920" height="41"/>
+<text class="cap-h" x="30" y="561">Planned · capacity</text>
+<text class="cap-t" x="198" y="561">142 days · 41%</text>
+<text class="cap-t" x="386" y="561">266 days · 77%</text>
+<text class="cap-t" x="574" y="561">307 days · 89%</text>
+<text class="cap-t" x="762" y="561">337 days · 98%</text>
+<line class="grid" x1="188" y1="80" x2="188" y2="479"/>
+<line class="grid" x1="188" y1="537" x2="188" y2="578"/>
+<line class="grid" x1="376" y1="80" x2="376" y2="479"/>
+<line class="grid" x1="376" y1="537" x2="376" y2="578"/>
+<line class="grid" x1="564" y1="80" x2="564" y2="479"/>
+<line class="grid" x1="564" y1="537" x2="564" y2="578"/>
+<line class="grid" x1="752" y1="80" x2="752" y2="479"/>
+<line class="grid" x1="752" y1="537" x2="752" y2="578"/>
+<line class="grid" x1="940" y1="80" x2="940" y2="479"/>
+<line class="grid" x1="940" y1="537" x2="940" y2="578"/>
+<line class="grid" x1="188" y1="479" x2="188" y2="537"/>
+<rect class="frame" x="20" y="80" width="920" height="498"/>
+<circle class="dot" cx="26" cy="607" r="3"/>
+<text class="b-t" x="40" y="612"><tspan class="b-h">Q1 — Foundations:</tspan> Confirm the open decisions, and stand up the tile shell (E04), the Mass Grid shell (E03A) and the</text>
+<text class="b-t" x="40" y="631">versioning fit-gap (E12A). E06 only checks the deployed high-volume engine.</text>
+<circle class="dot" cx="26" cy="657" r="3"/>
+<text class="b-t" x="40" y="662"><tspan class="b-h">Q2–Q3 — Build &amp; Scale:</tspan> Cred Agent, flow switch and tiles, mass-update types, high-volume adapters, PEAR status, direct intake</text>
+<text class="b-t" x="40" y="681">and LexisNexis run in parallel. Object versioning (E12B) starts after D-5.</text>
+<circle class="dot" cx="26" cy="707" r="3"/>
+<text class="b-t" x="40" y="712"><tspan class="b-h">Q4 — Harden &amp; Cut Over:</tspan> Agent and tile go-live, high-volume regression, versioning backfill, LexisNexis exception cutover and</text>
+<text class="b-t" x="40" y="731">the CF-14 reserve. Business UAT follows these cutovers in 2028.</text>
+<text class="note" x="20" y="768">AI-estimated — validate with the delivery team. Expected AI-assisted effort is 1,052.4 developer-days. Capacity is 6 developers × 57.5 days = 345 days per quarter.</text>
+</svg>

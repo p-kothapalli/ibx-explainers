@@ -1,0 +1,43 @@
+{
+  "name": "explainer-kit",
+  "version": "0.1.0",
+  "description": "A reusable kit for building rich, interactive project explainers from Markdown, served by a small Express app.",
+  "private": true,
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch-path=server --watch-path=public --env-file-if-exists=.env server/index.js",
+    "init": "node scripts/init.mjs",
+    "new": "node scripts/new-explainer.mjs",
+    "new:page": "node scripts/new-page.mjs",
+    "index:artifact": "node scripts/ibx/index-artifact.mjs",
+    "validate": "node scripts/validate-content.mjs",
+    "check": "node scripts/check-pages.mjs",
+    "test": "node --test",
+    "build": "node scripts/build-static.mjs",
+    "build:pages": "node scripts/build-static.mjs --out docs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "ajv": "^8.20.0",
+    "compression": "^1.8.2",
+    "express": "^5.2.1",
+    "gray-matter": "^4.0.3",
+    "helmet": "^8.3.0",
+    "js-yaml": "^5.4.2",
+    "marked": "^18.0.14",
+    "mermaid": "12.1.0",
+    "shiki": "^4.5.0",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "playwright": "^1.63.0"
+  },
+  "license": "MIT"
+}
