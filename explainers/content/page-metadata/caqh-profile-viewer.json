@@ -1,0 +1,67 @@
+{
+  "title": "CAQH Profile Viewer",
+  "slug": "caqh-profile-viewer",
+  "file": "caqh-profile-viewer.html",
+  "summary": "How one read-only button resolves the CAQH id, reuses the existing Integration Procedure, and shows the profile as 20 readable sections — plus the gaps to close first.",
+  "eyebrow": "POC 3 · Intake and Application Review",
+  "group": "PRM credentialing POCs",
+  "level": 201,
+  "order": 13,
+  "updated": "2026-11-08",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "illustrative": true,
+  "steps": [
+    "problem",
+    "demonstrated",
+    "walkthrough",
+    "design",
+    "evidence",
+    "proves",
+    "productize",
+    "demo"
+  ],
+  "sources": [
+    {
+      "label": "CAQH profile controller",
+      "path": "force-app/main/default/classes/PRM_CaqhProfileController.cls",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "CAQH profile controller tests",
+      "path": "force-app/main/default/classes/PRM_CaqhProfileControllerTest.cls",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "CAQH profile LWC",
+      "path": "force-app/main/default/lwc/prmCaqhProfile",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Redesign component tracker",
+      "path": "requirements/ReDesignCredFlows/Component_Tracker.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "CAQH payload user story",
+      "path": "requirements/CAQH_Profile_Payload_AppReview_PSV_QC_UserStory.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Live CAQH check, 19 Oct 2026",
+      "path": "requirements/AgenticAI/CredAgent_LiveCAQH_Check_2026-10-19.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Live QA deployment check",
+      "path": "requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Salesforce: Set an Access Mode for Database Operations",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm",
+      "checked": "2026-11-08"
+    }
+  ]
+}

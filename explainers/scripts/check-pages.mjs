@@ -490,21 +490,30 @@ async function writeContactSheet(browser) {
     }
   }
   if (!images.length) return;
+  // One full-page capture of hundreds of images exceeds Chromium's maximum
+  // screenshot size, so large runs are split across numbered sheets.
+  const perSheet = 30;
+  const sheets = Math.ceil(images.length / perSheet);
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 }
   });
   const page = await context.newPage();
-  await page.setContent(`<!doctype html><style>
+  for (let sheet = 0; sheet < sheets; sheet++) {
+    const batch = images.slice(sheet * perSheet, (sheet + 1) * perSheet);
+    const suffix = sheets > 1 ? `-${String(sheet + 1).padStart(2, "0")}` : "";
+    const heading = sheets > 1 ? ` (${sheet + 1} of ${sheets})` : "";
+    await page.setContent(`<!doctype html><style>
     body{margin:24px;background:#f5f6f8;color:#1b1d22;font:14px system-ui}
     h1{font-size:24px}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
     figure{margin:0;background:white;border:1px solid #ccd0d8;padding:10px}
     img{display:block;width:100%;height:260px;object-fit:contain;background:#eef0f4}
     figcaption{padding-top:8px;overflow-wrap:anywhere}
-  </style><h1>Explainer check contact sheet</h1><main>${images.map((image) => `<figure><img src="${image.src}" alt=""><figcaption>${image.label}</figcaption></figure>`).join("")}</main>`);
-  await page.screenshot({
-    path: path.join(OUT, "contact-sheet.png"),
-    fullPage: true
-  });
+  </style><h1>Explainer check contact sheet${heading}</h1><main>${batch.map((image) => `<figure><img src="${image.src}" alt=""><figcaption>${image.label}</figcaption></figure>`).join("")}</main>`);
+    await page.screenshot({
+      path: path.join(OUT, `contact-sheet${suffix}.png`),
+      fullPage: true
+    });
+  }
   await context.close();
 }
 

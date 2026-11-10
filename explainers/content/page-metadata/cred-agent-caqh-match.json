@@ -1,0 +1,92 @@
+{
+  "title": "Cred Agent: CAQH Match for Application Review",
+  "slug": "cred-agent-caqh-match",
+  "file": "cred-agent-caqh-match.html",
+  "summary": "How a deterministic Apex engine scores the application against CAQH, why Agentforce only orchestrates, and why every doubtful case still goes to a Credentialing Specialist.",
+  "eyebrow": "POC 1 · Intake and Application Review",
+  "group": "PRM credentialing POCs",
+  "level": 201,
+  "order": 11,
+  "updated": "2026-11-08",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "illustrative": true,
+  "steps": [
+    "problem",
+    "demonstrated",
+    "walkthrough",
+    "design",
+    "evidence",
+    "proves",
+    "productize",
+    "demo"
+  ],
+  "sources": [
+    {
+      "label": "Cred Agent component tracker",
+      "path": "requirements/AgenticAI/PRM_AppReviewCAQHMatch_ComponentTracker.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Cred Agent spec (stale deploy status)",
+      "path": "requirements/AgenticAI/PRM_AppReviewCAQHMatch-AgentSpec.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Idea 10: App Review CAQH Match agent",
+      "path": "requirements/AgenticAI/ideas/Idea10_App_Review_CAQH_Match_Agent.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Live CAQH check and redeploy blocker, 19 Oct 2026",
+      "path": "requirements/AgenticAI/CredAgent_LiveCAQH_Check_2026-10-19.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Flow optimization plan (friction F-1)",
+      "path": "requirements/AgenticAI/InitialCred_Recred_FlowOptimization_Plan.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Match score service",
+      "path": "force-app/main/default/classes/PRM_CAQHMatchScoreService.cls",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Persist decision action",
+      "path": "force-app/main/default/classes/PRM_AppReviewPersistDecisionAction.cls",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Case assembler",
+      "path": "force-app/main/default/classes/PRM_AppReviewCaseAssembler.cls",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "CAQH match weight rules",
+      "path": "force-app/main/default/customMetadata",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Agent bot versions",
+      "path": "force-app/main/default/bots/PRM_App_Review_CAQH_Match",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Live QA deployment check",
+      "path": "requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Salesforce: Build and Enhance Agentforce Actions",
+      "url": "https://developer.salesforce.com/docs/einstein/genai/guide/get-started-actions.html",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Salesforce: Set an Access Mode for Database Operations",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm",
+      "checked": "2026-11-08"
+    }
+  ]
+}

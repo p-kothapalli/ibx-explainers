@@ -1,0 +1,62 @@
+{
+  "title": "Admin Operations Dashboard",
+  "slug": "admin-operations-dashboard",
+  "file": "admin-operations-dashboard.html",
+  "summary": "A proposed admin view where job status is not mistaken for health: completed-with-errors jobs, schedules, integration evidence, failed-record staging and the Case Managers waiting on an admin.",
+  "eyebrow": "Proposal 7 · Admin and platform health",
+  "group": "PRM credentialing POCs",
+  "level": 201,
+  "order": 17,
+  "updated": "2026-11-08",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "illustrative": true,
+  "steps": [
+    "problem",
+    "demonstrated",
+    "walkthrough",
+    "design",
+    "evidence",
+    "proves",
+    "productize",
+    "demo"
+  ],
+  "sources": [
+    {
+      "label": "Admin Operations Dashboard specification",
+      "path": "requirements/Admin_Operations_Dashboard_Claude_Prompt.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Admin Operations Dashboard SOQL queries",
+      "path": "requirements/SOQL/2026-11-04_AdminOperationsDashboard.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Processing status banner LWC",
+      "path": "force-app/main/default/lwc/prmProcessingStatusBanner",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "POC demo showcase (mockup)",
+      "path": "requirements/POC_Showcase/POC_Demo_Showcase.html",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Live QA deployment check",
+      "path": "requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Salesforce: AsyncApexJob object reference",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_asyncapexjob.htm",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Salesforce: CronTrigger object reference",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_crontrigger.htm",
+      "checked": "2026-11-08"
+    }
+  ]
+}

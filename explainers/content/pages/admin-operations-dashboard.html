@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="ek-base" content="../" />
+    <title>Admin Operations Dashboard</title>
+    <link rel="stylesheet" href="../kit/tokens.css" />
+    <link rel="stylesheet" href="../kit/theme.css" />
+    <link rel="stylesheet" href="../kit/chrome.css" />
+    <link rel="stylesheet" href="../kit/ibx/page.css" />
+    <link rel="stylesheet" href="../kit/ibx/library.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#story">Skip to the story</a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <nav class="topbar-left" aria-label="Breadcrumb">
+          <a class="brand" href="../"
+            ><span class="brand-mark" aria-hidden="true">IE</span
+            ><span class="brand-name">IBX Explainers</span></a
+          ><span class="crumb-sep" aria-hidden="true">/</span
+          ><span class="crumb">Admin Operations Dashboard</span
+          ><span data-crumb-level></span>
+        </nav>
+        <div class="topbar-right">
+          <button
+            class="icon-btn theme-btn"
+            type="button"
+            data-action="theme"
+            aria-label="Theme: system"
+            title="Theme"
+          >
+            <span class="theme-icon" data-for="system"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg></span
+            ><span class="theme-icon" data-for="light"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg></span
+            ><span class="theme-icon" data-for="dark"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg></span>
+          </button>
+          <div class="explainer-menu" data-explainer-menu>
+            <button
+              class="menu-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="explainer-menu-panel"
+            >
+              All explainers<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="menu-panel" id="explainer-menu-panel" hidden></div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">Proposal 7 · Admin and platform health</p>
+        <h1>“Completed” is not “healthy”: one admin view with honest health rules</h1>
+        <p class="lead">
+          A proposed view for the Salesforce Administrator on production
+          support. It shows which jobs, schedules, integrations and Case
+          Managers need attention, why, and the record to fix. Each health
+          colour comes from a written rule, not from the job status alone.
+          Nothing is built.
+        </p>
+        <ul class="chips" aria-label="Status">
+          <li class="chip" data-tone="proposed">Maturity: proposed · not built</li>
+          <li class="chip" data-tone="evidence">Evidence E3: specification, mockup and 25 QA queries</li>
+          <li class="chip" data-tone="internal">Internal draft</li>
+        </ul>
+        <details class="references">
+          <summary>Reference material and open facts</summary>
+          <ul>
+            <li><code>requirements/Admin_Operations_Dashboard_Claude_Prompt.md</code> lines 11–21 (findings and phases), 23–39 (QA state), 41–53 (health rules), 69–118 (acceptance criteria), 121–137 (components), 152–163 (effort), 167–180 (decisions D1–D10)</li>
+            <li><code>requirements/SOQL/2026-11-04_AdminOperationsDashboard.md</code> — Queries 1–25 behind the QA figures</li>
+            <li><code>force-app/main/default/lwc/prmProcessingStatusBanner/</code> — the existing banner (deployed in QA)</li>
+            <li><code>requirements/POC_Showcase/POC_Demo_Showcase.html</code>, Admin Operations tab — the mockup</li>
+            <li>Live QA check, 2026-11-08 — quick action <code>PRM_MarkResolved</code> and list view <code>PRM_NetworkCreationErrorsNeedsReview</code> exist</li>
+            <li><a href="https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_asyncapexjob.htm">Salesforce: AsyncApexJob object reference</a> — Status, NumberOfErrors, and ExtendedStatus holding the first error; checked 2026-11-08</li>
+            <li><a href="https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_crontrigger.htm">Salesforce: CronTrigger object reference</a> — State and NextFireTime; checked 2026-11-08</li>
+            <li><strong>Open, owner needed:</strong> decisions D1–D10; whether the high-volume async job object is reportable; the base figure behind “81% of logs”, which is not in the query archive; the stalled-job count shown in the mockup, which no query reproduces.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="page-story" id="story" aria-label="Explainer steps">
+        <div class="steps">
+          <article class="step" data-step="problem">
+            <p class="step-label">1 · Business problem</p>
+            <h2>Health is spread over five Setup pages, three tabs and a banner</h2>
+            <p>
+              A PDM Specialist sees a red banner saying “contact System
+              Admin”, but the admin has no list of who is waiting or why.
+              The signals that do exist mislead.
+            </p>
+            <ul>
+              <li>Jobs finish “Completed” with governor-limit errors inside.</li>
+              <li>The banner misses Case Managers whose high-volume uploads failed.</li>
+              <li>One process logs an informational message as an error, drowning real ones.</li>
+              <li>Nothing records a successful integration call.</li>
+            </ul>
+          </article>
+
+          <article class="step" data-step="demonstrated">
+            <p class="step-label">2 · What was demonstrated</p>
+            <h2>A mockup over QA-derived job facts and fictitious Case Managers</h2>
+            <p>
+              The mockup’s job, schedule and integration rows are taken from
+              QA metadata. Its Case Manager rows are fictitious. Its
+              thresholds are proposed defaults, not agreed values.
+            </p>
+            <div class="callout" data-kind="estimate">
+              <strong>Three kinds of data</strong>
+              QA-derived job metadata, fictitious Case Manager rows, and
+              proposed thresholds. None of them shows actual operational
+              performance.
+            </div>
+          </article>
+
+          <article class="step" data-step="walkthrough">
+            <p class="step-label">3 · Guided walkthrough</p>
+            <h2>From a red banner to the right fix, in six moves</h2>
+            <ol>
+              <li><strong>Worklist.</strong> Case Managers with the banner, oldest first, with the failing process and open failed rows.</li>
+              <li><strong>Stuck.</strong> “In progress” for over 24 hours is labelled stuck.</li>
+              <li><strong>No banner.</strong> An option adds Case Managers with open failures but no banner.</li>
+              <li><strong>Kind of fix.</strong> Each failure is tagged data fix, retry or code defect.</li>
+              <li><strong>Jobs and schedules.</strong> Completed with errors is amber, never green.</li>
+              <li><strong>Resolve.</strong> Mark Resolved first says how many failed rows stay open.</li>
+            </ol>
+          </article>
+
+          <article class="step" data-step="design">
+            <p class="step-label">4 · Salesforce solution design</p>
+            <h2>Reportable objects go to Phase 1; jobs and schedules need Phase 2</h2>
+            <p>
+              Background jobs, schedules and event subscribers can’t be used
+              in standard reports, so their health needs a read-only custom
+              console.
+            </p>
+            <details class="tech">
+              <summary>Components by phase</summary>
+              <table class="data-table">
+                <thead><tr><th scope="col">Component</th><th scope="col">Type</th><th scope="col">Phase</th></tr></thead>
+                <tbody>
+                  <tr><td>Failed-record staging with Case Manager</td><td><span class="badge">Config</span></td><td>1 · report type</td></tr>
+                  <tr><td>Four reports, folder and dashboard</td><td><span class="badge">OOTB</span></td><td>1</td></tr>
+                  <tr><td>Existing banner <code>prmProcessingStatusBanner</code></td><td><span class="badge">LWC</span></td><td>Reused</td></tr>
+                  <tr><td>Existing Mark Resolved action</td><td><span class="badge">LWC</span> <span class="badge">Apex</span></td><td>Reused</td></tr>
+                  <tr><td>Monitored jobs, integrations, error categories</td><td><span class="badge">Config</span></td><td>2 · three metadata types</td></tr>
+                  <tr><td>Read-only console controller</td><td><span class="badge">Apex</span></td><td>2</td></tr>
+                  <tr><td>Admin console</td><td><span class="badge">LWC</span></td><td>2</td></tr>
+                  <tr><td>CAQH, NPPES, Precisely, SendGrid callouts</td><td><span class="badge">External</span></td><td>Monitored only</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <details class="tech">
+              <summary>Who sees what</summary>
+              <ul>
+                <li><strong>Salesforce Administrator:</strong> everything, gated by a custom permission; job data needs View Setup and Configuration.</li>
+                <li><strong>PDM Supervisor:</strong> read-only Case Manager reports with a plain-language reason; no job, schedule or log internals; cannot resolve.</li>
+              </ul>
+            </details>
+          </article>
+
+          <article class="step" data-step="evidence">
+            <p class="step-label">5 · Evidence and provenance</p>
+            <h2>The QA figures that motivated each rule</h2>
+            <ul>
+              <li>41 Case Managers show the red banner and 9 the amber one; 15 of the 41 are already Complete.</li>
+              <li>530 Case Managers have 16,674 open failed rows and no banner.</li>
+              <li>20 batch runs in 30 days finished “Completed” with errors; 7 queueables failed.</li>
+              <li>The top process wrote 332,893 log rows in 30 days.</li>
+            </ul>
+            <div class="callout" data-kind="unverified">
+              <strong>Not traceable</strong>
+              The “81% of all logs” share and the mockup’s stalled-job count
+              cannot be reproduced from the archived queries.
+            </div>
+            <p class="note">
+              The design documents name the async objects with the PRM
+              prefix; in QA they carry the HVP prefix.
+            </p>
+          </article>
+
+          <article class="step" data-step="proves">
+            <p class="step-label">6 · What it proves and does not prove</p>
+            <h2>It proves the signals mislead; not that the rules are right</h2>
+            <div class="compare">
+              <section>
+                <h3>Shown by QA queries</h3>
+                <ul>
+                  <li>Status alone hides errors</li>
+                  <li>The banner undercounts failures</li>
+                  <li>Noise dominates the logs</li>
+                </ul>
+              </section>
+              <section>
+                <h3>Not shown</h3>
+                <ul>
+                  <li>That the proposed thresholds fit production</li>
+                  <li>Any “up” state for an integration</li>
+                  <li>Phase 1 report performance on 2.65 million log rows</li>
+                </ul>
+              </section>
+            </div>
+            <div class="callout" data-kind="gap">
+              <strong>Description mismatch</strong>
+              The specification describes four integration states; the
+              mockup shows six (adding “Verify” and “No signal”). The
+              specification puts the known-noise list in the integration
+              metadata type; the mockup’s component list puts it in the
+              monitored-job type. Reconcile before build.
+            </div>
+          </article>
+
+          <article class="step" data-step="productize">
+            <p class="step-label">7 · Productization path</p>
+            <h2>Phase 1 is about 3.5 days; the whole build about 15</h2>
+            <p>
+              Phase 1 alone gives admins and PDM Supervisors the Case Manager
+              worklist and the log view. These are specification estimates,
+              not commitments.
+            </p>
+            <ul>
+              <li><strong>D5 log retention</strong> must come before Phase 1 reports perform well.</li>
+              <li><strong>D6 success heartbeat</strong> is the only way a tile can ever say “Up”.</li>
+              <li><strong>D10</strong> moves Mark Resolved from a profile check to a custom permission.</li>
+            </ul>
+          </article>
+
+          <article class="step" data-step="demo">
+            <p class="step-label">8 · Demo and discussion guide</p>
+            <h2>Open with one “Completed” job that had 969 errors</h2>
+            <ol>
+              <li>Show why status alone is misleading.</li>
+              <li>Walk the banner worklist and the no-banner option.</li>
+              <li>Show integration tiles that never say “Up”.</li>
+              <li>Close on decisions D1–D10 and the phase split.</li>
+            </ol>
+          </article>
+        </div>
+
+        <aside class="stage" aria-label="Visual stage" tabindex="0">
+          <figure data-visual-for="problem">
+            <div class="compare">
+              <section>
+                <h3>Job status says</h3>
+                <p><strong>Completed</strong></p>
+              </section>
+              <section>
+                <h3>Operational health says</h3>
+                <p><strong>Completed with errors</strong>: “Too many query rows: 50001”, 969 errors in one run.</p>
+              </section>
+            </div>
+            <figcaption>A QA batch run from the last 30 days, as quoted in the specification.</figcaption>
+          </figure>
+
+          <figure data-visual-for="demonstrated" hidden>
+            <table class="data-table">
+              <caption>Which mockup data is which</caption>
+              <thead><tr><th scope="col">Mockup element</th><th scope="col">Origin</th></tr></thead>
+              <tbody>
+                <tr><td>Job and schedule names, error text</td><td>QA-derived</td></tr>
+                <tr><td>Integration named credentials</td><td>QA-derived</td></tr>
+                <tr><td>Case Manager rows</td><td>Fictitious</td></tr>
+                <tr><td>Red and amber thresholds</td><td>Proposed (D1, D7)</td></tr>
+              </tbody>
+            </table>
+          </figure>
+
+          <figure data-visual-for="walkthrough" hidden>
+            <ul class="multiples" aria-label="Kinds of fix for a failure">
+              <li class="outcome" data-tone="warn"><h3>Data fix</h3><p>Effective-date validation, missing facility, duplicate NPI.</p><span class="verdict">Send to PDM</span></li>
+              <li class="outcome" data-tone="good"><h3>Retry</h3><p>Record locked by another process.</p><span class="verdict">Retry</span></li>
+              <li class="outcome" data-tone="bad"><h3>Code defect</h3><p>Duplicate id in list, batch from batch, governor limits.</p><span class="verdict">Raise a defect</span></li>
+            </ul>
+            <figcaption>Categories from the staging error messages in QA.</figcaption>
+          </figure>
+
+          <figure data-visual-for="design" hidden>
+            <pre data-mermaid>
+flowchart TB
+  subgraph P1["Phase 1: standard reports"]
+    CM["Case Managers awaiting admin"]
+    DLQ["Failed-record staging"]
+    LOG["Exception logs by process"]
+  end
+  subgraph P2["Phase 2: read-only console"]
+    JOB["Batch and queueable jobs"]
+    SCH["Scheduled jobs"]
+    INT["Integration tiles"]
+  end
+  CFG["Rules in custom metadata"] --> P2
+  CM -->|resolve| MR["Existing Mark Resolved"]
+            </pre>
+          </figure>
+
+          <figure data-visual-for="evidence" hidden>
+            <ibx-bars label="Case Managers needing admin action: 41 red banner, 9 amber banner, 530 with failures and no banner">
+              <ibx-bar label="Red banner (Failed)" value="41" status="risk"></ibx-bar>
+              <ibx-bar label="Amber banner (In Progress)" value="9"></ibx-bar>
+              <ibx-bar label="Open failures, no banner" value="530" status="risk"></ibx-bar>
+            </ibx-bars>
+            <figcaption>QA, 4 Nov 2026.</figcaption>
+          </figure>
+
+          <figure data-visual-for="proves" hidden>
+            <table class="data-table">
+              <caption>Integration status and the evidence behind it</caption>
+              <thead><tr><th scope="col">Tile says</th><th scope="col">Evidence signal</th></tr></thead>
+              <tbody>
+                <tr><td>Stopped</td><td>A platform-event subscriber is not running</td></tr>
+                <tr><td>Errors</td><td>Callout errors in the exception log during the window</td></tr>
+                <tr><td>Stale</td><td>An extract older than its expected frequency</td></tr>
+                <tr><td>No errors in window</td><td>Absence of errors only</td></tr>
+                <tr><td>Up</td><td>Not available until a success heartbeat exists (D6)</td></tr>
+              </tbody>
+            </table>
+          </figure>
+
+          <figure data-visual-for="productize" hidden>
+            <ibx-bars label="Estimated effort in days: Phase 1 3.5, Phase 2 11.5">
+              <ibx-bar label="Phase 1 (reports and dashboard)" value="3.5"></ibx-bar>
+              <ibx-bar label="Phase 2 (console)" value="11.5"></ibx-bar>
+            </ibx-bars>
+            <figcaption>Specification estimates; total 15.0 days.</figcaption>
+          </figure>
+
+          <figure data-visual-for="demo" hidden>
+            <table class="data-table">
+              <caption>Questions for each team</caption>
+              <thead><tr><th scope="col">Team</th><th scope="col">Question</th></tr></thead>
+              <tbody>
+                <tr><td>Product</td><td>Is Phase 1 enough for the PDM Supervisor?</td></tr>
+                <tr><td>Operations</td><td>Which errors count as known noise?</td></tr>
+                <tr><td>Architecture</td><td>Should high-volume failures set the banner (D3)?</td></tr>
+                <tr><td>Development</td><td>Who fixes the noisy logging at its source?</td></tr>
+                <tr><td>QA</td><td>How do we test 200+ jobs and no-permission paths?</td></tr>
+              </tbody>
+            </table>
+          </figure>
+        </aside>
+      </section>
+
+      <section class="implications" aria-labelledby="implications-title">
+        <h2 id="implications-title">What it means</h2>
+        <div class="implication-grid">
+          <article><h3>Not deployed</h3><p>Only the banner, action and list view exist today.</p></article>
+          <article><h3>Rules over colours</h3><p>Every state names its rule, window and signal.</p></article>
+          <article><h3>Never say “Up”</h3><p>Until a success signal exists, absence of errors is all we know.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Mockup Case Manager rows are illustrative and fictitious; thresholds
+        are proposed. QA figures come from the 4 Nov 2026 query archive.
+        Internal draft; not for publication.
+      </p>
+    </footer>
+    <script type="module" src="../kit/ibx/page.js"></script>
+  </body>
+</html>

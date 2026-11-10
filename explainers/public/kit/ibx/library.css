@@ -1,0 +1,289 @@
+/* Shared presentation blocks for multi-page explainer libraries.
+   Colour is always paired with a text label, so no state relies on hue alone. */
+
+.step a,
+.stage a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-left-width: 4px;
+  border-radius: var(--r-1);
+}
+.chip[data-tone="built"] {
+  border-left-color: var(--warning);
+}
+.chip[data-tone="removed"] {
+  border-left-color: var(--danger);
+}
+.chip[data-tone="concept"],
+.chip[data-tone="proposed"] {
+  border-left-color: var(--info);
+}
+.chip[data-tone="evidence"] {
+  border-left-color: var(--success);
+}
+.chip[data-tone="internal"] {
+  border-left-color: var(--accent);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0 var(--sp-2);
+  color: var(--text);
+  font: 600 var(--fs-xs) / 1.6 var(--font-mono);
+  letter-spacing: 0.02em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-1);
+  white-space: nowrap;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+.data-table caption {
+  margin-bottom: var(--sp-2);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  text-align: left;
+}
+.data-table th,
+.data-table td {
+  padding: var(--sp-2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: break-word;
+}
+.data-table th {
+  font-weight: 650;
+}
+.data-table td.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.multiples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.outcome {
+  padding: var(--sp-3);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--border-strong);
+  border-radius: var(--r-2);
+}
+.outcome h3,
+.outcome h4 {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-small);
+}
+.outcome p {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-xs);
+}
+.outcome .verdict {
+  display: block;
+  margin-top: var(--sp-2);
+  font: 700 var(--fs-xs) / 1.3 var(--font-sans);
+}
+.outcome[data-tone="good"] {
+  border-top-color: var(--success);
+}
+.outcome[data-tone="warn"] {
+  border-top-color: var(--warning);
+}
+.outcome[data-tone="bad"] {
+  border-top-color: var(--danger);
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+.compare > section {
+  padding: var(--sp-4);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--r-2);
+}
+.compare h3 {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-small);
+}
+.compare ol,
+.compare ul {
+  margin: 0;
+  padding-left: var(--sp-6);
+  font-size: var(--fs-small);
+}
+
+.callout {
+  margin: var(--sp-4) 0;
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--fs-small);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--info);
+  border-radius: var(--r-1);
+}
+.callout > strong:first-child {
+  display: block;
+  margin-bottom: var(--sp-1);
+  font: 750 var(--fs-xs) / 1.3 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.callout[data-kind="estimate"],
+.callout[data-kind="unverified"] {
+  border-left-color: var(--warning);
+}
+.callout[data-kind="gap"] {
+  border-left-color: var(--danger);
+}
+.callout[data-kind="verified"] {
+  border-left-color: var(--success);
+}
+
+.step details.tech {
+  margin-top: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--r-2);
+}
+.step details.tech summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.step details.tech[open] summary {
+  margin-bottom: var(--sp-2);
+}
+.step details.tech ul,
+.step details.tech ol {
+  padding-left: var(--sp-6);
+}
+
+.stage-panel {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+.stage-panel h3 {
+  margin: 0;
+  font-size: var(--fs-small);
+}
+.stage-panel figcaption,
+[data-visual-for] > figcaption {
+  margin-top: var(--sp-3);
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+}
+
+.lanes {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lanes > li {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.8fr) minmax(0, 2fr);
+  gap: var(--sp-3);
+  align-items: start;
+  padding: var(--sp-3);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--r-2);
+}
+.lanes > li > span:first-child {
+  font-weight: 650;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card-grid > li {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  padding: var(--sp-4);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--r-2);
+}
+.card-grid h3 {
+  margin: 0;
+  font-size: var(--fs-h3);
+}
+.card-grid p {
+  margin: 0;
+}
+
+.timeline {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.timeline > li {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: var(--sp-3);
+  padding-left: var(--sp-3);
+  border-left: 3px solid var(--border-strong);
+  font-size: var(--fs-small);
+}
+.timeline > li[data-tone="bad"] {
+  border-left-color: var(--danger);
+}
+.timeline > li[data-tone="good"] {
+  border-left-color: var(--success);
+}
+.timeline time {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+@media (max-width: 860px) {
+  .compare {
+    grid-template-columns: 1fr;
+  }
+  .lanes > li {
+    grid-template-columns: 1fr;
+  }
+}

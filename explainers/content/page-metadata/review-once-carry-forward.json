@@ -1,0 +1,57 @@
+{
+  "title": "Review Once / Carry Forward",
+  "slug": "review-once-carry-forward",
+  "file": "review-once-carry-forward.html",
+  "summary": "The concept of comparing CAQH once and letting PSV, QC and later teams confirm only exceptions — with every saving labelled as an estimate.",
+  "eyebrow": "POC 5 · Cross-team carry-forward",
+  "group": "PRM credentialing POCs",
+  "level": 201,
+  "order": 15,
+  "updated": "2026-11-08",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "illustrative": true,
+  "steps": [
+    "problem",
+    "demonstrated",
+    "walkthrough",
+    "design",
+    "evidence",
+    "proves",
+    "productize",
+    "demo"
+  ],
+  "sources": [
+    {
+      "label": "Initial Cred and Re-cred flow optimization plan",
+      "path": "requirements/AgenticAI/InitialCred_Recred_FlowOptimization_Plan.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Review Once / Carry Forward mockup",
+      "path": "requirements/AgenticAI/mockups/CredAgent_ReviewOnce_CarryForward_Mockup.html",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "POC showcase QA case-history queries",
+      "path": "requirements/SOQL/2026-10-16_POCDemoShowcase.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Case stage cycle-time queries",
+      "path": "requirements/SOQL/2026-10-16_CaseStageCycleTime.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Agentic AI roadmap sequencing",
+      "path": "requirements/AgenticAI/03_Roadmap_Sequencing.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Live QA deployment check",
+      "path": "requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md",
+      "checked": "2026-11-08"
+    }
+  ]
+}

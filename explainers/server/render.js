@@ -144,7 +144,8 @@ function groupedCards(catalog, list, pages, base) {
 }
 
 export function renderHome({ config, assets, list, catalog, nonce, base, staticSite }) {
-  const totalSteps = list.reduce((n, ex) => n + ex.steps.length, 0);
+  const totalSteps = [...list, ...(config.pages ?? [])].reduce((n, item) => n + item.steps.length, 0);
+  const topics = groupCatalog(catalog).length;
   const first = list[0];
   const cards = catalog.length
     ? groupedCards(catalog, list, config.pages, base)
@@ -166,7 +167,7 @@ ${topbar({ config, base, staticSite, catalog })}
       <dl class="hero-stats">
         <div><dt>Explainers</dt><dd>${catalog.length}</dd></div>
         <div><dt>Steps</dt><dd>${totalSteps}</dd></div>
-        <div><dt>Minutes to read all</dt><dd>${list.reduce((n, ex) => n + ex.readingMinutes, 0)}</dd></div>
+        <div><dt>Topics</dt><dd>${topics}</dd></div>
       </dl>
     </div>
   </section>

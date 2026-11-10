@@ -1,0 +1,82 @@
+{
+  "title": "Practice Location Change History",
+  "slug": "practice-location-change-history",
+  "file": "practice-location-change-history.html",
+  "summary": "How raw field-history rows become one grouped, readable timeline for a practice location — and why the removed POC's repo source is not a deployed feature.",
+  "eyebrow": "POC 4 · Post-credentialing provider data",
+  "group": "PRM credentialing POCs",
+  "level": 201,
+  "order": 14,
+  "updated": "2026-11-08",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "illustrative": true,
+  "steps": [
+    "problem",
+    "demonstrated",
+    "walkthrough",
+    "design",
+    "evidence",
+    "proves",
+    "productize",
+    "demo"
+  ],
+  "sources": [
+    {
+      "label": "POC change log",
+      "path": "requirements/PracticeLocation_ChangeHistory_POC_ChangeLog.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Technical design",
+      "path": "requirements/PracticeLocationChangeHistory/TDD_PracticeLocationChangeHistory.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Requirements README (stale deploy line)",
+      "path": "requirements/PracticeLocationChangeHistory/README.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Redesign stories",
+      "path": "requirements/PracticeLocationChangeHistory/GameChanger",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "History deriver",
+      "path": "force-app/main/default/classes/PRM_PracticeLocationHistoryDeriver.cls",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "History service",
+      "path": "force-app/main/default/classes/PRM_PracticeLocationHistoryService.cls",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "History selector",
+      "path": "force-app/main/default/classes/PRM_PracticeLocationHistorySelector.cls",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Post-removal SOQL check",
+      "path": "requirements/SOQL/2026-10-19_PracticeLocationChangeHistoryEngine.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Live QA deployment check",
+      "path": "requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Salesforce: FieldHistoryArchive object reference",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_fieldhistoryarchive.htm",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Salesforce: Set an Access Mode for Database Operations",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm",
+      "checked": "2026-11-08"
+    }
+  ]
+}

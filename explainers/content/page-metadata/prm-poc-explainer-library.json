@@ -1,0 +1,45 @@
+{
+  "title": "POC Explainer Library",
+  "slug": "prm-poc-explainer-library",
+  "file": "prm-poc-explainer-library.html",
+  "summary": "Index of seven credentialing POC and proposal explainers: the shared goal, six journeys, maturity and evidence for each, how they got here, and a presenter path.",
+  "eyebrow": "PRM credentialing · POC explainer library",
+  "group": "PRM credentialing POCs",
+  "level": 101,
+  "order": 10,
+  "updated": "2026-11-08",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "illustrative": false,
+  "steps": [
+    "goal",
+    "journeys",
+    "maturity",
+    "timeline",
+    "path",
+    "labels"
+  ],
+  "sources": [
+    {
+      "label": "POC demo showcase",
+      "path": "requirements/POC_Showcase/POC_Demo_Showcase.html",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Live CAQH check, 19 Oct 2026",
+      "path": "requirements/AgenticAI/CredAgent_LiveCAQH_Check_2026-10-19.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Location History POC change log",
+      "path": "requirements/PracticeLocation_ChangeHistory_POC_ChangeLog.md",
+      "checked": "2026-11-08"
+    },
+    {
+      "label": "Live QA deployment check",
+      "path": "requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md",
+      "checked": "2026-11-08"
+    }
+  ]
+}
