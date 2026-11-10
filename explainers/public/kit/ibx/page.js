@@ -1,12 +1,36 @@
 import { initTheme } from "../theme.js";
+import { initMenu } from "../menu.js";
 import "./figures.js";
 import { initScenarios } from "./scenario.js";
 import { initFeedback } from "./feedback.js";
 import { initReferences } from "./references.js";
 
+// Mermaid measures text while it lays out, so a diagram inside a hidden
+// stage figure renders at zero size. Render those figures invisibly in
+// place, then hide whichever ones the active step does not show.
+function revealForLayout(diagrams) {
+  const figures = [
+    ...new Set(diagrams.map((d) => d.closest("[data-visual-for][hidden]")))
+  ].filter(Boolean);
+  figures.forEach((figure) => {
+    figure.hidden = false;
+    figure.style.visibility = "hidden";
+    figure.style.position = "absolute";
+  });
+  return () => {
+    const active = document.querySelector(".stage")?.dataset.step;
+    figures.forEach((figure) => {
+      figure.style.visibility = "";
+      figure.style.position = "";
+      figure.hidden = !figure.dataset.visualFor.split(/\s+/).includes(active);
+    });
+  };
+}
+
 async function renderMermaid() {
   const diagrams = [...document.querySelectorAll("[data-mermaid]")];
   if (!diagrams.length) return;
+  const restore = revealForLayout(diagrams);
   try {
     const mermaidUrl = new URL(
       "../../vendor/mermaid/dist/mermaid.esm.min.mjs",
@@ -24,6 +48,8 @@ async function renderMermaid() {
       diagram.dataset.error = "true";
       diagram.textContent = `Diagram failed: ${error.message}`;
     });
+  } finally {
+    restore();
   }
 }
 
@@ -115,6 +141,7 @@ function initLinkedTerms() {
 }
 
 initTheme();
+initMenu();
 initStory();
 initLinkedTerms();
 initScenarios();

@@ -2,8 +2,15 @@
 
 Use the scaffold. Do not start from a blank file.
 
+0. **Top bar:** keep the scaffold's `<header class="topbar">` unchanged — brand,
+   breadcrumb, `data-crumb-level` placeholder, theme button, and the empty
+   `data-explainer-menu` panel. `menu.js` fills the "All explainers" menu, the
+   level chip, and the page color from `api/catalog.json`.
 1. **Hero:** eyebrow, answer-first title, one-sentence outcome, and status chips.
-2. **Reference panel:** collapsible source summary near the hero.
+   Wrap the key phrase of the title in `<span class="grad">` for the gradient
+   highlight; use it once per page.
+2. **Reference panel:** a `<details class="references">` whose summary reads
+   `Reference material`; the kit adds the source count and toggle.
 3. **Story:** overview, five to eight steps, and an optional Try-it final step.
 4. **Visual stage:** one three.js scene, Mermaid diagram, flow, or chart per claim.
 5. **Implications:** short cards for what the reader should do.
@@ -19,7 +26,14 @@ The paired metadata file is authoritative for:
 - audience variants;
 - sources and checked dates;
 - whether the page contains illustrative data;
-- whether the page contains a simulation.
+- whether the page contains a simulation;
+- catalog placement: `group` (menu and home section; default `Explainers`),
+  `level` (`101` Introductory, `201` Intermediate, `301` Advanced), and an
+  optional `color` (`#rrggbb`, at least 4.5:1 on the page background; omit it to
+  get a checked palette color).
+
+Markdown explainers take the same `group`, `level`, and `color` frontmatter, plus
+`highlight`: a phrase of the title to render with the gradient.
 
 ## Try-it
 

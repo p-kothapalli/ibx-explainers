@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { CONTENT_DIR, parseArgs, slugify } from "./lib.mjs";
+import { icons } from "../server/icons.js";
 
 const { positional, flags } = parseArgs(process.argv.slice(2));
 const title = positional.join(" ").trim();
@@ -65,6 +66,8 @@ const tryStep = simulation
       </article>`
   : "";
 
+const escapedTitle = title.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -72,21 +75,30 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="ek-base" content="../">
-  <title>${title.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</title>
+  <title>${escapedTitle}</title>
   <link rel="stylesheet" href="../kit/tokens.css">
   <link rel="stylesheet" href="../kit/theme.css">
+  <link rel="stylesheet" href="../kit/chrome.css">
   <link rel="stylesheet" href="../kit/ibx/page.css">
 </head>
 <body>
   <a class="skip-link" href="#story">Skip to the story</a>
-  <header class="page-topbar">
-    <a href="../" class="page-brand">IBX Explainers</a>
-    <button type="button" data-action="theme" aria-label="Theme: system">Theme</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="topbar-left" aria-label="Breadcrumb"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">IE</span><span class="brand-name">IBX Explainers</span></a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb">${escapedTitle}</span><span data-crumb-level></span></nav>
+      <div class="topbar-right">
+        <button class="icon-btn theme-btn" type="button" data-action="theme" aria-label="Theme: system" title="Theme"><span class="theme-icon" data-for="system">${icons.monitor}</span><span class="theme-icon" data-for="light">${icons.sun}</span><span class="theme-icon" data-for="dark">${icons.moon}</span></button>
+        <div class="explainer-menu" data-explainer-menu>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="explainer-menu-panel">All explainers${icons.chevronDown}</button>
+          <div class="menu-panel" id="explainer-menu-panel" hidden></div>
+        </div>
+      </div>
+    </div>
   </header>
   <main>
     <section class="page-hero">
       <p class="eyebrow">Explainer</p>
-      <h1>${title.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</h1>
+      <h1>${escapedTitle}</h1>
       <p class="lead">One sentence that gives the answer.</p>
       <details class="references">
         <summary>Reference material</summary>

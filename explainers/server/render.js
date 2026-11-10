@@ -1,6 +1,7 @@
 import { escapeHtml as e, jsonForScript } from './html.js';
 import { icons } from './icons.js';
 import { cardArt } from '../public/kit/art.js';
+import { groupCatalog, levelChipHtml, menuPanelHtml } from '../public/kit/catalog.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 const art = (ex, base) => (ex.cover
@@ -20,7 +21,13 @@ function brandLink(config, base) {
   return `<a class="brand" href="${e(base)}">${mark}<span class="brand-name">${e(name)}</span></a>`;
 }
 
-function head({ title, description, config, assets, nonce, base, page, embed = false, preloadThree = false }) {
+function withHighlight(text, phrase) {
+  const safe = e(text);
+  const mark = phrase ? e(phrase) : '';
+  return mark && safe.includes(mark) ? safe.replace(mark, `<span class="grad">${mark}</span>`) : safe;
+}
+
+function head({ title, description, config, assets, nonce, base, page, embed = false, preloadThree = false, pageColor = '' }) {
   const b = e(base);
   const importMap = { imports: { three: assets.three, 'three/addons/': assets.threeAddons, mermaid: assets.mermaid } };
   return `<!doctype html>
@@ -33,21 +40,28 @@ function head({ title, description, config, assets, nonce, base, page, embed = f
 <meta name="color-scheme" content="light dark">
 <meta name="ek-base" content="${b}">
 <link rel="icon" href="${b}kit/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="${b}fonts/geist/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${b}fonts/geist-mono/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${b}kit/tokens.css">
 <link rel="stylesheet" href="${b}kit/theme.css">
 <link rel="stylesheet" href="${b}kit/layout.css">
-<style>:root{--accent-src:${config.brand.accent}}</style>
+<link rel="stylesheet" href="${b}kit/chrome.css">
+<style>:root{--accent-src:${config.brand.accent}${pageColor ? `;--page:${pageColor}` : ''}}</style>
 <script nonce="${nonce}">try{var t=localStorage.getItem('ek-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(_){}</script>
 <script type="importmap" nonce="${nonce}">${jsonForScript(importMap)}</script>
 ${preloadThree ? `<link rel="modulepreload" href="${e(assets.three)}" crossorigin>` : ''}
 </head>`;
 }
 
-function topbar({ config, base, staticSite = false, explainer = null }) {
+function explainerMenu(catalog, base, currentHref) {
+  return `<div class="explainer-menu" data-explainer-menu>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="explainer-menu-panel">All explainers${icons.chevronDown}</button>
+        <div class="menu-panel" id="explainer-menu-panel" hidden>${menuPanelHtml(catalog, { base, currentHref })}</div>
+      </div>`;
+}
+
+function topbar({ config, base, staticSite = false, explainer = null, catalog = [], currentHref = '' }) {
+  const current = catalog.find((entry) => entry.href === currentHref);
   const crumb = explainer
-    ? `<span class="crumb-sep" aria-hidden="true">/</span><span class="crumb" title="${e(explainer.title)}">${e(explainer.title)}</span>`
+    ? `<span class="crumb-sep" aria-hidden="true">/</span><span class="crumb" title="${e(explainer.title)}">${e(explainer.title)}</span>${levelChipHtml(current?.level)}`
     : '';
   const variants = explainer?.variants ? variantPicker(config, explainer) : '';
   const embedBtn = explainer && !staticSite
@@ -65,6 +79,7 @@ function topbar({ config, base, staticSite = false, explainer = null }) {
       <button class="icon-btn theme-btn" type="button" data-action="theme" aria-label="Theme: system" title="Theme">
         <span class="theme-icon" data-for="system">${icons.monitor}</span><span class="theme-icon" data-for="light">${icons.sun}</span><span class="theme-icon" data-for="dark">${icons.moon}</span>
       </button>
+      ${explainerMenu(catalog, base, currentHref)}
     </div>
   </div>
 </header>`;
@@ -109,42 +124,55 @@ function card(ex, { headingLevel = 3, base }) {
 </a>`;
 }
 
-export function renderHome({ config, assets, list, nonce, base, staticSite }) {
+function groupedCards(catalog, list, pages, base) {
+  const byHref = new Map([
+    ...list.map((ex) => [`e/${ex.slug}/`, () => card(ex, { base })]),
+    ...pages.map((p) => [`pages/${p.file}`, () => pageCard(p, base)]),
+  ]);
+  return groupCatalog(catalog)
+    .map(({ label, items }, index) => {
+      const cards = items
+        .filter((entry) => byHref.has(entry.href))
+        .map((entry) => `<li style="--page:${e(entry.color)}">${byHref.get(entry.href)()}</li>`)
+        .join('');
+      return `<section class="topic" aria-labelledby="topic-${index}">
+    <h2 class="topic-label" id="topic-${index}">${e(label)}</h2>
+    <ul class="card-grid" role="list">${cards}</ul>
+  </section>`;
+    })
+    .join('');
+}
+
+export function renderHome({ config, assets, list, catalog, nonce, base, staticSite }) {
   const totalSteps = list.reduce((n, ex) => n + ex.steps.length, 0);
   const first = list[0];
-  const featured = config.pages.filter((p) => p.place === 'explainer');
-  const standalone = config.pages.filter((p) => p.place !== 'explainer');
-  const cards = list.length || featured.length
-    ? `<ul class="card-grid" role="list">${list.map((ex) => `<li>${card(ex, { base })}</li>`).join('')}${featured.map((p) => `<li>${pageCard(p, base)}</li>`).join('')}</ul>`
+  const cards = catalog.length
+    ? groupedCards(catalog, list, config.pages, base)
     : `<div class="empty"><p>No explainers yet.</p><p>Run <code>npm run new -- "My first explainer"</code> to create one in <code>content/explainers/</code>.</p></div>`;
   return `${head({ title: config.brand.name, description: config.brand.tagline, config, assets, nonce, base, page: 'home' })}
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-${topbar({ config, base, staticSite })}
+${topbar({ config, base, staticSite, catalog })}
 <main id="main">
   <section class="hero">
-    <div class="hero-mesh" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="hero-grid" aria-hidden="true"></div>
     <div class="hero-inner">
       <span class="eyebrow">${e(config.home.eyebrow)}</span>
-      <h1 class="display">${e(config.home.title)}</h1>
+      <h1 class="display">${withHighlight(config.home.title, config.home.highlight)}</h1>
       <p class="lead">${e(config.home.subtitle)}</p>
       <div class="hero-actions">
         ${first ? `<a class="btn btn-primary" href="${explainerHref(base, first.slug)}">Start with “${e(first.title)}”${icons.arrowRight}</a>` : ''}
         <button class="btn btn-ghost" type="button" data-action="palette">${icons.search}Find a topic<kbd class="kbd">⌘K</kbd></button>
       </div>
       <dl class="hero-stats">
-        <div><dt>Explainers</dt><dd>${list.length + featured.length}</dd></div>
+        <div><dt>Explainers</dt><dd>${catalog.length}</dd></div>
         <div><dt>Steps</dt><dd>${totalSteps}</dd></div>
         <div><dt>Minutes to read all</dt><dd>${list.reduce((n, ex) => n + ex.readingMinutes, 0)}</dd></div>
       </dl>
     </div>
   </section>
-  <section class="section" aria-labelledby="all-title">
-    <div class="section-head"><h2 id="all-title" class="section-title">All explainers</h2><p class="section-sub">${e(config.brand.tagline)}</p></div>
+  <div class="section topics">
     ${cards}
-  </section>
-  ${pagesSection(standalone, base)}
+  </div>
 </main>
 ${footer(config)}
 <script type="module" src="${e(base)}kit/site.js"></script>
@@ -166,15 +194,6 @@ function pageCard(p, base) {
 </a>`;
 }
 
-function pagesSection(pages, base) {
-  if (!pages.length) return '';
-  const items = pages.map((p) => `<li>${pageCard(p, base)}</li>`).join('');
-  return `<section class="section" aria-labelledby="pages-title">
-    <div class="section-head"><h2 id="pages-title" class="section-title">More pages</h2><p class="section-sub">Standalone write-ups and diagrams.</p></div>
-    <ul class="card-grid" role="list">${items}</ul>
-  </section>`;
-}
-
 function stepItem(step, total) {
   return `<li class="step" id="step-${e(step.id)}" data-step="${e(step.id)}" data-index="${step.index}">
   <article class="step-card">
@@ -185,13 +204,20 @@ function stepItem(step, total) {
 </li>`;
 }
 
-function sourcesSection(ex) {
+function referencesCard(ex) {
   if (!ex.sources.length) return '';
+  const count = ex.sources.length;
   const items = ex.sources.map((s) => `<li><a href="${e(s.url)}" target="_blank" rel="noopener noreferrer">${e(s.label)}${icons.external}</a>${s.checked ? `<span class="source-date">checked ${e(s.checked)}</span>` : ''}</li>`).join('');
-  return `<section class="sources section-narrow" aria-labelledby="sources-title"><h2 id="sources-title" class="small-title">Sources</h2><ul role="list">${items}</ul></section>`;
+  return `<details class="references">
+      <summary><span class="ref-label">Reference material</span><span class="ref-sum"><b>${count} source${count === 1 ? '' : 's'}</b> used to research this explainer.</span><span class="ref-toggle" aria-hidden="true"></span></summary>
+      <ul role="list">${items}</ul>
+    </details>`;
 }
 
-export function renderExplainer({ config, assets, explainer: ex, next, nonce, base, staticSite, embed, initialStep }) {
+export function renderExplainer({ config, assets, explainer: ex, next, catalog = [], nonce, base, staticSite, embed, initialStep }) {
+  const currentHref = `e/${ex.slug}/`;
+  const pageColor = catalog.find((entry) => entry.href === currentHref)?.color ?? '';
+  const nextColor = next ? catalog.find((entry) => entry.href === `e/${next.slug}/`)?.color ?? '' : '';
   const total = ex.steps.length;
   const visual = ex.scene ? 'scene' : 'diagram';
   const start = ex.steps.find((s) => s.id === initialStep) ?? ex.steps[0];
@@ -210,12 +236,12 @@ export function renderExplainer({ config, assets, explainer: ex, next, nonce, ba
 
   const bar = embed
     ? `<header class="embed-bar"><h1 class="embed-title">${e(ex.title)}</h1><a class="embed-open" href="${explainerHref(base, ex.slug)}" target="_blank" rel="noopener">Open full page${icons.external}</a></header>`
-    : topbar({ config, base, staticSite, explainer: ex });
+    : topbar({ config, base, staticSite, explainer: ex, catalog, currentHref });
 
   const intro = embed ? '' : `<section class="intro">
     <div class="intro-text">
       ${ex.eyebrow ? `<span class="eyebrow">${e(ex.eyebrow)}</span>` : ''}
-      <h1 class="display">${e(ex.title)}</h1>
+      <h1 class="display">${withHighlight(ex.title, ex.highlight)}</h1>
       <p class="lead">${e(ex.summary)}</p>
       <div class="intro-meta">
         ${badge(visual)}
@@ -227,11 +253,12 @@ export function renderExplainer({ config, assets, explainer: ex, next, nonce, ba
       <a class="btn btn-primary intro-start" href="#step-${e(ex.steps[0].id)}" data-goto="${e(ex.steps[0].id)}">Start the walkthrough${icons.arrowDown}</a>
     </div>
     <div class="intro-art" style="view-transition-name:art-${e(ex.slug)}">${art(ex, base)}</div>
+    ${referencesCard(ex)}
   </section>`;
 
-  const upNext = !embed && next ? `<section class="up-next section-narrow" aria-labelledby="next-title"><h2 id="next-title" class="small-title">Up next</h2>${card(next, { headingLevel: 3, base })}</section>` : '';
+  const upNext = !embed && next ? `<section class="up-next section-narrow" aria-labelledby="next-title"${nextColor ? ` style="--next:${e(nextColor)}"` : ''}><h2 id="next-title" class="small-title">Up next</h2>${card(next, { headingLevel: 3, base })}</section>` : '';
 
-  return `${head({ title: `${ex.title} · ${config.brand.name}`, description: ex.summary, config, assets, nonce, base, page: 'explainer', embed, preloadThree: visual === 'scene' })}
+  return `${head({ title: `${ex.title} · ${config.brand.name}`, description: ex.summary, config, assets, nonce, base, page: 'explainer', embed, preloadThree: visual === 'scene', pageColor })}
 <body>
 <a class="skip-link" href="#steps">Skip to the steps</a>
 <div class="progress" aria-hidden="true"><span></span></div>
@@ -262,7 +289,6 @@ ${bar}
       </ol>
     </div>
   </div>
-  ${embed ? '' : sourcesSection(ex)}
   ${upNext}
 </main>
 ${embed ? '' : footer(config)}
@@ -271,10 +297,10 @@ ${embed ? '' : footer(config)}
 </body></html>`;
 }
 
-export function renderNotFound({ config, assets, nonce, base, staticSite }) {
+export function renderNotFound({ config, assets, catalog = [], nonce, base, staticSite }) {
   return `${head({ title: `Not found · ${config.brand.name}`, description: 'Page not found', config, assets, nonce, base, page: 'notfound' })}
 <body>
-${topbar({ config, base, staticSite })}
+${topbar({ config, base, staticSite, catalog })}
 <main id="main" class="not-found">
   <span class="eyebrow">404</span>
   <h1 class="display">That page isn’t here</h1>

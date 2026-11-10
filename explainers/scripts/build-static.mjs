@@ -64,6 +64,7 @@ try {
   await save(base, "index.html");
   await save(`${base}__missing__`, "404.html", 404);
   await save(`${base}api/explainers.json`, "api/explainers.json");
+  await save(`${base}api/catalog.json`, "api/catalog.json");
   for (const ex of store.list())
     await save(`${base}e/${ex.slug}/`, `e/${ex.slug}/index.html`);
   for (const page of siteConfig.pages)

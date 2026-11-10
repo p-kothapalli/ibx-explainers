@@ -12,6 +12,7 @@ import { assetUrls, mountVendor } from "./assets.js";
 import { apiRouter } from "./routes/api.js";
 import { renderHome, renderExplainer, renderNotFound } from "./render.js";
 import { loadHtmlPages } from "./pages.js";
+import { buildCatalog } from "./catalog.js";
 import { scanContentTree } from "../scripts/ibx/confidentiality.mjs";
 
 // URL prefix (under the base path) -> folder served there. The static build
@@ -139,6 +140,10 @@ export async function createApp(env = loadEnv()) {
   };
   const common = (res) => ({
     config: siteConfig,
+    catalog: buildCatalog({
+      explainers: store.list(),
+      pages: siteConfig.pages
+    }),
     assets,
     nonce: res.locals.nonce,
     base,

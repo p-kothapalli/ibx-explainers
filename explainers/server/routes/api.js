@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { summarize } from '../content.js';
+import { buildCatalog } from '../catalog.js';
 
 export function apiRouter({ store, siteConfig }) {
   const router = Router();
@@ -10,6 +11,10 @@ export function apiRouter({ store, siteConfig }) {
 
   router.get(['/explainers', '/explainers.json'], (_req, res) => {
     res.json(store.list().map(summarize));
+  });
+
+  router.get(['/catalog', '/catalog.json'], (_req, res) => {
+    res.json(buildCatalog({ explainers: store.list(), pages: siteConfig.pages }));
   });
 
   router.get('/explainers/:slug', (req, res) => {

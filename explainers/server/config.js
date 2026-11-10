@@ -10,7 +10,7 @@ const DEFAULT_SITE_CONFIG = {
     name: 'Explainer Kit',
     tagline: 'Interactive explainers for your project',
     logo: '',
-    accent: 'oklch(58% 0.19 270)',
+    accent: 'oklch(56.3% 0.167 252)',
     credit: '',
   },
   home: {

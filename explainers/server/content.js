@@ -227,6 +227,10 @@ export function parseExplainer(source, { file = 'explainer.md', highlighter, sit
     title: data.title,
     summary: data.summary,
     eyebrow: data.eyebrow ?? '',
+    highlight: data.highlight ?? '',
+    group: data.group ?? '',
+    level: data.level ? String(data.level) : '',
+    color: data.color ?? '',
     order: data.order ?? 1000,
     tags: data.tags ?? [],
     updated: data.updated ?? '',
@@ -246,9 +250,9 @@ export function parseExplainer(source, { file = 'explainer.md', highlighter, sit
 }
 
 export function summarize(explainer) {
-  const { slug, title, summary, eyebrow, order, tags, updated, readingMinutes, scene, cover, icon } = explainer;
+  const { slug, title, summary, eyebrow, group, level, color, order, tags, updated, readingMinutes, scene, cover, icon } = explainer;
   return {
-    slug, title, summary, eyebrow, order, tags, updated, readingMinutes, cover, icon,
+    slug, title, summary, eyebrow, group, level, color, order, tags, updated, readingMinutes, cover, icon,
     visual: scene ? 'scene' : 'diagram',
     steps: explainer.steps.map((s) => ({ id: s.id, title: s.title })),
   };

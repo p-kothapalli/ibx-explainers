@@ -56,8 +56,9 @@ for (const theme of ['light', 'dark']) {
 }
 
 test('default accent meets AA as text and behind button text', () => {
-  const src = [0.58, 0.19, 270];
-  const lightAccent = [Math.min(src[0], 0.55), src[1], src[2]];
+  const src = parseOklch(css.match(/--accent-src:\s*(oklch\([^)]*\))/)[1]);
+  const lightCap = Number(css.match(/--accent:\s*light-dark\(oklch\(from var\(--accent-src\) min\(l, ([\d.]+)\)/)[1]);
+  const lightAccent = [Math.min(src[0], lightCap), src[1], src[2]];
   const darkAccent = [0.76, src[1] * 0.85, src[2]];
   const white = [0.99, 0, 0];
   const darkInk = [0.17, 0.02, 260];

@@ -4,6 +4,8 @@
   "file": "three-explainer-tools.html",
   "summary": "How one router combines fast local visuals, durable HTML publishing, interactive simulations, and IBX safety controls.",
   "eyebrow": "Tooling architecture",
+  "group": "Explainer tooling",
+  "level": 201,
   "order": 1,
   "updated": "2026-11-08",
   "draft": true,

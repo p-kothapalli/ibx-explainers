@@ -7,16 +7,15 @@
 :root { --chrome-h: var(--topbar-h); }
 :root[data-embed] { --chrome-h: 44px; }
 
-.topbar-inner, .hero-inner, .section, .section-narrow, .intro, .story, .footer-inner, .not-found {
+.hero-inner, .section, .section-narrow, .intro, .story, .footer-inner, .not-found {
   width: 100%;
   max-width: var(--page-max);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-.topbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
 
-.hero-inner { padding-block: clamp(72px, 12vw, 168px) clamp(56px, 8vw, 112px); }
-.section { padding-block: clamp(48px, 7vw, 96px); }
+.hero-inner { padding-block: clamp(40px, 6vw, 80px) clamp(16px, 3vw, 32px); }
+.section { padding-block: clamp(32px, 5vw, 64px); }
 .section-narrow { max-width: 920px; padding-block: var(--sp-10); }
 .footer-inner { padding-block: var(--sp-8); }
 
@@ -134,18 +133,4 @@
 @media (max-width: 640px) {
   .up-next .card { flex-direction: column; }
   .up-next .card-art { width: 100%; aspect-ratio: 16 / 7; border-right: 0; border-bottom: 1px solid var(--border); }
-}
-
-/* Top bar on small screens */
-@media (max-width: 720px) {
-  .search-label, .search-btn .kbd, .footer-hint { display: none; }
-  .search-btn { width: 40px; padding: 0; justify-content: center; border-color: transparent; background: none; }
-  .crumb, .crumb-sep { display: none; }
-}
-@media (max-width: 420px) {
-  :root[data-page='explainer'] .brand-name {
-    position: absolute; width: 1px; height: 1px; margin: -1px;
-    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
-  }
-  .variant-picker select { max-width: 120px; }
 }
