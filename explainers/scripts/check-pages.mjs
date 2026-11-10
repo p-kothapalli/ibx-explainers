@@ -329,6 +329,31 @@ async function runHtmlScenarios(page, spec, where) {
     );
 }
 
+// Visual-explainer pages are long-form documents: each step is a section, not
+// a scroll-driven stage, and the renderer has already checked figure layout.
+async function checkVisualExplainerPage(page, spec, vp, theme, where, dir) {
+  await axe(page, where);
+  for (const [index, step] of spec.steps.entries()) {
+    const section = page.locator(`[data-step="${step}"]`);
+    if (!(await section.count())) {
+      fail(where, `step "${step}" has no section`);
+      continue;
+    }
+    await section.first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(150);
+    await page.screenshot({
+      path: path.join(
+        dir,
+        `${vp.name}-${theme}-${String(index + 1).padStart(2, "0")}-${step}.png`
+      )
+    });
+  }
+  const sideways = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth + 1
+  );
+  if (sideways) fail(where, "page scrolls sideways");
+}
+
 async function checkHtmlPage(browser, origin, spec, vp, theme) {
   const where = `${spec.slug} (HTML) @ ${vp.name}/${theme}`;
   console.log(`  ${where}`);
@@ -344,6 +369,12 @@ async function checkHtmlPage(browser, origin, spec, vp, theme) {
   const dir = path.join(OUT, spec.slug);
   fs.mkdirSync(dir, { recursive: true });
   await page.goto(`${origin}/pages/${spec.file}`, { waitUntil: "networkidle" });
+  if (spec.engine === "visual-explainer") {
+    await checkVisualExplainerPage(page, spec, vp, theme, where, dir);
+    flush();
+    await context.close();
+    return;
+  }
   try {
     await page.waitForSelector("html[data-ready]", { timeout: 20000 });
   } catch {

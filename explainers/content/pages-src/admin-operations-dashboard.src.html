@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>“Completed” is not “healthy”: one admin view with honest health rules</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-st { fill: var(--st, var(--accent)); font-weight: 600; }
+svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, monospace); }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-mono { font-size: 14px; }
+.meta, .sources p, .sources li, section p, .ve-table td { overflow-wrap: anywhere; }
+svg .card-box { fill: none; stroke: var(--st, var(--border-bright)); stroke-width: 1.75; }
+svg .card-box.dashed { stroke-dasharray: 6 4; }
+.ve-svg .panel { fill: none; stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-svg .panel.dashed { stroke-dasharray: 6 4; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s-5); }
+.means h3 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.chips-row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#problem">Problem</a><a href="#demonstrated">Demonstrated</a><a href="#walkthrough">Walkthrough</a><a href="#design">Design</a><a href="#evidence">Evidence</a><a href="#proves">Proves</a><a href="#productize">Path</a><a href="#demo">Demo</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a></p>
+  <p class="eyebrow">Proposal 7 · Admin and platform health</p>
+  <h1>“Completed” is not <span class="num">“healthy”</span>: one admin view with honest health rules</h1>
+  <p class="lead">A proposed view for the Salesforce Administrator on production support. It shows which jobs, schedules, integrations and Case Managers need attention, why, and the record to fix. <b>Each health colour comes from a written rule, not from the job status alone.</b> Nothing is built.</p>
+  <p class="chips-row"><span class="chip warn">Maturity: proposed · not built</span><span class="chip info">Evidence E3</span><span class="chip info">Specification, mockup, 25 QA queries</span><span class="chip">Internal draft</span></p>
+  <p class="meta">Internal draft · explains <code>requirements/Admin_Operations_Dashboard_Claude_Prompt.md</code> · QA figures from the 4 Nov 2026 query archive · checked 2026-11-08</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 960 250" aria-label="One QA batch run from the last 30 days. Read by status alone it says Completed. Read by a health rule it says Completed with errors, because the run held 969 errors such as Too many query rows: 50001.">
+    <path class="ve-e" d="M200 130 H240 V63 H440"/>
+    <text class="ve-el" x="340" y="54">reads status</text>
+    <path class="ve-e is-hot" d="M200 130 H240 V185 H440"/>
+    <text class="ve-el" x="340" y="176">applies rule</text>
+    <g class="ve-n"><rect class="sh" x="10" y="100" width="190" height="60" rx="6"/><text x="105" y="122">One QA batch run</text><text class="sub" x="105" y="144">last 30 days</text></g>
+    <g class="ve-n"><rect class="sh" x="440" y="30" width="240" height="66" rx="6"/><text x="560" y="53">Job status says</text><text class="sub" x="560" y="77">Completed</text></g>
+    <g class="ve-n is-key"><rect class="sh" x="440" y="152" width="240" height="66" rx="6"/><text x="560" y="175">Health says</text><text class="sub" x="560" y="199">Completed with errors</text></g>
+    <text class="t-dim" x="704" y="68">status alone</text>
+    <text class="t-dim" x="704" y="162">inside the run</text>
+    <text class="t-mono" x="704" y="186">969 errors</text>
+    <text class="t-mono" x="704" y="210">Too many query</text>
+    <text class="t-mono" x="704" y="232">rows: 50001</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>A QA batch run from the last 30 days, as quoted in the specification: its status says Completed, its health is Completed with errors.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Errors in one “Completed” run</span><span class="val"><span data-count="969">969</span><span class="unit">errors</span></span><small>QA batch run · last 30 days</small></div>
+  <div class="kpi"><span class="ve-label">Red-banner Case Managers</span><span class="val"><span data-count="41">41</span><span class="unit">CMs</span></span><small>QA · 4 Nov 2026</small></div>
+  <div class="kpi"><span class="ve-label">Open failures, no banner</span><span class="val"><span data-count="530">530</span><span class="unit">CMs</span></span><small>16,674 open failed rows</small></div>
+  <div class="kpi"><span class="ve-label">Whole build estimate</span><span class="val"><span data-count="15">15</span><span class="unit">days</span></span><small>specification estimate, not a commitment</small></div>
+</div>
+
+<section id="problem" data-step="problem">
+  <p class="ve-label caps">1 · Business problem</p>
+  <h2>Health is spread over five Setup pages, three tabs and a banner</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 250" aria-label="A PDM Specialist sees a red banner that says contact System Admin. The Salesforce Administrator has no worklist; health signals sit on five Setup pages and three tabs that the admin must check one by one.">
+      <path class="ve-e" d="M200 180 H300"/>
+      <text class="ve-el" x="250" y="171">sees</text>
+      <path class="ve-e" d="M500 180 H700"/>
+      <text class="ve-el" x="600" y="171">points to admin</text>
+      <path class="ve-e is-async" d="M690 70 H820 V150"/>
+      <text class="ve-el r" x="828" y="112">checks each</text>
+      <text class="t-dim" x="260" y="38">5 Setup pages</text>
+      <rect class="ve-slot" x="260" y="50" width="40" height="40" rx="4"/>
+      <rect class="ve-slot" x="310" y="50" width="40" height="40" rx="4"/>
+      <rect class="ve-slot" x="360" y="50" width="40" height="40" rx="4"/>
+      <rect class="ve-slot" x="410" y="50" width="40" height="40" rx="4"/>
+      <rect class="ve-slot" x="460" y="50" width="40" height="40" rx="4"/>
+      <text class="t-dim" x="550" y="38">3 tabs</text>
+      <rect class="ve-slot" x="550" y="50" width="40" height="40" rx="4"/>
+      <rect class="ve-slot" x="600" y="50" width="40" height="40" rx="4"/>
+      <rect class="ve-slot" x="650" y="50" width="40" height="40" rx="4"/>
+      <g class="ve-n"><rect class="sh" x="20" y="150" width="180" height="60" rx="6"/><text x="110" y="172">PDM Specialist</text><text class="sub" x="110" y="194">waits on admin</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="300" y="150" width="200" height="60" rx="6"/><text x="400" y="172">Red banner</text><text class="sub" x="400" y="194">“contact System Admin”</text></g>
+      <g class="ve-n"><rect class="sh" x="700" y="150" width="240" height="60" rx="6"/><text x="820" y="172">Salesforce Administrator</text><text class="sub" x="820" y="194">no list of who or why</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>The banner sends the specialist to the admin, but the admin has no list of who is waiting or why.</figcaption>
+  </figure>
+  <p>The signals that do exist mislead, in four ways:</p>
+  <div class="cases">
+    <div class="case" data-st="risk"><span class="chip risk">Hidden</span><h3>Completed with errors</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Jobs finish with status Completed while governor-limit errors sit inside the run.">
+        <text class="t-dim" x="8" y="22">job status</text><text class="t-mono" x="8" y="42">Completed</text>
+        <text class="t-dim" x="8" y="66">inside the run</text><text class="t-mono" x="8" y="86">governor-limit errors</text>
+        <text class="t t-st" x="8" y="116">→ errors unseen</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Missed</span><h3>Banner misses uploads</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A Case Manager whose high-volume upload failed gets no banner.">
+        <text class="t-dim" x="8" y="22">high-volume upload</text><text class="t-mono" x="8" y="42">failed</text>
+        <text class="t-dim" x="8" y="66">banner</text><text class="t-mono" x="8" y="86">not shown</text>
+        <text class="t t-st" x="8" y="116">→ Case Manager missed</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Noise</span><h3>Info logged as error</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="One process logs an informational message as an error, which drowns the real errors.">
+        <text class="t-dim" x="8" y="22">one process logs</text><text class="t-mono" x="8" y="42">info as ERROR</text>
+        <text class="t-dim" x="8" y="66">real errors</text><text class="t-mono" x="8" y="86">drowned out</text>
+        <text class="t t-st" x="8" y="116">→ noise dominates</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">No signal</span><h3>No success record</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Nothing records a successful integration call.">
+        <text class="t-dim" x="8" y="22">integration call</text><text class="t-mono" x="8" y="42">succeeds</text>
+        <text class="t-dim" x="8" y="66">recorded</text><text class="t-mono" x="8" y="86">nothing</text>
+        <text class="t t-st" x="8" y="116">→ no proof of “Up”</text></svg></div>
+  </div>
+</section>
+
+<section id="demonstrated" data-step="demonstrated">
+  <p class="ve-label caps">2 · What was demonstrated</p>
+  <h2>A mockup over QA-derived job facts and fictitious Case Managers</h2>
+  <p>The mockup’s job, schedule and integration rows are taken from QA metadata. Its Case Manager rows are fictitious. Its thresholds are proposed defaults, not agreed values.</p>
+  <div class="ve-table"><table>
+    <caption>Which mockup data is which</caption>
+    <thead><tr><th scope="col">Mockup element</th><th scope="col">Origin</th></tr></thead>
+    <tbody>
+      <tr><td>Job and schedule names, error text</td><td><span class="chip info">QA-derived</span></td></tr>
+      <tr><td>Integration named credentials</td><td><span class="chip info">QA-derived</span></td></tr>
+      <tr><td>Case Manager rows</td><td><span class="chip warn">Fictitious</span> <small>illustrative only</small></td></tr>
+      <tr><td>Red and amber thresholds</td><td><span class="chip warn">Proposed</span> <small>decisions D1, D7</small></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">
+    <p><span class="chip warn">Three kinds of data</span> QA-derived job metadata, fictitious (illustrative) Case Manager rows, and proposed thresholds. None of them shows actual operational performance.</p>
+  </div>
+</section>
+
+<section id="walkthrough" data-step="walkthrough">
+  <p class="ve-label caps">3 · Guided walkthrough</p>
+  <h2>From a red banner to the right fix, in six moves</h2>
+  <figure class="ve-steps">
+    <ve-flow label="Six moves: the worklist of bannered Case Managers, stuck items over 24 hours, an option for open failures without a banner, a kind-of-fix tag on each failure, job and schedule health where completed with errors is amber, and Mark Resolved that first reports open failed rows.">
+      <ve-node id="work" at="1 1" sub="oldest first" key data-s="1">Worklist</ve-node>
+      <ve-node id="stuck" at="2 1" sub="over 24 h" data-s="2">Stuck</ve-node>
+      <ve-node id="nob" at="3 1" sub="open failures" data-s="3">No banner</ve-node>
+      <ve-node id="fix" at="3 2" sub="3 categories" data-s="4">Kind of fix</ve-node>
+      <ve-node id="jobs" at="2 2" sub="errors = amber" data-s="5">Jobs, schedules</ve-node>
+      <ve-node id="res" at="1 2" sub="Mark Resolved" data-s="6">Resolve</ve-node>
+      <ve-edge from="work" to="stuck" label="flags" data-s="2"/>
+      <ve-edge from="stuck" to="nob" label="adds" data-s="3"/>
+      <ve-edge from="nob" to="fix" label="tags" data-s="4"/>
+      <ve-edge from="fix" to="jobs" label="checks" data-s="5"/>
+      <ve-edge from="jobs" to="res" label="resolves" hot data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6"><b>Worklist.</b> Case Managers with the banner, oldest first, with the failing process and open failed rows.</li>
+        <li data-n="2/6"><b>Stuck.</b> “In progress” for over 24 hours is labelled stuck.</li>
+        <li data-n="3/6"><b>No banner.</b> An option adds Case Managers with open failures but no banner.</li>
+        <li data-n="4/6"><b>Kind of fix.</b> Each failure is tagged data fix, retry or code defect.</li>
+        <li data-n="5/6"><b>Jobs and schedules.</b> Completed with errors is amber, never green.</li>
+        <li data-n="6/6"><b>Resolve.</b> Mark Resolved first says how many failed rows stay open.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 3</span>The admin moves from who is waiting to what kind of fix, and resolves only with the open failed rows in view.</figcaption>
+  </figure>
+  <div class="cases">
+    <div class="case" data-st="warn"><span class="chip warn">Send to PDM</span><h3>Data fix</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Data fix: effective-date validation, missing facility, duplicate NPI. Send to PDM.">
+        <text class="t-dim" x="8" y="22">errors like</text>
+        <text class="t-mono" x="8" y="44">effective-date check</text><text class="t-mono" x="8" y="64">missing facility</text><text class="t-mono" x="8" y="84">duplicate NPI</text>
+        <text class="t t-st" x="8" y="116">→ send to PDM</text></svg></div>
+    <div class="case" data-st="ok"><span class="chip ok">Retry</span><h3>Retry</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Retry: record locked by another process.">
+        <text class="t-dim" x="8" y="22">errors like</text>
+        <text class="t-mono" x="8" y="44">record locked by</text><text class="t-mono" x="8" y="64">another process</text>
+        <text class="t t-st" x="8" y="116">→ retry</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Raise a defect</span><h3>Code defect</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Code defect: duplicate id in list, batch from batch, governor limits. Raise a defect.">
+        <text class="t-dim" x="8" y="22">errors like</text>
+        <text class="t-mono" x="8" y="44">duplicate id in list</text><text class="t-mono" x="8" y="64">batch from batch</text><text class="t-mono" x="8" y="84">governor limits</text>
+        <text class="t t-st" x="8" y="116">→ raise a defect</text></svg></div>
+  </div>
+  <p>The three kinds of fix are categories from the staging error messages in QA; “effective-date check” stands for effective-date validation.</p>
+</section>
+
+<section id="design" data-step="design">
+  <p class="ve-label caps">4 · Salesforce solution design</p>
+  <h2>Reportable objects go to Phase 1; jobs and schedules need Phase 2</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 330" aria-label="Phase 1 uses standard reports over Case Managers awaiting admin, failed-record staging, and exception logs by process; Case Managers resolve through the existing Mark Resolved action. Phase 2 is a read-only console for batch and queueable jobs, scheduled jobs, and integration tiles, driven by rules in custom metadata.">
+      <rect class="ve-bnd" x="20" y="30" width="290" height="280" rx="8"/>
+      <text class="ve-bnd-t" x="34" y="50">Phase 1 · standard reports</text>
+      <rect class="ve-bnd" x="630" y="30" width="320" height="280" rx="8"/>
+      <text class="ve-bnd-t" x="644" y="50">Phase 2 · read-only console</text>
+      <path class="ve-e is-hot" d="M260 98 H400"/>
+      <text class="ve-el r" x="320" y="88">resolve</text>
+      <path class="ve-e" d="M560 258 H630"/>
+      <text class="ve-el" x="595" y="248">drives</text>
+      <g class="ve-n is-key"><rect class="sh" x="40" y="70" width="220" height="56" rx="6"/><text x="150" y="90">Case Managers</text><text class="sub" x="150" y="110">awaiting admin</text></g>
+      <g class="ve-n"><rect class="sh" x="40" y="150" width="220" height="56" rx="6"/><text x="150" y="178">Failed-record staging</text></g>
+      <g class="ve-n"><rect class="sh" x="40" y="230" width="220" height="56" rx="6"/><text x="150" y="250">Exception logs</text><text class="sub" x="150" y="270">by process</text></g>
+      <g class="ve-n"><rect class="sh" x="400" y="70" width="160" height="56" rx="6"/><text x="480" y="90">Mark Resolved</text><text class="sub" x="480" y="110">existing · reused</text></g>
+      <g class="ve-n"><rect class="sh" x="400" y="230" width="160" height="56" rx="6"/><text x="480" y="250">Rules</text><text class="sub" x="480" y="270">custom metadata</text></g>
+      <g class="ve-n"><rect class="sh" x="650" y="70" width="280" height="56" rx="6"/><text x="790" y="98">Batch and queueable jobs</text></g>
+      <g class="ve-n"><rect class="sh" x="650" y="150" width="280" height="56" rx="6"/><text x="790" y="178">Scheduled jobs</text></g>
+      <g class="ve-n"><rect class="sh" x="650" y="230" width="280" height="56" rx="6"/><text x="790" y="258">Integration tiles</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 4</span>Background jobs, schedules and event subscribers can’t be used in standard reports, so their health needs a read-only custom console.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>Components by phase</caption>
+    <thead><tr><th scope="col">Component</th><th scope="col">Type</th><th scope="col">Phase</th></tr></thead>
+    <tbody>
+      <tr><td>Failed-record staging with Case Manager</td><td><span class="chip">Config</span></td><td>1 · report type</td></tr>
+      <tr><td>Four reports, folder and dashboard</td><td><span class="chip">OOTB</span></td><td>1</td></tr>
+      <tr><td>Existing banner <code>prmProcessingStatusBanner</code></td><td><span class="chip">LWC</span></td><td>Reused</td></tr>
+      <tr><td>Existing Mark Resolved action</td><td><span class="chip">LWC</span> <span class="chip">Apex</span></td><td>Reused</td></tr>
+      <tr><td>Monitored jobs, integrations, error categories</td><td><span class="chip">Config</span></td><td>2 · three metadata types</td></tr>
+      <tr><td>Read-only console controller</td><td><span class="chip">Apex</span></td><td>2</td></tr>
+      <tr><td>Admin console</td><td><span class="chip">LWC</span></td><td>2</td></tr>
+      <tr><td>CAQH, NPPES, Precisely, SendGrid callouts</td><td><span class="chip">External</span></td><td>Monitored only</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ve-table"><table>
+    <caption>Who sees what</caption>
+    <thead><tr><th scope="col">Role</th><th scope="col">Sees</th><th scope="col">Limits</th></tr></thead>
+    <tbody>
+      <tr><td>Salesforce Administrator</td><td>Everything, gated by a custom permission</td><td>Job data needs View Setup and Configuration</td></tr>
+      <tr><td>PDM Supervisor</td><td>Read-only Case Manager reports with a plain-language reason</td><td>No job, schedule or log internals; cannot resolve</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="evidence" data-step="evidence">
+  <p class="ve-label caps">5 · Evidence and provenance</p>
+  <h2>The banner shows 50 Case Managers; 530 more have open failures</h2>
+  <figure>
+    <ve-bars max="530" label="Case Managers needing admin action in QA: 41 with the red banner, 9 with the amber banner, 530 with open failures and no banner">
+      <ve-bar value="41">Red</ve-bar>
+      <ve-bar value="9">Amber</ve-bar>
+      <ve-bar value="530" hot>No banner</ve-bar>
+    </ve-bars>
+    <figcaption><span class="fig-n">Fig. 5</span>QA, 4 Nov 2026: red banner (Failed) 41, amber banner (In Progress) 9, open failures with no banner 530.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><ve-stack label="Of the 41 red-banner Case Managers, 15 are already Complete and 26 are not"><ve-bar value="15" hot>Complete</ve-bar><ve-bar value="26">Not Complete</ve-bar></ve-stack></div>
+    <figcaption><span class="fig-n">Fig. 6</span>15 of the 41 red-banner Case Managers are already Complete, yet still show the banner.</figcaption>
+  </figure>
+  <div class="kpis">
+    <div class="kpi"><span class="ve-label">“Completed” with errors</span><span class="val"><span data-count="20">20</span><span class="unit">batch runs</span></span><small>in 30 days</small></div>
+    <div class="kpi"><span class="ve-label">Failed queueables</span><span class="val"><span data-count="7">7</span><span class="unit">jobs</span></span><small>in 30 days</small></div>
+    <div class="kpi"><span class="ve-label">Top process log volume</span><span class="val">332,893<span class="unit">rows</span></span><small>in 30 days</small></div>
+    <div class="kpi"><span class="ve-label">Open failed rows, no banner</span><span class="val">16,674<span class="unit">rows</span></span><small>across 530 Case Managers</small></div>
+  </div>
+  <div class="note">
+    <p><span class="chip risk">Not traceable</span> The “81% of all logs” share and the mockup’s stalled-job count cannot be reproduced from the archived queries.</p>
+    <p><span class="chip info">Naming</span> The design documents name the async objects with the PRM prefix; in QA they carry the HVP prefix.</p>
+  </div>
+</section>
+
+<section id="proves" data-step="proves">
+  <p class="ve-label caps">6 · What it proves and does not prove</p>
+  <h2>It proves the signals mislead; not that the rules are right</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 230" aria-label="Shown by QA queries: status alone hides errors, the banner undercounts failures, noise dominates the logs. Not shown: that the proposed thresholds fit production, any Up state for an integration, Phase 1 report performance on 2.65 million log rows.">
+      <rect class="panel" x="20" y="20" width="440" height="190" rx="8"/>
+      <text class="ve-bnd-t" x="36" y="46">shown by QA queries</text>
+      <text class="t" x="36" y="88">✓ Status alone hides errors</text>
+      <text class="t" x="36" y="122">✓ The banner undercounts failures</text>
+      <text class="t" x="36" y="156">✓ Noise dominates the logs</text>
+      <rect class="panel dashed" x="500" y="20" width="440" height="190" rx="8"/>
+      <text class="ve-bnd-t" x="516" y="46">not shown</text>
+      <text class="t" x="516" y="88">? The proposed thresholds fit production</text>
+      <text class="t" x="516" y="122">? Any “Up” state for an integration</text>
+      <text class="t" x="516" y="156">? Phase 1 report performance</text>
+      <text class="t-dim" x="534" y="178">on 2.65 million log rows</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>The QA queries show the current signals mislead; they do not test the proposed rules or their performance.</figcaption>
+  </figure>
+  <div class="cases">
+    <div class="case" data-st="risk"><span class="chip risk">Stopped</span><h3>Subscriber down</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Stopped: a platform-event subscriber is not running.">
+        <rect class="card-box" x="6" y="6" width="228" height="116" rx="6"/>
+        <text class="t t-st" x="18" y="32">STOPPED</text><text class="t-dim" x="18" y="62">platform-event</text><text class="t-dim" x="18" y="84">subscriber not running</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Errors</span><h3>Callout errors</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Errors: callout errors in the exception log during the window.">
+        <rect class="card-box" x="6" y="6" width="228" height="116" rx="6"/>
+        <text class="t t-st" x="18" y="32">ERRORS</text><text class="t-dim" x="18" y="62">callout errors in the</text><text class="t-dim" x="18" y="84">exception log in window</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Stale</span><h3>Old extract</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Stale: an extract older than its expected frequency.">
+        <rect class="card-box" x="6" y="6" width="228" height="116" rx="6"/>
+        <text class="t t-st" x="18" y="32">STALE</text><text class="t-dim" x="18" y="62">extract older than its</text><text class="t-dim" x="18" y="84">expected frequency</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">No errors in window</span><h3>Absence only</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="No errors in window: based on the absence of errors only.">
+        <rect class="card-box dashed" x="6" y="6" width="228" height="116" rx="6"/>
+        <text class="t t-st" x="18" y="32">NO ERRORS IN WINDOW</text><text class="t-dim" x="18" y="62">absence of errors</text><text class="t-dim" x="18" y="84">only</text></svg></div>
+    <div class="case" data-st="ok"><span class="chip ok">Up · not yet</span><h3>Needs heartbeat</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Up: not available until a success heartbeat exists, decision D6.">
+        <rect class="card-box dashed" x="6" y="6" width="228" height="116" rx="6"/>
+        <text class="t t-st" x="18" y="32">UP</text><text class="t-dim" x="18" y="62">not available until a</text><text class="t-dim" x="18" y="84">success heartbeat (D6)</text></svg></div>
+  </div>
+  <p>Each integration tile names the evidence signal behind its status; dashed tiles have no positive evidence.</p>
+  <div class="note">
+    <p><span class="chip warn">Description mismatch</span> The specification describes four integration states; the mockup shows six (adding “Verify” and “No signal”). The specification puts the known-noise list in the integration metadata type; the mockup’s component list puts it in the monitored-job type. Reconcile before build.</p>
+  </div>
+</section>
+
+<section id="productize" data-step="productize">
+  <p class="ve-label caps">7 · Productization path</p>
+  <h2>Phase 1 is about 3.5 days; the whole build about 15</h2>
+  <figure>
+    <div class="frame"><ve-stack unit="d" label="Estimated effort: Phase 1 reports and dashboard 3.5 days, Phase 2 console 11.5 days, total 15.0 days"><ve-bar value="3.5" hot>Phase 1</ve-bar><ve-bar value="11.5">Phase 2</ve-bar></ve-stack></div>
+    <figcaption><span class="fig-n">Fig. 8</span>Specification estimates: Phase 1 (reports and dashboard) 3.5 days, Phase 2 (console) 11.5 days, total 15.0 days.</figcaption>
+  </figure>
+  <p>Phase 1 alone gives admins and PDM Supervisors the Case Manager worklist and the log view. These are specification estimates, not commitments.</p>
+  <div class="ve-table"><table>
+    <caption>Decisions that gate the path</caption>
+    <thead><tr><th scope="col">Decision</th><th scope="col">Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td><b>D5</b> log retention</td><td>Must come before Phase 1 reports perform well</td></tr>
+      <tr><td><b>D6</b> success heartbeat</td><td>The only way a tile can ever say “Up”</td></tr>
+      <tr><td><b>D10</b> resolve permission</td><td>Moves Mark Resolved from a profile check to a custom permission</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="demo" data-step="demo">
+  <p class="ve-label caps">8 · Demo and discussion guide</p>
+  <h2>Open with one “Completed” job that had 969 errors</h2>
+  <ol>
+    <li>Show why status alone is misleading (Fig. 1).</li>
+    <li>Walk the banner worklist and the no-banner option.</li>
+    <li>Show integration tiles that never say “Up”.</li>
+    <li>Close on decisions D1–D10 and the phase split.</li>
+  </ol>
+  <div class="ve-table"><table>
+    <caption>Questions for each team</caption>
+    <thead><tr><th scope="col">Team</th><th scope="col">Question</th></tr></thead>
+    <tbody>
+      <tr><td>Product</td><td>Is Phase 1 enough for the PDM Supervisor?</td></tr>
+      <tr><td>Operations</td><td>Which errors count as known noise?</td></tr>
+      <tr><td>Architecture</td><td>Should high-volume failures set the banner (D3)?</td></tr>
+      <tr><td>Development</td><td>Who fixes the noisy logging at its source?</td></tr>
+      <tr><td>QA</td><td>How do we test 200+ jobs and no-permission paths?</td></tr>
+    </tbody>
+  </table></div>
+  <p>The yes-or-no questions and the two description mismatches can be answered here. None has a recommended default in the specification.</p>
+  <div class="asks">
+    <ve-ask id="phase1" q="Is Phase 1 enough for the PDM Supervisor?">
+      <ve-opt value="yes">Yes</ve-opt>
+      <ve-opt value="no">No, Phase 2 is needed</ve-opt>
+    </ve-ask>
+    <ve-ask id="d3" q="D3: should high-volume failures set the banner?">
+      <ve-opt value="yes">Yes</ve-opt>
+      <ve-opt value="no">No</ve-opt>
+    </ve-ask>
+    <ve-ask id="states" q="How many integration states?">
+      <ve-opt value="four">Four, as in the specification</ve-opt>
+      <ve-opt value="six">Six, as in the mockup</ve-opt>
+    </ve-ask>
+    <ve-ask id="noise" q="Where does the known-noise list live?">
+      <ve-opt value="integration">Integration metadata type</ve-opt>
+      <ve-opt value="job">Monitored-job metadata type</ve-opt>
+    </ve-ask>
+  </div>
+  <h3>What it means</h3>
+  <div class="means">
+    <div class="note"><h3>Not deployed</h3><p>Only the banner, action and list view exist today.</p></div>
+    <div class="note"><h3>Rules over colours</h3><p>Every state names its rule, window and signal.</p></div>
+    <div class="note"><h3>Never say “Up”</h3><p>Until a success signal exists, absence of errors is all we know.</p></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/Admin_Operations_Dashboard_Claude_Prompt.md</code> (checked 2026-11-08) — lines 11–21 (findings and phases), 23–39 (QA state), 41–53 (health rules), 69–118 (acceptance criteria), 121–137 (components), 152–163 (effort), 167–180 (decisions D1–D10).</p>
+  <p><code>requirements/SOQL/2026-11-04_AdminOperationsDashboard.md</code> (checked 2026-11-08) — Queries 1–25 behind the QA figures.</p>
+  <p><code>force-app/main/default/lwc/prmProcessingStatusBanner/</code> (checked 2026-11-08) — the existing banner, deployed in QA.</p>
+  <p><code>requirements/POC_Showcase/POC_Demo_Showcase.html</code>, Admin Operations tab (checked 2026-11-08) — the mockup.</p>
+  <p>Live QA check, 2026-11-08 (<code>requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md</code>) — quick action <code>PRM_MarkResolved</code> and list view <code>PRM_NetworkCreationErrorsNeedsReview</code> exist.</p>
+  <p><a href="https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_asyncapexjob.htm">Salesforce: AsyncApexJob object reference</a> — Status, NumberOfErrors, and ExtendedStatus holding the first error; checked 2026-11-08.</p>
+  <p><a href="https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_crontrigger.htm">Salesforce: CronTrigger object reference</a> — State and NextFireTime; checked 2026-11-08.</p>
+  <p><b>Open, owner needed:</b> decisions D1–D10; whether the high-volume async job object is reportable; the base figure behind “81% of logs”, which is not in the query archive; the stalled-job count shown in the mockup, which no query reproduces.</p>
+  <p>Illustrative data: the mockup’s Case Manager rows are illustrative and fictitious, and its thresholds are proposed. The QA figures come from the 4 Nov 2026 query archive. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>Only an exact Practice Location match stops the specialist</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-st { fill: var(--st, var(--accent)); font-weight: 600; }
+svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, monospace); }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-mono { font-size: 14px; }
+.meta, .sources p, section p { overflow-wrap: anywhere; }
+.ve-svg .band { fill: none; stroke-width: 6; stroke-linecap: butt; }
+.ve-svg .band-view { stroke: var(--border-bright); }
+.ve-svg .band-prob { stroke: var(--warn); stroke-dasharray: 10 5; }
+.ve-svg .band-conf { stroke: var(--risk); stroke-width: 10; }
+.ve-svg .pt { fill: var(--bg); stroke: var(--text); stroke-width: 1.75; }
+.ve-svg .pt-x { fill: var(--bg); stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 3 2; }
+.ve-svg .tick { stroke: var(--text-dim); stroke-width: 1; }
+.ve-svg .tick-key { stroke: var(--accent); stroke-width: 2.5; }
+svg .card-box { fill: none; stroke: var(--st, var(--border-bright)); stroke-width: 1.75; }
+svg .card-box.dashed { stroke-dasharray: 6 4; }
+svg .card-box.dotted { stroke-dasharray: 2 4; }
+svg .btn { fill: none; stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-svg .panel { fill: none; stroke: var(--border-bright); stroke-width: 1.25; }
+.gates { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-2); max-width: none; }
+.gates li { display: grid; grid-template-columns: 3.5rem 1fr 1fr; gap: var(--s-4); padding: var(--s-3) 0; border-top: 1px solid var(--border); align-items: baseline; }
+.gates li .g { font-variant-numeric: tabular-nums; font-weight: 600; }
+.gates li.first .g { color: var(--accent); }
+.gates .line { grid-column: 1 / -1; border-top: 2px dashed var(--accent); padding-top: var(--s-2); color: var(--text-dim); font-size: var(--t-small); }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+@media (max-width: 640px) { .gates li { grid-template-columns: 2.5rem 1fr; } .gates li .proof { grid-column: 2; } }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#why">Why</a><a href="#scope">Scope</a><a href="#match">Matching</a><a href="#screen">Screen</a><a href="#reuse">Reuse</a><a href="#fit">Architecture</a><a href="#gates">Gates</a><a href="#open">Open decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a></p>
+  <p class="eyebrow">PAR Practitioner Participation Form · Practice Location duplicate check · POC</p>
+  <h1>Only an exact match on <span class="num">NPI + current address</span> stops the specialist</h1>
+  <p class="lead">A Credentialing Specialist sees ranked look-alike Practice Locations as they type. <b>A 100% match holds Next; an 80% match only informs; nothing is written to Salesforce.</b></p>
+  <p class="meta">Internal draft · explains <code>Practice_Location_Duplicate_Check_Solution_Design_Prompt.md</code> v1.1 · QA facts verified 2026-11-09</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 960 340" aria-label="Decision tree. An entered location passes an NPI gate and a house-number gate. An exact normalized address match is Confirmed and blocks Next. A street at least 80 percent similar, or a suite difference, is Probable and advisory. Anything else with the same NPI goes to View all. A different NPI is not a candidate.">
+    <path class="ve-e is-hot" d="M180 170H260"/>
+    <text class="ve-el" x="220" y="160">checks</text>
+    <path class="ve-e is-hot" d="M410 170H480"/>
+    <text class="ve-el" x="445" y="160">same</text>
+    <path class="ve-e is-hot" d="M560 140V65H720"/>
+    <text class="ve-el r" x="570" y="104">exact</text>
+    <path class="ve-e" d="M640 170H720"/>
+    <text class="ve-el" x="680" y="160">≥ 80%</text>
+    <path class="ve-e" d="M640 190 H680 V265 H720"/>
+    <text class="ve-el l" x="672" y="232">&lt; 80%</text>
+    <path class="ve-e" d="M560 200V295H720"/>
+    <text class="ve-el r" x="570" y="252">differs</text>
+    <path class="ve-e is-async" d="M335 200V266"/>
+    <text class="ve-el r" x="345" y="236">differs</text>
+
+    <g class="ve-n" data-ref="entry"><rect class="sh" x="20" y="140" width="160" height="60" rx="6"/><text x="100" y="162">Entered location</text><text class="sub" x="100" y="184">NPI + address row</text></g>
+    <g class="ve-n" data-ref="gates"><rect class="sh" x="260" y="140" width="150" height="60" rx="6"/><text x="335" y="162">Same facility</text><text x="335" y="182">NPI?</text></g>
+    <g class="ve-n" data-ref="gates"><rect class="sh" x="480" y="140" width="160" height="60" rx="6"/><text x="560" y="162">Same house</text><text x="560" y="182">number?</text></g>
+    <g class="ve-n is-key" data-ref="confirmed"><rect class="sh" x="720" y="32" width="225" height="66" rx="6"/><text x="832" y="55">Confirmed · 100%</text><text class="sub" x="832" y="79">blocks Next for row</text></g>
+    <g class="ve-n" data-ref="probable"><rect class="sh" x="720" y="137" width="225" height="66" rx="6"/><text x="832" y="160">Probable · 80–99%</text><text class="sub" x="832" y="184">advisory only</text></g>
+    <g class="ve-n" data-ref="viewall"><rect class="sh" x="720" y="242" width="225" height="66" rx="6"/><text x="832" y="265">View all</text><text class="sub" x="832" y="289">same NPI, not similar</text></g>
+    <g class="ve-n is-gone"><rect class="sh" x="260" y="266" width="150" height="48" rx="6"/><text x="335" y="290">Not a candidate</text></g>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>NPI and house number are hard gates; only an exact normalized address and suite reaches the one outcome that holds Next.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Probable threshold</span><span class="val"><span data-count="80">80</span><span class="unit">%</span></span><small>street similarity, after gates</small></div>
+  <div class="kpi"><span class="ve-label">Only blocking score</span><span class="val"><span data-count="100">100</span><span class="unit">%</span></span><small>exact NPI, address, and suite</small></div>
+  <div class="kpi"><span class="ve-label">Records written</span><span class="val"><span data-count="0">0</span><span class="unit">DML</span></span><small>screen-level POC only</small></div>
+  <div class="kpi"><span class="ve-label">Largest observed NPI pool</span><span class="val"><span data-count="616">616</span><span class="unit">facilities</span></span><small>one QA NPI · performance case</small></div>
+</div>
+
+<section id="why" data-step="why">
+  <p class="ve-label caps">1 · Why</p>
+  <h2>Today’s exact check fails in both directions</h2>
+  <p>The current PAR check compares address fields exactly and returns one yes/no flag. It shows no candidates, no reasons, and no way to reuse a location.</p>
+  <div class="cases">
+    <div class="case" data-st="risk">
+      <span class="chip risk">Missed</span>
+      <h3>Formatting hides a duplicate</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Entered 100 Oak St., Ste. 4 and existing 100 OAK ST STE 4 differ only by punctuation, so the exact check misses them and a second location is created.">
+        <text class="t-dim" x="8" y="22">entered</text>
+        <text class="t-mono" x="8" y="42">100 Oak St<tspan class="t-st">.,</tspan> Ste<tspan class="t-st">.</tspan> 4</text>
+        <text class="t-dim" x="8" y="66">existing</text>
+        <text class="t-mono" x="8" y="86">100 OAK ST STE 4</text>
+        <text class="t t-st" x="8" y="116">→ second location</text>
+      </svg>
+    </div>
+    <div class="case" data-st="warn">
+      <span class="chip warn">False block</span>
+      <h3>Stale data blocks a new office</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A relocated location still carries its old address in its External ID or an old active Address row, so a legitimate new office at the old address is blocked.">
+        <text class="t-dim" x="8" y="22">External ID still says</text>
+        <text class="t-mono" x="8" y="42">…-<tspan class="t-st">123 main street</tspan>-…</text>
+        <text class="t-dim" x="8" y="66">current address</text>
+        <text class="t-mono" x="8" y="86">345 Main St</text>
+        <text class="t t-st" x="8" y="116">→ new office blocked</text>
+      </svg>
+    </div>
+    <div class="case" data-st="ok">
+      <span class="chip ok">POC fix</span>
+      <h3>Rank against the current address</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="The POC normalizes formatting and matches only the current active address, never External ID text.">
+        <text class="t-dim" x="8" y="22">normalize formatting</text>
+        <text class="t-mono" x="8" y="42">100 oak st · ste 4</text>
+        <text class="t-dim" x="8" y="66">compare only with</text>
+        <text class="t-mono" x="8" y="86">current active address</text>
+        <text class="t t-st" x="8" y="116">→ ranked, explained</text>
+      </svg>
+    </div>
+  </div>
+  <p>Root cause evidence: <code>PracticeLocation_StaleExternalId_DuplicateBlock_RootCause.md</code>. Addresses shown are illustrative.</p>
+</section>
+
+<section id="scope" data-step="scope">
+  <p class="ve-label caps">2 · Scope</p>
+  <h2>Everything happens on the screen; the write path stays out</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 300" aria-label="Inside the POC boundary: the similar-locations panel, a proposed matching service, the Next block on Confirmed, and Use this location writing only OmniScript row data. Outside: submit and record creation, a submit-time guard, and an audit record. The path from Use this location to submit is blocked.">
+      <rect class="ve-bnd" x="20" y="24" width="560" height="252" rx="8"/>
+      <text class="ve-bnd-t" x="34" y="44">POC · screen only</text>
+      <rect class="ve-bnd" x="620" y="24" width="320" height="252" rx="8"/>
+      <text class="ve-bnd-t" x="634" y="44">out of scope</text>
+
+      <path class="ve-e" d="M240 88H340"/>
+      <text class="ve-el" x="290" y="79">row</text>
+      <path class="ve-e" d="M340 112H240"/>
+      <text class="ve-el" x="290" y="132">ranked</text>
+      <path class="ve-e" d="M110 130V170"/>
+      <text class="ve-el r" x="118" y="154">if 100%</text>
+      <path class="ve-e is-hot" d="M215 130V200H340"/>
+      <text class="ve-el" x="280" y="191">writes JSON</text>
+      <path class="ve-e is-async" d="M440 230V258H600V100H640"/>
+      <text class="ve-x" x="600" y="180">✕</text>
+      <text class="ve-el r" x="452" y="251">no submit</text>
+
+      <g class="ve-n"><rect class="sh" x="40" y="70" width="200" height="60" rx="6"/><text x="140" y="92">Similar locations</text><text class="sub" x="140" y="114">panel per row</text></g>
+      <g class="ve-n"><rect class="sh" x="340" y="70" width="200" height="60" rx="6"/><text x="440" y="92">Matching service</text><text class="sub" x="440" y="114">proposed · read only</text></g>
+      <g class="ve-n is-key" data-ref="confirmed"><rect class="sh" x="40" y="170" width="150" height="60" rx="6"/><text x="115" y="192">Next block</text><text class="sub" x="115" y="214">Confirmed only</text></g>
+      <g class="ve-n" data-ref="reuse"><rect class="sh" x="340" y="170" width="200" height="60" rx="6"/><text x="440" y="192">Use this location</text><text class="sub" x="440" y="214">row data only</text></g>
+
+      <g class="ve-n is-gone"><rect class="sh" x="640" y="70" width="280" height="56" rx="6"/><text x="780" y="98">Submit + record creation</text></g>
+      <g class="ve-n is-gone"><rect class="sh" x="640" y="142" width="280" height="56" rx="6"/><text x="780" y="170">Submit-time guard</text></g>
+      <g class="ve-n is-gone"><rect class="sh" x="640" y="214" width="280" height="56" rx="6"/><text x="780" y="242">Audit / decision record</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>The only enforcement is the Next block; reuse changes row data and never reaches the write path.</figcaption>
+  </figure>
+  <p>Also out: no “Not a duplicate” dismissal, no override of a Confirmed block, no match-weight metadata, no cleanup of old duplicates, and no other host forms.</p>
+  <p>The isolated POC copy must <b>remove</b> its write actions, not rely on the demo stopping early. The Group POC copy still contained them.</p>
+</section>
+
+<section id="match" data-step="match">
+  <p class="ve-label caps">3 · Matching</p>
+  <h2>A score ranks results; structural rules decide the class</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 215" aria-label="Score scale from 50 to 100 percent. Below 80 percent goes to View all only. 80 to 99 percent is Probable and advisory. Exactly 100 percent is Confirmed and blocks. A different house number can score about 95 percent but is excluded by the gate.">
+      <path class="band band-view" d="M60 120H564"/>
+      <path class="band band-prob" d="M564 120H890"/>
+      <path class="band band-conf" d="M890 120H900"/>
+      <path class="tick" d="M60 112V136M228 112V136M396 112V136M732 112V136M900 112V136"/>
+      <path class="tick-key" d="M564 100V140"/>
+      <text class="t-dim" x="60" y="158" text-anchor="middle">50%</text>
+      <text class="t-dim" x="228" y="158" text-anchor="middle">60%</text>
+      <text class="t-dim" x="396" y="158" text-anchor="middle">70%</text>
+      <text class="ve-tag key" x="564" y="92" text-anchor="middle">80% threshold</text>
+      <text class="t-dim" x="732" y="158" text-anchor="middle">90%</text>
+      <text class="t-dim" x="900" y="158" text-anchor="middle">100%</text>
+      <text class="t" x="70" y="104">View all only</text>
+      <text class="t" x="600" y="104">Probable · advisory</text>
+      <text class="t" x="900" y="72" text-anchor="end">Confirmed · blocks</text>
+      <path class="ann" d="M900 78V112"/>
+      <circle class="pt" cx="547" cy="120" r="6"/>
+      <text class="t-dim" x="547" y="182" text-anchor="middle">79% → View all</text>
+      <circle class="pt" cx="581" cy="120" r="6"/>
+      <circle class="pt-x" cx="816" cy="120" r="7"/>
+      <text class="t-dim" x="900" y="182" text-anchor="end">500 vs 600 W Lancaster ≈ 95%</text>
+      <text class="t-dim" x="900" y="204" text-anchor="end">excluded by the house-number gate</text>
+      <g class="ve-dim"><path class="ext" d="M564 40V60M900 40V60"/><path class="ln" d="M564 54H900M560 58l8-8M896 58l8-8"/><text x="732" y="48">Probable band</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 3</span>Character-pair similarity barely sees house numbers, so the house number is a gate before any score is computed.</figcaption>
+  </figure>
+  <div class="cases">
+    <div class="case" data-st="risk"><span class="chip risk">Confirmed</span><h3>Exact address</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="100 Oak St Ste 4 against 100 Oak St Ste 4: Confirmed at 100 percent, blocks Next.">
+        <text class="t-mono" x="8" y="30">100 Oak St Ste 4</text><text class="t-mono" x="8" y="58">100 Oak St Ste 4</text><text class="t t-st" x="8" y="104">100% · blocks Next</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Confirmed</span><h3>Punctuation only</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="100 Oak St., Ste. 4 against 100 OAK ST STE 4: equal after normalization, Confirmed, blocks Next.">
+        <text class="t-mono" x="8" y="30">100 Oak St<tspan class="t-st">.,</tspan> Ste<tspan class="t-st">.</tspan> 4</text><text class="t-mono" x="8" y="58">100 OAK ST STE 4</text><text class="t t-st" x="8" y="104">100% · blocks Next</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Probable</span><h3>Suite missing</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="100 Oak St Ste 4 against 100 Oak St with no suite: Probable, advisory.">
+        <text class="t-mono" x="8" y="30">100 Oak St <tspan class="t-st">Ste 4</tspan></text><text class="t-mono" x="8" y="58">100 Oak St <tspan class="t-st">—</tspan></text><text class="t t-st" x="8" y="104">advisory · suite gap</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Probable</span><h3>Different suite</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Suite 4 against suite 9 at the same base address: Probable as the starting recommendation, pending a Product Owner decision.">
+        <text class="t-mono" x="8" y="30">100 Oak St Ste <tspan class="t-st">4</tspan></text><text class="t-mono" x="8" y="58">100 Oak St Ste <tspan class="t-st">9</tspan></text><text class="t t-st" x="8" y="104">advisory · PO decides</text></svg></div>
+    <div class="case" data-st="ok"><span class="chip ok">View all</span><h3>House number differs</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="500 W Lancaster Ave against 600 W Lancaster Ave: fails the house-number gate, View all only.">
+        <text class="t-mono" x="8" y="30"><tspan class="t-st">500</tspan> W Lancaster Ave</text><text class="t-mono" x="8" y="58"><tspan class="t-st">600</tspan> W Lancaster Ave</text><text class="t t-st" x="8" y="104">gate fails · listed</text></svg></div>
+    <div class="case" data-st="ok"><span class="chip ok">Not shown</span><h3>Different NPI</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Same address but a different facility NPI: not a candidate under this POC anchor.">
+        <text class="t-mono" x="8" y="30">NPI <tspan class="t-st">…1111</tspan> · 100 Oak St</text><text class="t-mono" x="8" y="58">NPI <tspan class="t-st">…2222</tspan> · 100 Oak St</text><text class="t t-st" x="8" y="104">outside the anchor</text></svg></div>
+  </div>
+  <p>Normalization covers case, spacing, punctuation, directions, street suffixes, suite markers, and ZIP+4. A rule that wrongly merges two addresses causes a false block, so each rule must state which way it errs. Addresses are illustrative.</p>
+</section>
+
+<section id="screen" data-step="screen">
+  <p class="ve-label caps">4 · What the specialist sees</p>
+  <h2>Three states, and only one holds Next</h2>
+  <div class="cases">
+    <div class="case" data-st="risk"><span class="chip risk">Confirmed</span><h3>Solid frame · holds Next</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Confirmed card: solid frame, 100 percent, Use this location button, Next is held.">
+        <rect class="card-box" x="6" y="6" width="228" height="116" rx="6"/>
+        <text class="t t-st" x="18" y="30">CONFIRMED · 100%</text><text class="t-mono" x="18" y="54">100 Oak St Ste 4</text>
+        <rect class="btn" x="18" y="66" width="150" height="26" rx="4"/><text class="t" x="28" y="84">Use this location</text>
+        <text class="t-dim" x="18" y="112">Next is held</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Probable</span><h3>Dashed frame · advisory</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Probable card: dashed frame, 84 percent, reasons, Use this location button, Next is allowed.">
+        <rect class="card-box dashed" x="6" y="6" width="228" height="116" rx="6"/>
+        <text class="t t-st" x="18" y="30">PROBABLE · 84%</text><text class="t-dim" x="18" y="54">street similar · suite gap</text>
+        <rect class="btn" x="18" y="66" width="150" height="26" rx="4"/><text class="t" x="28" y="84">Use this location</text>
+        <text class="t-dim" x="18" y="112">Next is allowed</text></svg></div>
+    <div class="case" data-st="ok"><span class="chip ok">View all</span><h3>Link · paged modal</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="View all link opens a modal with 25 rows per page, sorted by score, with Use on eligible rows.">
+        <rect class="card-box dotted" x="6" y="6" width="228" height="116" rx="6"/>
+        <text class="t t-st" x="18" y="30">View all 37 locations</text><text class="t-dim" x="18" y="54">25 per page · score ↓</text>
+        <text class="t-mono" x="18" y="80">72% · 1 Elm Rd  [Use]</text><text class="t-mono" x="18" y="102">61% · 9 Oak Ave [Use]</text></svg></div>
+  </div>
+  <div class="ve-table"><table>
+    <thead><tr><th>Row state</th><th>Holds Next?</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Confirmed, at least one reusable candidate</td><td><span class="chip risk">Yes</span></td><td>Released by “Use this location” or by changing NPI or address</td></tr>
+      <tr><td>Searching</td><td><span class="chip warn">Briefly</span></td><td>Stops Next from beating the result; an 8&nbsp;s timeout releases it</td></tr>
+      <tr><td>Confirmed, every candidate ineligible</td><td><span class="chip warn">Decide</span></td><td>Recommendation: do not block, show the reason, so no one is trapped</td></tr>
+      <tr><td>Probable only</td><td><span class="chip ok">No</span></td><td>Advisory; nothing to dismiss</td></tr>
+      <tr><td>Incomplete inputs</td><td><span class="chip ok">No</span></td><td>A row may legitimately lack what the panel needs</td></tr>
+      <tr><td>Technical error</td><td><span class="chip ok">No</span></td><td>Fails open with Retry; a duplicate can still get through</td></tr>
+    </tbody>
+  </table></div>
+  <p>Cards show the score, the reasons, and the candidate’s <b>current</b> address. Five cards appear in the panel; that is a display limit, not a search limit. Counts and scores above are illustrative.</p>
+</section>
+
+<section id="reuse" data-step="reuse">
+  <p class="ve-label caps">5 · Use this location</p>
+  <h2>Reuse rewrites one row exactly like the existing picker</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 280" aria-label="Before: the row has a typed address, no FacilityId, status Confirmed, Next held. After Use this location: the row holds the existing FacilityId and the full facility details the address transform expects, status used existing, Next released, zero DML.">
+      <rect class="panel" x="20" y="30" width="330" height="220" rx="8"/>
+      <text class="ve-bnd-t" x="36" y="54">before · row JSON</text>
+      <text class="t-mono" x="36" y="90">address: typed</text>
+      <text class="t-mono" x="36" y="118">FacilityId: —</text>
+      <text class="t-mono" x="36" y="146">status: confirmedOpen</text>
+      <text class="t t-st" x="36" y="190" style="--st: var(--risk)">Next: held</text>
+
+      <path class="ve-e is-hot" d="M350 140H600"/>
+      <text class="ve-el" x="475" y="128">Use this location</text>
+      <text class="ve-tag" x="475" y="170" text-anchor="middle">0 records written</text>
+
+      <rect class="panel" x="600" y="30" width="340" height="220" rx="8"/>
+      <text class="ve-bnd-t" x="616" y="54">after · row JSON</text>
+      <text class="t-mono" x="616" y="90">FacilityId: existing</text>
+      <text class="t-mono" x="616" y="118">+ all picker fields</text>
+      <text class="t-mono" x="616" y="146">primary / additional kept</text>
+      <text class="t-mono" x="616" y="174">status: usedExisting</text>
+      <text class="t t-st" x="616" y="214" style="--st: var(--ok)">Next: released</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 4</span>The hand-off must match a manual pick field for field; <code>FacilityId</code> alone is not proven enough.</figcaption>
+  </figure>
+  <p>Today the Group-step picker writes <code>PrimaryFacilityDetails</code> or <code>AdditionalFacilityDetails</code>, and <code>PRMDRTransformDataForAddressScreen</code> turns them into address rows. The design must capture a real pick and reproduce it. The future practitioner-to-facility link is intent only; the POC creates nothing.</p>
+</section>
+
+<section id="fit" data-step="fit">
+  <p class="ve-label caps">6 · Architecture</p>
+  <h2>The panel reads live row data and asks a read-only service</h2>
+  <figure class="ve-steps">
+    <ve-flow label="An address row feeds the panel, which asks a proposed matching service. The service finds facilities by NPI, reads each current address, and scores them. The panel holds Next on a Confirmed result. Precisely comparison runs later, unchanged.">
+      <ve-node id="row" at="1 1" sub="group n · row m" key data-s="1">Address row</ve-node>
+      <ve-node id="panel" at="2 1" sub="Text Block LWC" data-s="2">Panel</ve-node>
+      <ve-node id="svc" at="3 1" sub="proposed Apex" data-s="2">Matching</ve-node>
+      <ve-node id="npi" at="4 1" shape="db" sub="facility NPI" data-s="3">NPI</ve-node>
+      <ve-node id="fac" at="4 2" shape="db" sub="Practice Loc." data-s="3">Facilities</ve-node>
+      <ve-node id="addr" at="3 2" shape="db" sub="current only" data-s="4">Address</ve-node>
+      <ve-node id="next" at="2 2" sub="Confirmed only" data-s="5">Next held</ve-node>
+      <ve-node id="prec" at="1 2" sub="unchanged" data-s="6">Precisely</ve-node>
+      <ve-edge from="row" to="panel" label="live JSON" data-s="2"/>
+      <ve-edge from="panel" to="svc" label="find similar" data-s="2"/>
+      <ve-edge from="svc" to="npi" label="by NPI" data-s="3"/>
+      <ve-edge from="npi" to="fac" label="links" data-s="3"/>
+      <ve-edge from="fac" to="addr" label="current" hot data-s="4"/>
+      <ve-edge from="addr" to="svc" label="scored" data-s="5"/>
+      <ve-edge from="panel" to="next" label="if 100%" data-s="5"/>
+      <ve-edge from="row" to="prec" label="later step" async data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">The specialist enters a facility NPI and address in one row of one group.</li>
+        <li data-n="2/6">The panel reads the row’s live data, waits 400&nbsp;ms, and asks the matching service.</li>
+        <li data-n="3/6">The service finds every Practice Location linked to that facility NPI.</li>
+        <li data-n="4/6">It reads each location’s current active address, never the External ID text.</li>
+        <li data-n="5/6">It scores and classifies; the panel holds Next only when a result is Confirmed.</li>
+        <li data-n="6/6">Precisely standardization runs later, so the design must pick which address stage is matched.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 5</span>One read-only round trip per row change; the existing Precisely and comparison steps stay as they are.</figcaption>
+  </figure>
+  <p>Rows are nested: group <i>n</i>, then primary or additional row <i>m</i>. The Group panel reads only a single-level path, so it cannot be reused as is. The design compares extending it, building a dedicated location panel, or enhancing <code>PRM_DuplicateAddCheck</code>.</p>
+</section>
+
+<section id="gates" data-step="gates">
+  <p class="ve-label caps">7 · Proof first</p>
+  <h2>Six risky assumptions are proven before any polish</h2>
+  <ol class="gates">
+    <li class="first"><span class="g">0</span><span>Can the POC run without activating the live address form?</span><span class="proof">POC copies of host and address form, write actions removed</span></li>
+    <li class="first"><span class="g">1</span><span>Does each nested row keep its own state?</span><span class="proof">Group 1 primary, group 1 row 3, group 2 row 3 stay independent</span></li>
+    <li class="first"><span class="g">2</span><span>Does a Confirmed row hold Next, and only that row?</span><span class="proof">Probable and clear rows pass; reuse releases the block</span></li>
+    <li class="first"><span class="g">3</span><span>Which address stage is canonical?</span><span class="proof">Entered, standardized, and accepted values compared with evidence</span></li>
+    <li class="first"><span class="g">4</span><span>Does reuse match a manual pick?</span><span class="proof">Field-by-field JSON parity</span></li>
+    <li class="first"><span class="g">5</span><span>Is stale data kept from blocking?</span><span class="proof">Relocation and two-active-address cases cause no false block</span></li>
+    <li class="line">Visual polish starts only after gates 0–5 pass.</li>
+    <li><span class="g">6</span><span>Is matching complete and fast enough?</span><span class="proof">More-than-five and 616-facility cases meet measured targets</span></li>
+    <li><span class="g">7</span><span>Can the old yes/no warning coexist?</span><span class="proof">No contradictory message; else disable it only in the POC copy</span></li>
+  </ol>
+</section>
+
+<section id="open" data-step="open">
+  <p class="ve-label caps">8 · Open decisions</p>
+  <h2>Five choices still need a Product Owner answer</h2>
+  <p>Each has a recommended default from the prompt. Pick an answer to include it in your reply.</p>
+  <div class="asks">
+    <ve-ask id="stage" q="Which address stage decides a Confirmed match?">
+      <ve-opt value="entered">Entered, before Precisely</ve-opt>
+      <ve-opt value="standardized">Precisely-standardized</ve-opt>
+      <ve-opt value="accepted" default>The address the specialist accepts</ve-opt>
+    </ve-ask>
+    <ve-ask id="ineligible" q="Every Confirmed candidate is inactive or not reusable. Hold Next?">
+      <ve-opt value="no" default>No — show the reason</ve-opt>
+      <ve-opt value="yes">Yes — hold Next</ve-opt>
+    </ve-ask>
+    <ve-ask id="suite" q="Same base address, different suite?">
+      <ve-opt value="probable" default>Probable, advisory</ve-opt>
+      <ve-opt value="viewall">Separate office, View all</ve-opt>
+    </ve-ask>
+    <ve-ask id="scope" q="What does View all include?">
+      <ve-opt value="npi" default>Every location with the same NPI</ve-opt>
+      <ve-opt value="group">Only the selected group’s locations</ve-opt>
+    </ve-ask>
+    <ve-ask id="tworows" q="Two new rows carry the same NPI and address?">
+      <ve-opt value="notice" default>Non-blocking notice</ve-opt>
+      <ve-opt value="block">Hold Next</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="note">
+    <p><span class="chip warn">Limitation</span> This is screen-level only. A technical error fails open, other channels are not checked, and submit is unchanged, so a duplicate can still be created.</p>
+    <p><span class="chip info">Still to verify</span> Which relationship holds the authoritative current address, and how two active Address rows for one location are reconciled.</p>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/DuplicatePrevention/Practice_Location_Duplicate_Check_Solution_Design_Prompt.md</code> (v1.1, 2026-11-09) — all decisions, gates, and QA facts above.</p>
+  <p><code>requirements/PracticeLocation_StaleExternalId_DuplicateBlock_RootCause.md</code> — stale External ID and active old Address failure modes.</p>
+  <p><code>requirements/DuplicatePrevention/Duplicate_Group_Check_POC_Developer_Spec.md</code> and <code>force-app/main/default/classes/PRM_DuplicateMatchNormalizer.cls</code> — Group POC pattern and 80% threshold.</p>
+  <p>Addresses, scores, and counts in the cards are illustrative, except the 616-facility pool observed in QA.</p>
+</section>
+</main>
+</body>
+</html>

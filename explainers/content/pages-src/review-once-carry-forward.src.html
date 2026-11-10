@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>Compare CAQH once, then let later teams confirm only the exceptions</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-st { fill: var(--st, var(--accent)); font-weight: 600; }
+svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, monospace); }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-mono { font-size: 14px; }
+.meta, .sources p, section p, section li { overflow-wrap: anywhere; }
+svg .rail { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .pt { fill: var(--bg); stroke: var(--text); stroke-width: 1.75; }
+svg .pt-st { fill: var(--bg); stroke: var(--st, var(--accent)); stroke-width: 2.5; }
+svg .loop { fill: none; stroke: var(--st, var(--accent)); stroke-width: 1.75; }
+svg .span { fill: none; stroke: var(--border-bright); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.gates { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-2); max-width: none; }
+.gates li { display: grid; grid-template-columns: 3.5rem 1fr 1fr; gap: var(--s-4); padding: var(--s-3) 0; border-top: 1px solid var(--border); align-items: baseline; }
+.gates li .g { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); }
+.gates .line { grid-column: 1 / -1; border-top: 2px dashed var(--accent); padding-top: var(--s-2); color: var(--text-dim); font-size: var(--t-small); }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s-5); }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means h3 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+@media (max-width: 640px) { .gates li { grid-template-columns: 2.5rem 1fr; } .gates li .proof { grid-column: 2; } }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#problem">Problem</a><a href="#demonstrated">Demonstrated</a><a href="#walkthrough">Walkthrough</a><a href="#design">Design</a><a href="#evidence">Evidence</a><a href="#proves">Proves</a><a href="#productize">Productize</a><a href="#demo">Demo</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a></p>
+  <p class="eyebrow">POC 5 · Cross-team carry-forward</p>
+  <h1>Compare CAQH <span class="num">once</span>, then let later teams confirm only the exceptions</h1>
+  <p class="lead">Today Application Review, PSV and QC each compare the application with CAQH by eye. The concept: <b>run the comparison once, store the result with its evidence, and have later teams confirm only the items that did not match.</b> Every element is still verified from the primary source, and a person still attests.</p>
+  <p class="meta"><span class="chip warn">Concept</span> <span class="chip info">Evidence E3</span> <span class="chip">Internal draft</span> Maturity: concept, nothing built · Evidence: plan, mockup and QA case-history queries · checked 2026-11-08</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 960 330" aria-label="Today: Application Review, PSV and QC each do a full CAQH comparison and write notes. Concept: Application Review compares once and writes a stored result per section; PSV gets only the exceptions and hard flags; QC confirms the exceptions and attests.">
+    <rect class="ve-bnd" x="20" y="20" width="920" height="130" rx="8"/>
+    <text class="ve-bnd-t" x="34" y="40">today</text>
+    <rect class="ve-bnd" x="20" y="175" width="920" height="140" rx="8"/>
+    <text class="ve-bnd-t" x="34" y="195">concept</text>
+
+    <path class="ve-e" d="M260 90 H370"/>
+    <text class="ve-el" x="315" y="81">hands off</text>
+    <path class="ve-e" d="M590 90 H700"/>
+    <text class="ve-el" x="645" y="81">hands off</text>
+
+    <path class="ve-e" d="M220 245 H310"/>
+    <text class="ve-el" x="265" y="236">writes</text>
+    <path class="ve-e is-hot" d="M450 245 H540"/>
+    <text class="ve-el" x="495" y="236">exceptions</text>
+    <path class="ve-e" d="M710 245 H770"/>
+    <text class="ve-el" x="740" y="236">passes</text>
+
+    <g class="ve-n"><rect class="sh" x="40" y="60" width="220" height="60" rx="6"/><text x="150" y="82">App Review</text><text class="sub" x="150" y="104">full compare · notes</text></g>
+    <g class="ve-n"><rect class="sh" x="370" y="60" width="220" height="60" rx="6"/><text x="480" y="82">PSV</text><text class="sub" x="480" y="104">full compare · notes</text></g>
+    <g class="ve-n"><rect class="sh" x="700" y="60" width="220" height="60" rx="6"/><text x="810" y="82">QC</text><text class="sub" x="810" y="104">full compare · notes</text></g>
+
+    <g class="ve-n is-key" data-ref="once"><rect class="sh" x="40" y="215" width="180" height="60" rx="6"/><text x="130" y="237">App Review</text><text class="sub" x="130" y="259">compare once</text></g>
+    <g class="ve-n is-new" data-ref="store"><path class="sh" d="M310 222 V268 A70 10 0 0 0 450 268 V222"/><ellipse class="sh lid" cx="380" cy="222" rx="70" ry="10"/><text x="380" y="247">Stored result</text><text class="sub" x="380" y="267">per section</text></g>
+    <g class="ve-n"><rect class="sh" x="540" y="215" width="170" height="60" rx="6"/><text x="625" y="237">PSV</text><text class="sub" x="625" y="259">exceptions + flags</text></g>
+    <g class="ve-n"><rect class="sh" x="770" y="215" width="160" height="60" rx="6"/><text x="850" y="237">QC</text><text class="sub" x="850" y="259">confirm · attest</text></g>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>The concept replaces two of the three full comparisons with an exception-only check against one stored result.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Full CAQH comparisons today</span><span class="val"><span data-count="3">3</span><span class="unit">per file</span></span><small>App Review, PSV, QC</small></div>
+  <div class="kpi"><span class="ve-label">Sections compared</span><span class="val">7–8<span class="unit">sections</span></span><small>license to specialty</small></div>
+  <div class="kpi"><span class="ve-label">Estimated saving</span><span class="val">30–50<span class="unit">%</span></span><small>plan estimate · not measured</small></div>
+  <div class="kpi"><span class="ve-label">Shadow mode first</span><span class="val">≥&nbsp;<span data-count="60">60</span><span class="unit">days</span></span><small>before any team relies on it</small></div>
+</div>
+
+<section id="problem" data-step="problem">
+  <p class="ve-label caps">1 · Business problem</p>
+  <h2>The same comparison is done three times, with three sets of notes</h2>
+  <figure>
+    <ve-bars unit="×" max="3" label="How many times each check is repeated per file: CAQH comparison 3 times, attestation-window checks 3 times, malpractice validation 2 times">
+      <ve-bar value="3" hot>CAQH</ve-bar>
+      <ve-bar value="3">attest</ve-bar>
+      <ve-bar value="2">malpract</ve-bar>
+    </ve-bars>
+    <figcaption><span class="fig-n">Fig. 2</span>The plan’s friction inventory counts the CAQH comparison and attestation-window checks three times per file, and malpractice validation twice.</figcaption>
+  </figure>
+  <p>Each team opens CAQH and the application and compares the same seven or eight sections:</p>
+  <p><span class="chip">License</span> <span class="chip">Education</span> <span class="chip">Board certification</span> <span class="chip">Work history</span> <span class="chip">DEA</span> <span class="chip">CDS</span> <span class="chip">Malpractice</span> <span class="chip">Specialty</span></p>
+  <p>Each repeat is another chance to miss a stale date.</p>
+</section>
+
+<section id="demonstrated" data-step="demonstrated">
+  <p class="ve-label caps">2 · What was demonstrated</p>
+  <h2>Nothing ran; a mockup and two real case histories framed the idea</h2>
+  <p>The showcase used a clickable mockup and two QA case-history shapes. Both are drawn on the same nine-month scale.</p>
+  <div class="cases">
+    <div class="case" data-st="risk">
+      <span class="chip risk">Long loop</span>
+      <h3>Practitioner A</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Practitioner A: 8 cases over about nine months, including 4 laps between Application Review and PSV.">
+        <path class="rail" d="M16 60 H224"/>
+        <path class="loop" d="M40 52 C 55 30 75 30 90 52 M90 52 C 105 30 125 30 140 52 M140 52 C 155 30 175 30 190 52 M190 52 C 200 36 212 36 220 52"/>
+        <circle class="pt" cx="16" cy="60" r="5"/><circle class="pt" cx="40" cy="60" r="5"/><circle class="pt" cx="65" cy="60" r="5"/><circle class="pt-st" cx="90" cy="60" r="5"/><circle class="pt" cx="115" cy="60" r="5"/><circle class="pt-st" cx="140" cy="60" r="5"/><circle class="pt-st" cx="190" cy="60" r="5"/><circle class="pt-st" cx="220" cy="60" r="5"/>
+        <text class="t-dim" x="10" y="86">month 1</text>
+        <text class="t-dim" x="230" y="86" text-anchor="end">month 9</text>
+        <text class="t t-st" x="10" y="116">8 cases · 4 laps AR ⇄ PSV</text>
+      </svg>
+    </div>
+    <div class="case" data-st="ok">
+      <span class="chip ok">On time</span>
+      <h3>Practitioner B</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Practitioner B: 5 cases in 30 minutes on one day, one per team: Application Review, PSV, QC, PDA, Network Management QC.">
+        <path class="rail" d="M16 60 H224"/>
+        <circle class="pt-st" cx="16" cy="60" r="6"/>
+        <text class="t-dim" x="28" y="40">5 cases, one day</text>
+        <text class="t-dim" x="10" y="86">month 1</text>
+        <text class="t-dim" x="230" y="86" text-anchor="end">month 9</text>
+        <text class="t t-st" x="10" y="116">30 min · one per team</text>
+      </svg>
+    </div>
+  </div>
+  <p>Practitioner B moved App Review → PSV → QC → PDA → Network Management QC, one case per team.</p>
+  <div class="note"><p><span class="chip info">Pseudonymized</span> Names, numbers, owners and case numbers are removed; only the shape of each history is kept.</p></div>
+</section>
+
+<section id="walkthrough" data-step="walkthrough">
+  <p class="ve-label caps">3 · Guided walkthrough</p>
+  <h2>Later teams confirm exceptions instead of repeating the whole review</h2>
+  <figure class="ve-steps">
+    <ve-flow label="App Review compares once and writes a stored result. PSV verifies only exceptions and hard flags. QC confirms and attests. PDA and Network Management QC read the stored result. A wrong carried value reopens one item.">
+      <ve-node id="ar" at="1 1" sub="compare once" key data-s="1" data-ref="once">App Review</ve-node>
+      <ve-node id="store" at="2 1" shape="db" sub="per section" data-s="2" data-ref="store">Stored result</ve-node>
+      <ve-node id="psv" at="3 1" sub="primary source" data-s="3">PSV</ve-node>
+      <ve-node id="qc" at="4 1" sub="attests" data-s="4">QC</ve-node>
+      <ve-node id="pda" at="4 2" sub="reads result" data-s="5">PDA</ve-node>
+      <ve-node id="nmqc" at="3 2" sub="reads result" data-s="5">NM QC</ve-node>
+      <ve-edge from="ar" to="store" label="writes" data-s="2"/>
+      <ve-edge from="store" to="psv" label="exceptions" hot data-s="3"/>
+      <ve-edge from="psv" to="qc" label="exceptions" data-s="4"/>
+      <ve-edge from="qc" to="pda" label="then" data-s="5"/>
+      <ve-edge from="pda" to="nmqc" label="then" data-s="5"/>
+      <ve-edge from="psv" to="store" label="reopen item" async data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6"><b>Compare once.</b> At Application Review the deterministic engine pairs application and CAQH values.</li>
+        <li data-n="2/6"><b>Store the result.</b> One decision record per file, one step record per section, each with source and date.</li>
+        <li data-n="3/6"><b>PSV.</b> Loads the stored result and verifies from primary source only what did not match, plus every hard flag.</li>
+        <li data-n="4/6"><b>QC.</b> Confirms the exceptions and attests; the acknowledgement is logged.</li>
+        <li data-n="5/6"><b>PDA and Network Management QC.</b> See what was verified, by whom and when.</li>
+        <li data-n="6/6"><b>Reopen one item.</b> When a carried value turns out wrong, only that item goes back for re-verification. This exception path is not in the plan yet.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 3</span>Each later team works from the stored result; only the dashed reopen path sends one item back.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>Each handoff today and in the concept</caption>
+    <thead><tr><th>Team</th><th>Today</th><th>Exception-only</th></tr></thead>
+    <tbody>
+      <tr><td>App Review</td><td>Full comparison, notes</td><td>Full comparison, stored</td></tr>
+      <tr><td>PSV</td><td>Full comparison, notes</td><td>Exceptions and hard flags</td></tr>
+      <tr><td>QC</td><td>Full comparison, notes</td><td>Confirm exceptions, attest</td></tr>
+      <tr><td>PDA</td><td>Reads notes</td><td>Reads the stored result</td></tr>
+      <tr><td>Network Management QC</td><td>Reads notes</td><td>Reads the stored result</td></tr>
+      <tr><td>Wrong value found</td><td>File loops back</td><td><span class="chip warn">Not yet designed</span> One item reopened</td></tr>
+    </tbody>
+  </table></div>
+  <p>App Review to QC rows follow plan recommendation R-1; the PDA and Network Management QC rows follow the QA case chain.</p>
+</section>
+
+<section id="design" data-step="design">
+  <p class="ve-label caps">4 · Salesforce solution design</p>
+  <h2>The concept reuses parts that exist but are not deployed</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 330" aria-label="App Review writes to a stored decision with per-section steps. The store sends exceptions and hard flags to PSV, which verifies from primary source and attests back to the store. The store sends exceptions to QC, which confirms and attests, then PDA, then Network Management QC. A dashed edge from PSV back to the store reopens one item when a value is wrong; it has no design owner yet.">
+      <path class="ve-e" d="M240 195 H400"/>
+      <text class="ve-el" x="320" y="186">writes</text>
+      <path class="ve-e is-hot" d="M460 140 V86"/>
+      <text class="ve-el l" x="452" y="118">exceptions + flags</text>
+      <path class="ve-e" d="M500 86 V140"/>
+      <text class="ve-el r" x="508" y="118">attests</text>
+      <path class="ve-e is-async" d="M370 58 H290 V160 H400"/>
+      <text class="ve-el l" x="282" y="96">value wrong:</text>
+      <text class="ve-el l" x="282" y="114">reopen one item</text>
+      <path class="ve-e" d="M560 180 H700"/>
+      <text class="ve-el" x="630" y="171">exceptions</text>
+      <path class="ve-e" d="M800 210 V260"/>
+      <text class="ve-el r" x="808" y="240">then</text>
+      <path class="ve-e" d="M700 285 H640"/>
+      <text class="ve-el" x="670" y="276">then</text>
+
+      <g class="ve-n is-key" data-ref="once"><rect class="sh" x="40" y="165" width="200" height="60" rx="6"/><text x="140" y="187">App Review</text><text class="sub" x="140" y="209">compare once</text></g>
+      <g class="ve-n is-new" data-ref="store"><path class="sh" d="M400 150 V210 A80 12 0 0 0 560 210 V150"/><ellipse class="sh lid" cx="480" cy="150" rx="80" ry="12"/><text x="480" y="180">Stored decision</text><text class="sub" x="480" y="200">section steps</text></g>
+      <g class="ve-n"><rect class="sh" x="370" y="30" width="220" height="56" rx="6"/><text x="480" y="50">PSV</text><text class="sub" x="480" y="70">verify from source</text></g>
+      <g class="ve-n"><rect class="sh" x="700" y="150" width="200" height="60" rx="6"/><text x="800" y="172">QC</text><text class="sub" x="800" y="194">confirm and attest</text></g>
+      <g class="ve-n"><rect class="sh" x="700" y="260" width="200" height="50" rx="6"/><text x="800" y="285">PDA</text></g>
+      <g class="ve-n"><rect class="sh" x="400" y="260" width="240" height="50" rx="6"/><text x="520" y="285">Network Mgmt QC</text></g>
+      <text class="ve-tag risk" x="282" y="138" text-anchor="end">no design owner</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 4</span>The stored decision is the only new data; the dashed reopen edge is the exception path and needs a design owner.</figcaption>
+  </figure>
+  <p>The OmniScripts stay as they are. The comparison and the side panel come from the Cred Agent POC.</p>
+  <div class="ve-table"><table>
+    <caption>Components the concept would use</caption>
+    <thead><tr><th>Component</th><th>Type</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td><code>PRM_CAQHMatchScoreService</code></td><td>Apex</td><td><span class="chip warn">Built; not in QA</span></td></tr>
+      <tr><td><code>prmAppReviewCaqhMatch</code></td><td>LWC</td><td><span class="chip warn">Built; not in QA</span></td></tr>
+      <tr><td><code>PRM_AgentDecision__c</code> and its Step child</td><td>Config</td><td><span class="chip info">Planned evidence store</span></td></tr>
+      <tr><td>Existing CAQH Integration Procedure</td><td>OmniStudio</td><td><span class="chip ok">Active in QA</span></td></tr>
+      <tr><td>App Review, PSV and QC OmniScripts</td><td>OmniStudio</td><td><span class="chip ok">Unchanged</span></td></tr>
+      <tr><td>Explanation of partial matches</td><td>Agentforce</td><td><span class="chip info">Optional</span> explains, never decides</td></tr>
+    </tbody>
+  </table></div>
+  <p>The live QA check on 2026-11-08 found that the scoring classes the concept reuses are not deployed.</p>
+  <h3>Trust boundaries</h3>
+  <ul>
+    <li>The score decides nothing; it only selects what a person must re-check.</li>
+    <li>Hard flags, such as an expired license, always reach a person.</li>
+    <li>The NCQA 120-day rule is enforced by the stored verification date.</li>
+    <li>Each team’s attestation stays its own; carrying a result forward does not carry an attestation.</li>
+  </ul>
+</section>
+
+<section id="evidence" data-step="evidence">
+  <p class="ve-label caps">5 · Evidence and provenance</p>
+  <h2>Every saving is an estimate; the QA timings measure waiting, not work</h2>
+  <div class="note"><p><span class="chip warn">Estimate</span> The plan estimates a 30–50% reduction in reviewer minutes per file, to be validated in shadow mode. The mockup’s per-file minutes are illustrative. Neither is a measurement.</p></div>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 170" aria-label="QA stage history records only the elapsed time between two stage changes. That span holds queue time and hands-on work together; the split between them is not recorded.">
+      <path class="tick" d="M80 70 V130 M880 70 V130" style="stroke: var(--text-dim); stroke-width: 1.5"/>
+      <text class="t-dim" x="80" y="152" text-anchor="middle">stage change</text>
+      <text class="t-dim" x="880" y="152" text-anchor="middle">next stage change</text>
+      <rect class="span" x="80" y="84" width="800" height="32" rx="4"/>
+      <text class="t" x="480" y="105" text-anchor="middle">queue time + hands-on work · split not recorded</text>
+      <g class="ve-dim is-key"><path class="ext" d="M80 30 V60 M880 30 V60"/><path class="ln" d="M80 52 H880 M76 56 l8 -8 M876 56 l8 -8"/><text x="480" y="46">elapsed time in QA stage history</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 5</span>Stage history measures elapsed time, which includes queue time, so it cannot prove or disprove the saving.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>Illustrative before/after per file (from the plan; not measured)</caption>
+    <thead><tr><th>Measure</th><th class="num">Today</th><th>Concept</th></tr></thead>
+    <tbody>
+      <tr><td>Full CAQH comparisons</td><td class="num">3</td><td>1, then 2 exception-only</td></tr>
+      <tr><td>Hand-written CAQH notes</td><td class="num">3</td><td>0, generated</td></tr>
+      <tr><td>Audit evidence</td><td class="num">Free-text notes</td><td>Stored result per section</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="proves" data-step="proves">
+  <p class="ve-label caps">6 · What it proves and does not prove</p>
+  <h2>It shows the repetition is real; it does not show the saving</h2>
+  <div class="cases">
+    <div class="case" data-st="ok">
+      <span class="chip ok">Supported</span>
+      <h3>Repetition</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Repetition is supported by the process map, the plan and the QA case shapes.">
+        <text class="t t-st" x="8" y="30">✓ process map</text>
+        <text class="t t-st" x="8" y="60">✓ plan</text>
+        <text class="t t-st" x="8" y="90">✓ QA case shapes</text>
+      </svg>
+    </div>
+    <div class="case" data-st="warn">
+      <span class="chip warn">Unmeasured</span>
+      <h3>Saving</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="The saving is a plan estimate of 30 to 50 percent; nothing has measured it.">
+        <text class="t-dim" x="8" y="30">plan estimate</text>
+        <text class="t t-st" x="8" y="56">30–50%</text>
+        <text class="t-dim" x="8" y="90">measured</text>
+        <text class="t t-st" x="8" y="114">none</text>
+      </svg>
+    </div>
+    <div class="case" data-st="risk">
+      <span class="chip risk">Not in the plan</span>
+      <h3>Reopen and “verified by”</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Per-item reopen and the verified-by view were shown in the showcase only; the plan does not contain them.">
+        <text class="t-dim" x="8" y="30">showcase</text>
+        <text class="t t-st" x="8" y="56">shown</text>
+        <text class="t-dim" x="8" y="90">plan</text>
+        <text class="t t-st" x="8" y="114">absent</text>
+      </svg>
+    </div>
+  </div>
+  <div class="ve-table"><table>
+    <thead><tr><th>Claim</th><th>Status</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Three teams repeat one comparison</td><td><span class="chip ok">Supported</span></td><td>Process map and plan</td></tr>
+      <tr><td>Files loop between teams</td><td><span class="chip ok">Supported</span></td><td>QA case shapes</td></tr>
+      <tr><td>The comparison engine exists in source</td><td><span class="chip ok">Supported</span></td><td>Source</td></tr>
+      <tr><td>Any minutes saved</td><td><span class="chip risk">Not supported</span></td><td>Plan estimate only</td></tr>
+      <tr><td>That PSV will trust a carried result</td><td><span class="chip risk">Not supported</span></td><td>—</td></tr>
+      <tr><td>Per-item reopen behaviour</td><td><span class="chip risk">Not supported</span></td><td>—</td></tr>
+      <tr><td>A “verified by” view for PDA and NMQC</td><td><span class="chip risk">Not supported</span></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="productize" data-step="productize">
+  <p class="ve-label caps">7 · Productization path</p>
+  <h2>Shadow mode comes before any team relies on a carried result</h2>
+  <figure>
+    <ve-bars unit="%" max="100" label="Shadow-mode gate minimums: 85 percent agreement with analysts, 98 percent citation grounding, 100 percent hard-flag capture">
+      <ve-bar value="85">agreement</ve-bar>
+      <ve-bar value="98">grounding</ve-bar>
+      <ve-bar value="100" hot>hard flag</ve-bar>
+    </ve-bars>
+    <figcaption><span class="fig-n">Fig. 6</span>After at least 60 days of shadow mode, the plan requires 85% agreement with analysts, 98% citation grounding and 100% hard-flag capture.</figcaption>
+  </figure>
+  <ol class="gates">
+    <li><span class="g">1</span><span>Prerequisite</span><span class="proof">Deploy the Cred Agent scoring, which is blocked by the Apex size limit.</span></li>
+    <li><span class="g">2</span><span>Evidence store</span><span class="proof">Build the decision and step records.</span></li>
+    <li><span class="g">3</span><span>Shadow mode</span><span class="proof">At least 60 days, with 85% agreement, 98% grounding and 100% hard-flag capture.</span></li>
+    <li><span class="g">4</span><span>Design gaps</span><span class="proof">Per-item reopen, a cached profile view, and a “verified by” display.</span></li>
+    <li><span class="g">5</span><span>Measurement</span><span class="proof">A hands-on time study, because stage history cannot measure effort.</span></li>
+    <li class="line">The roadmap makes shadow mode mandatory.</li>
+  </ol>
+</section>
+
+<section id="demo" data-step="demo">
+  <p class="ve-label caps">8 · Demo and discussion guide</p>
+  <h2>Open with Practitioner A’s loop; end on the shadow gate</h2>
+  <ol>
+    <li>Show the two case shapes.</li>
+    <li>Compare today with exception-only side by side.</li>
+    <li>Walk the reopen path; ask who owns it.</li>
+    <li>Say clearly that the saving is an estimate.</li>
+  </ol>
+  <div class="ve-table"><table>
+    <caption>Questions for each team</caption>
+    <thead><tr><th>Team</th><th>Question</th></tr></thead>
+    <tbody>
+      <tr><td>Product</td><td>Who owns reopening a single item?</td></tr>
+      <tr><td>Operations</td><td>What would PSV need to see to trust a carried result?</td></tr>
+      <tr><td>Architecture</td><td>Which steps still run outside Salesforce?</td></tr>
+      <tr><td>Development</td><td>Is the stored decision a new object or an existing one?</td></tr>
+      <tr><td>QA</td><td>How is hands-on time measured in shadow mode?</td></tr>
+    </tbody>
+  </table></div>
+  <p>Two of the open facts have a closed set of answers. Pick one to include it in your reply.</p>
+  <div class="asks">
+    <ve-ask id="pda" q="Does PDA belong in the carry-forward chain?">
+      <ve-opt value="yes">Yes</ve-opt>
+      <ve-opt value="no">No</ve-opt>
+    </ve-ask>
+    <ve-ask id="store" q="Is the stored decision a new object or an existing one?">
+      <ve-opt value="new">New object</ve-opt>
+      <ve-opt value="existing">Existing object</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="note">
+    <p><span class="chip warn">Open, owner needed</span></p>
+    <ul>
+      <li>Which steps still run in the case system outside Salesforce (plan question O-2).</li>
+      <li>Whether PDA belongs in the carry-forward chain.</li>
+      <li>The PSV evidence a later team needs to trust a carried result.</li>
+      <li>NCQA clause confirmation for the current standards year (plan question O-1).</li>
+    </ul>
+  </div>
+  <h3>What it means</h3>
+  <div class="means">
+    <div><h3>Concept only</h3><p>It depends on the Cred Agent scoring being deployed first.</p></div>
+    <div><h3>Estimate, not result</h3><p>Quote 30–50% only as a figure to validate.</p></div>
+    <div><h3>Design the reopen</h3><p>The exception path decides whether teams will trust it.</p></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/AgenticAI/InitialCred_Recred_FlowOptimization_Plan.md</code> (checked 2026-11-08) — lines 19–23 (finding), 53–57 (as-is lanes), 74–76 (repeat counts), 97 (recommendation R-1), 110–135 (design and illustrative before/after), 183–184 (shadow gate).</p>
+  <p><code>requirements/AgenticAI/mockups/CredAgent_ReviewOnce_CarryForward_Mockup.html</code> (checked 2026-11-08) — lines 199 and 310, labelled illustrative.</p>
+  <p><code>requirements/SOQL/2026-10-16_POCDemoShowcase.md</code> (checked 2026-11-08) — line 81, QA case-history shapes (pseudonymized here).</p>
+  <p><code>requirements/SOQL/2026-10-16_CaseStageCycleTime.md</code> (checked 2026-11-08) — lines 4 and 86–90: stage time is wait plus work, not hands-on effort.</p>
+  <p><code>requirements/AgenticAI/03_Roadmap_Sequencing.md</code> (checked 2026-11-08) — line 11: shadow mode is mandatory.</p>
+  <p><code>requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md</code> — live QA check, 2026-11-08: the scoring classes the concept reuses are not deployed.</p>
+  <p>The before/after figures and the mockup’s per-file minutes are illustrative estimates from the plan, not measurements. Case histories are QA-derived shapes with identities removed. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

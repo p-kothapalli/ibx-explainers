@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>Three explainer tools, and the one we built from them</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-st { fill: var(--st, var(--accent)); font-weight: 600; }
+svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, monospace); }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-mono { font-size: 14px; }
+.meta, .sources p, section p { overflow-wrap: anywhere; }
+svg .pt { fill: var(--bg); stroke: var(--st, var(--text)); stroke-width: 1.75; }
+svg .pt-x { fill: var(--bg); stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 3 2; }
+svg .trace { fill: none; stroke: var(--st, var(--text)); stroke-width: 2.5; }
+svg .trace-off { fill: none; stroke: var(--border-bright); stroke-width: 1.25; stroke-dasharray: 4 4; }
+.ve-svg .ve-n.bad .sh { stroke: var(--risk); stroke-dasharray: 6 4; }
+.ve-svg .bad-t { fill: var(--risk); font-weight: 600; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--s-5); }
+.notes div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); max-width: 45ch; }
+.notes h4 { margin: 0 0 var(--s-2); }
+.notes p { margin: 0; }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#overview">Sources</a><a href="#mechanism">Authoring</a><a href="#quality">Quality</a><a href="#meaning">Gap matrix</a><a href="#try">Try it</a><a href="#remember">Decision rule</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a></p>
+  <p class="eyebrow">Tooling architecture · Explainer tooling · simulation</p>
+  <h1>Three explainer tools feed <span class="num">one</span> IBX router</h1>
+  <p class="lead">The unified router keeps A’s speed, B’s durable site, and C’s simulation pattern <b>while adding IBX safety controls.</b></p>
+  <p class="meta"><span class="chip warn">Internal draft</span> Sources checked 2026-11-08 · router choices and traces are illustrative</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 960 310" aria-label="Three source tools feed one IBX router. A, visual-explainer, exports fast visuals, slides, and video. B, the Explainer Kit, publishes a checked, navigable site. C, the Headless Toolkit explainers, simulates with a Try-it trace. IBX safety controls guard the router, which routes every request through one entry point.">
+    <path class="ve-e" d="M250 60 H370 V135 H400"/>
+    <text class="ve-el" x="308" y="51">exports</text>
+    <path class="ve-e" d="M250 150 H400"/>
+    <text class="ve-el" x="308" y="141">publishes</text>
+    <path class="ve-e" d="M250 240 H370 V165 H400"/>
+    <text class="ve-el" x="308" y="231">simulates</text>
+    <path class="ve-e is-hot" d="M600 150 H720"/>
+    <text class="ve-el" x="660" y="141">routes</text>
+    <path class="ve-e is-async" d="M500 235 V180"/>
+    <text class="ve-el r" x="510" y="212">guards</text>
+
+    <g class="ve-n" data-ref="a"><rect class="sh" x="20" y="30" width="230" height="60" rx="6"/><text x="135" y="52">A · visual-explainer</text><text class="sub" x="135" y="74">visual · slides · video</text></g>
+    <g class="ve-n" data-ref="b"><rect class="sh" x="20" y="120" width="230" height="60" rx="6"/><text x="135" y="142">B · Explainer Kit</text><text class="sub" x="135" y="164">checked, navigable site</text></g>
+    <g class="ve-n" data-ref="c"><rect class="sh" x="20" y="210" width="230" height="60" rx="6"/><text x="135" y="232">C · Headless Toolkit</text><text class="sub" x="135" y="254">Try-it trace</text></g>
+    <g class="ve-n is-key" data-ref="router"><rect class="sh" x="400" y="120" width="200" height="60" rx="6"/><text x="500" y="142">Unified router</text><text class="sub" x="500" y="164">one skill</text></g>
+    <g class="ve-n" data-ref="ibx"><rect class="sh" x="380" y="235" width="240" height="60" rx="6"/><text x="500" y="257">IBX safety controls</text><text class="sub" x="500" y="279">confidentiality · freshness</text></g>
+    <g class="ve-n"><rect class="sh" x="720" y="120" width="220" height="60" rx="6"/><text x="830" y="142">One entry point</text><text class="sub" x="830" y="164">5 modes</text></g>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>Each source contributes one distinct strength; IBX adds the safety controls none of them have.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Modes behind one entry point</span><span class="val"><span data-count="5">5</span><span class="unit">modes</span></span><small>quick · published · simulation · slides · video</small></div>
+  <div class="kpi"><span class="ve-label">Maintained engines</span><span class="val"><span data-count="2">2</span><span class="unit">engines</span></span><small>A engine and B HTML kit</small></div>
+  <div class="kpi"><span class="ve-label">B quality-check families</span><span class="val"><span data-count="8">8</span><span class="unit">families</span></span><small>confirmed · A and C have 3 each</small></div>
+  <div class="kpi"><span class="ve-label">C code, CSS, markup</span><span class="val"><span data-count="0">0</span><span class="unit">copied</span></span><small>license unverified · clean-room only</small></div>
+</div>
+
+<section id="overview" data-step="overview">
+  <p class="ve-label caps">1 · Three sources</p>
+  <h2>Each source solves a different explainer problem</h2>
+  <div class="cases">
+    <div class="case" data-st="ok">
+      <span class="chip ok">Fast</span>
+      <h3>A makes a self-contained visual</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A renders one HTML source into a fast, self-contained visual and exports slides or video.">
+        <text class="t-dim" x="8" y="22">renders one</text>
+        <text class="t-mono" x="8" y="42">HTML source</text>
+        <text class="t-dim" x="8" y="66">exports</text>
+        <text class="t-mono" x="8" y="86">page · slides · video</text>
+        <text class="t t-st" x="8" y="116">→ quick, one-off</text>
+      </svg>
+    </div>
+    <div class="case" data-st="ok">
+      <span class="chip ok">Durable</span>
+      <h3>B builds a checked site</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="B turns Markdown and schema into a checked, navigable site.">
+        <text class="t-dim" x="8" y="22">starts from</text>
+        <text class="t-mono" x="8" y="42">Markdown + schema</text>
+        <text class="t-dim" x="8" y="66">builds a</text>
+        <text class="t-mono" x="8" y="86">checked, navigable site</text>
+        <text class="t t-st" x="8" y="116">→ durable</text>
+      </svg>
+    </div>
+    <div class="case" data-st="warn">
+      <span class="chip warn">License unverified</span>
+      <h3>C makes a choice tangible</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="C hand-writes each HTML page on a shared kit and proves that a Try-it trace makes a technical choice tangible. Its license is unverified.">
+        <text class="t-dim" x="8" y="22">hand-writes</text>
+        <text class="t-mono" x="8" y="42">HTML on a shared kit</text>
+        <text class="t-dim" x="8" y="66">proves that a</text>
+        <text class="t-mono" x="8" y="86">Try-it trace works</text>
+        <text class="t t-st" x="8" y="116">→ behavior only</text>
+      </svg>
+    </div>
+  </div>
+  <p>No source covers quick delivery, durable publishing, simulation, and IBX confidentiality by itself.</p>
+</section>
+
+<section id="mechanism" data-step="mechanism">
+  <p class="ve-label caps">2 · Authoring</p>
+  <h2>The authoring models trade speed for durability</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 310" aria-label="One request goes to the router. Quick, review, slides, and video requests go to the A engine, which writes a local manifest. Published requests go to the B HTML kit, and simulation requests go to B plus Try-it; both write to the draft site.">
+      <path class="ve-e" d="M160 165 H210"/>
+      <text class="ve-el" x="185" y="156">asks</text>
+      <path class="ve-e" d="M340 150 H380 V70 H520"/>
+      <text class="ve-el r" x="390" y="40">quick, review,</text>
+      <text class="ve-el r" x="390" y="61">slides, video</text>
+      <path class="ve-e is-hot" d="M340 165 H520"/>
+      <text class="ve-el" x="450" y="156">published</text>
+      <path class="ve-e" d="M340 180 H380 V260 H520"/>
+      <text class="ve-el r" x="390" y="251">simulation</text>
+      <path class="ve-e" d="M690 70 H760"/>
+      <text class="ve-el" x="725" y="61">writes</text>
+      <path class="ve-e is-hot" d="M690 165 H760"/>
+      <text class="ve-el" x="725" y="156">drafts</text>
+      <path class="ve-e" d="M690 260 H725 V202 H760"/>
+      <text class="ve-el r" x="733" y="230">drafts</text>
+
+      <g class="ve-n"><rect class="sh" x="20" y="135" width="140" height="60" rx="6"/><text x="90" y="157">One request</text><text class="sub" x="90" y="179">ask once</text></g>
+      <g class="ve-n is-key" data-ref="router"><rect class="sh" x="210" y="135" width="130" height="60" rx="6"/><text x="275" y="165">Router</text></g>
+      <g class="ve-n" data-ref="a"><rect class="sh" x="520" y="40" width="170" height="60" rx="6"/><text x="605" y="62">A engine</text><text class="sub" x="605" y="84">one HTML source</text></g>
+      <g class="ve-n" data-ref="b"><rect class="sh" x="520" y="135" width="170" height="60" rx="6"/><text x="605" y="157">B HTML kit</text><text class="sub" x="605" y="179">HTML primary</text></g>
+      <g class="ve-n" data-ref="b"><rect class="sh" x="520" y="230" width="170" height="60" rx="6"/><text x="605" y="252">B + Try-it</text><text class="sub" x="605" y="274">choices + trace</text></g>
+      <g class="ve-n"><path class="sh" d="M760 52 V88 A90 12 0 0 0 940 88 V52"/><ellipse class="sh lid" cx="850" cy="52" rx="90" ry="12"/><text x="850" y="80">Local manifest</text></g>
+      <g class="ve-n"><rect class="sh" x="760" y="130" width="180" height="84" rx="6"/><text x="850" y="157">Draft site</text><text class="sub" x="850" y="180">Express + checks</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>One skill routes to two maintained engines: A for one-off work, the B HTML kit for durable pages.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <thead><tr><th>Source</th><th>Authoring model</th><th>Trade-off</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Renders one HTML source</td><td><span class="chip ok">Fast</span> one-off work</td></tr>
+      <tr><td>B</td><td>Starts from Markdown and schema</td><td><span class="chip ok">Durable</span> Express host and checks</td></tr>
+      <tr><td>C</td><td>Hand-writes each HTML page on a shared kit</td><td><span class="chip warn">Manual</span> per page</td></tr>
+    </tbody>
+  </table></div>
+  <p>The selected design makes HTML primary for durable pages, delegates one-off work to A, and keeps B’s Express host and checks.</p>
+</section>
+
+<section id="quality" data-step="quality">
+  <p class="ve-label caps">3 · Quality</p>
+  <h2>The strongest checker comes from B</h2>
+  <figure>
+    <ve-bars max="8" label="Confirmed quality-check families: A 3, B 8, C 3"><ve-bar value="3">A</ve-bar><ve-bar value="8" hot>B</ve-bar><ve-bar value="3">C</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 3</span>B has the broadest automated browser assurance: 8 confirmed check families against 3 each for A and C.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 260" aria-label="The unified checker takes B's checks as its base: three widths, two themes, accessibility, overflow, label overlap, and embeds. It adds C's behavior of running every Try-it option and A's contact sheet.">
+      <path class="ve-e is-hot" d="M420 60 H530 V122 H620"/>
+      <text class="ve-el" x="475" y="51">base</text>
+      <path class="ve-e" d="M420 140 H620"/>
+      <text class="ve-el" x="475" y="131">adds</text>
+      <path class="ve-e" d="M420 220 H530 V158 H620"/>
+      <text class="ve-el" x="475" y="211">adds</text>
+      <g class="ve-n" data-ref="b"><rect class="sh" x="20" y="30" width="400" height="60" rx="6"/><text x="220" y="52">B · 3 widths · 2 themes</text><text class="sub" x="220" y="74">accessibility · overflow · overlap · embeds</text></g>
+      <g class="ve-n" data-ref="c"><rect class="sh" x="20" y="110" width="400" height="60" rx="6"/><text x="220" y="132">C · run every Try-it option</text><text class="sub" x="220" y="154">the missing behavior</text></g>
+      <g class="ve-n" data-ref="a"><rect class="sh" x="20" y="190" width="400" height="60" rx="6"/><text x="220" y="212">A · contact sheet</text><text class="sub" x="220" y="234">whole result at once</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="620" y="110" width="320" height="60" rx="6"/><text x="780" y="132">Unified checker</text><text class="sub" x="780" y="154">B base + C + A</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 4</span>The unified checker adds C’s option coverage and A’s contact sheet to B’s browser checks.</figcaption>
+  </figure>
+  <p class="note"><span class="chip warn">Unverified</span> The browser checks remain unverified in the agent sandbox because Chromium cannot start there.</p>
+</section>
+
+<section id="meaning" data-step="meaning">
+  <p class="ve-label caps">4 · Gap matrix</p>
+  <h2>No source wins across every capability</h2>
+  <figure>
+    <div class="ve-table"><table aria-label="Capability matrix for A, B, and C">
+      <thead><tr><th>Capability</th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        <tr><td>Quick visual</td><td><span class="chip ok">Built in</span></td><td><span class="chip warn">Partial</span></td><td><span class="chip warn">Manual</span></td></tr>
+        <tr><td>Durable site</td><td><span class="chip risk">Absent</span></td><td><span class="chip ok">Built in</span></td><td><span class="chip ok">Built in</span></td></tr>
+        <tr><td>Try-it trace</td><td><span class="chip warn">Partial</span></td><td><span class="chip risk">Absent</span></td><td><span class="chip ok">Built in</span></td></tr>
+        <tr><td>Accessibility matrix</td><td><span class="chip risk">Absent</span></td><td><span class="chip ok">Built in</span></td><td><span class="chip risk">Absent</span></td></tr>
+        <tr><td>Confidentiality enforcement</td><td><span class="chip risk">Absent</span></td><td><span class="chip risk">Absent</span></td><td><span class="chip risk">Absent</span></td></tr>
+      </tbody>
+    </table></div>
+    <figcaption><span class="fig-n">Fig. 5</span>The unified tool fills the bottom row and routes to each existing strength.</figcaption>
+  </figure>
+  <p>A leads quick visuals and exports. B leads publishing and assurance. C leads simulation behavior but lacks a verified license. The gaps justify a router, not a forced merger.</p>
+  <p>IBX adds the controls all three lack:</p>
+  <p class="chips"><span class="chip info">Salesforce-aware research</span><span class="chip info">Confidentiality validation</span><span class="chip info">Source freshness</span><span class="chip info">Artifact index</span></p>
+</section>
+
+<section id="try" data-step="try">
+  <p class="ve-label caps">5 · Try the router</p>
+  <h2>The request chooses the mode, and unsafe content stops</h2>
+  <p>What do you need? Each step sends one request through the router. Use ‹ ›, the slider, or Run it to change the request and see where it ends.</p>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 330" aria-label="A request is classified while facts are grounded, then checked by validation, then allowed to select a mode. Quick visual ends at A with one local page. Published walkthrough ends at B with an indexed walkthrough. Interactive simulation ends at B with choices, a trace, and one bad path. Confidential content stops at validation: a Salesforce Id or internal hostname blocks publication.">
+      <path class="ve-e" data-s="0 1 2 3 4" d="M150 90 H240"/>
+      <text class="ve-el" x="195" y="81">classify</text>
+      <path class="ve-e" data-s="0 1 2 3 4" d="M380 90 H440"/>
+      <text class="ve-el" x="410" y="81">check</text>
+      <path class="ve-e" data-s="0 1 2 3" d="M590 90 H670"/>
+      <text class="ve-el" x="618" y="81">allow</text>
+      <path class="ve-e" data-s="0 1" d="M685 120 V172 H710"/>
+      <path class="ve-e" data-s="0 2" d="M685 120 V232 H710"/>
+      <path class="ve-e" data-s="0 3" d="M685 120 V292 H710"/>
+      <path class="ve-e is-hot" data-s="0 4" d="M515 120 V230"/>
+      <text class="ve-el l" x="505" y="168">Salesforce Id</text>
+      <text class="ve-el l" x="505" y="188">or hostname</text>
+      <g class="ve-at" data-s="4"><text class="ve-x" x="650" y="96">✕</text></g>
+
+      <circle class="ve-tok" data-s="1" r="5" style="offset-path: path('M85 90 H685 V172 H830'); --dur: 2200ms"/>
+      <circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M85 90 H685 V232 H830'); --dur: 2200ms"/>
+      <circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M85 90 H685 V292 H830'); --dur: 2200ms"/>
+      <circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M85 90 H515 V260'); --dur: 1800ms"/>
+
+      <g class="ve-n is-key" data-s="0 1 2 3 4"><rect class="sh" x="20" y="60" width="130" height="60" rx="6"/><text x="85" y="90">Request</text></g>
+      <g class="ve-vals"><text class="sub" data-s="1" x="85" y="148">quick visual</text><text class="sub" data-s="2" x="85" y="148">published</text><text class="sub" data-s="3" x="85" y="148">simulation</text><text class="sub" data-s="4" x="85" y="148">confidential</text></g>
+      <g class="ve-n" data-s="0 1 2 3 4"><rect class="sh" x="240" y="60" width="140" height="60" rx="6"/><text x="310" y="82">Ground facts</text><text class="sub" x="310" y="104">research</text></g>
+      <g class="ve-n" data-s="0 1 2 3 4" data-ref="ibx"><rect class="sh" x="440" y="60" width="150" height="60" rx="6"/><text x="515" y="82">Validate</text><text class="sub" x="515" y="104">confidentiality</text></g>
+      <g class="ve-n" data-s="0 1 2 3"><rect class="sh" x="670" y="60" width="140" height="60" rx="6"/><text x="740" y="82">Select mode</text><text class="sub" x="740" y="104">router</text></g>
+      <g class="ve-n" data-s="0 1" data-ref="a"><rect class="sh" x="710" y="150" width="240" height="44" rx="6"/><text x="830" y="172">A · one local page</text></g>
+      <g class="ve-n" data-s="0 2" data-ref="b"><rect class="sh" x="710" y="210" width="240" height="44" rx="6"/><text x="830" y="232">B · indexed walkthrough</text></g>
+      <g class="ve-n" data-s="0 3" data-ref="b"><rect class="sh" x="710" y="270" width="240" height="44" rx="6"/><text x="830" y="292">B · choices + trace</text></g>
+      <g class="ve-n bad" data-s="0 4"><rect class="sh" x="425" y="230" width="180" height="60" rx="6"/><text class="bad-t" x="515" y="252">Blocked</text><text class="sub" x="515" y="274">no publication</text></g>
+    </svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/4" data-outcome="quick">Quick visual: A creates one local self-contained page.</li>
+        <li data-n="2/4" data-outcome="published">Published walkthrough: B creates an indexed HTML walkthrough.</li>
+        <li data-n="3/4" data-outcome="simulation">Interactive simulation: B adds choices, a trace, and one bad path.</li>
+        <li data-n="4/4" data-outcome="bad">Confidential content: a Salesforce Id or internal hostname blocks publication.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous request">‹</button>
+      <button data-play data-run aria-label="Run it">▶</button>
+      <input type="range" aria-label="Request">
+      <button data-go="1" aria-label="Next request">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 6</span>Confidential content stops at validation instead of reaching an engine.</figcaption>
+  </figure>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Quick visual</span><h3>A · local page</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Quick visual passes ask, facts, check, and mode, and A creates one local self-contained page.">
+        <path class="trace" d="M30 40 H210"/><circle class="pt" cx="30" cy="40" r="6"/><circle class="pt" cx="90" cy="40" r="6"/><circle class="pt" cx="150" cy="40" r="6"/><circle class="pt" cx="210" cy="40" r="6"/>
+        <text class="t-dim" x="30" y="68" text-anchor="middle">ask</text><text class="t-dim" x="90" y="68" text-anchor="middle">facts</text><text class="t-dim" x="150" y="68" text-anchor="middle">check</text><text class="t-dim" x="210" y="68" text-anchor="middle">mode</text>
+        <text class="t t-st" x="8" y="108">→ one local page</text></svg></div>
+    <div class="case" data-st="ok"><span class="chip ok">Published</span><h3>B · indexed walkthrough</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Published walkthrough passes every stage, and B creates an indexed HTML walkthrough.">
+        <path class="trace" d="M30 40 H210"/><circle class="pt" cx="30" cy="40" r="6"/><circle class="pt" cx="90" cy="40" r="6"/><circle class="pt" cx="150" cy="40" r="6"/><circle class="pt" cx="210" cy="40" r="6"/>
+        <text class="t-dim" x="30" y="68" text-anchor="middle">ask</text><text class="t-dim" x="90" y="68" text-anchor="middle">facts</text><text class="t-dim" x="150" y="68" text-anchor="middle">check</text><text class="t-dim" x="210" y="68" text-anchor="middle">mode</text>
+        <text class="t t-st" x="8" y="108">→ indexed HTML</text></svg></div>
+    <div class="case" data-st="ok"><span class="chip ok">Simulation</span><h3>B · choices + trace</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Interactive simulation passes every stage, and B adds choices, a trace, and one bad path.">
+        <path class="trace" d="M30 40 H210"/><circle class="pt" cx="30" cy="40" r="6"/><circle class="pt" cx="90" cy="40" r="6"/><circle class="pt" cx="150" cy="40" r="6"/><circle class="pt" cx="210" cy="40" r="6"/>
+        <text class="t-dim" x="30" y="68" text-anchor="middle">ask</text><text class="t-dim" x="90" y="68" text-anchor="middle">facts</text><text class="t-dim" x="150" y="68" text-anchor="middle">check</text><text class="t-dim" x="210" y="68" text-anchor="middle">mode</text>
+        <text class="t t-st" x="8" y="108">→ trace + bad path</text></svg></div>
+    <div class="case" data-st="risk" data-outcome="bad"><span class="chip risk">Confidential</span><h3>Blocked at validation</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Confidential content stops at the check stage: a Salesforce Id or internal hostname blocks publication, and no mode is selected.">
+        <path class="trace" d="M30 40 H150"/><path class="trace-off" d="M156 40 H204"/><circle class="pt" cx="30" cy="40" r="6"/><circle class="pt" cx="90" cy="40" r="6"/><circle class="pt" cx="150" cy="40" r="6"/><circle class="pt-x" cx="210" cy="40" r="6"/>
+        <text class="t-dim" x="30" y="68" text-anchor="middle">ask</text><text class="t-dim" x="90" y="68" text-anchor="middle">facts</text><text class="t-dim" x="150" y="68" text-anchor="middle">check</text><text class="t-dim" x="210" y="68" text-anchor="middle">mode</text>
+        <text class="t t-st" x="8" y="108">→ publication blocked</text></svg></div>
+  </div>
+  <p class="note"><span class="chip info">Illustrative</span> The request and trace are illustrative. The confidentiality guard is real and is covered by unit tests.</p>
+</section>
+
+<section id="remember" data-step="remember">
+  <p class="ve-label caps">6 · Decision rule</p>
+  <h2>Use one entry point and keep each engine in its lane</h2>
+  <figure class="ve-steps">
+    <ve-flow label="One entry point preserves specialized engines: ask once, route, draft, then approve.">
+      <ve-node id="ask" at="1 1" key data-s="1">Ask once</ve-node>
+      <ve-node id="route" at="2 1" sub="5 modes" data-s="2" data-ref="router">Route</ve-node>
+      <ve-node id="draft" at="3 1" sub="outline gate" data-s="3">Draft</ve-node>
+      <ve-node id="approve" at="4 1" sub="human gate" data-s="4">Approve</ve-node>
+      <ve-edge from="ask" to="route" label="classify" data-s="2"/>
+      <ve-edge from="route" to="draft" label="author" data-s="3"/>
+      <ve-edge from="draft" to="approve" label="review" hot data-s="4"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/4">Ask for an explainer once; nobody needs to memorize three skills.</li>
+        <li data-n="2/4">The router chooses quick, published, simulation, slides, or video.</li>
+        <li data-n="3/4">The engine drafts, and the outline still needs approval.</li>
+        <li data-n="4/4">Every commit, push, or deploy needs a separate yes.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 7</span>Approval remains a human decision at the outline and publication gates.</figcaption>
+  </figure>
+  <p>C contributes observed behavior only. No C code, CSS, or markup was copied because its archive has no verified license.</p>
+  <h3>What it means for IBX teams</h3>
+  <div class="notes">
+    <div><h4>Ask once</h4><p>The router chooses the mode. Developers do not need to memorize three skills.</p></div>
+    <div><h4>Publish deliberately</h4><p>Draft and classification metadata keep internal work out of production.</p></div>
+    <div><h4>Keep upstream pullable</h4><p>IBX extensions stay in bounded modules and recorded adapter patches.</p></div>
+  </div>
+  <h3>Three things people get wrong</h3>
+  <div class="ve-table"><table>
+    <thead><tr><th>Belief</th><th></th><th>What is true</th></tr></thead>
+    <tbody>
+      <tr><td>“One engine should do everything”</td><td><span class="chip risk">Wrong</span></td><td>The router preserves specialized engines and one user entry point.</td></tr>
+      <tr><td>“Draft means safe to publish”</td><td><span class="chip risk">Wrong</span></td><td>A draft stays local. Public classification and approval are separate gates.</td></tr>
+      <tr><td>“Behavior means code can be copied”</td><td><span class="chip risk">Wrong</span></td><td>C’s ideas are reimplemented clean-room because its license is unverified.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p>A — <a href="https://github.com/nicobailon/visual-explainer">visual-explainer</a>, commit <code>9d5f880</code>, checked 2026-11-08.</p>
+  <p>B — Explainer Kit, commit <code>a472fd5</code>, recorded in <code>.cursor/skills/project-explainer/SOURCE.txt</code>, checked 2026-11-08.</p>
+  <p>C — <a href="https://h360-explainers-69ebf296b71a.herokuapp.com/how-its-built">Headless Toolkit: How these explainers are built</a>, checked 2026-11-08.</p>
+  <p><code>requirements/Explainers/01_Audit.md</code> and <code>requirements/Explainers/03_Design.md</code>, checked 2026-11-08 — audit results, gap matrix, and the selected design.</p>
+  <p>The router choices and traces are illustrative. Audit results and implementation status are grounded in the cited files and checks.</p>
+</section>
+</main>
+</body>
+</html>

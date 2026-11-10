@@ -34,6 +34,7 @@
     "draft": { "type": "boolean" },
     "classification": { "enum": ["public", "internal"] },
     "mode": { "enum": ["published", "simulation"] },
+    "engine": { "enum": ["page-kit", "visual-explainer"] },
     "illustrative": { "type": "boolean" },
     "icon": { "type": "string", "pattern": "^[a-z-]+$" },
     "cover": {

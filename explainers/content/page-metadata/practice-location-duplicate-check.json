@@ -1,0 +1,53 @@
+{
+  "title": "Practice Location Duplicate Check",
+  "slug": "practice-location-duplicate-check",
+  "file": "practice-location-duplicate-check.html",
+  "summary": "How the PAR form will rank look-alike Practice Locations by facility NPI and current address, why only an exact match holds Next, and what must be proven before the POC is built.",
+  "eyebrow": "POC · Duplicate prevention",
+  "group": "PRM credentialing POCs",
+  "level": 201,
+  "order": 18,
+  "updated": "2026-11-09",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "engine": "visual-explainer",
+  "illustrative": true,
+  "steps": [
+    "why",
+    "scope",
+    "match",
+    "screen",
+    "reuse",
+    "fit",
+    "gates",
+    "open"
+  ],
+  "sources": [
+    {
+      "label": "Solution design prompt v1.1",
+      "path": "requirements/DuplicatePrevention/Practice_Location_Duplicate_Check_Solution_Design_Prompt.md",
+      "checked": "2026-11-09"
+    },
+    {
+      "label": "Stale External ID root cause",
+      "path": "requirements/PracticeLocation_StaleExternalId_DuplicateBlock_RootCause.md",
+      "checked": "2026-11-09"
+    },
+    {
+      "label": "Group duplicate check solution design",
+      "path": "requirements/DuplicatePrevention/Duplicate_Group_Check_Solution_Design.md",
+      "checked": "2026-11-09"
+    },
+    {
+      "label": "Group POC developer spec",
+      "path": "requirements/DuplicatePrevention/Duplicate_Group_Check_POC_Developer_Spec.md",
+      "checked": "2026-11-09"
+    },
+    {
+      "label": "Match normalizer (80% threshold)",
+      "path": "force-app/main/default/classes/PRM_DuplicateMatchNormalizer.cls",
+      "checked": "2026-11-09"
+    }
+  ]
+}

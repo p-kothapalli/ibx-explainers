@@ -86,6 +86,26 @@ npm run check -- --only order-sync  # real browser, every step, screenshots in .
 
 Add `draft: true` to the frontmatter to hide an explainer in production while you work on it.
 
+## Writing an HTML page (visual-explainer style)
+
+Standalone pages under "More pages" are long-form documents with hand-drawn figures, built with the visual-explainer kit in `../.cursor/skills/visual-explainer/`.
+
+```bash
+npm run new:page -- "How duplicate checks work" --slug duplicate-checks
+# edit content/pages-src/duplicate-checks.src.html
+npm run render:page -- duplicate-checks   # writes content/pages/duplicate-checks.html
+npm run validate
+```
+
+- Edit only the `.src.html`; the rendered page in `content/pages/` is generated. `npm run render:page -- --all` re-renders every source.
+- The paired `content/page-metadata/<slug>.json` has `"engine": "visual-explainer"`, and its `steps` list the `data-step` sections in page order.
+- The renderer checks figure layout in a real browser and moves its contact sheets to `.check/render/<slug>/`. To run that check, install the renderer's browser driver once: `npm install --no-save --prefix ../.cursor/skills/visual-explainer playwright-core`.
+- The server stamps its per-request CSP nonce on the page's inline kit script. Don't add other inline scripts or `onclick=` handlers; the CSP blocks them.
+- Put spaces between SVG path commands (`M10 20 H80`); the confidentiality scanner reads long alphanumeric runs as Salesforce Ids.
+- `--page-kit` (and `--simulation`) still scaffold the older scroll-stage layout.
+
+The authoring contract is in `../.cursor/skills/unified-explainer/references/page-anatomy.md`.
+
 ## Configuration
 
 ### Site: `content/explainer.config.json`
@@ -188,6 +208,8 @@ Most identity providers refuse to show their sign-in page inside an iframe. For 
 | `npm start` | Production server |
 | `npm run init` | Set the brand and reset the sample content |
 | `npm run new -- "Title" [--scene \| --diagram] [--slug x]` | New explainer from a template |
+| `npm run new:page -- "Title" [--slug x] [--page-kit \| --simulation]` | New standalone HTML page (visual-explainer source by default) |
+| `npm run render:page -- <slug> \| --all [--no-check]` | Render `content/pages-src/*.src.html` into `content/pages/` |
 | `npm run validate` | Check every explainer against the schema |
 | `npm run check` | Browser check: every step of every explainer at phone, tablet and desktop sizes in both themes, accessibility (axe), layout, and the embed view. Screenshots and `report.json` go to `.check/`. Options: `--only <slug>`, `--quick`, `--cdn`. |
 | `npm test` | Unit tests for the parser, server headers and colour contrast |

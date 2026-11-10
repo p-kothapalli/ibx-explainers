@@ -178,3 +178,13 @@ test("ASSET_SOURCE=local serves three.js and Mermaid from this app", async () =>
     200
   );
 });
+
+test("withScriptNonce stamps inline scripts only", async () => {
+  const { withScriptNonce } = await import("../server/index.js");
+  const html =
+    '<script data-ve-kit>a()</script><script src="x.js"></script><script nonce="old">b()</script>';
+  assert.equal(
+    withScriptNonce(html, "abc"),
+    '<script nonce="abc" data-ve-kit>a()</script><script src="x.js"></script><script nonce="old">b()</script>'
+  );
+});

@@ -1,51 +1,64 @@
 # Durable HTML page anatomy
 
-Use the scaffold. Do not start from a blank file.
+Published pages use the **visual-explainer engine**: a long-form document with
+hand-drawn figures, rendered once and served by the Explainer Kit. The reference
+page is `explainers/content/pages-src/practice-location-duplicate-check.src.html`;
+match its structure and density.
 
-0. **Top bar:** keep the scaffold's `<header class="topbar">` unchanged — brand,
-   breadcrumb, `data-crumb-level` placeholder, theme button, and the empty
-   `data-explainer-menu` panel. `menu.js` fills the "All explainers" menu, the
-   level chip, and the page color from `api/catalog.json`.
-1. **Hero:** eyebrow, answer-first title, one-sentence outcome, and status chips.
-   Wrap the key phrase of the title in `<span class="grad">` for the gradient
-   highlight; use it once per page.
-2. **Reference panel:** a `<details class="references">` whose summary reads
-   `Reference material`; the kit adds the source count and toggle.
-3. **Story:** overview, five to eight steps, and an optional Try-it final step.
-4. **Visual stage:** one three.js scene, Mermaid diagram, flow, or chart per claim.
-5. **Implications:** short cards for what the reader should do.
-6. **Misconceptions:** optional “Three things people get wrong.”
-7. **Footer:** identify all illustrative data.
+## Files
 
-## Metadata
+| File | Role |
+|---|---|
+| `content/pages-src/<slug>.src.html` | The source you edit (visual-explainer page source) |
+| `content/pages/<slug>.html` | The rendered page the site serves; never edit by hand |
+| `content/page-metadata/<slug>.json` | Metadata; must include `"engine": "visual-explainer"` |
 
-The paired metadata file is authoritative for:
+Scaffold with `npm run new:page -- "Title" --slug <slug>`, then edit the source
+and run `npm run render:page -- <slug>`. Fix every ✗ the renderer reports with
+small edits to the source, then re-render. The renderer moves its contact sheets
+to `.check/render/<slug>/`; look at them once.
 
-- title, slug, summary, order, updated date;
-- draft and classification;
-- audience variants;
-- sources and checked dates;
-- whether the page contains illustrative data;
-- whether the page contains a simulation;
-- catalog placement: `group` (menu and home section; default `Explainers`),
-  `level` (`101` Introductory, `201` Intermediate, `301` Advanced), and an
-  optional `color` (`#rrggbb`, at least 4.5:1 on the page background; omit it to
-  get a checked palette color).
+Before writing, read `.cursor/skills/visual-explainer/SKILL.md`,
+`references/style-guide.md` and `references/kit.md` (and `diagrams.md` for
+hand-drawn SVG). Do not read the kit's CSS or JS.
 
-Markdown explainers take the same `group`, `level`, and `color` frontmatter, plus
-`highlight`: a phrase of the title to render with the gradient.
+## Page structure
 
-## Try-it
+1. `<html lang="en" data-register="blueprint">` and
+   `<link rel="stylesheet" href="kit.css" data-ve-kit>` in `<head>`.
+2. **Section nav:** `<nav class="ve-toc">` with one link per step section.
+3. **Header:** a `<p class="meta"><a href="../">← All IBX explainers</a></p>`
+   back link, eyebrow, answer-first `<h1>` (one `.num` highlight), a lead with
+   the key claim in `<b>`, and a meta line with status and checked date.
+4. **Overview figure** and an optional `.kpis` strip right after the header.
+5. **Steps:** five to eight `<section id="<step>" data-step="<step>">` blocks,
+   each with a `.ve-label caps` kicker, a claim `<h2>`, and one figure per claim:
+   hand-drawn `.ve-svg`, `.cases` small multiples with `.ve-mini`, `<ve-flow>`
+   steppers with a `.ve-player`, `.ve-table`, chips, or `<ve-ask>` decisions.
+6. **Sources:** `<section class="sources">` with repository paths and checked
+   dates, and a sentence naming all illustrative data.
 
-- One or two picker groups.
-- Every option changes a visible result.
-- One declared combination must end badly.
-- The trace works without WebGL.
-- The checker must execute defaults and every option.
+## Metadata rules
+
+- `steps` must list the `data-step` values in page order.
+- Keep `draft: true` and `classification: internal` until publication is approved.
+- If `illustrative` is true, the page text must contain the word “illustrative”.
+- A simulation page keeps a `data-run` control and a `data-outcome="bad"`
+  declaration so the validator can find its bad path.
+
+## Gotchas
+
+- The confidentiality scanner reads 15–18 character alphanumeric runs as
+  Salesforce Ids. Put spaces between SVG path commands (`M640 190 H680 V265`,
+  not `M640 190H680V265`).
+- The site's CSP allows only nonce-stamped inline scripts; the server stamps the
+  kit's script for `engine: visual-explainer` pages. Never add inline event
+  handlers (`onclick=`) — they stay blocked.
+- Link other pages relatively (`practice-location-change-history.html`), and the
+  home page as `../`.
 
 ## Accessibility
 
-- Use semantic headings, lists, buttons, and fieldsets.
-- Give every visual an accessible name and a text fallback.
-- Preserve keyboard navigation and reduced motion.
-- Do not rely on hover or color alone.
+- Every figure gets an `aria-label` that states its claim and a `figcaption`.
+- Use semantic headings, lists, buttons and tables.
+- Do not rely on colour alone; pair colour with text or line style.

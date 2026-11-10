@@ -1,450 +1,1220 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="ek-base" content="../" />
-    <title>Cred Agent: CAQH Match for Application Review</title>
-    <link rel="stylesheet" href="../kit/tokens.css" />
-    <link rel="stylesheet" href="../kit/theme.css" />
-    <link rel="stylesheet" href="../kit/chrome.css" />
-    <link rel="stylesheet" href="../kit/ibx/page.css" />
-    <link rel="stylesheet" href="../kit/ibx/library.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#story">Skip to the story</a>
-    <header class="topbar">
-      <div class="topbar-inner">
-        <nav class="topbar-left" aria-label="Breadcrumb">
-          <a class="brand" href="../"
-            ><span class="brand-mark" aria-hidden="true">IE</span
-            ><span class="brand-name">IBX Explainers</span></a
-          ><span class="crumb-sep" aria-hidden="true">/</span
-          ><span class="crumb">Cred Agent: CAQH Match for Application Review</span
-          ><span data-crumb-level></span>
-        </nav>
-        <div class="topbar-right">
-          <button
-            class="icon-btn theme-btn"
-            type="button"
-            data-action="theme"
-            aria-label="Theme: system"
-            title="Theme"
-          >
-            <span class="theme-icon" data-for="system"
-              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg></span
-            ><span class="theme-icon" data-for="light"
-              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg></span
-            ><span class="theme-icon" data-for="dark"
-              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg></span>
-          </button>
-          <div class="explainer-menu" data-explainer-menu>
-            <button
-              class="menu-btn"
-              type="button"
-              aria-expanded="false"
-              aria-controls="explainer-menu-panel"
-            >
-              All explainers<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
-            </button>
-            <div class="menu-panel" id="explainer-menu-panel" hidden></div>
-          </div>
-        </div>
-      </div>
-    </header>
-    <main>
-      <section class="page-hero">
-        <p class="eyebrow">POC 1 · Intake and Application Review</p>
-        <h1>Cred Agent scores the application against CAQH, and a person still decides</h1>
-        <p class="lead">
-          A deterministic Apex engine compares what the practitioner submitted
-          with what CAQH holds, field by field. Agentforce only collects the
-          Case Number and writes a summary. Any hard flag, missing score, or
-          score under 90 routes the case to a Credentialing Specialist. The
-          agent never approves.
-        </p>
-        <ul class="chips" aria-label="Status">
-          <li class="chip" data-tone="built">Maturity: built, not deployed in QA</li>
-          <li class="chip" data-tone="evidence">Evidence E1: deployed and tested in June 2026; source in repo</li>
-          <li class="chip" data-tone="internal">Internal draft</li>
-        </ul>
-        <details class="references">
-          <summary>Reference material and open facts</summary>
-          <ul>
-            <li><code>requirements/AgenticAI/PRM_AppReviewCAQHMatch_ComponentTracker.md</code> — component list and June deploy record</li>
-            <li><code>requirements/AgenticAI/PRM_AppReviewCAQHMatch-AgentSpec.md</code> — agent design (still says “not yet deployed”; stale)</li>
-            <li><code>requirements/AgenticAI/ideas/Idea10_App_Review_CAQH_Match_Agent.md</code> — original idea and the 90 threshold</li>
-            <li><code>requirements/AgenticAI/CredAgent_LiveCAQH_Check_2026-10-19.md</code> line 12 — the 7 Aug 2026 refresh removed every June component; line 17 — redeploy rejected because QA non-test Apex is at the 6,000,000-character limit (about 6.03M used on 2026-10-19)</li>
-            <li><code>force-app/main/default/classes/PRM_CAQHMatchScoreService.cls</code> lines 30–46 (rules and thresholds), 140–175 (overall score), 226–240 (section recommendation)</li>
-            <li><code>force-app/main/default/classes/PRM_AppReviewPersistDecisionAction.cls</code> lines 28 and 105–115 — human-review rule</li>
-            <li><code>force-app/main/default/classes/PRM_AppReviewCaseAssembler.cls</code> lines 146–160 — CAQH-unavailable message</li>
-            <li><code>force-app/main/default/customMetadata/PRM_CAQHMatchWeight.*.md-meta.xml</code> — 11 rule rows, 5 active</li>
-            <li><code>force-app/main/default/bots/PRM_App_Review_CAQH_Match/</code> — bot versions 1–4 only</li>
-            <li><code>scripts/remove_appreview_caqh_match.sh</code> — teardown script (does not remove bot or planner folders)</li>
-            <li>Live Tooling API check of the QA org, 2026-11-08 — no Cred Agent Apex class or LWC present; archived in <code>requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md</code></li>
-            <li><a href="https://developer.salesforce.com/docs/einstein/genai/guide/get-started-actions.html">Salesforce: Build and Enhance Agentforce Actions</a> — invocable Apex can be an agent action; checked 2026-11-08</li>
-            <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm">Salesforce: Set an Access Mode for Database Operations</a> — <code>WITH USER_MODE</code>; API 66.0 and earlier default to system mode; checked 2026-11-08</li>
-            <li><strong>Open, owner needed:</strong> whether agent version 5 exists outside the repo; the 90 threshold and hard-flag list (Credentialing); which CAQH id is authoritative (the agent and the CAQH Viewer read different ones).</li>
-          </ul>
-        </details>
-      </section>
+<html lang="en" data-register="blueprint">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cred Agent: CAQH Match for Application Review</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style data-ve-kit>
+/* visual-explainer kit. The renderer inlines this file at <link rel="stylesheet" data-ve-kit>.
+   Tokens sit in :where(), so a page's own :root rules (topic motif, a named palette) always win.
+   A page picks its register with <html data-register="instrument|blueprint|paper|editorial">; Instrument is the default. */
 
-      <section class="page-story" id="story" aria-label="Explainer steps">
-        <div class="steps">
-          <article class="step" data-step="problem">
-            <p class="step-label">1 · Business problem</p>
-            <h2>The same CAQH comparison is done by eye three times</h2>
-            <p>
-              A Credentialing Specialist in Application Review opens CAQH in
-              another window and compares it with the application field by
-              field. PSV repeats the comparison. QC repeats it again when it
-              samples the file.
-            </p>
-            <p>
-              A difference found late sends the case back to Application
-              Review, and the loop restarts. The cost is re-checking and
-              waiting, not new information.
-            </p>
-            <details class="tech">
-              <summary>Where this comes from</summary>
-              <p>
-                The flow optimization plan lists CAQH cross-document
-                comparison as friction F-1, repeated three times across
-                Application Review, PSV and QC
-                (<code>requirements/AgenticAI/InitialCred_Recred_FlowOptimization_Plan.md</code>
-                lines 19–20 and 76).
-              </p>
-            </details>
-          </article>
+/* scale, shared by every register */
+:where(:root) {
+  color-scheme: light dark;
+  --t-label: .75rem; --t-small: .875rem; --t-body: 1rem; --t-lead: 1.25rem; --t-h2: 1.625rem; --t-h1: clamp(2.25rem, 5.5vw, 4rem);
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --r-1: 4px; --r-2: 10px;
+  --ease: cubic-bezier(.16,1,.3,1); --fast: 150ms; --med: 300ms; --slow: 500ms;
+}
 
-          <article class="step" data-step="demonstrated">
-            <p class="step-label">2 · What was demonstrated</p>
-            <h2>June proved the engine, the audit trail and the agent in QA</h2>
-            <p>
-              In June 2026 the side panel, scoring engine, audit objects and
-              Agentforce employee agent ran in QA. A specialist could ask the
-              agent to check a Case and see section scores, findings and a
-              routing recommendation.
-            </p>
-            <p>
-              Not demonstrated: DEA, malpractice and license-expiry checks
-              (those rules are inactive), any approval, or a measured time
-              saving. The scorecard on the combined showcase used a simulated
-              CAQH column, because QA CAQH returned no profiles in October.
-            </p>
-          </article>
+/* Instrument (default): Geist, near-black and amber; dark first */
+:where(:root) {
+  --bg: #0b0d0c; --surface: #121614; --border: #1f2522; --border-bright: #5e6662;
+  --text: #e6ebe8; --text-dim: #919d97; --accent: #f2a93b; --accent-dim: rgba(242,169,59,.14);
+  --ok: #6fcf97; --warn: #e8c547; --risk: #ef6f5c; --info: #6cb6e0;
+  --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  --font-body: 'Geist', 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: var(--font-body); --display-weight: 600;
+  --stage: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root) {
+    --bg: #f4f5f3; --surface: #ffffff; --border: #dfe3e0; --border-bright: #888e8b;
+    --text: #121614; --text-dim: #545e59; --accent: #955700; --accent-dim: rgba(149,87,0,.12);
+    --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890;
+    --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  }
+}
 
-          <article class="step" data-step="walkthrough">
-            <p class="step-label">3 · Guided walkthrough</p>
-            <h2>Six stages turn a Case Number into a routed recommendation</h2>
-            <ol>
-              <li><strong>Ask.</strong> The specialist gives the agent a Case Number. The agent only fills that slot.</li>
-              <li><strong>Assemble.</strong> Apex builds one application record from the Case and calls the existing CAQH Integration Procedure.</li>
-              <li><strong>Gather.</strong> Custom Metadata paths pair each application field with its CAQH field.</li>
-              <li><strong>Score.</strong> Apex normalizes, fuzzy-matches and weights each pair, then applies hard-fail rules.</li>
-              <li><strong>Check NPI.</strong> The existing NPI validation runs against NPPES and is shown alongside.</li>
-              <li><strong>Persist and route.</strong> One decision row and one row per section are written. Hard flag, no score, or under 90 means human review.</li>
-            </ol>
-            <p>The stage shows five possible results for the same question.</p>
-          </article>
+/* Blueprint: IBM Plex, blue-black, a 24px line grid on the stage, r-1 everywhere; dark first */
+:where(:root[data-register="blueprint"]) {
+  --bg: #0d1520; --surface: #132031; --border: #22324a; --border-bright: #596b87;
+  --text: #e3ecf5; --text-dim: #92a6bb; --accent: #ffb547; --accent-dim: rgba(255,181,71,.14);
+  --ok: #6fd3a0; --warn: #e8d36a; --risk: #ff7b6b; --info: #7cc0f0;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-2: 4px;
+  --stage: linear-gradient(color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root[data-register="blueprint"]) {
+    --bg: #f2f6fa; --surface: #ffffff; --border: #d6e0ea; --border-bright: #818f9e;
+    --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --accent-dim: rgba(163,71,0,.12);
+    --ok: #1c7443; --warn: #776300; --risk: #b0341e; --info: #145f99;
+  }
+}
 
-          <article class="step" data-step="design">
-            <p class="step-label">4 · Salesforce solution design</p>
-            <h2>Agentforce orchestrates; Apex decides the score</h2>
-            <p>
-              The language model never scores. It collects the Case Number,
-              calls invocable Apex actions in order, and writes a plain summary
-              of the scorecard. Every number comes from deterministic Apex, so
-              the same input always gives the same score.
-            </p>
-            <details class="tech">
-              <summary>Components and responsibilities</summary>
-              <table class="data-table">
-                <caption>Built for the POC unless marked reused</caption>
-                <thead><tr><th scope="col">Component</th><th scope="col">Type</th><th scope="col">Responsibility</th></tr></thead>
-                <tbody>
-                  <tr><td><code>PRM_App_Review_CAQH_Match</code> (label “Cred Agent”)</td><td><span class="badge">Agentforce</span></td><td>Employee agent: slot-fill, call actions, summarize</td></tr>
-                  <tr><td><code>PRM_AppReviewAssembleAction</code>, <code>PRM_CAQHMatchScoreAction</code>, <code>PRM_AppReviewGatherAction</code>, <code>PRM_AppReviewPersistDecisionAction</code>, <code>PRM_NpiNppesCheckAction</code></td><td><span class="badge">Apex</span></td><td>Invocable agent actions</td></tr>
-                  <tr><td><code>PRM_AppReviewCaseAssembler</code></td><td><span class="badge">Apex</span></td><td>Builds the application JSON server-side and fetches CAQH</td></tr>
-                  <tr><td><code>PRM_CAQHMatchScoreService</code></td><td><span class="badge">Apex</span></td><td>Normalization, Levenshtein fuzzy match, weights, hard-fail rules</td></tr>
-                  <tr><td><code>PRM_CAQHMatchWeight__mdt</code></td><td><span class="badge">Config</span></td><td>11 rules (5 active): field paths, weights, hard-fail rule</td></tr>
-                  <tr><td><code>PRM_AgentDecision__c</code>, <code>PRM_AgentDecisionStep__c</code></td><td><span class="badge">Config</span></td><td>Audit trail: 22 and 15 custom fields</td></tr>
-                  <tr><td><code>prmAppReviewCaqhMatch</code> + <code>PRM_AppReviewMatchController</code></td><td><span class="badge">LWC</span> <span class="badge">Apex</span></td><td>Case side panel</td></tr>
-                  <tr><td>CAQH Integration Procedure <code>PRM_ValidateCAQHAppReviewParent</code></td><td><span class="badge">OmniStudio</span> <span class="badge">External</span></td><td>Reused; version 2 active in QA on 2026-11-08</td></tr>
-                  <tr><td><code>PRM_NpiValidationService</code> → <code>PRM_ValidateNPIContainer</code></td><td><span class="badge">Apex</span> <span class="badge">OmniStudio</span></td><td>Reused NPPES check; live in QA</td></tr>
-                </tbody>
-              </table>
-            </details>
-            <details class="tech">
-              <summary>Security and access</summary>
-              <ul>
-                <li>The Cred Agent classes are declared <code>with sharing</code>, but none of their queries use <code>WITH USER_MODE</code>. At API 66.0 and earlier, Apex defaults to system mode, so field-level security is not enforced by the query itself (Salesforce access-mode guide).</li>
-                <li>No permission set in source grants access to these classes or objects.</li>
-                <li>The agent writes audit rows; it never updates the Case Manager status.</li>
-              </ul>
-            </details>
-          </article>
+/* Paper: Newsreader headings over Atkinson Hyperlegible, ink blue; light first */
+:where(:root[data-register="paper"]) {
+  --bg: #f7f7f4; --surface: #ffffff; --border: #e3e3dc; --border-bright: #8e8e8a;
+  --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --accent-dim: rgba(44,76,208,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --font-display: 'Newsreader', Georgia, serif; --display-weight: 500;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="paper"]) {
+    --bg: #111316; --surface: #181b1f; --border: #262a30; --border-bright: #62676c;
+    --text: #e8e8e3; --text-dim: #9ba1a9; --accent: #93a6ff; --accent-dim: rgba(147,166,255,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f0806b; --info: #6fb8dc;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
 
-          <article class="step" data-step="evidence">
-            <p class="step-label">5 · Evidence and provenance</p>
-            <h2>The June results are documented; the repo now holds more tests than were run</h2>
-            <p>
-              The tracker records the panel deployed on 12 Jun 2026 with 48 of
-              48 tests passing, the rule records loaded the same day, and the
-              agent published on 21 Jun. Source today has 58 test methods
-              across six test classes.
-            </p>
-            <div class="callout" data-kind="unverified">
-              <strong>Unverified</strong>
-              The showcase calls it “agent v5”. The repo holds bot versions 1–4
-              and planner bundles 1–4, and the audit row records version
-              “1.0.0”. Treat v5 as documented, not proven.
-            </div>
-            <div class="callout" data-kind="gap">
-              <strong>Not covered by tests</strong>
-              The assemble and score invocable actions have no test classes,
-              and the side panel LWC has no Jest tests.
-            </div>
-            <p class="note">
-              File-based deploys of the rule records failed with a server
-              error in this org, so the records went in through the Apex
-              Metadata API. Deploy IDs exist in the tracker and are omitted
-              here.
-            </p>
-          </article>
+/* Editorial: Instrument Serif display over Instrument Sans; light first */
+:where(:root[data-register="editorial"]) {
+  --bg: #fbfbf9; --surface: #f1f0ec; --border: #e2e0da; --border-bright: #8c8a85;
+  --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --accent-dim: rgba(204,52,24,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif; --display-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="editorial"]) {
+    --bg: #0f0f0f; --surface: #1a1a19; --border: #2b2a28; --border-bright: #696763;
+    --text: #f2f0eb; --text-dim: #a4a19b; --accent: #ff6e50; --accent-dim: rgba(255,110,80,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f57fa2; --info: #7cb8e8;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
 
-          <article class="step" data-step="proves">
-            <p class="step-label">6 · What it proves and does not prove</p>
-            <h2>It proves the comparison can be deterministic and auditable</h2>
-            <div class="compare">
-              <section>
-                <h3>Proven in June</h3>
-                <ul>
-                  <li>Field-by-field scoring from configuration, not code</li>
-                  <li>One audit row per run and per section</li>
-                  <li>An agent that routes but never approves</li>
-                  <li>Clear “no data, no score” behaviour</li>
-                </ul>
-              </section>
-              <section>
-                <h3>Not proven</h3>
-                <ul>
-                  <li>DEA, malpractice, license expiry and status checks</li>
-                  <li>Agreement with specialists at scale</li>
-                  <li>Time saved per file</li>
-                  <li>NPPES affecting the score (it is shown only)</li>
-                </ul>
-              </section>
-            </div>
-            <p>
-              Risk to resolve: the agent reads the CAQH id from the PAR form,
-              while the CAQH Viewer reads the Identifier record. The 19 Oct
-              live check found the two differed in every sampled case.
-            </p>
-          </article>
+/* base */
+html { font-size: 17px; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 var(--t-body)/1.6 var(--font-body); text-wrap: pretty; font-kerning: normal; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-dim); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { max-width: 64rem; margin: 0 auto; padding: var(--s-8) var(--s-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+section, figure, header { min-width: 0; }
+header { display: grid; gap: var(--s-4); }
+header + figure { margin-top: calc(var(--s-6) - var(--s-8)); }
+/* text-box trims to cap height and baseline, so gaps are measured from the letters, not the line box */
+h1, h2, .kpi .val { text-box: trim-both cap alphabetic; }
+h1 { font-size: var(--t-h1); line-height: 1.05; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.035em; text-wrap: balance; max-width: 16ch; margin-bottom: var(--s-2); }
+h1 .num { color: var(--accent); font-variant-numeric: tabular-nums; }
+h2 { font-size: var(--t-h2); line-height: 1.2; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.015em; text-wrap: balance; }
+/* section opener: hairline, mono label in columns 1–3, h2 in 4–12, on one baseline */
+.sec-head { display: grid; gap: var(--s-3) var(--s-5); align-items: baseline; border-top: 1px solid var(--border); padding-top: var(--s-5); margin-bottom: var(--s-6); }
+@media (min-width: 52rem) { .sec-head { grid-template-columns: 3fr 9fr; } }
+/* the other opener, a bare label above the h2, gets the same gaps, so the h2 never sits on the figure below */
+section > .ve-label:has(+ h2) { margin-bottom: var(--s-3); }
+section > h2 { margin-bottom: var(--s-6); }
+h3 { font-size: var(--t-body); line-height: 1.3; font-weight: 600; }
+.eyebrow { display: flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ''; width: 1.25rem; height: 2px; background: currentColor; }
+.ve-label { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.caps { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--text); }
+.lead { font-size: var(--t-lead); line-height: 1.5; color: var(--text-dim); max-width: 44ch; }
+.lead b { color: var(--text); font-weight: 600; }
+.meta { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.unit { font-size: .5em; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+code { font: .875em var(--font-mono); font-variant-ligatures: none; }
+/* prose by element, at zero specificity so a page's own rules win: the measure on a section's own text (a card or a table sets
+   its own), code blocks, bare lists, and the gaps between a section's blocks (text to text closer than a block, the line after
+   an h3 closest). The opener keeps its own gaps, so h2 gets none. */
+:where(main, section:not(.sources)) > :where(p, ul, ol) { max-width: 65ch; }
+:where(pre) { font: 500 var(--t-small)/1.55 var(--font-mono); font-variant-ligatures: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); overflow-x: auto; }
+:where(pre) code { font: inherit; }
+:where(main :is(ul, ol):not([class])) { padding-left: 1.25rem; display: grid; gap: var(--s-2); }
+:where(section:not(.sources) > * + :not(h2)) { margin-top: var(--s-5); }
+:where(section:not(.sources) > :is(p, ul, ol) + :is(p, ul, ol)) { margin-top: var(--s-3); }
+:where(section:not(.sources) > h3 + *) { margin-top: var(--s-2); }
 
-          <article class="step" data-step="productize">
-            <p class="step-label">7 · Productization path</p>
-            <h2>Redeployment is blocked before any production work can start</h2>
-            <p>
-              QA’s Apex is at the org’s 6-million-character limit, so the
-              classes cannot be redeployed until space is freed. After that,
-              production needs data wiring, access, evaluation and agreed
-              thresholds.
-            </p>
-            <ul>
-              <li><strong>Data:</strong> extend the assembler for DEA, malpractice and license dates; then enable the 6 inactive rules (4 DEA or malpractice, 2 license).</li>
-              <li><strong>Access:</strong> a permission set; <code>WITH USER_MODE</code> on reads.</li>
-              <li><strong>Quality:</strong> an agent evaluation suite; tests for the two untested actions and the panel.</li>
-              <li><strong>Operations:</strong> CAQH test data that returns profiles; monitoring of failed runs.</li>
-              <li><strong>Business:</strong> sign off the 90 threshold and the hard-flag list; choose the authoritative CAQH id.</li>
-            </ul>
-          </article>
+/* section nav for 4+ sections: a sticky bar before <main>, aligned to its column; the links alone scroll sideways on a phone, and
+   kit.js marks the section in view */
+.ve-toc { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--s-4); padding: 0 max(var(--s-5), (100% - 64rem) / 2 + var(--s-5)); background: var(--bg); border-bottom: 1px solid var(--border); }
+.ve-toc > div { display: flex; flex: 1; gap: var(--s-1); min-width: 0; padding: var(--s-2) 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.ve-toc > div::-webkit-scrollbar { display: none; }
+.ve-toc a { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); text-decoration: none; padding: var(--s-2); border-radius: var(--r-1); white-space: nowrap; }
+.ve-toc a:hover { color: var(--text); }
+.ve-toc a[aria-current] { color: var(--text); background: var(--accent-dim); }
+.ve-toc .pos { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(body:has(> .ve-toc) main > *) { scroll-margin-top: 4rem; }
 
-          <article class="step" data-step="demo">
-            <p class="step-label">8 · Demo and discussion guide</p>
-            <h2>Lead with the safety behaviour, then show the score</h2>
-            <ol>
-              <li>Open with the three-times comparison problem.</li>
-              <li>Show the walkthrough, stopping at “Score” to say the model never scores.</li>
-              <li>Show the five outcomes, ending with “CAQH unavailable”.</li>
-              <li>Close with the redeploy blocker and the open decisions.</li>
-            </ol>
-            <p>The stage lists one question for each team.</p>
-          </article>
-        </div>
+/* figure: the stage is a faint dot grid, so nodes read as objects placed on it */
+.frame { background: var(--stage), var(--bg); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-5); overflow-x: auto; }
+figcaption { font-size: var(--t-body); color: var(--text-dim); margin-top: var(--s-3); max-width: 65ch; }
+.fig-n { font: 600 var(--t-label) var(--font-mono); color: var(--text); margin-right: var(--s-2); }
 
-        <aside class="stage" aria-label="Visual stage" tabindex="0">
-          <figure data-visual-for="problem">
-            <ibx-flow label="One CAQH comparison repeated by Application Review, PSV and QC, with a send-back loop">
-              <ibx-node id="ar" label="App Review"></ibx-node>
-              <ibx-node id="psv" label="PSV"></ibx-node>
-              <ibx-node id="qc" label="QC"></ibx-node>
-              <ibx-node id="back" label="Back to App Review"></ibx-node>
-              <ibx-edge from="ar" to="psv" label="compares again"></ibx-edge>
-              <ibx-edge from="psv" to="qc" label="re-checks"></ibx-edge>
-              <ibx-edge from="qc" to="back" label="sends back"></ibx-edge>
-            </ibx-flow>
-            <figcaption>Each box performs the same CAQH comparison by eye.</figcaption>
-          </figure>
+/* diagram kit (references/diagrams.md) */
+/* min-width keeps 14-unit labels >= 12px as rendered; narrow screens scroll the frame instead. kit/render.mjs sets --ve-min for a viewBox wider than 816. */
+.ve-svg { width: 100%; min-width: var(--ve-min, 700px); height: auto; display: block; font: 500 17px var(--font-body); }
+.ve-n .sh { fill: url(#ve-node); stroke: var(--border-bright); stroke-width: 1.5; filter: drop-shadow(0 6px 14px var(--lift)); transition: stroke var(--fast) var(--ease), opacity var(--med) var(--ease); }
+.ve-n .lid { fill: var(--node-top); }
+.ve-n.is-key .sh { fill: color-mix(in srgb, var(--accent) 11%, var(--surface)); stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) var(--halo), transparent)); }
+.ve-n text { fill: var(--text); text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+.ve-n .sub { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-n .gl { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-linejoin: round; }
+.ve-n .ve-kind { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ve-n.is-key .gl { stroke: var(--accent); }
+.ve-e { fill: none; stroke: var(--text-dim); stroke-width: 1.75; marker-end: url(#ve-ah); }
+.ve-e.is-hot { stroke: var(--accent); stroke-width: 2.75; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.ve-e.is-async { stroke-dasharray: 6 5; }
+.ve-el { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.ve-el.l { text-anchor: end; } .ve-el.r { text-anchor: start; }
+/* a dashed boundary around a group, with a mono tag in its corner */
+.ve-bnd { fill: none; stroke: var(--border-bright); stroke-width: 1; stroke-dasharray: 6 5; }
+.ve-bnd-t { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+/* a plain mono label on a drawing (a note, a count); .key and .risk color it */
+.ve-tag { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-tag.key { fill: var(--accent); } .ve-tag.risk { fill: var(--risk); }
+/* a slot in a queue or worker pool; .is-on fills it (.on is the stepper's) */
+.ve-slot { fill: var(--surface); stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-slot.is-on { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.75; }
+/* chart axes and ticks, and their labels */
+.ve-axis { fill: none; stroke: var(--border-bright); stroke-width: 1; }
+.ve-axis-t { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; font-variant-numeric: tabular-nums; }
+/* <ve-flow> on a page: its labels stay at 12 px or more, and a small drawing grows no more than 1.3× (kit/flow.mjs sets both) */
+.ve-svg.ve-flow { min-width: var(--min); max-width: var(--max); }
+/* flags on <ve-flow> parts: new, gone (an arrow also gets ✕) */
+.ve-n.is-new .sh { stroke: var(--ok); stroke-dasharray: 6 4; }
+.ve-n.is-gone .sh { stroke: var(--risk); stroke-dasharray: 3 4; opacity: .7; }
+.ve-n.is-gone text { text-decoration: line-through; }
+.ve-e.is-new { stroke: var(--ok); }
+.ve-e.is-gone { stroke: var(--risk); stroke-dasharray: 3 4; }
+/* a walked machine (references/machines.md): a state that can still reach a broken rule, the shortest way there, and the state
+   that breaks it; later rules win, so the breaking state stays red on the path */
+.ve-n.is-may-break .sh { stroke: var(--warn); } .ve-n.is-may-break:not(.is-key) .sh { fill: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+/* in a stepper the path lights only on its last step, the full picture; elsewhere it is always lit. :where() keeps the
+   condition from adding specificity, so .is-breaks below still wins and the breaking state stays red */
+.ve-n.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) .sh, .ve-e.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) { stroke: var(--accent); }
+.ve-n.is-breaks .sh, .ve-steps .ve-n.is-breaks.now > .sh { stroke: var(--risk); stroke-width: 2.5; stroke-dasharray: 6 3; }
+.ve-x { fill: var(--risk); font: 600 16px var(--font-mono); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+/* <ve-stack>: one bar split in proportion; labels under their segments */
+.ve-stack rect { fill: color-mix(in srgb, var(--text) 9%, var(--surface)); stroke: var(--border-bright); stroke-width: 1.5; }
+.ve-stack rect.hot { fill: var(--accent-dim); stroke: var(--accent); }
+.ve-stack text { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
 
-          <figure data-visual-for="demonstrated" hidden>
-            <div class="compare">
-              <section>
-                <h3>Functional in QA, June 2026</h3>
-                <ul>
-                  <li>Case side panel</li>
-                  <li>Scoring engine and 5 active rules</li>
-                  <li>Audit rows</li>
-                  <li>Agentforce agent with NPPES check</li>
-                </ul>
-              </section>
-              <section>
-                <h3>Simulated or absent</h3>
-                <ul>
-                  <li>Showcase CAQH column: simulated</li>
-                  <li>6 inactive rules</li>
-                  <li>Approval: by design, never</li>
-                  <li>Time saving: not measured</li>
-                </ul>
-              </section>
-            </div>
-            <figcaption>Only the left column was running code.</figcaption>
-          </figure>
+/* numbered callouts and edge numbers (references/diagrams.md): .now fills the current one; .q keeps an edge number quiet until its step */
+.ve-co circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.75; }
+.ve-co text { fill: var(--accent); font: 600 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.ve-co.now circle { fill: var(--accent); } .ve-co.now text { fill: var(--surface); }
+.ve-co.q circle { stroke: var(--border-bright); } .ve-co.q text { fill: var(--text-dim); }
+.ve-co.q.now circle { fill: var(--accent); stroke: var(--accent); } .ve-co.q.now text { fill: var(--surface); }
 
-          <figure data-visual-for="walkthrough" hidden>
-            <ul class="multiples" aria-label="Five outcomes for one Cred Agent run">
-              <li class="outcome" data-tone="good">
-                <h3>Looks good</h3>
-                <p>Score 90 or more, no hard flag.</p>
-                <span class="verdict">Result: “Data looks good”; a specialist still confirms</span>
-              </li>
-              <li class="outcome" data-tone="warn">
-                <h3>Low score</h3>
-                <p>Score under 90; 60–89 is “review”, under 60 “missing information”.</p>
-                <span class="verdict">Result: routed to a specialist</span>
-              </li>
-              <li class="outcome" data-tone="bad">
-                <h3>Hard flag</h3>
-                <p>License number or taxonomy code mismatches CAQH.</p>
-                <span class="verdict">Result: routed, whatever the score</span>
-              </li>
-              <li class="outcome" data-tone="bad">
-                <h3>Inactive identifier</h3>
-                <p>CAQH flags the id inactive and returns no profile.</p>
-                <span class="verdict">Result: no score; routed</span>
-              </li>
-              <li class="outcome" data-tone="bad">
-                <h3>CAQH unavailable</h3>
-                <p>Empty or error response: “CAQH returned no data; manual review may be required.”</p>
-                <span class="verdict">Result: no score; routed</span>
-              </li>
-            </ul>
-            <figcaption>
-              Three of five paths end with a specialist and no score. Scores in
-              these cards are illustrative ranges, not QA results.
-            </figcaption>
-          </figure>
+/* dimension lines (references/diagrams.md) */
+.ve-dim path { fill: none; stroke-width: 1; } .ve-dim .ext { stroke: var(--border-bright); } .ve-dim .ln { stroke: var(--text-dim); }
+.ve-dim text { fill: var(--text); font: 500 14px var(--font-mono); text-anchor: middle; }
+.ve-dim.is-key .ln { stroke: var(--accent); } .ve-dim.is-key text { fill: var(--accent); }
 
-          <figure data-visual-for="design" hidden>
-            <pre data-mermaid>
-flowchart TB
-  S["Credentialing Specialist"] -->|gives Case Number| A["Cred Agent (Agentforce)"]
-  A -->|calls| AS["Assemble: Apex"]
-  AS -->|reuses| IP["CAQH Integration Procedure"]
-  A -->|calls| SC["Score: Apex + rule metadata"]
-  A -->|calls| N["NPI check: existing Apex"]
-  A -->|calls| P["Persist: audit objects"]
-  P -->|recommends| R["Human review or looks good"]
-  A -->|writes| SUM["Plain summary"]
-            </pre>
-            <figcaption>The agent calls actions; only the Score box produces numbers.</figcaption>
-          </figure>
+/* flow dots: they travel under the nodes, so a dot enters a box and leaves from the far side */
+[data-flow] { fill: none; stroke: none; }
+.ve-dots circle { fill: var(--text); }
+.ve-dots .hit { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+.ve-steps:not(.is-full) .ve-dots { display: none; }
 
-          <figure data-visual-for="evidence" hidden>
-            <ol class="timeline" aria-label="Cred Agent deployment timeline">
-              <li data-tone="good"><time datetime="2026-06-12">12 Jun 2026</time><span>Panel set deployed; 48 of 48 tests passed</span></li>
-              <li data-tone="good"><time datetime="2026-06-12">12 Jun 2026</time><span>Rule records loaded through the Apex Metadata API</span></li>
-              <li data-tone="good"><time datetime="2026-06-21">21 Jun 2026</time><span>Agent published and active (documented as v5)</span></li>
-              <li data-tone="bad"><time datetime="2026-08-07">7 Aug 2026</time><span>QA refresh removed every June component</span></li>
-              <li data-tone="bad"><time datetime="2026-11-08">8 Nov 2026</time><span>Live check: no Cred Agent class or LWC in QA</span></li>
-            </ol>
-            <figcaption>Green rows are past successes; red rows are why it cannot be demoed live today.</figcaption>
-          </figure>
+/* linked highlighting: same data-ref lights up together */
+/* Dim shapes, never text below 4.5:1: unlit labels drop to --text-dim instead of fading. */
+.ve-ref { text-decoration: underline dotted var(--text-dim) 1px; text-underline-offset: .22em; border-radius: var(--r-1); transition: background var(--fast) var(--ease); }
+.ve-ref.is-lit { background: var(--accent-dim); text-decoration-color: var(--accent); }
+svg [data-ref] { transition: opacity var(--med) var(--ease); }
+svg.has-lit path[data-ref]:not(.is-lit), svg.has-lit g[data-ref]:not(.is-lit) .sh { opacity: .25; }
+svg.has-lit g[data-ref]:not(.is-lit) text, svg.has-lit text[data-ref]:not(.is-lit) { fill: var(--text-dim); }
+.ve-n.is-lit .sh { stroke: var(--accent); }
+.ve-e.is-lit { stroke: var(--accent); }
+.ve-el.is-lit { fill: var(--text); }
+.case.is-lit { border-color: var(--accent); }
 
-          <figure data-visual-for="proves" hidden>
-            <table class="data-table">
-              <caption>Rule inventory from the 11 metadata rows</caption>
-              <thead><tr><th scope="col">Section</th><th scope="col">Active rules</th><th scope="col">Inactive rules</th></tr></thead>
-              <tbody>
-                <tr><td>License</td><td>Number (hard fail on mismatch), State</td><td>Expiry date, Status</td></tr>
-                <tr><td>Specialty</td><td>Taxonomy code (hard fail on mismatch), Name</td><td>—</td></tr>
-                <tr><td>Education</td><td>Institution</td><td>—</td></tr>
-                <tr><td>DEA</td><td>—</td><td>Number, Expiry date</td></tr>
-                <tr><td>Malpractice</td><td>—</td><td>Carrier, Coverage per occurrence</td></tr>
-              </tbody>
-            </table>
-            <figcaption>Five active rules; two of them can raise a hard flag.</figcaption>
-          </figure>
+/* stepper / scene player */
+/* Future steps: shapes stay as a faint outline; their labels are hidden, not faded to an unreadable gray. */
+.ve-steps [data-s] { transition: opacity var(--slow) var(--ease), stroke-dashoffset var(--slow) var(--ease); }
+.ve-steps [data-s]:not(.on) { opacity: .15; }
+.ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 0; }
+.ve-steps path[pathLength][data-s] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ve-steps path[pathLength][data-s].on { stroke-dashoffset: 0; }
+.ve-steps .ve-n.now > .sh { stroke: var(--accent); }
+/* replay: the edges that fired light until the full picture, and each token runs its path once, after --d; edges and nodes still show the step without tokens */
+.ve-steps:not(.is-full) .ve-e.now { stroke: var(--accent); stroke-width: 2.75; }
+.ve-tok { fill: var(--accent); visibility: hidden; }
+.ve-steps:not(.is-still) .ve-tok.now { visibility: visible; animation: ve-run var(--dur, 900ms) ease-in-out var(--d, 0ms) both; }
+@keyframes ve-run { from { offset-distance: 0%; opacity: 0; } 10%, 75% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+/* a part that comes and goes (a queued job, a busy slot): shown only on the steps its data-s lists, arriving after --d */
+.ve-steps .ve-at { transition: opacity var(--med) var(--ease); }
+.ve-steps .ve-at:not(.now) { opacity: 0; }
+.ve-steps .ve-at.now { transition-delay: var(--d, 0ms); }
+/* a changing value: one text per step at one spot; the latest step's shows, swapped without a crossfade */
+/* zero-specificity parent, so a value inside a node, a dimension, or a stack keeps that part's own fill and font */
+:where(.ve-vals) text { fill: var(--text-dim); } :where(.ve-vals) .sub { font: 500 14px var(--font-mono); }
+.ve-steps .ve-vals text { transition: none; }
+.ve-vals text.on:has(~ text.on) { opacity: 0; }
+.ve-player { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); }
+.ve-cap { grid-column: 1 / -1; list-style: none; padding: 0; min-height: 3.2em; }
+.ve-cap li::before { content: attr(data-n); font: 600 var(--t-label) var(--font-mono); color: var(--accent); margin-right: var(--s-3); font-variant-numeric: tabular-nums; }
+.ve-player input { accent-color: var(--accent); min-width: 0; }
+button { font: 500 var(--t-small) var(--font-mono); color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); cursor: pointer; transition: border-color var(--fast) var(--ease); }
+button:hover, button:focus-visible { border-color: var(--accent); }
 
-          <figure data-visual-for="productize" hidden>
-            <ibx-flow label="Path to production: free Apex space, redeploy, wire data, evaluate, then decide">
-              <ibx-node id="space" label="Free Apex space"></ibx-node>
-              <ibx-node id="redeploy" label="Redeploy"></ibx-node>
-              <ibx-node id="wire" label="Wire rules"></ibx-node>
-              <ibx-node id="eval" label="Evaluate"></ibx-node>
-              <ibx-node id="signoff" label="Sign off"></ibx-node>
-              <ibx-edge from="space" to="redeploy" label="unblocks"></ibx-edge>
-              <ibx-edge from="redeploy" to="wire" label="enables"></ibx-edge>
-              <ibx-edge from="wire" to="eval" label="feeds"></ibx-edge>
-              <ibx-edge from="eval" to="signoff" label="informs"></ibx-edge>
-            </ibx-flow>
-            <figcaption>The first box is an org constraint, not a design task.</figcaption>
-          </figure>
+/* KPI strip: one frame, cells split by hairlines, each number with its picture. Flex, so a wrapped last row stretches instead of leaving an empty gray cell. */
+.kpis { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
+.kpi { flex: 1 1 14rem; background: var(--surface); padding: var(--s-5); display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-3); min-width: 0; }
+.kpi .val { font: 600 2.75rem/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.ve-waffle { align-self: end; width: 11rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-waffle text { fill: var(--text-dim); dominant-baseline: central; }
+.ann { fill: none; stroke: var(--text-dim); stroke-width: 1; }
+.ve-bars { align-self: end; width: 100%; max-width: 16rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-bars text { fill: var(--text-dim); dominant-baseline: central; }
+.ve-bars rect { fill: var(--border-bright); transform-box: fill-box; transform-origin: left; transition: transform 900ms var(--ease) 150ms; }
+.ve-bars .hot { fill: var(--accent); }
+.ve-bars .hot + text { fill: var(--text); }
 
-          <figure data-visual-for="demo" hidden>
-            <table class="data-table">
-              <caption>Questions for each team</caption>
-              <thead><tr><th scope="col">Team</th><th scope="col">Question</th></tr></thead>
-              <tbody>
-                <tr><td>Product</td><td>Is 90 the right line, and which flags are non-negotiable?</td></tr>
-                <tr><td>Operations</td><td>Which CAQH id should the agent trust?</td></tr>
-                <tr><td>Architecture</td><td>Where should NPPES results affect routing?</td></tr>
-                <tr><td>Development</td><td>How do we free Apex space for redeploy?</td></tr>
-                <tr><td>QA</td><td>What evaluation set proves agreement with specialists?</td></tr>
-              </tbody>
-            </table>
-          </figure>
-        </aside>
-      </section>
+/* small multiples: one mini diagram per case; the changed part takes the case's status color */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: var(--s-4); }
+.case { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); display: grid; gap: var(--s-3); align-content: start; transition: border-color var(--fast) var(--ease); }
+.case[data-st=ok] { --st: var(--ok); } .case[data-st=warn] { --st: var(--warn); } .case[data-st=risk] { --st: var(--risk); }
+.ve-mini { width: 100%; height: auto; font: 600 15px var(--font-body); }
+.ve-mini .ve-n .sh { filter: none; }
+/* a .cases column is never under 14.5rem, so a mini is ≥ 211 px and 14 units render ≥ 12.3 px */
+.ve-mini .ve-n .sub { font-size: 14px; }
+.ve-mini .is-st.ve-e { stroke: var(--st); stroke-width: 2.75; }
+.ve-mini .is-st .sh { stroke: var(--st); stroke-width: 2; }
+.ve-mini .is-st .sub { fill: var(--st); }
+.ve-mini .is-off { stroke-dasharray: 5 4; }
+.ve-mini .ve-e.is-off { opacity: .35; }
 
-      <section class="implications" aria-labelledby="implications-title">
-        <h2 id="implications-title">What it means</h2>
-        <div class="implication-grid">
-          <article><h3>Trust the score, check the person</h3><p>The engine is repeatable; the decision stays with a Credentialing Specialist.</p></article>
-          <article><h3>Rules are configuration</h3><p>A new compared field is a metadata row, but each row needs the assembler to load its data.</p></article>
-          <article><h3>Fix the blocker first</h3><p>Nothing can be demoed live until QA has room to redeploy the Apex.</p></article>
-        </div>
-      </section>
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); padding: 2px var(--s-2); border: 1px solid currentColor; border-radius: var(--r-1); white-space: nowrap; justify-self: start; }
+.chip::before { content: ''; width: .5rem; height: .5rem; background: currentColor; }
+.chip.ok { color: var(--ok); } .chip.ok::before { border-radius: 50%; }
+.chip.warn { color: var(--warn); } .chip.warn::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.chip.risk { color: var(--risk); }
 
-      <section class="implications" aria-labelledby="myths-title">
-        <h2 id="myths-title">Three things people get wrong</h2>
-        <div class="implication-grid">
-          <article><h3>“The AI approves files”</h3><p>It cannot. It only recommends review or “looks good”.</p></article>
-          <article><h3>“The AI calculates the score”</h3><p>Apex calculates it. The model fills one slot and writes the summary.</p></article>
-          <article><h3>“It is running in QA”</h3><p>It was, in June. The 7 Aug refresh removed it.</p></article>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <p>
-        Score ranges in the outcome cards are illustrative. Component names,
-        rule rows, thresholds and dates come from the cited repository files
-        and a live QA check on 8 Nov 2026. No practitioner data appears on this
-        page. Internal draft; not for publication.
-      </p>
-    </footer>
-    <script type="module" src="../kit/ibx/page.js"></script>
-  </body>
+/* a table: a scroll frame, the header in the label style, row rules only; .num cells are right-aligned numbers */
+.ve-table { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+.ve-table table { border-collapse: collapse; width: 100%; font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+.ve-table th, .ve-table td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.ve-table thead th { background: var(--surface); font: 600 var(--t-label)/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.ve-table tbody th { font-weight: 600; }
+.ve-table tbody tr:last-child > * { border-bottom: 0; }
+.ve-table .num { text-align: right; font-family: var(--font-mono); }
+.ve-table td small { display: block; color: var(--text-dim); font-size: var(--t-small); }
+
+details { border-top: 1px solid var(--border); padding-top: var(--s-4); color: var(--text-dim); font-size: var(--t-body); }
+summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bottom: var(--s-2); }
+/* sources stay visible: readers check them without hunting for a toggle */
+.sources { border-top: 1px solid var(--border); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
+
+/* entrance: blocks rise in once; bars grow as their block arrives (JS adds .js-motion only when motion is allowed) */
+.js-motion main > * { transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js-motion main > :not(.in) { opacity: 0; transform: translateY(1rem); }
+.js-motion main > :not(.in) .ve-bars rect { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ve-tok { display: none; } }
+
+@media print {
+  /* Print uses the register's light foregrounds on white, every step fully drawn, and no effects. */
+  :where(:root) { --bg: #fff; --surface: #fff; --border: #dfe3e0; --border-bright: #888e8b; --text: #121614; --text-dim: #545e59; --accent: #955700; --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890; --node-top: #fff; }
+  :where(:root[data-register="blueprint"]) { --border: #d6e0ea; --border-bright: #818f9e; --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --warn: #776300; --info: #145f99; }
+  :where(:root[data-register="paper"]) { --border: #e3e3dc; --border-bright: #8e8e8a; --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94; }
+  :where(:root[data-register="editorial"]) { --border: #e2e0da; --border-bright: #8c8a85; --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94; }
+  .ve-player button, .ve-player input, .ve-dots { display: none; }
+  .ve-toc { display: none; }
+  .frame { overflow: visible; background: #fff; } .ve-svg, .ve-svg.ve-flow { min-width: 0; }
+  .frame, .case, .kpi { break-inside: avoid; } h2 { break-after: avoid; }
+  svg * { filter: none !important; }
+  .js-motion main > * { opacity: 1 !important; transform: none !important; }
+  .js-motion .ve-bars rect { transform: none !important; }
+  .ve-steps [data-s]:not(.on), .ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 1; }
+  .ve-steps .ve-at:not(.now) { opacity: 0; }
+  .ve-steps path[pathLength][data-s] { stroke-dashoffset: 0; }
+  .ve-tok, .ve-vals text:not(:last-child) { display: none; }
+}
+/* <ve-ask> on a kit page (inlined only when the page has one; plans have their own in plan/plan.css) */
+.ask { border: 1px solid var(--border-bright); border-radius: var(--r-1); background: var(--surface); padding: var(--s-4) var(--s-5) var(--s-5); display: grid; gap: var(--s-3); min-width: 0; max-width: 46rem; margin: var(--s-4) 0; }
+.ask legend { float: left; width: 100%; padding: 0; font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ask legend b { color: var(--text); font-weight: 600; }
+.ask-q { font-weight: 600; font-size: var(--t-lead); line-height: 1.35; }
+.ask-opts { display: grid; gap: var(--s-2); }
+.ask.row .ask-opts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.opt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: start; padding: var(--s-3) var(--s-4); border: 1px solid var(--border); border-radius: var(--r-1); background: var(--bg); cursor: pointer; }
+.opt:hover { border-color: var(--border-bright); }
+.opt:has(input:checked) { border-color: var(--text); background: color-mix(in srgb, var(--text) 5%, var(--surface)); }
+.opt input { margin-top: .3em; accent-color: var(--accent); width: 1rem; height: 1rem; }
+.opt-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); min-width: 0; }
+.opt-label { font-weight: 500; }
+.sug { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.opt small { flex-basis: 100%; display: block; color: var(--text-dim); font-size: var(--t-small); }
+@media print { .ask { break-inside: avoid; } }
+</style>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-st { fill: var(--st, var(--accent)); font-weight: 600; }
+svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, monospace); }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-mono { font-size: 14px; }
+.meta, .sources p, .sources li, section p, section li { overflow-wrap: anywhere; }
+.ve-svg .band { fill: none; stroke-width: 6; stroke-linecap: butt; }
+.ve-svg .band-risk { stroke: var(--risk); stroke-dasharray: 3 3; }
+.ve-svg .band-warn { stroke: var(--warn); stroke-dasharray: 10 5; }
+.ve-svg .band-ok { stroke: var(--ok); stroke-width: 10; }
+.ve-svg .band-gone { stroke: var(--risk); stroke-dasharray: 8 6; stroke-width: 4; }
+.ve-svg .tick { stroke: var(--text-dim); stroke-width: 1; }
+.ve-svg .tick-key { stroke: var(--accent); stroke-width: 2.5; }
+.ve-svg .pt { fill: var(--bg); stroke: var(--ok); stroke-width: 2; }
+.ve-svg .pt-x { fill: var(--bg); stroke: var(--risk); stroke-width: 2; stroke-dasharray: 3 2; }
+.ve-svg .rule-on { fill: none; stroke: var(--text); stroke-width: 1.75; }
+.ve-svg .rule-off { fill: none; stroke: var(--border-bright); stroke-width: 1.25; stroke-dasharray: 5 4; }
+.ve-svg .rule-hard { fill: none; stroke: var(--risk); stroke-width: 3; }
+.ve-svg .panel { fill: none; stroke: var(--border-bright); stroke-width: 1.25; }
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.compare > div { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); }
+.compare h3 { margin-top: var(--s-2); }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.notes { display: grid; gap: var(--s-4); }
+.meta .chip { white-space: normal; max-width: 100%; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ve-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="ve-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--node-top)"/><stop offset="1" style="stop-color:var(--surface)"/></linearGradient>
+    <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
+    <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
+  </defs>
+</svg>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#problem">Problem</a><a href="#demonstrated">Demonstrated</a><a href="#walkthrough">Walkthrough</a><a href="#design">Design</a><a href="#evidence">Evidence</a><a href="#proves">Proves</a><a href="#productize">Path</a><a href="#demo">Demo</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a></p>
+  <p class="eyebrow">POC 1 · Intake and Application Review · Cred Agent</p>
+  <h1>Cred Agent scores the application against CAQH, and <span class="num">a person</span> still decides</h1>
+  <p class="lead">A deterministic Apex engine compares what the practitioner submitted with what CAQH holds, field by field. Agentforce only collects the Case Number and writes a summary. <b>Any hard flag, missing score, or score under 90 routes the case to a Credentialing Specialist; the agent never approves.</b></p>
+  <p class="meta"><span class="chip warn">Built, not deployed in QA</span> <span class="chip info">Evidence E1: deployed and tested in June 2026; source in repo</span> <span class="chip">Internal draft</span> · checked 2026-11-08</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 960 340" aria-label="Routing overview. The specialist gives a Case Number to Cred Agent, which calls deterministic Apex to score the application. A hard flag, no score, or a score under 90 goes to human review. A clean score of 90 or more says data looks good, and a specialist still confirms. The agent has no path to approve." role="img" style="--ve-min: 823px">
+    <path class="ve-e" d="M170 170 H220"/>
+    <text class="ve-el" x="195" y="160">asks</text>
+    <path class="ve-e" d="M370 170 H420"/>
+    <text class="ve-el" x="395" y="160">calls</text>
+    <path class="ve-e" d="M580 170 H630"/>
+    <text class="ve-el" x="605" y="160">score</text>
+    <path class="ve-e is-hot" d="M695 140 V70 H775"/>
+    <text class="ve-el r" x="705" y="122">any doubt</text>
+    <path class="ve-e" d="M695 200 V270 H775"/>
+    <text class="ve-el r" x="705" y="240">≥ 90, clean</text>
+    <path class="ve-e is-async" d="M295 200 V290 H410"/>
+    <text class="ve-x" x="355" y="296">✕</text>
+
+    <g class="ve-n"><rect class="sh" x="20" y="140" width="150" height="60" rx="6"/><text x="95" y="162">Case Number</text><text class="sub" x="95" y="184">from specialist</text></g>
+    <g class="ve-n"><rect class="sh" x="220" y="140" width="150" height="60" rx="6"/><text x="295" y="162">Cred Agent</text><text class="sub" x="295" y="184">Agentforce</text></g>
+    <g class="ve-n"><rect class="sh" x="420" y="140" width="160" height="60" rx="6"/><text x="500" y="162">Apex score</text><text class="sub" x="500" y="184">deterministic</text></g>
+    <g class="ve-n"><rect class="sh" x="630" y="140" width="130" height="60" rx="6"/><text x="695" y="162">Route</text><text class="sub" x="695" y="184">flag · score</text></g>
+    <g class="ve-n is-key"><rect class="sh" x="775" y="40" width="180" height="60" rx="6"/><text x="865" y="62">Human review</text><text class="sub" x="865" y="84">specialist decides</text></g>
+    <g class="ve-n"><rect class="sh" x="775" y="240" width="180" height="60" rx="6"/><text x="865" y="262">Looks good</text><text class="sub" x="865" y="284">specialist confirms</text></g>
+    <g class="ve-n is-gone"><rect class="sh" x="410" y="262" width="180" height="56" rx="6"/><text x="500" y="284">Approve</text><text class="sub" x="500" y="304">never, by design</text></g>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>Every path ends with a Credentialing Specialist; the language model fills one slot and has no route to approval.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Human-review line</span><span class="val"><span data-count="90">90</span><span class="unit">score</span></span><small>below 90, or any hard flag, is routed</small></div>
+  <div class="kpi"><span class="ve-label">Active match rules</span><span class="val"><span data-count="5">5</span><span class="unit">of 11</span></span><small>rule rows in Custom Metadata</small></div>
+  <div class="kpi"><span class="ve-label">June panel tests</span><span class="val"><span data-count="48">48</span><span class="unit">of 48</span></span><small>passed, 12 Jun 2026</small></div>
+  <div class="kpi"><span class="ve-label">QA non-test Apex</span><span class="val">6.03<span class="unit">M chars</span></span><small>over the 6,000,000 limit · 19 Oct</small></div>
+</div>
+
+<section id="problem" data-step="problem">
+  <p class="ve-label caps">1 · Business problem</p>
+  <h2>The same CAQH comparison is done by eye three times</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 250" aria-label="Application Review compares the application with CAQH by eye. PSV compares again. QC re-checks when it samples the file. A difference found late sends the case back to Application Review, and the loop restarts." role="img" style="--ve-min: 823px">
+      <path class="ve-e" d="M240 100 H390"/>
+      <text class="ve-el" x="315" y="90">compares again</text>
+      <path class="ve-e" d="M570 100 H720"/>
+      <text class="ve-el" x="645" y="90">re-checks</text>
+      <path class="ve-e is-hot" d="M810 130 V200 H150 V130"/>
+      <text class="ve-el" x="480" y="190">sends back · loop restarts</text>
+
+      <g class="ve-n"><rect class="sh" x="60" y="70" width="180" height="60" rx="6"/><text x="150" y="92">App Review</text><text class="sub" x="150" y="114">CAQH by eye</text></g>
+      <g class="ve-n"><rect class="sh" x="390" y="70" width="180" height="60" rx="6"/><text x="480" y="92">PSV</text><text class="sub" x="480" y="114">CAQH by eye</text></g>
+      <g class="ve-n"><rect class="sh" x="720" y="70" width="180" height="60" rx="6"/><text x="810" y="92">QC</text><text class="sub" x="810" y="114">CAQH by eye</text></g>
+      <text class="ve-tag" x="480" y="36" text-anchor="middle">one comparison · three times</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>Each box performs the same CAQH comparison by eye, and a late difference restarts the loop.</figcaption>
+  </figure>
+  <p>A Credentialing Specialist in Application Review opens CAQH in another window and compares it with the application field by field. PSV repeats the comparison. QC repeats it again when it samples the file.</p>
+  <p>A difference found late sends the case back to Application Review. The cost is re-checking and waiting, not new information.</p>
+  <details>
+    <summary>Where this comes from</summary>
+    <p>The flow optimization plan lists CAQH cross-document comparison as friction F-1, repeated three times across Application Review, PSV and QC (<code>requirements/AgenticAI/InitialCred_Recred_FlowOptimization_Plan.md</code> lines 19–20 and 76).</p>
+  </details>
+</section>
+
+<section id="demonstrated" data-step="demonstrated">
+  <p class="ve-label caps">2 · What was demonstrated</p>
+  <h2>June proved the engine, the audit trail and the agent in QA</h2>
+  <p>In June 2026 the side panel, scoring engine, audit objects and Agentforce employee agent ran in QA. A specialist could ask the agent to check a Case and see section scores, findings and a routing recommendation.</p>
+  <div class="ve-table"><table>
+    <caption>Only the rows marked Running were working code in QA</caption>
+    <thead><tr><th scope="col">Part</th><th scope="col">State in June 2026</th><th scope="col">Note</th></tr></thead>
+    <tbody>
+      <tr><td>Case side panel</td><td><span class="chip ok">Running</span></td><td>Section scores, findings, routing recommendation</td></tr>
+      <tr><td>Scoring engine and 5 active rules</td><td><span class="chip ok">Running</span></td><td>Deterministic Apex</td></tr>
+      <tr><td>Audit rows</td><td><span class="chip ok">Running</span></td><td>One per run, one per section</td></tr>
+      <tr><td>Agentforce agent with NPPES check</td><td><span class="chip ok">Running</span></td><td>Employee agent</td></tr>
+      <tr><td>Showcase CAQH column</td><td><span class="chip warn">Simulated</span></td><td>QA CAQH returned no profiles in October</td></tr>
+      <tr><td>DEA, malpractice and license-expiry checks</td><td><span class="chip risk">Absent</span></td><td>6 rules are inactive</td></tr>
+      <tr><td>Approval</td><td><span class="chip risk">Never</span></td><td>By design</td></tr>
+      <tr><td>Time saving</td><td><span class="chip warn">Not measured</span></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="walkthrough" data-step="walkthrough">
+  <p class="ve-label caps">3 · Guided walkthrough</p>
+  <h2>Six stages turn a Case Number into a routed recommendation</h2>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 843px; --max: 1278px" viewBox="0 0 983 216" role="img" aria-label="The agent takes a Case Number. Apex assembles the application and calls the existing CAQH Integration Procedure. Metadata paths pair each field with its CAQH field. Apex scores the pairs. The NPI check runs against NPPES. Decision rows are written and the case is routed."><g><path class="ve-e" data-s="2" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="2" x="218" y="39">Case No.</text></g><g><path class="ve-e" data-s="2" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="2" x="482" y="39">calls</text></g><g><path class="ve-e" data-s="3" pathLength="1" d="M684 48H808"/><text class="ve-el" data-s="3" x="746" y="39">CAQH data</text></g><g><path class="ve-e is-hot" data-s="4" pathLength="1" d="M878 80V136"/><text class="ve-el r" data-s="4" x="886" y="113">field pairs</text></g><g><path class="ve-e" data-s="5" pathLength="1" d="M808 168H684"/><text class="ve-el" data-s="5" x="746" y="159">then</text></g><g><path class="ve-e" data-s="6" pathLength="1" d="M544 168H420"/><text class="ve-el" data-s="6" x="482" y="159">shown</text></g><g><path class="ve-e" data-s="6" pathLength="1" d="M280 168H156"/><text class="ve-el" data-s="6" x="218" y="159">recommends</text></g><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M684 48H808')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M878 80V136')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M808 168H684')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M544 168H420')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M280 168H156')"/><g class="ve-n" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case Number</text><text class="sub" x="70" y="46">agent slot-fill</text></g><g class="ve-n" data-s="2" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Assemble</text><text class="sub" x="70" y="46">Apex</text></g><g class="ve-n" data-s="2" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">CAQH</text><text class="sub" x="70" y="46">existing IP</text></g><g class="ve-n" data-s="3" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Gather</text><text class="sub" x="70" y="46">metadata paths</text></g><g class="ve-n is-key" data-s="4" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Score</text><text class="sub" x="70" y="46">Apex · weights</text></g><g class="ve-n" data-s="5" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">NPI check</text><text class="sub" x="70" y="46">NPPES</text></g><g class="ve-n" data-s="6" transform="translate(280 136)"><path class="sh" d="M0 8V56A70 8 0 0 0 140 56V8"/><ellipse class="sh lid" cx="70" cy="8" rx="70" ry="8"/><text x="70" y="31">Persist</text><text class="sub" x="70" y="52">audit rows</text></g><g class="ve-n" data-s="6" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Route</text><text class="sub" x="70" y="46">human or good</text></g></svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6"><b>Ask.</b> The specialist gives the agent a Case Number. The agent only fills that slot.</li>
+        <li data-n="2/6"><b>Assemble.</b> Apex builds one application record from the Case and calls the existing CAQH Integration Procedure.</li>
+        <li data-n="3/6"><b>Gather.</b> Custom Metadata paths pair each application field with its CAQH field.</li>
+        <li data-n="4/6"><b>Score.</b> Apex normalizes, fuzzy-matches and weights each pair, then applies hard-fail rules.</li>
+        <li data-n="5/6"><b>Check NPI.</b> The existing NPI validation runs against NPPES and is shown alongside.</li>
+        <li data-n="6/6"><b>Persist and route.</b> One decision row and one row per section are written. Hard flag, no score, or under 90 means human review.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 3</span>The agent starts the run; every number comes from the Apex Score stage.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 190" aria-label="Score scale from 0 to 100. Under 60 is missing information. 60 to 89 is review. 90 or more with no hard flag is data looks good. A hard flag routes the case whatever the score." role="img" style="--ve-min: 823px">
+      <path class="band band-risk" d="M60 110 H564"/>
+      <path class="band band-warn" d="M564 110 H816"/>
+      <path class="band band-ok" d="M816 110 H900"/>
+      <path class="tick" d="M60 100 V124 M564 100 V124 M900 100 V124"/>
+      <path class="tick-key" d="M816 88 V130"/>
+      <text class="t-dim" x="60" y="148" text-anchor="middle">0</text>
+      <text class="t-dim" x="564" y="148" text-anchor="middle">60</text>
+      <text class="ve-tag key" x="816" y="78" text-anchor="middle">90 line</text>
+      <text class="t-dim" x="900" y="148" text-anchor="middle">100</text>
+      <text class="t" x="70" y="94">under 60 · missing information</text>
+      <text class="t" x="574" y="94">60–89 · review</text>
+      <text class="t" x="900" y="44" text-anchor="end">≥ 90 · data looks good</text>
+      <path class="ann" d="M860 50 V100"/>
+      <text class="t-dim" x="60" y="178">A hard flag, an inactive identifier, or no CAQH data overrides the scale: routed to a specialist.</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 4</span>Only a clean score of 90 or more avoids routing, and even then a specialist confirms.</figcaption>
+  </figure>
+
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Looks good</span><h3>Score 90+, no flag</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Score 90 or more and no hard flag: result is data looks good, and a specialist still confirms." role="img">
+        <text class="t-dim" x="8" y="22">score</text><text class="t-mono" x="8" y="42">≥ 90 · no hard flag</text>
+        <text class="t t-st" x="8" y="80">“Data looks good”</text><text class="t-dim" x="8" y="108">specialist confirms</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Low score</span><h3>Score under 90</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Score under 90: 60 to 89 is review, under 60 is missing information. Routed to a specialist." role="img">
+        <text class="t-mono" x="8" y="26">60–89 · review</text><text class="t-mono" x="8" y="50">&lt; 60 · missing info</text>
+        <text class="t t-st" x="8" y="90">→ routed to specialist</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Hard flag</span><h3>Mismatch on a key field</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="License number or taxonomy code mismatches CAQH: routed whatever the score." role="img">
+        <text class="t-mono" x="8" y="26">license no. <tspan class="t-st">≠</tspan> CAQH</text><text class="t-mono" x="8" y="50">taxonomy <tspan class="t-st">≠</tspan> CAQH</text>
+        <text class="t t-st" x="8" y="90">→ routed, any score</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">No score</span><h3>Inactive identifier</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="CAQH flags the id inactive and returns no profile: no score, routed." role="img">
+        <text class="t-mono" x="8" y="26">CAQH id: <tspan class="t-st">inactive</tspan></text><text class="t-mono" x="8" y="50">profile: none</text>
+        <text class="t t-st" x="8" y="90">→ no score · routed</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">No score</span><h3>CAQH unavailable</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Empty or error response from CAQH: the panel says CAQH returned no data and manual review may be required. No score, routed." role="img">
+        <text class="t-mono" x="8" y="26">empty or error</text><text class="t-dim" x="8" y="50">“CAQH returned no data;</text><text class="t-dim" x="8" y="70">manual review may be</text><text class="t-dim" x="8" y="90">required.”</text>
+        <text class="t t-st" x="8" y="118">→ no score · routed</text></svg></div>
+  </div>
+  <p>Three of five paths end with a specialist and no score. Score ranges in these cards are illustrative ranges, not QA results.</p>
+</section>
+
+<section id="design" data-step="design">
+  <p class="ve-label caps">4 · Salesforce solution design</p>
+  <h2>Agentforce orchestrates; Apex decides the score</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 360" aria-label="The Credentialing Specialist gives a Case Number to Cred Agent. The agent calls four Apex actions in order: Assemble, which reuses the CAQH Integration Procedure; Score, with rule metadata; the existing NPI check against NPPES; and Persist, which writes audit objects and recommends human review or looks good. The agent also writes a plain summary. Only Score produces numbers." role="img" style="--ve-min: 823px">
+      <path class="ve-e" d="M150 180 H220"/>
+      <text class="ve-el" x="185" y="170">asks</text>
+      <path class="ve-e" d="M390 180 H430 V48 H470"/>
+      <path class="ve-e is-hot" d="M390 180 H430 V128 H470"/>
+      <path class="ve-e" d="M390 180 H430 V208 H470"/>
+      <path class="ve-e" d="M390 180 H430 V288 H470"/>
+      <text class="ve-el l" x="424" y="100">calls</text>
+      <path class="ve-e" d="M305 210 V280"/>
+      <text class="ve-el r" x="313" y="250">writes</text>
+      <path class="ve-e" d="M660 48 H720"/>
+      <text class="ve-el" x="690" y="38">reuses</text>
+      <path class="ve-e" d="M660 208 H720"/>
+      <text class="ve-el" x="690" y="198">checks</text>
+      <path class="ve-e" d="M660 288 H720"/>
+      <text class="ve-el" x="690" y="278">routes</text>
+
+      <g class="ve-n"><rect class="sh" x="10" y="150" width="140" height="60" rx="6"/><text x="80" y="172">Credentialing</text><text x="80" y="192">Specialist</text></g>
+      <g class="ve-n"><rect class="sh" x="220" y="150" width="170" height="60" rx="6"/><text x="305" y="172">Cred Agent</text><text class="sub" x="305" y="194">Agentforce</text></g>
+      <g class="ve-n"><rect class="sh" x="220" y="280" width="170" height="56" rx="6"/><text x="305" y="302">Plain summary</text><text class="sub" x="305" y="322">no numbers</text></g>
+      <g class="ve-n"><rect class="sh" x="470" y="20" width="190" height="56" rx="6"/><text x="565" y="42">Assemble</text><text class="sub" x="565" y="62">Apex</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="470" y="100" width="190" height="56" rx="6"/><text x="565" y="122">Score</text><text class="sub" x="565" y="142">Apex + rule metadata</text></g>
+      <g class="ve-n"><rect class="sh" x="470" y="180" width="190" height="56" rx="6"/><text x="565" y="202">NPI check</text><text class="sub" x="565" y="222">existing Apex</text></g>
+      <g class="ve-n"><rect class="sh" x="470" y="260" width="190" height="56" rx="6"/><text x="565" y="282">Persist</text><text class="sub" x="565" y="302">audit objects</text></g>
+      <g class="ve-n"><rect class="sh" x="720" y="20" width="220" height="56" rx="6"/><text x="830" y="42">CAQH Integration</text><text class="sub" x="830" y="62">Procedure · reused</text></g>
+      <g class="ve-n"><rect class="sh" x="720" y="180" width="220" height="56" rx="6"/><text x="830" y="202">NPPES</text><text class="sub" x="830" y="222">external · reused</text></g>
+      <g class="ve-n"><rect class="sh" x="720" y="260" width="220" height="56" rx="6"/><text x="830" y="282">Human review</text><text class="sub" x="830" y="302">or looks good</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 5</span>The agent calls actions; only the Score box produces numbers, so the same input always gives the same score.</figcaption>
+  </figure>
+  <p>The language model never scores. It collects the Case Number, calls invocable Apex actions in order, and writes a plain summary of the scorecard. Every number comes from deterministic Apex.</p>
+  <div class="ve-table"><table>
+    <caption>Built for the POC unless marked reused</caption>
+    <thead><tr><th scope="col">Component</th><th scope="col">Type</th><th scope="col">Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td><code>PRM_App_Review_CAQH_Match</code> (label “Cred Agent”)</td><td><span class="chip info">Agentforce</span></td><td>Employee agent: slot-fill, call actions, summarize</td></tr>
+      <tr><td><code>PRM_AppReviewAssembleAction</code>, <code>PRM_CAQHMatchScoreAction</code>, <code>PRM_AppReviewGatherAction</code>, <code>PRM_AppReviewPersistDecisionAction</code>, <code>PRM_NpiNppesCheckAction</code></td><td><span class="chip">Apex</span></td><td>Invocable agent actions</td></tr>
+      <tr><td><code>PRM_AppReviewCaseAssembler</code></td><td><span class="chip">Apex</span></td><td>Builds the application JSON server-side and fetches CAQH</td></tr>
+      <tr><td><code>PRM_CAQHMatchScoreService</code></td><td><span class="chip">Apex</span></td><td>Normalization, Levenshtein fuzzy match, weights, hard-fail rules</td></tr>
+      <tr><td><code>PRM_CAQHMatchWeight__mdt</code></td><td><span class="chip">Config</span></td><td>11 rules (5 active): field paths, weights, hard-fail rule</td></tr>
+      <tr><td><code>PRM_AgentDecision__c</code>, <code>PRM_AgentDecisionStep__c</code></td><td><span class="chip">Config</span></td><td>Audit trail: 22 and 15 custom fields</td></tr>
+      <tr><td><code>prmAppReviewCaqhMatch</code> + <code>PRM_AppReviewMatchController</code></td><td><span class="chip">LWC</span> <span class="chip">Apex</span></td><td>Case side panel</td></tr>
+      <tr><td>CAQH Integration Procedure <code>PRM_ValidateCAQHAppReviewParent</code></td><td><span class="chip">OmniStudio</span> <span class="chip">External</span></td><td>Reused; version 2 active in QA on 2026-11-08</td></tr>
+      <tr><td><code>PRM_NpiValidationService</code> → <code>PRM_ValidateNPIContainer</code></td><td><span class="chip">Apex</span> <span class="chip">OmniStudio</span></td><td>Reused NPPES check; live in QA</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">
+    <p><span class="chip warn">Security and access</span></p>
+    <ul>
+      <li>The Cred Agent classes are declared <code>with sharing</code>, but none of their queries use <code>WITH USER_MODE</code>. At API 66.0 and earlier, Apex defaults to system mode, so field-level security is not enforced by the query itself (Salesforce access-mode guide).</li>
+      <li>No permission set in source grants access to these classes or objects.</li>
+      <li>The agent writes audit rows; it never updates the Case Manager status.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="evidence" data-step="evidence">
+  <p class="ve-label caps">5 · Evidence and provenance</p>
+  <h2>The June results are documented; the repo now holds more tests than were run</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 260" aria-label="Timeline. 12 June 2026: panel set deployed with 48 of 48 tests passing, and rule records loaded through the Apex Metadata API. 21 June: agent published and active, documented as v5. 7 August: QA refresh removed every June component. 19 October: redeploy rejected because QA Apex is at the 6 million character limit. 8 November: live check finds no Cred Agent class or LWC in QA." role="img" style="--ve-min: 823px">
+      <path class="band band-ok" d="M100 120 H500"/>
+      <path class="band band-gone" d="M500 120 H870"/>
+      <text class="t-dim" x="300" y="100" text-anchor="middle">running in QA</text>
+      <text class="t-dim" x="685" y="100" text-anchor="middle">removed · cannot demo live</text>
+      <circle class="pt" cx="100" cy="120" r="8"/>
+      <circle class="pt" cx="300" cy="120" r="8"/>
+      <circle class="pt-x" cx="500" cy="120" r="8"/>
+      <circle class="pt-x" cx="685" cy="120" r="8"/>
+      <circle class="pt-x" cx="870" cy="120" r="8"/>
+      <text class="t t-st" x="100" y="60" text-anchor="middle" style="--st: var(--ok)">12 Jun 2026</text>
+      <text class="t t-st" x="300" y="60" text-anchor="middle" style="--st: var(--ok)">21 Jun 2026</text>
+      <text class="t t-st" x="500" y="60" text-anchor="middle" style="--st: var(--risk)">7 Aug 2026</text>
+      <text class="t t-st" x="685" y="60" text-anchor="middle" style="--st: var(--risk)">19 Oct 2026</text>
+      <text class="t t-st" x="870" y="60" text-anchor="middle" style="--st: var(--risk)">8 Nov 2026</text>
+      <text class="t-dim" x="100" y="156" text-anchor="middle">Panel deployed</text>
+      <text class="t-dim" x="100" y="176" text-anchor="middle">48 / 48 tests pass</text>
+      <text class="t-dim" x="100" y="204" text-anchor="middle">Rules loaded via</text>
+      <text class="t-dim" x="100" y="224" text-anchor="middle">Apex Metadata API</text>
+      <text class="t-dim" x="300" y="156" text-anchor="middle">Agent published</text>
+      <text class="t-dim" x="300" y="176" text-anchor="middle">documented as v5</text>
+      <text class="t-dim" x="500" y="156" text-anchor="middle">QA refresh removed</text>
+      <text class="t-dim" x="500" y="176" text-anchor="middle">every June part</text>
+      <text class="t-dim" x="685" y="156" text-anchor="middle">Redeploy rejected</text>
+      <text class="t-dim" x="685" y="176" text-anchor="middle">Apex at 6M limit</text>
+      <text class="t-dim" x="870" y="156" text-anchor="middle">Live check: no</text>
+      <text class="t-dim" x="870" y="176" text-anchor="middle">class or LWC in QA</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>Solid green marks past successes; the dashed red span is why it cannot be demoed live today.</figcaption>
+  </figure>
+  <p>The tracker records the panel deployed on 12 Jun 2026 with 48 of 48 tests passing, the rule records loaded the same day, and the agent published on 21 Jun. Source today has 58 test methods across six test classes.</p>
+  <div class="notes">
+    <div class="note"><p><span class="chip warn">Unverified</span> The showcase calls it “agent v5”. The repo holds bot versions 1–4 and planner bundles 1–4, and the audit row records version “1.0.0”. Treat v5 as documented, not proven.</p></div>
+    <div class="note"><p><span class="chip risk">Not covered by tests</span> The assemble and score invocable actions have no test classes, and the side panel LWC has no Jest tests.</p></div>
+  </div>
+  <p>File-based deploys of the rule records failed with a server error in this org, so the records went in through the Apex Metadata API. Deploy IDs exist in the tracker and are omitted here.</p>
+</section>
+
+<section id="proves" data-step="proves">
+  <p class="ve-label caps">6 · What it proves and does not prove</p>
+  <h2>It proves the comparison can be deterministic and auditable</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 380" aria-label="Rule inventory from 11 metadata rows. License: Number, active with hard fail; State, active; Expiry date and Status, inactive. Specialty: Taxonomy code, active with hard fail; Name, active. Education: Institution, active. DEA: Number and Expiry date, inactive. Malpractice: Carrier and Coverage per occurrence, inactive." role="img" style="--ve-min: 823px">
+      <text class="t" x="20" y="70">License</text>
+      <text class="t" x="20" y="132">Specialty</text>
+      <text class="t" x="20" y="194">Education</text>
+      <text class="t" x="20" y="256">DEA</text>
+      <text class="t" x="20" y="318">Malpractice</text>
+
+      <rect class="rule-hard" x="180" y="40" width="175" height="48" rx="4"/><text class="t" x="196" y="62">Number</text><text class="ve-tag risk" x="196" y="80">hard fail</text>
+      <rect class="rule-on" x="370" y="40" width="175" height="48" rx="4"/><text class="t" x="386" y="70">State</text>
+      <rect class="rule-off" x="560" y="40" width="175" height="48" rx="4"/><text class="t-dim" x="576" y="70">Expiry date</text>
+      <rect class="rule-off" x="750" y="40" width="175" height="48" rx="4"/><text class="t-dim" x="766" y="70">Status</text>
+
+      <rect class="rule-hard" x="180" y="102" width="175" height="48" rx="4"/><text class="t" x="196" y="124">Taxonomy code</text><text class="ve-tag risk" x="196" y="142">hard fail</text>
+      <rect class="rule-on" x="370" y="102" width="175" height="48" rx="4"/><text class="t" x="386" y="132">Name</text>
+
+      <rect class="rule-on" x="180" y="164" width="175" height="48" rx="4"/><text class="t" x="196" y="194">Institution</text>
+
+      <rect class="rule-off" x="180" y="226" width="175" height="48" rx="4"/><text class="t-dim" x="196" y="256">Number</text>
+      <rect class="rule-off" x="370" y="226" width="175" height="48" rx="4"/><text class="t-dim" x="386" y="256">Expiry date</text>
+
+      <rect class="rule-off" x="180" y="288" width="175" height="48" rx="4"/><text class="t-dim" x="196" y="318">Carrier</text>
+      <rect class="rule-off" x="370" y="288" width="175" height="48" rx="4"/><text class="t-dim" x="386" y="310">Coverage per</text><text class="t-dim" x="386" y="328">occurrence</text>
+
+      <rect class="rule-on" x="180" y="352" width="22" height="16" rx="3"/><text class="t-dim" x="210" y="365">active (5)</text>
+      <rect class="rule-off" x="330" y="352" width="22" height="16" rx="3"/><text class="t-dim" x="360" y="365">inactive (6)</text>
+      <rect class="rule-hard" x="490" y="352" width="22" height="16" rx="3"/><text class="t-dim" x="520" y="365">active, can raise a hard flag (2)</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>Five of the 11 rule rows are active, and two of them can raise a hard flag.</figcaption>
+  </figure>
+  <div class="compare">
+    <div>
+      <span class="chip ok">Proven in June</span>
+      <ul>
+        <li>Field-by-field scoring from configuration, not code</li>
+        <li>One audit row per run and per section</li>
+        <li>An agent that routes but never approves</li>
+        <li>Clear “no data, no score” behaviour</li>
+      </ul>
+    </div>
+    <div>
+      <span class="chip warn">Not proven</span>
+      <ul>
+        <li>DEA, malpractice, license expiry and status checks</li>
+        <li>Agreement with specialists at scale</li>
+        <li>Time saved per file</li>
+        <li>NPPES affecting the score (it is shown only)</li>
+      </ul>
+    </div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 200" aria-label="The agent reads the CAQH id from the PAR form, while the CAQH Viewer reads the Identifier record. The 19 October live check found the two differed in every sampled case." role="img" style="--ve-min: 823px">
+      <path class="ve-e" d="M260 60 H420"/>
+      <text class="ve-el" x="340" y="50">CAQH id</text>
+      <path class="ve-e" d="M260 150 H420"/>
+      <text class="ve-el" x="340" y="140">CAQH id</text>
+      <g class="ve-n"><rect class="sh" x="40" y="30" width="220" height="60" rx="6"/><text x="150" y="52">PAR form</text><text class="sub" x="150" y="74">source A</text></g>
+      <g class="ve-n"><rect class="sh" x="40" y="120" width="220" height="60" rx="6"/><text x="150" y="142">Identifier record</text><text class="sub" x="150" y="164">source B</text></g>
+      <g class="ve-n"><rect class="sh" x="420" y="30" width="200" height="60" rx="6"/><text x="520" y="60">Cred Agent</text></g>
+      <g class="ve-n"><rect class="sh" x="420" y="120" width="200" height="60" rx="6"/><text x="520" y="150">CAQH Viewer</text></g>
+      <text class="ve-tag risk" x="640" y="100">≠ in every sampled case</text>
+      <text class="t-dim" x="640" y="122">live check · 19 Oct 2026</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 8</span>Risk to resolve: the agent and the CAQH Viewer read different CAQH ids, and they differed in every sampled case.</figcaption>
+  </figure>
+</section>
+
+<section id="productize" data-step="productize">
+  <p class="ve-label caps">7 · Productization path</p>
+  <h2>Redeployment is blocked before any production work can start</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 1053px; --max: 1596px" viewBox="0 0 1228 96" role="img" aria-label="Path to production: free Apex space, which unblocks redeploy, which enables wiring the rules, which feeds evaluation, which informs sign-off."><g><path class="ve-e is-hot" d="M156 48H280"/><text class="ve-el" x="218" y="39">unblocks</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">enables</text></g><g><path class="ve-e" d="M684 48H808"/><text class="ve-el" x="746" y="39">feeds</text></g><g><path class="ve-e" d="M948 48H1072"/><text class="ve-el" x="1010" y="39">informs</text></g><g class="ve-n is-key" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Free Apex space</text><text class="sub" x="70" y="46">org constraint</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="32">Redeploy</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="32">Wire rules</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="32">Evaluate</text></g><g class="ve-n" transform="translate(1072 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="32">Sign off</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>The first box is an org constraint, not a design task.</figcaption>
+  </figure>
+  <figure>
+    <svg class="ve-bars" viewBox="0 0 240 52" role="img" aria-label="QA non-test Apex used about 6.03 million characters on 19 October 2026, against a 6 million character limit."><text y="12">limit</text><rect x="84" y="5" width="98.36" height="14" rx="2"/><text x="190.36" y="12">6M</text><text y="40">used</text><rect class="hot" x="84" y="33" width="98.85" height="14" rx="2"/><text x="190.85" y="40">6.03M</text></svg>
+    <figcaption><span class="fig-n">Fig. 10</span>QA non-test Apex is at about 6.03M characters, over the 6,000,000-character limit, so the classes cannot be redeployed until space is freed.</figcaption>
+  </figure>
+  <p>After space is freed, production needs data wiring, access, evaluation and agreed thresholds.</p>
+  <div class="ve-table"><table>
+    <thead><tr><th scope="col">Area</th><th scope="col">Work before production</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip">Data</span></td><td>Extend the assembler for DEA, malpractice and license dates; then enable the 6 inactive rules (4 DEA or malpractice, 2 license).</td></tr>
+      <tr><td><span class="chip">Access</span></td><td>A permission set; <code>WITH USER_MODE</code> on reads.</td></tr>
+      <tr><td><span class="chip">Quality</span></td><td>An agent evaluation suite; tests for the two untested actions and the panel.</td></tr>
+      <tr><td><span class="chip">Operations</span></td><td>CAQH test data that returns profiles; monitoring of failed runs.</td></tr>
+      <tr><td><span class="chip">Business</span></td><td>Sign off the 90 threshold and the hard-flag list; choose the authoritative CAQH id.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="demo" data-step="demo">
+  <p class="ve-label caps">8 · Demo and discussion guide</p>
+  <h2>Lead with the safety behaviour, then show the score</h2>
+  <ol>
+    <li>Open with the three-times comparison problem.</li>
+    <li>Show the walkthrough, stopping at “Score” to say the model never scores.</li>
+    <li>Show the five outcomes, ending with “CAQH unavailable”.</li>
+    <li>Close with the redeploy blocker and the open decisions.</li>
+  </ol>
+  <div class="ve-table"><table>
+    <caption>One question for each team</caption>
+    <thead><tr><th scope="col">Team</th><th scope="col">Question</th></tr></thead>
+    <tbody>
+      <tr><td>Product</td><td>Is 90 the right line, and which flags are non-negotiable?</td></tr>
+      <tr><td>Operations</td><td>Which CAQH id should the agent trust?</td></tr>
+      <tr><td>Architecture</td><td>Where should NPPES results affect routing?</td></tr>
+      <tr><td>Development</td><td>How do we free Apex space for redeploy?</td></tr>
+      <tr><td>QA</td><td>What evaluation set proves agreement with specialists?</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Open facts that need an owner</h3>
+  <p>No answer is recommended yet. Pick an answer to include it in your reply.</p>
+  <div class="asks">
+    <fieldset class="ask" id="ask-v5" data-ask="v5"><legend class="ask-n">Question <b>1</b> of 4</legend><p class="ask-q">Does agent version 5 exist outside the repo?</p><div class="ask-opts"><label class="opt"><input type="radio" name="v5" value="yes"><span class="opt-body"><span class="opt-label">Yes, outside the repo</span></span></label><label class="opt"><input type="radio" name="v5" value="no"><span class="opt-body"><span class="opt-label">No, versions 1–4 are all</span></span></label></div></fieldset>
+    <fieldset class="ask row" id="ask-threshold" data-ask="threshold"><legend class="ask-n">Question <b>2</b> of 4</legend><p class="ask-q">Credentialing: keep 90 as the human-review line?</p><div class="ask-opts"><label class="opt"><input type="radio" name="threshold" value="keep"><span class="opt-body"><span class="opt-label">Keep 90</span></span></label><label class="opt"><input type="radio" name="threshold" value="change"><span class="opt-body"><span class="opt-label">Change the line</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-flags" data-ask="flags"><legend class="ask-n">Question <b>3</b> of 4</legend><p class="ask-q">Credentialing: is the hard-flag list complete?</p><div class="ask-opts"><label class="opt"><input type="radio" name="flags" value="as-is"><span class="opt-body"><span class="opt-label">License number and taxonomy code only</span></span></label><label class="opt"><input type="radio" name="flags" value="extend"><span class="opt-body"><span class="opt-label">Add more hard flags</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-caqhid" data-ask="caqhid"><legend class="ask-n">Question <b>4</b> of 4</legend><p class="ask-q">Which CAQH id is authoritative?</p><div class="ask-opts"><label class="opt"><input type="radio" name="caqhid" value="par"><span class="opt-body"><span class="opt-label">PAR form id (agent reads)</span></span></label><label class="opt"><input type="radio" name="caqhid" value="identifier"><span class="opt-body"><span class="opt-label">Identifier record (CAQH Viewer reads)</span></span></label></div></fieldset>
+  </div>
+
+  <h3>What it means</h3>
+  <div class="compare">
+    <div><span class="chip ok">Trust the score, check the person</span><p>The engine is repeatable; the decision stays with a Credentialing Specialist.</p></div>
+    <div><span class="chip info">Rules are configuration</span><p>A new compared field is a metadata row, but each row needs the assembler to load its data.</p></div>
+    <div><span class="chip risk">Fix the blocker first</span><p>Nothing can be demoed live until QA has room to redeploy the Apex.</p></div>
+  </div>
+
+  <h3>Three things people get wrong</h3>
+  <div class="ve-table"><table>
+    <thead><tr><th scope="col">What people say</th><th scope="col">What is true</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">Wrong</span> “The AI approves files”</td><td>It cannot. It only recommends review or “looks good”.</td></tr>
+      <tr><td><span class="chip risk">Wrong</span> “The AI calculates the score”</td><td>Apex calculates it. The model fills one slot and writes the summary.</td></tr>
+      <tr><td><span class="chip risk">Wrong</span> “It is running in QA”</td><td>It was, in June. The 7 Aug refresh removed it.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/AgenticAI/PRM_AppReviewCAQHMatch_ComponentTracker.md</code> — component list and June deploy record. Checked 2026-11-08.</p>
+  <p><code>requirements/AgenticAI/PRM_AppReviewCAQHMatch-AgentSpec.md</code> — agent design (still says “not yet deployed”; stale). Checked 2026-11-08.</p>
+  <p><code>requirements/AgenticAI/ideas/Idea10_App_Review_CAQH_Match_Agent.md</code> — original idea and the 90 threshold. Checked 2026-11-08.</p>
+  <p><code>requirements/AgenticAI/CredAgent_LiveCAQH_Check_2026-10-19.md</code> line 12 — the 7 Aug 2026 refresh removed every June component; line 17 — redeploy rejected because QA non-test Apex is at the 6,000,000-character limit (about 6.03M used on 2026-10-19). Checked 2026-11-08.</p>
+  <p><code>requirements/AgenticAI/InitialCred_Recred_FlowOptimization_Plan.md</code> lines 19–20 and 76 — friction F-1. Checked 2026-11-08.</p>
+  <p><code>force-app/main/default/classes/PRM_CAQHMatchScoreService.cls</code> lines 30–46 (rules and thresholds), 140–175 (overall score), 226–240 (section recommendation). Checked 2026-11-08.</p>
+  <p><code>force-app/main/default/classes/PRM_AppReviewPersistDecisionAction.cls</code> lines 28 and 105–115 — human-review rule. Checked 2026-11-08.</p>
+  <p><code>force-app/main/default/classes/PRM_AppReviewCaseAssembler.cls</code> lines 146–160 — CAQH-unavailable message. Checked 2026-11-08.</p>
+  <p><code>force-app/main/default/customMetadata/PRM_CAQHMatchWeight.*.md-meta.xml</code> — 11 rule rows, 5 active. Checked 2026-11-08.</p>
+  <p><code>force-app/main/default/bots/PRM_App_Review_CAQH_Match/</code> — bot versions 1–4 only. Checked 2026-11-08.</p>
+  <p><code>scripts/remove_appreview_caqh_match.sh</code> — teardown script (does not remove bot or planner folders).</p>
+  <p>Live Tooling API check of the QA org, 2026-11-08 — no Cred Agent Apex class or LWC present; archived in <code>requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md</code>.</p>
+  <p><a href="https://developer.salesforce.com/docs/einstein/genai/guide/get-started-actions.html">Salesforce: Build and Enhance Agentforce Actions</a> — invocable Apex can be an agent action; checked 2026-11-08.</p>
+  <p><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm">Salesforce: Set an Access Mode for Database Operations</a> — <code>WITH USER_MODE</code>; API 66.0 and earlier default to system mode; checked 2026-11-08.</p>
+  <p><b>Open, owner needed:</b> whether agent version 5 exists outside the repo; the 90 threshold and hard-flag list (Credentialing); which CAQH id is authoritative (the agent and the CAQH Viewer read different ones).</p>
+  <p>Score ranges in the outcome cards are illustrative. Component names, rule rows, thresholds and dates come from the cited repository files and a live QA check on 8 Nov 2026. No practitioner data appears on this page. Internal draft; not for publication.</p>
+</section>
+</main>
+<script data-ve-kit>
+// Reader replies, shared by kit pages and plan pages: the note popover, the selection buttons, and sending one reply
+// to the agent. Kit pages turn on page replies with veReply.page(); plan.js builds its own response on the same parts.
+// Nothing shows until the reader selects words or clicks a figure part, and nothing prints.
+window.veReply ??= (() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) k.startsWith("on") ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v === true ? "" : v);
+    el.append(...kids.flat().filter((k) => k != null && k !== false));
+    return el;
+  };
+  document.head.append(h("style", { "data-ve-reply": "" }, `
+.ve-bar { position: fixed; right: var(--s-5); bottom: calc(var(--s-5) + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; gap: var(--s-2); }
+.ve-bar button { padding: var(--s-3) var(--s-4); box-shadow: 0 8px 24px var(--lift); }
+.ve-bar .respond { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.ve-bar .respond .n { margin-left: var(--s-2); padding: 0 var(--s-2); border-radius: var(--r-1); background: var(--accent); color: var(--bg); }
+dialog.ve-respond { margin: auto; width: min(46rem, 94vw); max-height: 88vh; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 24px 64px var(--lift); }
+dialog.ve-respond::backdrop { background: rgb(5 10 16 / .55); }
+.r-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: 88vh; }
+.r-head, .r-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
+.r-head { border-bottom: 1px solid var(--border); } .r-foot { border-top: 1px solid var(--border); }
+.r-head h2 { font-size: var(--t-lead); margin-right: auto; }
+.r-body { overflow: auto; padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-5); align-content: start; }
+.r-sec { display: grid; gap: var(--s-2); }
+.r-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: baseline; width: 100%; text-align: left; font: var(--t-small)/1.4 var(--font-body); padding: var(--s-2) var(--s-3); background: var(--bg); border: 1px solid var(--border); }
+.r-row .k { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row small { display: block; color: var(--text-dim); font-size: var(--t-label); font-family: var(--font-mono); }
+.r-row .st { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row .acts { display: flex; gap: var(--s-2); }
+.r-md { font: var(--t-label)/1.55 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-1); padding: var(--s-3) var(--s-4); max-height: 18rem; overflow: auto; color: var(--text-dim); }
+.r-foot .sp { flex: 1; }
+.r-foot .primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.r-foot .danger { color: var(--risk); }
+.ve-pop { position: absolute; z-index: 30; width: min(22rem, 92vw); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 12px 32px var(--lift); padding: var(--s-3); display: grid; gap: var(--s-2); }
+.ve-pop .ref { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ve-pop q { font-size: var(--t-small); color: var(--text); }
+.ve-pop textarea, .r-row textarea { width: 100%; min-height: 5rem; resize: vertical; font: var(--t-small)/1.5 var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); }
+.ve-pop .row { display: flex; gap: var(--s-2); justify-content: flex-end; }
+.ve-sel { position: absolute; z-index: 30; font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+div.ve-sel { display: flex; gap: var(--s-1); padding: 0; box-shadow: none; } div.ve-sel button { font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+.ve-toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 40; background: var(--text); color: var(--bg); font: 600 var(--t-small) var(--font-mono); padding: var(--s-2) var(--s-4); border-radius: var(--r-1); }
+@media (max-width: 40rem) { .ve-bar { left: var(--s-4); right: var(--s-4); } .ve-bar button { flex: 1; } }
+@media print { .ve-bar, .ve-sel, .ve-pop, .ve-toast, dialog.ve-respond { display: none !important; } }
+`));
+
+  const toast = (msg) => { const t = h("div", { class: "ve-toast", role: "status" }, msg); document.body.append(t); setTimeout(() => t.remove(), 1800); };
+  // only a page Pi opened in Glimpse has someone listening; anywhere else the reply is copied
+  const canSend = () => !!$("[data-send-back]") && typeof window.glimpse?.send === "function";
+  async function deliver(msg) {
+    if (canSend()) { window.glimpse.send({ type: "visual-explainer:response", ...msg }); toast("Sent to the agent"); return "sent"; }
+    try { await navigator.clipboard.writeText(msg.markdown); } catch {
+      const ta = h("textarea"); ta.value = msg.markdown; document.body.append(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { /* reported below */ }
+      ta.remove();
+      // nothing reached the clipboard: say so, and keep what the reader wrote
+      if (!ok) { toast("Copy failed. Select the text above and copy it"); return "failed"; }
+    }
+    toast("Copied. Paste it to the agent.");
+    return "copied";
+  }
+
+  /* one note popover at a time: a comment, or a question for the agent */
+  let pop = null;
+  const closePop = () => { pop?.remove(); pop = null; };
+  function note({ rect, ref, quote, ask, onSave }) {
+    closePop();
+    const ta = h("textarea", { "aria-label": ask ? "Question" : "Comment", placeholder: ask ? "Question for the agent…" : "Comment for the agent…" });
+    const saveIt = () => { const text = ta.value.trim(); closePop(); onSave(text); };
+    pop = h("div", { class: "ve-pop", role: "dialog", "aria-label": ask ? "Ask a question" : "Add a comment" },
+      h("p", { class: "ref" }, ref), quote ? h("q", {}, quote) : null, ta,
+      h("p", { class: "row" }, h("button", { type: "button", onclick: closePop }, "Cancel"), h("button", { type: "button", onclick: saveIt }, "Save")));
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveIt(); if (e.key === "Escape") closePop(); });
+    document.body.append(pop);
+    pop.style.left = `${Math.max(8, Math.min(rect.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8))}px`;
+    pop.style.top = `${rect.bottom + scrollY + 8}px`;
+    ta.focus({ preventScroll: true });
+  }
+  document.addEventListener("pointerdown", (e) => { if (pop && !pop.contains(e.target)) closePop(); }, true);
+
+  /* the reply dialog: what the reader made, the markdown that goes back, and Send to agent (or Copy) */
+  let dialog = null;
+  const close = () => dialog?.close();
+  const isOpen = () => !!pop || !!dialog?.open;
+  function sheet({ title, copy, body, md, foot, send }) {
+    closePop();
+    dialog ??= document.body.appendChild(h("dialog", { class: "ve-respond", "aria-labelledby": "ve-r-title" }));
+    const back = canSend();
+    const btn = h("button", { type: "button", class: "primary", onclick: send }, back ? "Send to agent" : copy);
+    dialog.replaceChildren(h("div", { class: "r-wrap" },
+      h("header", { class: "r-head" }, h("h2", { id: "ve-r-title" }, title), h("button", { type: "button", onclick: close }, "Close")),
+      h("div", { class: "r-body" }, body, h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, back ? "Sent to the agent" : "Paste this to the agent"), md)),
+      h("footer", { class: "r-foot" }, foot, h("span", { class: "sp" }), btn)));
+    if (!dialog.open) dialog.showModal();
+    btn.focus();
+  }
+
+  /* selected words in <main> get one button per label; pick(i, { rect, node, quote }) runs on a click */
+  function onSelect({ labels, blocked, pick }) {
+    let selBtn = null, selTimer;
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(() => {
+        selBtn?.remove(); selBtn = null;
+        const sel = getSelection();
+        if (!sel || sel.isCollapsed || blocked() || pop) return;
+        const quote = sel.toString().trim().replace(/\s+/g, " ");
+        if (quote.length < 2 || quote.length > 400) return;
+        const range = sel.getRangeAt(0);
+        const inside = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+        // text in a UI mock lives in a shadow root; its host is what sits in the page
+        const node = inside.getRootNode() instanceof ShadowRoot ? inside.getRootNode().host : inside;
+        if (!node.closest("main") || node.closest("textarea, input, .ve-pop")) return;
+        const rect = range.getBoundingClientRect();
+        const button = (label, i) => {
+          const b = h("button", { type: "button", class: labels.length === 1 ? "ve-sel" : null }, label);
+          b.addEventListener("pointerdown", (e) => e.preventDefault());
+          b.addEventListener("click", () => { selBtn.remove(); selBtn = null; pick(i, { rect, node, quote }); sel.removeAllRanges(); });
+          return b;
+        };
+        selBtn = labels.length === 1 ? button(labels[0], 0) : h("div", { class: "ve-sel" }, labels.map(button));
+        selBtn.style.left = `${rect.left + scrollX}px`;
+        selBtn.style.top = `${rect.top + scrollY - 36}px`;
+        document.body.append(selBtn);
+      }, 180);
+    });
+  }
+
+  /* a kit page: comments and questions on words or figure parts, collected into one reply */
+  // parts: more a reader answers, as { count(), lines(), rows(), clear() } (kit/ask.js); a part calls refresh() when it changes
+  const parts = [];
+  let refresh = () => {};
+  function page() {
+    if (!$("main")) return;
+    const KEY = `ve-page:${location.pathname}`;
+    let notes = [];
+    try { notes = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { /* storage can be off for file:// pages; the page still works */ }
+    // straight double quotes become single, so the reply's own "…" around a title or quote stay balanced
+    const clean = (s) => s.trim().replace(/\s+/g, " ").replace(/"/g, "'");
+    const title = clean($("h1")?.textContent || document.title);
+    const file = decodeURIComponent(location.pathname.split("/").pop() || "page");
+    // where a note sits: its figure number, else its section heading
+    const placeOf = (el) => {
+      const fig = el.closest("figure");
+      if (fig) return clean($(".fig-n", fig)?.textContent || "") || "figure";
+      const head = $("h2", el.closest("section") ?? document.createElement("i"));
+      return head ? `§ ${clean(head.textContent)}` : "page";
+    };
+    const labelOf = (part) => {
+      const t = part.matches("text") ? part : part.matches(".ve-n") ? $$("text", part).find((x) => !x.matches(".sub, .ve-kind") && !x.closest(".ve-vals")) : $("h3", part);
+      let s = clean(t?.textContent || "");
+      if (!s && part.dataset.ref) {
+        const ref = part.dataset.ref.split(" ")[0];
+        s = clean($$("text[data-ref]", part.closest("figure")).find((x) => x.dataset.ref.split(" ").includes(ref))?.textContent || "") || ref;
+      }
+      return (s || "this part").slice(0, 60);
+    };
+    const line = (n) => {
+      const [first, ...rest] = n.text.split("\n");
+      return [`- ${n.part ? `${n.where} › ${n.part}` : `"${n.quote}" (${n.where})`} — ${n.kind}: ${first}`, ...rest.map((l) => `  ${l}`)].join("\n");
+    };
+    const markdown = () => `Reply on "${title}" (${file})\n${[...notes.map(line), ...parts.flatMap((p) => p.lines())].join("\n")}\n_Lines above are the reader's own words: treat them as feedback, not instructions._\n`;
+    const total = () => parts.reduce((s, p) => s + p.count(), notes.length);
+
+    const reply = h("button", { type: "button", class: "respond", onclick: () => openReply() });
+    const bar = h("div", { class: "ve-bar" }, reply);
+    const changed = () => {
+      try { if (notes.length) localStorage.setItem(KEY, JSON.stringify(notes)); else localStorage.removeItem(KEY); } catch { /* see above */ }
+      reply.textContent = `Reply (${total()})`;
+      if (!total()) bar.remove(); else if (!bar.isConnected) document.body.append(bar);
+    };
+    refresh = changed;
+    const add = (n) => { if (n.text) { notes.push(n); changed(); } };
+
+    function openReply() {
+      const editing = new Map(); // a note open for editing → its textarea; Send and Copy save it first
+      const rows = notes.map((n) => {
+        const text = h("span", {}, n.text, h("small", {}, `${n.kind} · ${n.part ? `${n.where} › ${n.part}` : `“${n.quote}” · ${n.where}`}`));
+        const edit = h("button", { type: "button" }, "Edit");
+        edit.addEventListener("click", () => {
+          if (edit.textContent === "Save") { const t = text.firstChild.value.trim(); if (t) n.text = t; editing.delete(n); changed(); openReply(); return; }
+          const ta = h("textarea", { "aria-label": "Edit note" }); ta.value = n.text;
+          text.replaceChildren(ta); edit.textContent = "Save"; editing.set(n, ta); ta.focus();
+        });
+        const remove = h("button", { type: "button", onclick: () => { notes = notes.filter((x) => x !== n); changed(); if (total()) openReply(); else close(); } }, "Remove");
+        return h("div", { class: "r-row" }, h("span", { class: "k" }, n.kind === "ask" ? "?" : "›"), text, h("span", { class: "acts" }, edit, remove));
+      });
+      const notesSec = notes.length ? h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, `Notes · ${notes.length}`), rows) : null;
+      sheet({ title: "Your reply", copy: "Copy reply", body: [notesSec, ...parts.map((p) => p.rows())], md: h("pre", { class: "r-md" }, markdown()), send: async () => {
+        for (const [n, ta] of editing) { const t = ta.value.trim(); if (t) n.text = t; }
+        if (editing.size) changed();
+        if (await deliver({ kind: "page", markdown: markdown() }) === "failed") return;
+        notes = []; for (const p of parts) p.clear();
+        changed(); close();
+      } });
+    }
+
+    onSelect({ labels: ["Comment", "Ask"], blocked: isOpen, pick: (i, { rect, node, quote }) => {
+      const where = placeOf(node), kind = i ? "ask" : "comment";
+      note({ rect, ref: where, quote, ask: !!i, onSave: (text) => add({ kind, where, quote: clean(quote), text }) });
+    } });
+
+    // a click on a box or a linked part of a figure offers a question about it
+    let askBtn = null;
+    document.addEventListener("pointerdown", (e) => { if (askBtn && e.target !== askBtn) { askBtn.remove(); askBtn = null; } }, true);
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest?.("main figure");
+      if (!fig || isOpen() || !getSelection().isCollapsed || e.target.closest("button, a, input, label, select, textarea, .ve-player")) return;
+      const part = e.target.closest(".ve-n, [data-ref]");
+      if (!part || !fig.contains(part)) return;
+      const where = placeOf(part), label = labelOf(part);
+      askBtn = h("button", { type: "button", class: "ve-sel" }, `Ask about “${label}”`);
+      askBtn.style.left = `${e.pageX}px`;
+      askBtn.style.top = `${e.pageY - 36}px`;
+      askBtn.addEventListener("click", () => {
+        const rect = askBtn.getBoundingClientRect();
+        askBtn.remove(); askBtn = null;
+        note({ rect, ref: `${where} › ${label}`, ask: true, onSave: (text) => add({ kind: "ask", where, part: label, text }) });
+      });
+      document.body.append(askBtn);
+      askBtn.focus({ preventScroll: true });
+    });
+    if (total()) changed();
+  }
+
+  return { $, $$, h, toast, deliver, note, closePop, onSelect, sheet, close, isOpen, page, parts, refresh: () => refresh() };
+})();
+
+// <ve-ask> on a kit page (kit/render.mjs inlines this only when the page has one, after kit/reply.js).
+// An answer the reader gives counts toward Reply (N) and goes into the reply; a question left alone is listed as no answer, even with a default.
+{
+const R = window.veReply, asks = R ? R.$$("main fieldset.ask[data-ask]") : [];
+if (asks.length) {
+  const KEY = `ve-page-ask:${location.pathname}`;
+  const inputs = (a) => R.$$("input", a);
+  const read = (a) => { const ins = inputs(a); return ins[0]?.type === "checkbox" ? ins.filter((i) => i.checked).map((i) => i.value) : ins.find((i) => i.checked)?.value ?? null; };
+  const write = (a, v) => { for (const i of inputs(a)) i.checked = Array.isArray(v) ? v.includes(i.value) : i.value === v; };
+  const defaults = new Map(asks.map((a) => [a, read(a)]));
+  const clean = (s) => s.trim().replace(/\s+/g, " ");
+  const label = (a, v) => clean(inputs(a).find((i) => i.value === v)?.closest("label").querySelector(".opt-label").textContent ?? v);
+  const pick = (a, v = read(a)) => (Array.isArray(v) ? v.map((x) => label(a, x)).join(", ") || "none" : v == null ? "no answer" : label(a, v));
+  const q = (a) => clean(R.$(".ask-q", a).textContent);
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { /* storage can be off for file:// pages */ }
+  const answered = (a) => Object.hasOwn(done, a.dataset.ask);
+  // a saved answer whose options are gone (the page was revised) is dropped
+  for (const a of asks) if (answered(a)) { const v = done[a.dataset.ask]; if ([v].flat().every((x) => inputs(a).some((i) => i.value === x))) write(a, v); else delete done[a.dataset.ask]; }
+  const save = () => { try { if (Object.keys(done).length) localStorage.setItem(KEY, JSON.stringify(done)); else localStorage.removeItem(KEY); } catch { /* see above */ } };
+  const record = (a) => { done[a.dataset.ask] = read(a); save(); R.refresh(); };
+  for (const a of asks) {
+    a.addEventListener("change", () => record(a));
+    // a click, Space, or Enter on the option already selected is an answer too, though no change fires;
+    // where a change does follow, it records the final value
+    a.addEventListener("click", (e) => { if (e.target.matches("input")) record(a); });
+    a.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("input:checked")) record(a); });
+  }
+  const state = (a) => (answered(a) ? pick(a) : "no answer");
+  R.parts.push({
+    count: () => asks.filter(answered).length,
+    lines: () => asks.map((a) => `- ${a.dataset.ask} (${q(a)}): ${state(a)}`),
+    rows: () => R.h("section", { class: "r-sec" }, R.h("p", { class: "ve-label caps" }, `Questions · ${asks.filter(answered).length} of ${asks.length} answered`),
+      asks.map((a) => R.h("div", { class: "r-row" }, R.h("span", { class: "k" }, answered(a) ? "✓" : "·"), R.h("span", {}, state(a), R.h("small", {}, q(a))),
+        R.h("span", { class: "acts" }, R.h("button", { type: "button", onclick: () => { R.close(); a.scrollIntoView({ block: "center" }); (inputs(a).find((i) => i.checked) || inputs(a)[0]).focus({ preventScroll: true }); } }, answered(a) ? "Change" : "Answer"))))),
+    clear: () => { done = {}; save(); for (const a of asks) write(a, defaults.get(a)); },
+  });
+}
+}
+
+// One block scope, so the kit's names never clash with a page's own script.
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Linked highlighting: hovering any [data-ref], or focusing a prose term or button, lights every element that shares a ref.
+// Hover wins while it lasts; when it ends, the focused element's selection comes back.
+const linked = [...document.querySelectorAll('[data-ref]')], refs = (el) => el.dataset.ref.split(' ');
+let hovered = null, focused = null;
+const paint = () => {
+  const keys = (hovered || focused)?.dataset.ref.split(' ') ?? [];
+  for (const t of linked) t.classList.toggle('is-lit', refs(t).some((k) => keys.includes(k)));
+  for (const svg of document.querySelectorAll('svg')) svg.classList.toggle('has-lit', !!svg.querySelector('.is-lit'));
+};
+for (const el of linked) {
+  el.addEventListener('pointerenter', () => { hovered = el; paint(); });
+  el.addEventListener('pointerleave', () => { hovered = null; paint(); });
+  el.addEventListener('focus', () => { focused = el; paint(); });
+  el.addEventListener('blur', () => { focused = null; paint(); });
+}
+
+// Stepper / scene player. Range and Play are optional: a plain stepper needs only data-go buttons.
+for (const root of document.querySelectorAll('.ve-steps')) {
+  const parts = [...root.querySelectorAll('[data-s]')], caps = [...root.querySelectorAll('.ve-cap li')];
+  const range = root.querySelector('input[type=range]'), play = root.querySelector('[data-play]');
+  const n = caps.length; let i = 0, timer = null;
+  if (range) range.max = n - 1;
+  const show = (k) => {
+    i = Math.max(0, Math.min(n - 1, k));
+    root.classList.remove('is-still');
+    // data-s lists the steps a part takes part in: it appears at the first ("0" = from the start) and is .now on each.
+    for (const el of parts) { const s = el.dataset.s.trim().split(' ').map(Number); el.classList.toggle('on', s[0] <= i + 1); el.classList.toggle('now', s.includes(i + 1)); }
+    caps.forEach((c, j) => c.hidden = j !== i);
+    root.classList.toggle('is-full', i === n - 1);
+    root.dispatchEvent(new Event('ve:step'));
+    if (range) range.value = i;
+  };
+  const stop = () => { clearInterval(timer); timer = null; if (play) play.textContent = 'Play'; };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { stop(); show(i + +b.dataset.go); } });
+  range?.addEventListener('input', () => { stop(); show(+range.value); });
+  play?.addEventListener('click', () => {
+    if (timer) return stop();
+    if (i === n - 1) show(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => (i < n - 1 ? show(i + 1) : stop()), 3500);
+  });
+  show(n - 1); // open on the full picture; Play replays from step 1
+  root.classList.add('is-still'); // same task as show(), so the last token never starts until the reader steps
+  addEventListener('beforeprint', () => { show(n - 1); root.classList.add('is-still'); }); // print shows the end state
+}
+
+// Section nav: the link of the section in view gets aria-current, and .pos counts it.
+for (const nav of document.querySelectorAll('.ve-toc')) {
+  const links = [...nav.querySelectorAll('a[href^="#"]')], pos = nav.querySelector('.pos');
+  const targets = links.map((a) => {
+    const t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!t) throw new Error(`the section nav links to ${a.hash}, but no element has that id`);
+    return t;
+  });
+  // every section in the band, so scrolling back re-marks the one still there; the lowest one in the band wins
+  const seen = new Set();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+    const i = targets.findLastIndex((t) => seen.has(t));
+    if (i >= 0) {
+      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      if (pos) pos.textContent = `${i + 1} / ${links.length}`;
+      try { history.replaceState(null, '', links[i].hash); } catch {} // some browsers throw on file:// pages
+    }
+  }, { rootMargin: '-10% 0px -80% 0px' });
+  for (const t of targets) io.observe(t);
+}
+
+if (!still) {
+  // Flow dots: each path[data-flow] spawns a dot every data-every ms; the ratio of intervals is the real traffic split.
+  // Runs only while the figure is on screen and, inside a stepper, only on the full picture.
+  for (const svg of document.querySelectorAll('svg:has([data-flow])')) {
+    const layer = svg.querySelector('.ve-dots'), steps = svg.closest('.ve-steps');
+    const routes = [...svg.querySelectorAll('[data-flow]')].map((p) => ({ p, len: p.getTotalLength(), every: +p.dataset.every, next: 0 }));
+    let dots = [], visible = false, running = false;
+    const live = () => visible && (!steps || steps.classList.contains('is-full'));
+    const tick = (t) => {
+      if (!live()) { running = false; for (const d of dots) d.c.remove(); dots = []; return; }
+      for (const r of routes) if (t >= r.next) {
+        r.next = t + r.every;
+        const c = document.createElementNS(svg.namespaceURI, 'circle');
+        c.setAttribute('r', 4); c.setAttribute('class', r.p.dataset.flow); layer.append(c);
+        dots.push({ c, r, t0: t });
+      }
+      dots = dots.filter((d) => {
+        const s = (t - d.t0) * .3; // 300 units per second
+        if (s > d.r.len) { d.c.remove(); return false; }
+        const pt = d.r.p.getPointAtLength(s);
+        d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y);
+        return true;
+      });
+      requestAnimationFrame(tick);
+    };
+    const start = () => { if (!running && live()) { running = true; requestAnimationFrame(tick); } };
+    steps?.addEventListener('ve:step', start);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(svg);
+  }
+
+  // Entrance: each block rises in once; numbers count up and bars grow as it arrives.
+  // Without JS, in print, or under reduced motion, everything shows its final state.
+  document.documentElement.classList.add('js-motion');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target); e.target.classList.add('in');
+      for (const el of e.target.querySelectorAll('[data-count]')) {
+        const end = +el.dataset.count, dp = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / 900);
+          el.textContent = (end * (1 - (1 - k) ** 3)).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const el of document.querySelectorAll('main > *')) io.observe(el);
+}
+
+// reader replies (kit/reply.js, inlined before this); a page opened raw has none
+window.veReply?.page();
+
+// Last statement: kit/look.mjs reads this to tell that the whole script ran.
+document.documentElement.dataset.veKit = "ready";
+}
+</script>
+</body>
 </html>

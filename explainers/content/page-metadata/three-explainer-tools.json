@@ -11,6 +11,7 @@
   "draft": true,
   "classification": "internal",
   "mode": "simulation",
+  "engine": "visual-explainer",
   "illustrative": true,
   "steps": ["overview", "mechanism", "quality", "meaning", "try", "remember"],
   "badOutcome": "bad",

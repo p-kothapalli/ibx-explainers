@@ -32,7 +32,7 @@ Use one workflow and choose the smallest mode that meets the reader’s goal.
 | Mode         | Use when                                                                            | Engine                                                        |
 | ------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | `quick`      | One self-contained visual, diagram, review, comparison, fact-check, plan, or recap  | `.cursor/skills/visual-explainer/`                            |
-| `published`  | A durable, indexed, hosted walkthrough                                              | `explainers/` HTML page kit                                   |
+| `published`  | A durable, indexed, hosted walkthrough                                              | visual-explainer page, rendered into `explainers/`            |
 | `simulation` | A published walkthrough with choices and a visible trace, including one bad outcome | `explainers/` HTML page kit plus `public/kit/ibx/scenario.js` |
 | `slides`     | An HTML slide deck or best-effort PPTX                                              | visual-explainer                                              |
 | `video`      | A narrated or captioned MP4                                                         | visual-explainer                                              |
@@ -89,11 +89,11 @@ Do not publish it automatically.
 ### Published or simulation
 
 1. Work from `explainers/`.
-2. Run `npm run new:page -- "Title" --slug <slug>`; add `--simulation` when needed.
+2. Run `npm run new:page -- "Title" --slug <slug>`. Pages default to the visual-explainer engine: you edit `content/pages-src/<slug>.src.html` and render with `npm run render:page -- <slug>`. (`--page-kit` keeps the legacy scroll-stage layout; `--simulation` still uses it.)
 3. Keep metadata `draft: true` and `classification: internal` until publication is approved.
-4. Follow [references/page-anatomy.md](references/page-anatomy.md) and [references/writing.md](references/writing.md).
+4. Follow [references/page-anatomy.md](references/page-anatomy.md) and [references/writing.md](references/writing.md), plus the visual-explainer style guide and kit reference.
 5. Use shared kit modules. Do not copy code from Headless Toolkit.
-6. Use B’s pinned Mermaid package. Pele remains private to visual-explainer.
+6. Pele remains private to visual-explainer.
 
 ## Check
 
@@ -101,6 +101,7 @@ After each capability:
 
 ```bash
 cd explainers
+npm run render:page -- <slug>
 npm run validate
 npm test
 npm run check -- --quick

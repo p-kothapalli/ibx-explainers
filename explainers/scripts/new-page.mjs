@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { CONTENT_DIR, parseArgs, slugify } from "./lib.mjs";
 import { icons } from "../server/icons.js";
 
@@ -8,7 +10,7 @@ const { positional, flags } = parseArgs(process.argv.slice(2));
 const title = positional.join(" ").trim();
 if (!title) {
   console.error(
-    'Usage: npm run new:page -- "Title" [--slug short-name] [--simulation]'
+    'Usage: npm run new:page -- "Title" [--slug short-name] [--simulation] [--page-kit]'
   );
   process.exit(2);
 }
@@ -122,8 +124,90 @@ const html = `<!doctype html>
 </html>
 `;
 
+const visualExplainer = !simulation && !flags["page-kit"];
+
+const veSteps = ["why", "how", "detail", "meaning", "open"];
+const veHtml = `<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>${escapedTitle}</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+.meta, section p { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#why">Why</a><a href="#how">How it works</a><a href="#detail">Detail</a><a href="#meaning">What it means</a><a href="#open">Open questions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a></p>
+  <p class="eyebrow">Explainer</p>
+  <h1>${escapedTitle}</h1>
+  <p class="lead">One sentence that gives the answer. <b>Bold the claim the reader must keep.</b></p>
+  <p class="meta">Internal draft · sources checked ${today}</p>
+</header>
+
+<section id="why" data-step="why">
+  <p class="ve-label caps">1 · Why</p>
+  <h2>State the problem as a claim</h2>
+  <p>Explain the reader’s starting point. Replace this with a figure.</p>
+</section>
+
+<section id="how" data-step="how">
+  <p class="ve-label caps">2 · How it works</p>
+  <h2>Show how the parts work together</h2>
+  <p>Use a hand-drawn SVG figure or a &lt;ve-flow&gt; stepper.</p>
+</section>
+
+<section id="detail" data-step="detail">
+  <p class="ve-label caps">3 · Detail</p>
+  <h2>Show the rule that decides the outcome</h2>
+  <p>Use small multiples (.cases) or a .ve-table.</p>
+</section>
+
+<section id="meaning" data-step="meaning">
+  <p class="ve-label caps">4 · What it means</p>
+  <h2>Say what changes for the reader</h2>
+  <p>Turn the mechanism into a decision.</p>
+</section>
+
+<section id="open" data-step="open">
+  <p class="ve-label caps">5 · Open questions</p>
+  <h2>Name what is still undecided</h2>
+  <p>Use &lt;ve-ask&gt; with a default option for each decision.</p>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p>List every source with its repository path and checked date. No illustrative data is used.</p>
+</section>
+</main>
+</body>
+</html>
+`;
+
 fs.mkdirSync(pagesDir, { recursive: true });
 fs.mkdirSync(metadataDir, { recursive: true });
+if (visualExplainer) {
+  const srcDir = path.join(CONTENT_DIR, "pages-src");
+  const srcFile = path.join(srcDir, `${slug}.src.html`);
+  fs.mkdirSync(srcDir, { recursive: true });
+  fs.writeFileSync(srcFile, veHtml);
+  const { mode, ...rest } = metadata;
+  const veMetadata = { ...rest, mode, engine: "visual-explainer", steps: veSteps };
+  fs.writeFileSync(metadataFile, `${JSON.stringify(veMetadata, null, 2)}\n`);
+  const rendered = spawnSync(
+    process.execPath,
+    [path.join(path.dirname(fileURLToPath(import.meta.url)), "ibx/render-page.mjs"), slug, "--no-check"],
+    { stdio: "inherit" }
+  );
+  console.log(`Created ${path.relative(process.cwd(), srcFile)}`);
+  console.log(`Created ${path.relative(process.cwd(), metadataFile)}`);
+  console.log(`Edit the .src.html, then run: npm run render:page -- ${slug}`);
+  process.exit(rendered.status ?? 1);
+}
 fs.writeFileSync(pageFile, html);
 fs.writeFileSync(metadataFile, `${JSON.stringify(metadata, null, 2)}\n`);
 console.log(`Created ${path.relative(process.cwd(), pageFile)}`);

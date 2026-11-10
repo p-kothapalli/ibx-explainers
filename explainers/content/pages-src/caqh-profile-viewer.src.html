@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>One read-only button shows the CAQH profile as 20 readable sections</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-st { fill: var(--st, var(--accent)); font-weight: 600; }
+svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, monospace); }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-mono { font-size: 14px; }
+.meta, .sources p, section p, section li { overflow-wrap: anywhere; }
+svg .card-box { fill: none; stroke: var(--st, var(--border-bright)); stroke-width: 1.75; }
+svg .card-box.dashed { stroke-dasharray: 6 4; }
+svg .card-box.dotted { stroke-dasharray: 2 4; }
+.ve-svg .panel { fill: none; stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-svg .rail { stroke: var(--border-bright); stroke-width: 1.5; }
+.ve-svg .pt { fill: var(--bg); stroke: var(--text); stroke-width: 1.75; }
+.ve-svg .pt-key { fill: var(--accent); stroke: var(--accent); stroke-width: 1.75; }
+.ve-svg .pt-x { fill: var(--bg); stroke: var(--text-dim); stroke-width: 1.75; stroke-dasharray: 3 2; }
+.chips-row { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-3) 0; }
+.chips-row .chip { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s-5); }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means h3 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; max-width: 45ch; }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#problem">Problem</a><a href="#demonstrated">Demonstrated</a><a href="#walkthrough">Walkthrough</a><a href="#design">Design</a><a href="#evidence">Evidence</a><a href="#proves">Proves</a><a href="#productize">Productize</a><a href="#demo">Demo</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a></p>
+  <p class="eyebrow">POC 3 · Intake and Application Review · CAQH Profile Viewer</p>
+  <h1>One read-only button shows the CAQH profile as <span class="num">20 readable sections</span></h1>
+  <p class="lead">“Fetch CAQH Data” on the Case Manager finds the practitioner’s CAQH id, calls the CAQH Integration Procedure that already exists, and turns its nested response into labelled sections. <b>It writes nothing, and it adds no new integration.</b></p>
+  <div class="chips-row" aria-label="Status">
+    <span class="chip warn">Maturity: built, not deployed in QA</span>
+    <span class="chip info">Evidence E1: deployed 26 Jun 2026; source in repo</span>
+    <span class="chip">Internal draft</span>
+  </div>
+  <p class="meta">Internal draft · facts checked 2026-11-08 against repository source and a live QA check</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 300" aria-label="The Fetch CAQH Data button on the Case Manager resolves the CAQH id from the Identifier record, calls the existing CAQH Integration Procedure, and shapes the response into 20 sections. The path that would write Salesforce data is blocked: nothing is written.">
+    <path class="ve-e" d="M190 90 H280"/>
+    <text class="ve-el" x="235" y="80">resolves</text>
+    <path class="ve-e" d="M450 90 H530"/>
+    <text class="ve-el" x="490" y="80">calls</text>
+    <path class="ve-e is-hot" d="M720 90 H800"/>
+    <text class="ve-el" x="760" y="80">shapes</text>
+    <path class="ve-e is-async" d="M890 120 V228 H720"/>
+    <text class="ve-x" x="800" y="233">✕</text>
+    <text class="ve-el l" x="880" y="180">writes nothing</text>
+
+    <g class="ve-n" data-ref="button"><rect class="sh" x="20" y="60" width="170" height="60" rx="6"/><text x="105" y="82">Case Manager</text><text class="sub" x="105" y="104">Fetch CAQH Data</text></g>
+    <g class="ve-n" data-ref="ident"><rect class="sh" x="280" y="60" width="170" height="60" rx="6"/><text x="365" y="82">CAQH id</text><text class="sub" x="365" y="104">Identifier record</text></g>
+    <g class="ve-n" data-ref="ip"><rect class="sh" x="530" y="60" width="190" height="60" rx="6"/><text x="625" y="82">Existing CAQH IP</text><text class="sub" x="625" y="104">reused callout</text></g>
+    <g class="ve-n is-key" data-ref="sections"><rect class="sh" x="800" y="60" width="180" height="60" rx="6"/><text x="890" y="82">20 sections</text><text class="sub" x="890" y="104">accordion, read only</text></g>
+    <g class="ve-n is-gone"><rect class="sh" x="520" y="200" width="200" height="56" rx="6"/><text x="620" y="228">Salesforce records</text></g>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>One live round trip from the Case Manager to CAQH and back; the viewer reads and shows, and never writes.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Sections rendered</span><span class="val"><span data-count="20">20</span><span class="unit">sections</span></span><small>empty sections are hidden</small></div>
+  <div class="kpi"><span class="ve-label">June QA validation</span><span class="val"><span data-count="16">16</span><span class="unit">of 31 ids</span></span><small>returned a profile</small></div>
+  <div class="kpi"><span class="ve-label">Tests in source</span><span class="val"><span data-count="16">16</span><span class="unit">tests</span></span><small>8 Apex + 8 Jest</small></div>
+  <div class="kpi"><span class="ve-label">Records written</span><span class="val"><span data-count="0">0</span><span class="unit">DML</span></span><small>read-only viewer</small></div>
+</div>
+
+<section id="problem" data-step="problem">
+  <p class="ve-label caps">1 · Business problem</p>
+  <h2>Specialists compare CAQH and Salesforce in two windows</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 280" aria-label="App Review, PSV and QC hand the case off in turn, and each team looks up the CAQH portal again. The specialist compares the portal with the Case Manager by eye.">
+      <path class="ve-e" d="M200 68 H310"/>
+      <text class="ve-el" x="255" y="58">hands off</text>
+      <path class="ve-e" d="M490 68 H600"/>
+      <text class="ve-el" x="545" y="58">hands off</text>
+      <path class="ve-e" d="M115 96 V208 H300"/>
+      <text class="ve-el r" x="125" y="160">looks up</text>
+      <path class="ve-e" d="M400 96 V180"/>
+      <text class="ve-el r" x="410" y="145">looks up again</text>
+      <path class="ve-e" d="M690 96 V195 H600"/>
+      <text class="ve-el r" x="700" y="145">looks up again</text>
+      <path class="ve-e is-async" d="M600 225 H760"/>
+      <text class="ve-el" x="680" y="252">compared by eye</text>
+
+      <g class="ve-n"><rect class="sh" x="30" y="40" width="170" height="56" rx="6"/><text x="115" y="68">App Review</text></g>
+      <g class="ve-n"><rect class="sh" x="310" y="40" width="180" height="56" rx="6"/><text x="400" y="68">PSV</text></g>
+      <g class="ve-n"><rect class="sh" x="600" y="40" width="180" height="56" rx="6"/><text x="690" y="68">QC</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="300" y="180" width="300" height="60" rx="6"/><text x="450" y="202">CAQH portal</text><text class="sub" x="450" y="224">raw data, deeply nested</text></g>
+      <g class="ve-n"><rect class="sh" x="760" y="196" width="180" height="56" rx="6"/><text x="850" y="224">Case Manager</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>Each team opens the same source again, and every comparison is done by eye across two windows.</figcaption>
+  </figure>
+  <p>A Credentialing Specialist keeps the CAQH portal open beside the Case Manager and compares the two by eye. The raw CAQH response behind the integration is deeply nested and unreadable as-is.</p>
+  <p>Every reviewer who needs the source opens it again: Application Review, PSV and QC each look it up separately.</p>
+</section>
+
+<section id="demonstrated" data-step="demonstrated">
+  <p class="ve-label caps">2 · What was demonstrated</p>
+  <h2>June validation: 31 CAQH ids tried, 16 returned a profile</h2>
+  <figure>
+    <div class="frame">
+      <ve-bars unit="" max="31" label="June 2026 QA validation: 16 of 31 CAQH ids returned a profile; 15 did not."><ve-bar value="16" hot>profile</ve-bar><ve-bar value="15">none</ve-bar></ve-bars>
+    </div>
+    <figcaption><span class="fig-n">Fig. 3</span>About half of the June ids returned a profile; the rest showed a clear message instead of an error.</figcaption>
+  </figure>
+  <p>The button, id resolution and 20-section layout ran in QA on 26 Jun 2026. Where CAQH had no profile, the viewer showed a clear message instead of an error. The figures are as recorded in the tracker.</p>
+  <div class="chips-row" aria-label="Not demonstrated">
+    <span class="chip risk">Not shown: side-by-side Salesforce value</span>
+    <span class="chip risk">Not shown: saving the fetched profile</span>
+    <span class="chip risk">Not shown: team-specific sections</span>
+    <span class="chip warn">Visible to one user only</span>
+  </div>
+  <div class="note">
+    <p><span class="chip warn">Unsourced figure</span> The combined showcase says 8 QA ids were probed in October and none returned a profile. No query or document outside the showcase records that probe.</p>
+  </div>
+</section>
+
+<section id="walkthrough" data-step="walkthrough">
+  <p class="ve-label caps">3 · Guided walkthrough</p>
+  <h2>Five stages turn a Case Manager into a readable profile</h2>
+  <figure class="ve-steps">
+    <ve-flow label="The specialist presses Fetch. The controller follows the Case Manager to its Account and the CAQH Identifier, picks the id value, calls the existing Integration Procedure, and shapes the response into 20 sections.">
+      <ve-node id="press" at="1 1" sub="Case Manager" key data-s="1" data-ref="button">Fetch</ve-node>
+      <ve-node id="acct" at="2 1" sub="of the Case Mgr" data-s="2">Account</ve-node>
+      <ve-node id="ident" at="3 1" shape="db" sub="type CAQH" data-s="2" data-ref="ident">Identifier</ve-node>
+      <ve-node id="idval" at="4 1" sub="attestation id" data-s="3">CAQH id</ve-node>
+      <ve-node id="ip" at="4 2" sub="callout" data-s="4" data-ref="ip">CAQH IP</ve-node>
+      <ve-node id="secs" at="3 2" sub="LWC accordion" data-s="5" data-ref="sections">20 sections</ve-node>
+      <ve-edge from="press" to="acct" label="looks up" data-s="2"/>
+      <ve-edge from="acct" to="ident" label="active first" data-s="2"/>
+      <ve-edge from="ident" to="idval" label="picks value" data-s="3"/>
+      <ve-edge from="idval" to="ip" label="calls" data-s="4"/>
+      <ve-edge from="ip" to="secs" label="maps" hot data-s="5"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/5"><b>Press Fetch.</b> The specialist presses “Fetch CAQH Data” on the Case Manager.</li>
+        <li data-n="2/5"><b>Find the CAQH id.</b> Case Manager → its Account → the CAQH Identifier. An active Identifier wins; otherwise the most recently attested one.</li>
+        <li data-n="3/5"><b>Pick the id value.</b> The attestation id if present, else the Identifier value, which is filled right after PAR submission.</li>
+        <li data-n="4/5"><b>Call CAQH.</b> The existing Integration Procedure makes the callout.</li>
+        <li data-n="5/5"><b>Shape and show.</b> Apex maps the nested payload into 20 sections; the LWC shows them as an accordion.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>The id comes from the Identifier record, not the form; the callout is the one that already exists.</figcaption>
+  </figure>
+  <p>The specialist can see four results. Every path ends with something readable; none writes data.</p>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Profile</span><h3>CAQH returns a Provider record</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="CAQH returns a Provider record: 20 sections are shown.">
+        <rect class="card-box" x="6" y="6" width="228" height="116" rx="6"/>
+        <text class="t-mono" x="18" y="32">▸ Identity</text><text class="t-mono" x="18" y="54">▸ Education</text><text class="t-mono" x="18" y="76">▸ …</text>
+        <text class="t t-st" x="18" y="108">20 sections shown</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Inactive identifier</span><h3>Id flagged inactive, data returned</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="CAQH flags the id inactive but still returns data: sections are shown plus an inactive note.">
+        <rect class="card-box dashed" x="6" y="6" width="228" height="116" rx="6"/>
+        <text class="t t-st" x="18" y="32">inactive id</text><text class="t-mono" x="18" y="58">▸ Identity</text><text class="t-mono" x="18" y="80">▸ …</text>
+        <text class="t t-st" x="18" y="108">sections + note</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Empty profile</span><h3>No Identifier, or nothing returned</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="No Identifier, or CAQH returns nothing: a no profile data message is shown.">
+        <rect class="card-box dotted" x="6" y="6" width="228" height="116" rx="6"/>
+        <text class="t-dim" x="18" y="40">no Identifier</text><text class="t-dim" x="18" y="62">or empty response</text>
+        <text class="t t-st" x="18" y="108">“no profile data”</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Integration error</span><h3>Error body, or not authorized</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Non-JSON or error body from CAQH, or not authorized: a friendly message is shown and no error toast.">
+        <rect class="card-box dotted" x="6" y="6" width="228" height="116" rx="6"/>
+        <text class="t-dim" x="18" y="40">non-JSON / error body</text><text class="t-dim" x="18" y="62">or not authorized</text>
+        <text class="t t-st" x="18" y="108">friendly message</text></svg></div>
+  </div>
+  <p>The outcome cards are illustrative descriptions of the coded behaviour; they contain no CAQH profile content. The integration-error path shows no error toast.</p>
+</section>
+
+<section id="design" data-step="design">
+  <p class="ve-label caps">4 · Salesforce solution design</p>
+  <h2>A thin Apex controller sits on an integration that already existed</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 330" aria-label="New: the Fetch button LWC calls the PRM CAQH profile controller. The controller reads the Account and CAQH Identifier in user mode, reuses the shared fetchCaqh Apex, which invokes the existing CAQH Integration Procedure, which makes the callout to CAQH. The controller returns 20 sections or a message.">
+      <rect class="ve-bnd" x="10" y="24" width="460" height="290" rx="8"/>
+      <text class="ve-bnd-t" x="24" y="44">new</text>
+      <rect class="ve-bnd" x="500" y="24" width="450" height="290" rx="8"/>
+      <text class="ve-bnd-t" x="514" y="44">existing · reused</text>
+
+      <path class="ve-e" d="M200 100 H260"/>
+      <text class="ve-el" x="230" y="90">calls</text>
+      <path class="ve-e is-hot" d="M440 100 H540"/>
+      <text class="ve-el" x="490" y="90">reuses</text>
+      <path class="ve-e" d="M740 100 H770 V150"/>
+      <text class="ve-el r" x="780" y="130">invokes</text>
+      <path class="ve-e" d="M855 210 V240"/>
+      <text class="ve-el r" x="865" y="232">callout</text>
+      <path class="ve-e" d="M350 130 V200"/>
+      <text class="ve-el r" x="360" y="170">reads, user mode</text>
+      <path class="ve-e" d="M290 130 V160 H110 V230"/>
+      <text class="ve-el r" x="120" y="196">returns</text>
+
+      <g class="ve-n is-new" data-ref="button"><rect class="sh" x="30" y="70" width="170" height="60" rx="6"/><text x="115" y="92">Fetch button</text><text class="sub" x="115" y="114">LWC</text></g>
+      <g class="ve-n is-new is-key"><rect class="sh" x="260" y="70" width="180" height="60" rx="6"/><text x="350" y="92">Profile controller</text><text class="sub" x="350" y="114">Apex</text></g>
+      <g class="ve-n" data-ref="ident"><path class="sh" d="M260 210 V262 A90 10 0 0 0 440 262 V210"/><ellipse class="sh lid" cx="350" cy="210" rx="90" ry="10"/><text x="350" y="236">Account →</text><text class="sub" x="350" y="256">CAQH Identifier</text></g>
+      <g class="ve-n is-new" data-ref="sections"><rect class="sh" x="30" y="230" width="190" height="60" rx="6"/><text x="125" y="252">20 sections</text><text class="sub" x="125" y="274">or a message</text></g>
+      <g class="ve-n"><rect class="sh" x="540" y="70" width="200" height="60" rx="6"/><text x="640" y="92">fetchCaqh</text><text class="sub" x="640" y="114">shared Apex</text></g>
+      <g class="ve-n" data-ref="ip"><rect class="sh" x="760" y="150" width="180" height="60" rx="6"/><text x="850" y="172">CAQH IP</text><text class="sub" x="850" y="194">version 2 active</text></g>
+      <g class="ve-n"><rect class="sh" x="760" y="240" width="180" height="56" rx="6"/><text x="850" y="268">CAQH (external)</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 5</span>Only the button and its controller are new; the callout, credentials and CAQH contract belong to the existing Integration Procedure.</figcaption>
+  </figure>
+  <p>The only new pieces are an LWC and its controller. The callout, credentials and CAQH contract are those of the existing Integration Procedure that the OmniScripts use.</p>
+  <div class="ve-table"><table>
+    <thead><tr><th scope="col">Component</th><th scope="col">Type</th><th scope="col">Role</th></tr></thead>
+    <tbody>
+      <tr><td><code>prmCaqhProfile</code></td><td><span class="chip info">LWC</span></td><td><span class="chip ok">New</span> Button, accordion sections, label-above-value grid</td></tr>
+      <tr><td><code>PRM_CaqhProfileController</code></td><td><span class="chip info">Apex</span></td><td><span class="chip ok">New</span> Resolves the id, shapes 20 sections, returns a message on any failure</td></tr>
+      <tr><td><code>PRM_AppReviewCaseAssembler.fetchCaqh</code></td><td><span class="chip info">Apex</span></td><td>Shared with the Cred Agent; invokes the Integration Procedure</td></tr>
+      <tr><td><code>PRM_ValidateCAQHAppReviewParent</code></td><td><span class="chip info">OmniStudio</span> <span class="chip">External</span></td><td>Reused; version 2 active in QA</td></tr>
+      <tr><td>Identifier records (type CAQH)</td><td><span class="chip info">OOTB</span></td><td>Source of the CAQH id</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ve-table"><table>
+    <thead><tr><th scope="col">Security and access</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><td><code>with sharing</code>; both reads use <code>WITH USER_MODE</code>, so the running user’s sharing and field-level security apply</td><td><span class="chip ok">In place</span></td></tr>
+      <tr><td>Not cacheable, because the call makes a live callout</td><td><span class="chip ok">By design</span></td></tr>
+      <tr><td>The Identity section shows the SSN unmasked (controller line 216)</td><td><span class="chip risk">Gap</span></td></tr>
+      <tr><td>No permission set grants the controller; visibility was limited to one user</td><td><span class="chip risk">Gap</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="evidence" data-step="evidence">
+  <p class="ve-label caps">5 · Evidence and provenance</p>
+  <h2>The tests and deploy dates are traceable; the October probe is not</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 200" aria-label="Timeline of 26 June 2026: deploy 1 is the first release, deploy 2 adds inactive-Identifier support, deploy 3 adds the fallback to the Identifier value. A fourth change, undated here, expands the view to about 20 sections.">
+      <path class="rail" d="M60 100 H900"/>
+      <circle class="pt" cx="120" cy="100" r="8"/>
+      <circle class="pt" cx="340" cy="100" r="8"/>
+      <circle class="pt" cx="560" cy="100" r="8"/>
+      <circle class="pt-key" cx="800" cy="100" r="8"/>
+      <text class="ve-tag" x="60" y="40">26 Jun 2026 · three deploys</text>
+      <g class="ve-dim"><path class="ext" d="M120 56 V76 M560 56 V76"/><path class="ln" d="M120 70 H560 M116 74 l8 -8 M556 74 l8 -8"/><text x="340" y="62">same day</text></g>
+      <text class="t" x="120" y="136" text-anchor="middle">Deploy 1</text>
+      <text class="t-dim" x="120" y="158" text-anchor="middle">first release</text>
+      <text class="t" x="340" y="136" text-anchor="middle">Deploy 2</text>
+      <text class="t-dim" x="340" y="158" text-anchor="middle">inactive-Identifier support</text>
+      <text class="t" x="560" y="136" text-anchor="middle">Deploy 3</text>
+      <text class="t-dim" x="560" y="158" text-anchor="middle">Identifier-value fallback</text>
+      <text class="t" x="800" y="136" text-anchor="middle">Fourth change</text>
+      <text class="t-dim" x="800" y="158" text-anchor="middle">about 20 sections</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>Three deploys on 26 Jun built the viewer in order; a fourth change widened it to about 20 sections.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame">
+      <ve-bars unit="" max="8" label="Apex test methods: 8 in source, 7 in the tracker's last 26 June deploy row, 6 in an earlier row. Source is authoritative."><ve-bar value="8" hot>source</ve-bar><ve-bar value="7">last row</ve-bar><ve-bar value="6">1st row</ve-bar></ve-bars>
+    </div>
+    <figcaption><span class="fig-n">Fig. 7</span>The tracker lags the source on Apex test count; the source’s 8 test methods are authoritative.</figcaption>
+  </figure>
+  <p>Source holds 8 Apex test methods and 8 Jest tests. The tracker’s last 26 Jun deploy row says 7 Apex tests and an earlier row says 6; source is authoritative. Deploy IDs exist in the tracker and are omitted here.</p>
+  <div class="ve-table"><table>
+    <caption>The 20 sections the controller can render; a section with no content is not shown</caption>
+    <tbody>
+      <tr><td>Identity &amp; Demographics</td><td>Indicators</td></tr>
+      <tr><td>Other Name</td><td>State / SBRD License</td></tr>
+      <tr><td>DEA</td><td>CDS</td></tr>
+      <tr><td>Medicare / Medicaid</td><td>Specialty &amp; Board Certification</td></tr>
+      <tr><td>Education</td><td>Work History</td></tr>
+      <tr><td>Time Gaps</td><td>Malpractice Insurance</td></tr>
+      <tr><td>Hospital Affiliations</td><td>Practice Locations</td></tr>
+      <tr><td>Certifications</td><td>Disclosures</td></tr>
+      <tr><td>Languages Spoken</td><td>References</td></tr>
+      <tr><td>Provider Address</td><td>Credentialing Contact</td></tr>
+    </tbody>
+  </table></div>
+  <p>Section names come from the controller source.</p>
+</section>
+
+<section id="proves" data-step="proves">
+  <p class="ve-label caps">6 · What it proves and does not prove</p>
+  <h2>It proves a readable view without a new integration</h2>
+  <div class="ve-table"><table>
+    <thead><tr><th scope="col">Claim</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><td>Reuse of the existing CAQH integration</td><td><span class="chip ok">Proven</span></td></tr>
+      <tr><td>Inactive-Identifier and fallback handling</td><td><span class="chip ok">Proven</span></td></tr>
+      <tr><td>A message on every failure path</td><td><span class="chip ok">Proven</span></td></tr>
+      <tr><td>Side-by-side comparison</td><td><span class="chip risk">Not proven</span></td></tr>
+      <tr><td>Storing the profile for PSV and QC</td><td><span class="chip risk">Not proven</span></td></tr>
+      <tr><td>SSN masking</td><td><span class="chip risk">Not proven</span></td></tr>
+      <tr><td>Access beyond one user</td><td><span class="chip risk">Not proven</span></td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 230" aria-label="The viewer reads the CAQH Identifier record on the practitioner's Account. The Cred Agent reads the CAQH id captured on the PAR form. On 19 October 2026 the two differed in every sampled case.">
+      <rect class="panel" x="20" y="30" width="360" height="170" rx="8"/>
+      <text class="ve-bnd-t" x="36" y="54">CAQH Profile Viewer reads</text>
+      <text class="t" x="36" y="100">CAQH Identifier record</text>
+      <text class="t-dim" x="36" y="126">on the practitioner’s Account</text>
+
+      <rect class="panel" x="580" y="30" width="360" height="170" rx="8"/>
+      <text class="ve-bnd-t" x="596" y="54">Cred Agent reads</text>
+      <text class="t" x="596" y="100">CAQH id</text>
+      <text class="t-dim" x="596" y="126">captured on the PAR form</text>
+
+      <text class="ve-tag risk" x="480" y="104" text-anchor="middle">≠ in every</text>
+      <text class="ve-tag risk" x="480" y="126" text-anchor="middle">sampled case</text>
+      <text class="t-dim" x="480" y="150" text-anchor="middle">19 Oct 2026</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 8</span>Two POCs read two different CAQH id sources, and the 19 Oct check found they never matched.</figcaption>
+  </figure>
+  <p>Risk: the viewer reads the Identifier record, while the Cred Agent reads the CAQH id on the PAR form. The 19 Oct check found these differed in every sampled case.</p>
+</section>
+
+<section id="productize" data-step="productize">
+  <p class="ve-label caps">7 · Productization path</p>
+  <h2>Masking, access and test data come before new features</h2>
+  <figure>
+    <ve-flow label="Path to production: mask the SSN, then add a permission set, then agree one CAQH id source, which enables the side-by-side mode.">
+      <ve-node id="mask" at="1 1" sub="data protection" key>Mask SSN</ve-node>
+      <ve-node id="access" at="2 1" sub="access">Permission set</ve-node>
+      <ve-node id="oneid" at="3 1" sub="shared">One CAQH id</ve-node>
+      <ve-node id="feat" at="4 1" sub="features" new>Side-by-side</ve-node>
+      <ve-edge from="mask" to="access" label="then"/>
+      <ve-edge from="access" to="oneid" label="then"/>
+      <ve-edge from="oneid" to="feat" label="enables" hot/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 9</span>Masking and access are prerequisites; the shared id is what makes a side-by-side view trustworthy.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <thead><tr><th scope="col">Area</th><th scope="col">Work</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">Data protection</span></td><td>Mask or remove the SSN</td></tr>
+      <tr><td><span class="chip risk">Access</span></td><td>A permission set; remove the single-user check</td></tr>
+      <tr><td><span class="chip warn">Data</span></td><td>One agreed CAQH id source shared with the Cred Agent</td></tr>
+      <tr><td><span class="chip info">Features</span></td><td>Side-by-side mode; per-team sections</td></tr>
+      <tr><td><span class="chip warn">Design decision</span></td><td>Store the last fetch on the Case Manager, or keep it live-only</td></tr>
+      <tr><td><span class="chip warn">Testing</span></td><td>CAQH sandbox ids that return profiles</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="demo" data-step="demo">
+  <p class="ve-label caps">8 · Demo and discussion guide</p>
+  <h2>Show the failure messages; they are the honest demo today</h2>
+  <ol>
+    <li>Explain the two-window problem.</li>
+    <li>Walk through id resolution, stressing the inactive-Identifier case.</li>
+    <li>Show the four outcomes; QA CAQH returns no profiles today.</li>
+    <li>Close on the SSN gap and the shared-id decision.</li>
+  </ol>
+  <div class="ve-table"><table>
+    <caption>Questions for each team</caption>
+    <thead><tr><th scope="col">Team</th><th scope="col">Question</th></tr></thead>
+    <tbody>
+      <tr><td>Product</td><td>Which sections does each team actually need?</td></tr>
+      <tr><td>Operations</td><td>Should PSV and QC see a stored copy or fetch live?</td></tr>
+      <tr><td>Architecture</td><td>Which CAQH id source is authoritative?</td></tr>
+      <tr><td>Development</td><td>How should the SSN be masked?</td></tr>
+      <tr><td>QA</td><td>Who provides CAQH test ids that return profiles?</td></tr>
+    </tbody>
+  </table></div>
+  <p>Open facts that need an owner: CAQH sandbox test data that returns profiles, the SSN masking policy, which sections each team needs, and whether the last fetch should be stored. Pick an answer to include it in your reply.</p>
+  <div class="asks">
+    <ve-ask id="idsource" q="Which CAQH id source is authoritative for the viewer and the Cred Agent?">
+      <ve-opt value="identifier">The CAQH Identifier record</ve-opt>
+      <ve-opt value="parform">The CAQH id on the PAR form</ve-opt>
+    </ve-ask>
+    <ve-ask id="ssn" q="How should the SSN in the Identity section be handled?">
+      <ve-opt value="mask">Mask it</ve-opt>
+      <ve-opt value="remove">Remove it</ve-opt>
+    </ve-ask>
+    <ve-ask id="store" q="Should PSV and QC see a stored copy or fetch live?">
+      <ve-opt value="store">Store the last fetch on the Case Manager</ve-opt>
+      <ve-opt value="live">Keep it live-only</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="means">
+    <div><h3>Reuse first</h3><p>The view adds value without a new contract with CAQH.</p></div>
+    <div><h3>Protect the SSN</h3><p>Masking is a prerequisite, not an enhancement.</p></div>
+    <div><h3>One id</h3><p>The viewer and the Cred Agent must read the same CAQH id.</p></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>force-app/main/default/classes/PRM_CaqhProfileController.cls</code> — lines 72–134 (entry point and outcomes), 139–192 (CAQH id resolution), 196–540 (20 sections), 216 (SSN shown unmasked). Checked 2026-11-08.</p>
+  <p><code>force-app/main/default/classes/PRM_CaqhProfileControllerTest.cls</code> — 8 test methods. <code>force-app/main/default/lwc/prmCaqhProfile/</code> — accordion LWC, 8 Jest tests. Checked 2026-11-08.</p>
+  <p><code>requirements/ReDesignCredFlows/Component_Tracker.md</code> lines 43 and 88 — deploy rows (records 6, then 7 tests). Checked 2026-11-08.</p>
+  <p><code>requirements/CAQH_Profile_Payload_AppReview_PSV_QC_UserStory.md</code> — which CAQH sections each team uses. Checked 2026-11-08.</p>
+  <p><code>requirements/AgenticAI/CredAgent_LiveCAQH_Check_2026-10-19.md</code> — the CAQH id on the PAR form differs from the Identifier record. Checked 2026-11-08.</p>
+  <p><code>requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md</code> — live QA check, 2026-11-08: Integration Procedure <code>PRM_ValidateCAQHAppReviewParent</code> version 2 active; viewer class and LWC not present.</p>
+  <p><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm">Salesforce: Set an Access Mode for Database Operations</a> — <code>WITH USER_MODE</code> enforces sharing and field-level security; checked 2026-11-08.</p>
+  <p>No CAQH profile content appears on this page. The outcome cards and their mini drawings are illustrative descriptions of the coded behaviour. Counts and dates come from the cited repository files and a live QA check on 8 Nov 2026. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

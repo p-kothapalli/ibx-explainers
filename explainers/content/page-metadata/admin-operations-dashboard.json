@@ -11,6 +11,7 @@
   "draft": true,
   "classification": "internal",
   "mode": "published",
+  "engine": "visual-explainer",
   "illustrative": true,
   "steps": [
     "problem",

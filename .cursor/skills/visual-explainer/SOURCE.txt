@@ -1,0 +1,7 @@
+source: https://github.com/nicobailon/visual-explainer
+path: plugins/visual-explainer
+commit: 9d5f880b7e8e0a9a80c890b8e1bb6918b68481ad
+version: 0.15.0
+license: MIT
+installed: 2026-11-06
+soma: https://git.soma.salesforce.com/lvenkatarajulu/explainers (master @ 48b1b15) contains only LICENSE and an empty README; no skill files to merge.

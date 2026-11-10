@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>Eight history tables become one readable timeline for a practice location</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-st { fill: var(--st, var(--accent)); font-weight: 600; }
+svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, monospace); }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-mono { font-size: 14px; }
+.meta, .sources p, section p, section li { overflow-wrap: anywhere; }
+.ve-svg .rail { stroke: var(--border-bright); stroke-width: 1.5; fill: none; }
+.ve-svg .tick, .ve-mini .tick { stroke: var(--text-dim); stroke-width: 1; fill: none; }
+.ve-svg .tick-key, .ve-mini .tick-key { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+.ve-svg .pt, .ve-mini .pt { fill: var(--bg); stroke: var(--text); stroke-width: 1.75; }
+.ve-mini .pt-st { fill: var(--bg); stroke: var(--st, var(--accent)); stroke-width: 2.5; }
+.ve-svg .pt-x { fill: var(--bg); stroke: var(--risk); stroke-width: 2; stroke-dasharray: 3 2; }
+.ve-svg .pt-key { fill: var(--accent); stroke: var(--accent); stroke-width: 1.75; }
+.ve-svg .ve-dim.redesign .ln, .ve-svg .ve-dim.redesign .ext { stroke-dasharray: 6 4; }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.note p + p { margin-top: var(--s-2); }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s-5); }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means h3 { margin: 0 0 var(--s-2); }
+.status-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); max-width: 100%; }
+.status-chips .chip { white-space: normal; max-width: 100%; }
+.eyebrow { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#problem">Problem</a><a href="#demonstrated">Demonstrated</a><a href="#walkthrough">Walkthrough</a><a href="#design">Design</a><a href="#evidence">Evidence</a><a href="#proves">Proves</a><a href="#productize">Productize</a><a href="#demo">Demo</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a></p>
+  <p class="eyebrow">POC 4 · Post-credentialing provider data · Practice Location change history</p>
+  <h1><span class="num">Eight</span> history tables become one readable timeline for a practice location</h1>
+  <p class="lead">The POC read field history for a practice location and everything linked to it, then grouped the rows into business events: who changed what, when, and under which Case Manager. <b>It was removed from QA on 15 Oct 2026 by decision; the repo source is not evidence that it is deployed.</b></p>
+  <p class="status-chips"><span class="chip risk">Maturity: removed from QA 15 Oct 2026 · parked</span><span class="chip warn">Evidence: E1 historically (QA, Sep 2026); E2 today (source only)</span><span class="chip info">Internal draft</span></p>
+  <p class="meta">Internal draft · facts checked 2026-11-08 against the repo and a live QA Tooling API check</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 960 300" aria-label="Field history from eight objects plus the archive is read by six rules that collapse, classify and group rows into one timeline of events. All of this exists only as repo source; the deploy path to the QA org is blocked because the POC was removed on 15 October 2026.">
+    <rect class="ve-bnd" x="16" y="40" width="748" height="200" rx="8"/>
+    <text class="ve-bnd-t" x="30" y="60">repo source only</text>
+
+    <path class="ve-e" d="M250 150 H300"/>
+    <text class="ve-el" x="275" y="140">rows</text>
+    <path class="ve-e is-hot" d="M500 150 H570"/>
+    <text class="ve-el" x="535" y="140">events</text>
+    <path class="ve-e is-async" d="M750 150 H810"/>
+    <text class="ve-x" x="788" y="156">✕</text>
+    <text class="ve-el" x="788" y="104">deploy</text>
+
+    <g class="ve-n" data-ref="tables"><path class="sh" d="M30 112 V188 A110 12 0 0 0 250 188 V112"/><ellipse class="sh lid" cx="140" cy="112" rx="110" ry="12"/><text x="140" y="146">Field history</text><text class="sub" x="140" y="170">8 objects + archive</text></g>
+    <g class="ve-n" data-ref="rules"><rect class="sh" x="300" y="115" width="200" height="70" rx="6"/><text x="400" y="140">Six rules</text><text class="sub" x="400" y="164">classify · group</text></g>
+    <g class="ve-n is-key"><rect class="sh" x="570" y="115" width="180" height="70" rx="6"/><text x="660" y="140">One timeline</text><text class="sub" x="660" y="164">who · what · when</text></g>
+    <g class="ve-n is-gone"><rect class="sh" x="810" y="115" width="140" height="70" rx="6"/><text x="880" y="140">QA org</text><text class="sub" x="880" y="164">removed 15 Oct</text></g>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>The engine turns scattered history rows into one timeline, but it now lives only in the repo, not in QA.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">History objects read</span><span class="val"><span data-count="8">8</span><span class="unit">objects</span></span><small>the showcase said five</small></div>
+  <div class="kpi"><span class="ve-label">Grouping window</span><span class="val"><span data-count="60">60</span><span class="unit">s</span></span><small>from the group’s first change</small></div>
+  <div class="kpi"><span class="ve-label">Category rows</span><span class="val"><span data-count="14">14</span><span class="unit">rows</span></span><small>13 active · Level 4 off</small></div>
+  <div class="kpi"><span class="ve-label">Rows after removal</span><span class="val"><span data-count="0">0</span><span class="unit">rows</span></span><small>post-removal query in QA</small></div>
+</div>
+
+<section id="problem" data-step="problem">
+  <p class="ve-label caps">1 · Business problem</p>
+  <h2>“Who removed this practitioner, and when?” needs reports across eight tables</h2>
+  <p>A PDM Specialist asked that question has to run reports against several history tables. Each question costs a support request or a report build. The answer exists in Salesforce; it is scattered and unreadable.</p>
+  <div class="cases">
+    <div class="case" data-st="risk"><span class="chip risk">Unreadable</span><h3>API field names</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A raw history row names the field by its API name, not by the label a person knows.">
+        <text class="t-dim" x="8" y="22">raw row shows</text>
+        <text class="t-mono" x="8" y="46">field: <tspan class="t-st">API name</tspan></text>
+        <text class="t-dim" x="8" y="74">not the label</text>
+        <text class="t t-st" x="8" y="110">→ reader must decode</text>
+      </svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Unreadable</span><h3>Record Ids, not names</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A lookup change shows record Ids instead of the practitioner or network name.">
+        <text class="t-dim" x="8" y="22">old → new value</text>
+        <text class="t-mono" x="8" y="46"><tspan class="t-st">Id</tspan> → <tspan class="t-st">Id</tspan></text>
+        <text class="t-dim" x="8" y="74">no practitioner name</text>
+        <text class="t t-st" x="8" y="110">→ look up each Id</text>
+      </svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Unlinked</span><h3>No Case Manager</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="No history row links to the Case Manager that caused the change.">
+        <text class="t-dim" x="8" y="22">changed by</text>
+        <text class="t-mono" x="8" y="46">user · time</text>
+        <text class="t-dim" x="8" y="74">Case Manager</text>
+        <text class="t-mono" x="8" y="96"><tspan class="t-st">—</tspan></text>
+        <text class="t t-st" x="8" y="118">→ cause is unknown</text>
+      </svg></div>
+  </div>
+  <div class="ve-table"><table>
+    <caption>The eight objects whose history the POC reads</caption>
+    <thead><tr><th scope="col">Object</th><th scope="col">Categories</th></tr></thead>
+    <tbody>
+      <tr><td>Healthcare Facility</td><td>The practice location itself</td></tr>
+      <tr><td>Healthcare Practitioner Facility</td><td>Practitioners</td></tr>
+      <tr><td>Healthcare Facility Network</td><td>Networks, taxonomies, exceptions (Level 4 off)</td></tr>
+      <tr><td>Facility NPI (custom)</td><td>NPI</td></tr>
+      <tr><td>Info Code Assignment (custom)</td><td>Info codes ×3</td></tr>
+      <tr><td>Provider Feature (custom)</td><td>Provider features ×2</td></tr>
+      <tr><td>Facility Association (custom)</td><td>Associations</td></tr>
+      <tr><td>Bundle Association (custom)</td><td>Associations</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><p><span class="chip warn">Corrected figure</span> The combined showcase says “five history tables”. The configuration actually reads eight objects.</p></div>
+  <p>The raw-row cards above are illustrative; they show the shape of a row, not QA data.</p>
+</section>
+
+<section id="demonstrated" data-step="demonstrated">
+  <p class="ve-label caps">2 · What was demonstrated</p>
+  <h2>Business users saw real QA history, gave feedback, and got a revision</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 250" aria-label="Release timeline. Versions 0.1 to 0.4 all shipped on 24 September 2026: initial POC with 22 Apex tests, an archive field-name prefix fix, CSV export removed at business request, and feedback round 1 with a date fix and 17 Jest tests. Version 0.5 on 15 October 2026 removed the POC from QA. The source was committed to the repo on 6 November 2026, three weeks after the removal.">
+      <path class="rail" d="M60 150 H900"/>
+      <path class="tick" d="M100 120 V150"/>
+      <text class="t" x="100" y="28">v0.1 · initial POC; 22 Apex tests</text>
+      <text class="t" x="100" y="52">v0.2 · archive prefix fix (real data)</text>
+      <text class="t" x="100" y="76">v0.3 · CSV export removed</text>
+      <text class="t" x="100" y="100">v0.4 · feedback 1; date fix; 17 Jest</text>
+      <g class="ve-dim is-key"><path class="ext" d="M415 120 V140 M745 120 V140"/><path class="ln" d="M415 130 H745 M411 134 l8 -8 M741 134 l8 -8"/><text x="580" y="122">3 weeks after removal</text></g>
+      <circle class="pt" cx="100" cy="150" r="7"/>
+      <circle class="pt-x" cx="415" cy="150" r="8"/>
+      <circle class="pt-key" cx="745" cy="150" r="7"/>
+      <text class="t-dim" x="100" y="180" text-anchor="middle">24 Sep 2026</text>
+      <text class="t-dim" x="415" y="180" text-anchor="middle">15 Oct 2026</text>
+      <text class="t-dim" x="745" y="180" text-anchor="middle">6 Nov 2026</text>
+      <text class="t t-st" x="415" y="206" text-anchor="middle" style="--st: var(--risk)">v0.5 · removed from QA</text>
+      <text class="t-dim" x="415" y="228" text-anchor="middle">destructive deploy</text>
+      <text class="t" x="745" y="206" text-anchor="middle">source committed to repo</text>
+      <text class="t-dim" x="745" y="228" text-anchor="middle">not a deploy</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>Versions 0.1 to 0.4 shipped on one day; version 0.5 removed the POC, and the repo copy came three weeks later.</figcaption>
+  </figure>
+  <p>In September 2026 the component ran on the Practice Location page with timeline, by-category and table views. The business reviewed it. Round-one feedback was delivered in version 0.4, and a CSV export was removed at their request.</p>
+  <div class="ve-table"><table>
+    <thead><tr><th scope="col">Capability</th><th scope="col">Shown to the business?</th></tr></thead>
+    <tbody>
+      <tr><td>Timeline, by-category and table views on the Practice Location page</td><td><span class="chip ok">Yes</span></td></tr>
+      <tr><td>Real QA history, reviewed with a feedback round</td><td><span class="chip ok">Yes</span></td></tr>
+      <tr><td>Level 4 history (practitioner × taxonomy × network)</td><td><span class="chip risk">No</span></td></tr>
+      <tr><td>Production-scale performance</td><td><span class="chip risk">No</span></td></tr>
+      <tr><td>Role-based placement</td><td><span class="chip risk">No</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="walkthrough" data-step="walkthrough">
+  <p class="ve-label caps">3 · Guided walkthrough</p>
+  <h2>Six rules turn raw rows into events a person can read</h2>
+  <figure class="ve-steps">
+    <ve-flow label="Six rules in order: Read one query per object, Normalize live and archived rows and drop duplicates, Collapse Id and name rows, Classify each row as a business action, Group rows by user, Case Manager and 60-second window, and Write one sentence per event.">
+      <ve-node id="read" at="1 1" shape="db" sub="1 query / object" key data-s="1">Read</ve-node>
+      <ve-node id="norm" at="2 1" sub="live + archive" data-s="2">Normalize</ve-node>
+      <ve-node id="coll" at="3 1" sub="Id + name → 1" data-s="3">Collapse</ve-node>
+      <ve-node id="clas" at="3 2" sub="business action" data-s="4">Classify</ve-node>
+      <ve-node id="grp" at="2 2" sub="user · CM · 60 s" data-s="5">Group</ve-node>
+      <ve-node id="wri" at="1 2" sub="sentence + badge" data-s="6">Write</ve-node>
+      <ve-edge from="read" to="norm" label="raw rows" data-s="2"/>
+      <ve-edge from="norm" to="coll" label="deduped" data-s="3"/>
+      <ve-edge from="coll" to="clas" label="named rows" data-s="4"/>
+      <ve-edge from="clas" to="grp" label="actions" data-s="5"/>
+      <ve-edge from="grp" to="wri" label="1 event" hot data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6"><b>Read.</b> One history query per object; three network record types share one read. The illustrative save gives 4 raw rows: a practitioner link end date (Id row and name row), a network end date, and a location status.</li>
+        <li data-n="2/6"><b>Normalize.</b> Live and archived rows share one shape; duplicates are dropped on HistoryId, and live wins. One live and one archived copy share a HistoryId, so 1 is dropped.</li>
+        <li data-n="3/6"><b>Collapse.</b> A lookup change writes an Id row and a name row; they become 1 row with the name.</li>
+        <li data-n="4/6"><b>Classify.</b> Each row becomes a business action. An end date in the past becomes “Removed”; the status change becomes “Updated”.</li>
+        <li data-n="5/6"><b>Group.</b> Same user, same Case Manager, within 60 seconds of the group’s first change, is one event. The two changes are 40 seconds apart, so they are 1 event.</li>
+        <li data-n="6/6"><b>Write.</b> Each event gets a sentence and an integration-user badge where it applies: “Integration user removed 1 practitioner and 1 network from this location.”</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 3</span>One illustrative save passes through all six rules and leaves as a single readable event.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 220" aria-label="Grouping window. The first change starts the window at 0 seconds. A second change by the same user under the same Case Manager at 40 seconds falls inside the 60-second POC window, so both form one event. A 120-second rolling window belongs to the unbuilt redesign.">
+      <g class="ve-dim is-key"><path class="ext" d="M80 70 V122 M488 70 V92"/><path class="ln" d="M80 80 H488 M76 84 l8 -8 M484 84 l8 -8"/><text x="284" y="72">60 s window · POC</text></g>
+      <path class="ve-axis" d="M60 130 H910"/>
+      <path class="tick" d="M80 124 V136 M216 124 V136 M352 124 V136 M488 124 V136 M624 124 V136 M760 124 V136 M896 124 V136"/>
+      <text class="ve-axis-t" x="80" y="156" text-anchor="middle">0 s</text>
+      <text class="ve-axis-t" x="216" y="156" text-anchor="middle">20 s</text>
+      <text class="ve-axis-t" x="352" y="156" text-anchor="middle">40 s</text>
+      <text class="ve-axis-t" x="488" y="156" text-anchor="middle">60 s</text>
+      <text class="ve-axis-t" x="624" y="156" text-anchor="middle">80 s</text>
+      <text class="ve-axis-t" x="760" y="156" text-anchor="middle">100 s</text>
+      <text class="ve-axis-t" x="896" y="156" text-anchor="middle">120 s</text>
+      <circle class="pt-key" cx="80" cy="130" r="7"/>
+      <circle class="pt-key" cx="352" cy="130" r="7"/>
+      <text class="t" x="96" y="112">first change</text>
+      <text class="t" x="368" y="112">+40 s · same user, CM</text>
+      <text class="t t-st" x="620" y="112">→ 1 event</text>
+      <g class="ve-dim redesign"><path class="ext" d="M80 166 V202 M896 166 V202"/><path class="ln" d="M80 196 H896 M76 200 l8 -8 M892 200 l8 -8"/><text x="488" y="188">120 s rolling · redesign, not built</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 4</span>The POC window is fixed at 60 seconds from the group’s first change; the 120-second rolling window exists only on paper.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>Illustrative: one save traced through the six rules</caption>
+    <thead><tr><th scope="col">Rule</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><td>Read</td><td>4 raw rows: practitioner link end date (Id row and name row), network end date, location status</td></tr>
+      <tr><td>Normalize</td><td>One live copy and one archived copy of a row share a HistoryId; 1 dropped</td></tr>
+      <tr><td>Collapse</td><td>Id row and name row for the same change become 1 named row</td></tr>
+      <tr><td>Classify</td><td>End date in the past → “Removed”; status change → “Updated”</td></tr>
+      <tr><td>Group</td><td>Same integration user, same Case Manager, 40 seconds apart → 1 event</td></tr>
+      <tr><td>Write</td><td>“Integration user removed 1 practitioner and 1 network from this location.” Badge: Integration</td></tr>
+    </tbody>
+  </table></div>
+  <p>The traced rows, the 40-second gap and the sentence are illustrative, not QA data.</p>
+</section>
+
+<section id="design" data-step="design">
+  <p class="ve-label caps">4 · Salesforce solution design</p>
+  <h2>Each category is one metadata row, so a new one needs no code</h2>
+  <figure>
+    <ve-flow label="The Practice Location page panel requests history from the controller. The service reads 14 category metadata rows, asks the selector for one user-mode query per object against field history and the archive, and passes raw rows to the deriver, which returns events to the panel.">
+      <ve-node id="mdt" at="3 1" shape="db" sub="14 · 13 active">Category rows</ve-node>
+      <ve-node id="lwc" at="1 2" sub="LWC" key>Page panel</ve-node>
+      <ve-node id="ctrl" at="2 2" sub="Apex · Id check">Controller</ve-node>
+      <ve-node id="svc" at="3 2" sub="caps and order">Service</ve-node>
+      <ve-node id="sel" at="4 2" sub="user mode">Selector</ve-node>
+      <ve-node id="hist" at="5 2" shape="db" sub="+ archive">Field history</ve-node>
+      <ve-node id="der" at="3 3" sub="no SOQL or DML">Deriver</ve-node>
+      <ve-edge from="lwc" to="ctrl" label="requests"/>
+      <ve-edge from="ctrl" to="svc" label="calls"/>
+      <ve-edge from="svc" to="mdt" label="reads rows"/>
+      <ve-edge from="svc" to="sel" label="per object"/>
+      <ve-edge from="sel" to="hist" label="queries"/>
+      <ve-edge from="svc" to="der" label="raw rows"/>
+      <ve-edge from="der" to="lwc" label="events" hot/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 5</span>The deriver holds every business rule and touches no data.</figcaption>
+  </figure>
+  <p>Fourteen configuration rows name the object, record type and link path for each category: the location, practitioners, networks, taxonomies, NPI, info codes, provider features and associations. Level 4 is a row that is switched off.</p>
+  <div class="ve-table"><table>
+    <caption>Components and responsibilities</caption>
+    <thead><tr><th scope="col">Component</th><th scope="col">Type</th><th scope="col">Role</th></tr></thead>
+    <tbody>
+      <tr><td><code>prmPracticeLocationHistory</code></td><td><span class="chip info">LWC</span></td><td>Timeline, by-category and table views on the Practice Location page</td></tr>
+      <tr><td><code>PRM_PracticeLocationHistoryController</code></td><td><span class="chip info">Apex</span></td><td>Entry point for live and archived history; rejects non-location Ids</td></tr>
+      <tr><td><code>PRM_PracticeLocationHistoryService</code></td><td><span class="chip info">Apex</span></td><td>Orchestration and caps</td></tr>
+      <tr><td><code>PRM_PracticeLocationHistorySelector</code></td><td><span class="chip info">Apex</span></td><td>All reads; dynamic SOQL with validated identifiers</td></tr>
+      <tr><td><code>PRM_PracticeLocationHistoryDeriver</code></td><td><span class="chip info">Apex</span></td><td>Pure rules, no SOQL or DML</td></tr>
+      <tr><td><code>PRM_PracticeLocationHistoryModel</code></td><td><span class="chip info">Apex</span></td><td>Shared data shapes</td></tr>
+      <tr><td><code>PRM_PracticeLocationHistoryConfig__mdt</code></td><td><span class="chip ok">Config</span></td><td class="num">14 category rows, 13 active</td></tr>
+      <tr><td><code>PRM_HistoryIntegrationUser__mdt</code></td><td><span class="chip ok">Config</span></td><td>5 named integration users</td></tr>
+      <tr><td>Field history and FieldHistoryArchive</td><td><span class="chip ok">OOTB</span></td><td>The data source</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">
+    <p><span class="chip info">Security and access</span> All classes are <code>with sharing</code>; every query runs in user mode.</p>
+    <p>Object names, link paths and field paths must match a strict identifier pattern before they enter dynamic SOQL; values are always bind variables.</p>
+    <p>No permission set grants the classes (follow-up F1 in the change log).</p>
+  </div>
+</section>
+
+<section id="evidence" data-step="evidence">
+  <p class="ve-label caps">5 · Evidence and provenance</p>
+  <h2>Five versions in four weeks, then a deliberate removal</h2>
+  <p>Versions 0.1 to 0.4 shipped on 24 Sep 2026. Version 0.5, on 15 Oct, was a destructive deploy.</p>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 260" aria-label="The version 0.5 destructive deploy removed the page placement, the LWC, eight classes, 19 metadata records and both metadata types. A post-removal query returned zero rows.">
+      <path class="ve-e" d="M210 130 H280 V50 H320"/>
+      <path class="ve-e" d="M280 130 H320"/>
+      <path class="ve-e" d="M280 130 V210 H320"/>
+      <path class="ve-e" d="M280 90 H590"/>
+      <path class="ve-e" d="M280 170 H590"/>
+      <path class="ve-e is-hot" d="M770 90 H795 V130 H830"/>
+      <path class="ve-e is-hot" d="M770 170 H795 V130 H830"/>
+      <text class="ve-el" x="245" y="120">removes</text>
+      <g class="ve-n is-key"><rect class="sh" x="10" y="100" width="200" height="60" rx="6"/><text x="110" y="122">v0.5 · 15 Oct</text><text class="sub" x="110" y="144">destructive deploy</text></g>
+      <g class="ve-n is-gone"><rect class="sh" x="320" y="28" width="230" height="44" rx="6"/><text x="435" y="50">Page placement</text></g>
+      <g class="ve-n is-gone"><rect class="sh" x="320" y="108" width="230" height="44" rx="6"/><text x="435" y="130">LWC</text></g>
+      <g class="ve-n is-gone"><rect class="sh" x="320" y="188" width="230" height="44" rx="6"/><text x="435" y="210">8 Apex classes</text></g>
+      <g class="ve-n is-gone"><rect class="sh" x="590" y="68" width="180" height="44" rx="6"/><text x="680" y="90">19 metadata records</text></g>
+      <g class="ve-n is-gone"><rect class="sh" x="590" y="148" width="180" height="44" rx="6"/><text x="680" y="170">2 metadata types</text></g>
+      <g class="ve-n"><rect class="sh" x="830" y="100" width="120" height="60" rx="6"/><text x="890" y="122">Check</text><text class="sub" x="890" y="144">0 rows</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>The removal took out every part of the POC, and a query afterwards found nothing left.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars max="17" label="Tests in source: Jest 17, deriver 9, service 9, selector 4">
+      <ve-bar value="17" hot>Jest</ve-bar>
+      <ve-bar value="9">Deriver</ve-bar>
+      <ve-bar value="9">Service</ve-bar>
+      <ve-bar value="4">Selector</ve-bar>
+    </ve-bars>
+    <figcaption><span class="fig-n">Fig. 7</span>Source holds 22 Apex test methods and 17 Jest tests; the controller has no test class of its own, and the service tests cover it.</figcaption>
+  </figure>
+  <p>The 95.5% coverage figure is from the change log and can no longer be re-run in QA.</p>
+  <div class="note">
+    <p><span class="chip warn">Provenance</span> The source was committed to the repo on 6 Nov 2026, three weeks after the removal. Record Ids in the change log are omitted.</p>
+    <p>A live Tooling API check of the QA org on 2026-11-08 found no history class or LWC. A local dependency cache still lists them; it is stale. The requirements README (line 113) still says “deployed in QA”; that line is stale too.</p>
+  </div>
+</section>
+
+<section id="proves" data-step="proves">
+  <p class="ve-label caps">6 · What it proves and does not prove</p>
+  <h2>It proves history can be read as events; it doesn’t prove scale</h2>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Added</span><h3>Record created</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A created record is shown as Added.">
+        <text class="t-dim" x="8" y="22">raw change</text>
+        <text class="t-mono" x="8" y="46">record created</text>
+        <text class="t t-st" x="8" y="110">→ Added</text>
+      </svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Removed</span><h3>End date in the past</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="An end date set before today is shown as Removed, while the record still exists.">
+        <text class="t-dim" x="8" y="22">end date set</text>
+        <path class="tick" d="M16 72 H224"/>
+        <path class="tick-key" d="M150 60 V84"/>
+        <text class="t-dim" x="150" y="52" text-anchor="middle">today</text>
+        <circle class="pt-st" cx="70" cy="72" r="6"/>
+        <text class="t t-st" x="8" y="114">→ Removed</text>
+      </svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Scheduled</span><h3>End date in the future</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="An end date set after today is shown as Scheduled removal.">
+        <text class="t-dim" x="8" y="22">end date set</text>
+        <path class="tick" d="M16 72 H224"/>
+        <path class="tick-key" d="M90 60 V84"/>
+        <text class="t-dim" x="90" y="52" text-anchor="middle">today</text>
+        <circle class="pt-st" cx="190" cy="72" r="6"/>
+        <text class="t t-st" x="8" y="114">→ Scheduled removal</text>
+      </svg></div>
+    <div class="case" data-st="ok"><span class="chip ok">Reinstated</span><h3>End date cleared</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A cleared end date is shown as Reinstated.">
+        <text class="t-dim" x="8" y="22">end date</text>
+        <text class="t-mono" x="8" y="46">date → <tspan class="t-st">empty</tspan></text>
+        <text class="t t-st" x="8" y="110">→ Reinstated</text>
+      </svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Changed</span><h3>End date moved</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="An end date moved from one date to another is shown as End date changed.">
+        <text class="t-dim" x="8" y="22">end date moved</text>
+        <path class="tick" d="M16 72 H224"/>
+        <circle class="pt" cx="80" cy="72" r="6"/>
+        <path class="tick-key" d="M92 72 H164"/>
+        <circle class="pt-st" cx="176" cy="72" r="6"/>
+        <text class="t t-st" x="8" y="114">→ End date changed</text>
+      </svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Active flag</span><h3>Active off or on</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Turning the active flag off is shown as Deactivated; turning it on is shown as Reactivated.">
+        <text class="t-dim" x="8" y="22">active flag</text>
+        <text class="t-mono" x="8" y="46">on → <tspan class="t-st">off</tspan></text>
+        <text class="t-mono" x="8" y="70">off → <tspan class="t-st">on</tspan></text>
+        <text class="t t-st" x="8" y="100">→ Deactivated</text>
+        <text class="t t-st" x="8" y="120">→ Reactivated</text>
+      </svg></div>
+    <div class="case" data-st="ok"><span class="chip ok">Updated</span><h3>Any other field</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A change to any other field is shown as Updated.">
+        <text class="t-dim" x="8" y="22">other field</text>
+        <text class="t-mono" x="8" y="46">old → new</text>
+        <text class="t t-st" x="8" y="110">→ Updated</text>
+      </svg></div>
+  </div>
+  <p>Removals are end-dated, so the history shows them even though the record still exists.</p>
+  <div class="ve-table"><table>
+    <thead><tr><th scope="col">Claim</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><td>Readable events from eight history tables</td><td><span class="chip ok">Proven</span></td></tr>
+      <tr><td>Removal derived from end dates, not deletes</td><td><span class="chip ok">Proven</span></td></tr>
+      <tr><td>Integration users identified</td><td><span class="chip ok">Proven</span></td></tr>
+      <tr><td>Archive and live rows merged without duplicates</td><td><span class="chip ok">Proven</span></td></tr>
+      <tr><td>Locations with thousands of rows</td><td><span class="chip risk">Not proven</span></td></tr>
+      <tr><td>Level 4 history</td><td><span class="chip risk">Not proven</span></td></tr>
+      <tr><td>Field Audit Trail coverage per object</td><td><span class="chip risk">Not proven</span></td></tr>
+      <tr><td>Production access model</td><td><span class="chip risk">Not proven</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><p><span class="chip warn">Corrected claims</span> The showcase says saves group “within 2 minutes”; the POC uses 60 seconds. A 120-second rolling window belongs to the unbuilt redesign. The showcase also says an inactive flag means “Removed”; the code calls that “Deactivated”.</p></div>
+</section>
+
+<section id="productize" data-step="productize">
+  <p class="ve-label caps">7 · Productization path</p>
+  <h2>A written redesign exists, but none of it is built</h2>
+  <div class="cases">
+    <div class="case" data-st="warn"><span class="chip warn">Ready · not built</span><h3>PRM-PLH-ENGINE</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="PRM-PLH-ENGINE: productize the engine with a 120-second window. Written and Ready, not built.">
+        <text class="t-dim" x="8" y="22">engine · 120 s window</text>
+        <rect class="ve-slot is-on" x="8" y="44" width="68" height="28" rx="3"/>
+        <rect class="ve-slot is-on" x="86" y="44" width="68" height="28" rx="3"/>
+        <rect class="ve-slot" x="164" y="44" width="68" height="28" rx="3"/>
+        <text class="t-dim" x="42" y="96" text-anchor="middle">written</text>
+        <text class="t-dim" x="120" y="96" text-anchor="middle">Ready</text>
+        <text class="t t-st" x="198" y="96" text-anchor="middle">built ✕</text>
+      </svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Ready · not built</span><h3>PRM-PLH-PANEL</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="PRM-PLH-PANEL: UI views. Written and Ready, not built.">
+        <text class="t-dim" x="8" y="22">UI views</text>
+        <rect class="ve-slot is-on" x="8" y="44" width="68" height="28" rx="3"/>
+        <rect class="ve-slot is-on" x="86" y="44" width="68" height="28" rx="3"/>
+        <rect class="ve-slot" x="164" y="44" width="68" height="28" rx="3"/>
+        <text class="t-dim" x="42" y="96" text-anchor="middle">written</text>
+        <text class="t-dim" x="120" y="96" text-anchor="middle">Ready</text>
+        <text class="t t-st" x="198" y="96" text-anchor="middle">built ✕</text>
+      </svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Ready · not built</span><h3>PRM-PLH-ROLLOUT</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="PRM-PLH-ROLLOUT: access and placement. Written and Ready, not built.">
+        <text class="t-dim" x="8" y="22">access and placement</text>
+        <rect class="ve-slot is-on" x="8" y="44" width="68" height="28" rx="3"/>
+        <rect class="ve-slot is-on" x="86" y="44" width="68" height="28" rx="3"/>
+        <rect class="ve-slot" x="164" y="44" width="68" height="28" rx="3"/>
+        <text class="t-dim" x="42" y="96" text-anchor="middle">written</text>
+        <text class="t-dim" x="120" y="96" text-anchor="middle">Ready</text>
+        <text class="t t-st" x="198" y="96" text-anchor="middle">built ✕</text>
+      </svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Draft · held</span><h3>PRM-PLH-LEVEL4</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="PRM-PLH-LEVEL4: practitioner by taxonomy by network. Draft and held, not Ready, not built.">
+        <text class="t-dim" x="8" y="22">practitioner × taxonomy × network</text>
+        <rect class="ve-slot is-on" x="8" y="44" width="68" height="28" rx="3"/>
+        <rect class="ve-slot" x="86" y="44" width="68" height="28" rx="3"/>
+        <rect class="ve-slot" x="164" y="44" width="68" height="28" rx="3"/>
+        <text class="t-dim" x="42" y="96" text-anchor="middle">draft</text>
+        <text class="t t-st" x="120" y="96" text-anchor="middle">held</text>
+        <text class="t t-st" x="198" y="96" text-anchor="middle">built ✕</text>
+      </svg></div>
+  </div>
+  <p>Three redesign stories are marked Ready and one is held. None of their changes appear in source: it still uses the 60-second window and has no excluded-fields setting.</p>
+  <div class="ve-table"><table>
+    <thead><tr><th scope="col">Track</th><th scope="col">What the redesign asks for</th></tr></thead>
+    <tbody>
+      <tr><td>Engine</td><td>Excluded fields, a 120-second rolling window, an error-log fix (PRM-PLH-ENGINE)</td></tr>
+      <tr><td>Placement and access</td><td>PDM versus Credentialing pages and permissions (PRM-PLH-ROLLOUT)</td></tr>
+      <tr><td>Level 4</td><td>Held until the base engine ships (PRM-PLH-LEVEL4)</td></tr>
+      <tr><td>Performance</td><td>Test locations near the 2,000-record and 5,000-row caps</td></tr>
+      <tr><td>Monitoring</td><td>Truncation is flagged per category; decide who sees the flag</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="demo" data-step="demo">
+  <p class="ve-label caps">8 · Demo and discussion guide</p>
+  <h2>Start with the question, then show the pipeline</h2>
+  <ol>
+    <li>Ask the room “who removed this practitioner, and when?”</li>
+    <li>Show the six-rule pipeline on the illustrative save (Fig. 3).</li>
+    <li>Explain end-dating versus deletion.</li>
+    <li>State that it is not in QA, and why.</li>
+  </ol>
+  <div class="ve-table"><table>
+    <caption>Questions for each team</caption>
+    <thead><tr><th scope="col">Team</th><th scope="col">Question</th></tr></thead>
+    <tbody>
+      <tr><td>Product</td><td>Does PDM or Credentialing own this view?</td></tr>
+      <tr><td>Operations</td><td>Which categories matter most in support calls?</td></tr>
+      <tr><td>Architecture</td><td>Is Field Audit Trail on for every object we read?</td></tr>
+      <tr><td>Development</td><td>Should the redesign start from this source?</td></tr>
+      <tr><td>QA</td><td>Which large locations prove the caps hold?</td></tr>
+    </tbody>
+  </table></div>
+  <p>Two of these questions are choices only the owners can make. Pick an answer to include it in your reply.</p>
+  <div class="asks">
+    <ve-ask id="owner" q="Who owns the change-history view and its placement?">
+      <ve-opt value="pdm">PDM</ve-opt>
+      <ve-opt value="cred">Credentialing</ve-opt>
+    </ve-ask>
+    <ve-ask id="start" q="Should the redesign start from this repo source?">
+      <ve-opt value="yes">Yes, start from this source</ve-opt>
+      <ve-opt value="no">No, start fresh</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="note">
+    <p><span class="chip info">Open, owner needed</span> Whether Field Audit Trail is enabled for each object; MuleSoft running as System Administrator (documented, not verifiable); PDM versus Credentialing ownership and placement.</p>
+  </div>
+  <h3>What it means</h3>
+  <div class="means">
+    <div><h3>Not in QA</h3><p>Repo source is a starting point, not a running feature.</p></div>
+    <div><h3>Config-driven</h3><p>New categories are metadata rows, not code changes.</p></div>
+    <div><h3>Decide ownership</h3><p>Placement and access block the redesign more than code does.</p></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/PracticeLocation_ChangeHistory_POC_ChangeLog.md</code> lines 15–20 (versions), 108–116 (coverage), 199–217 (removal), 228–230 (follow-ups) — checked 2026-11-08.</p>
+  <p><code>requirements/PracticeLocationChangeHistory/TDD_PracticeLocationChangeHistory.md</code> — design; line 228 grouping window — checked 2026-11-08.</p>
+  <p><code>requirements/PracticeLocationChangeHistory/README.md</code> lines 7–15 — redesign stories supersede US-01 to US-10; line 113 still says “deployed in QA” (stale) — checked 2026-11-08.</p>
+  <p><code>requirements/PracticeLocationChangeHistory/GameChanger/</code> — PRM-PLH-ENGINE, PANEL, ROLLOUT (Ready), LEVEL4 (held) — checked 2026-11-08.</p>
+  <p><code>force-app/main/default/classes/PRM_PracticeLocationHistoryDeriver.cls</code> lines 33 (60-second window), 178–193 and 315–326 (grouping), 208–266 (classification), 328–383 (de-duplication and collapse) — checked 2026-11-08.</p>
+  <p><code>force-app/main/default/classes/PRM_PracticeLocationHistoryService.cls</code> lines 15–17 (caps), 48–56 (one read per object) — checked 2026-11-08.</p>
+  <p><code>force-app/main/default/classes/PRM_PracticeLocationHistorySelector.cls</code> lines 16–18 (identifier check), 124–145 (archive), 246–258 (archive prefix fix) — checked 2026-11-08.</p>
+  <p><code>force-app/main/default/customMetadata/PRM_PracticeLocationHistoryConfig.*</code> — 14 rows, 13 active — checked 2026-11-08.</p>
+  <p><code>requirements/SOQL/2026-10-19_PracticeLocationChangeHistoryEngine.md</code> line 101 — post-removal check returned 0 rows — checked 2026-11-08.</p>
+  <p><code>requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md</code> — live Tooling API check of the QA org, 2026-11-08: no history class or LWC present (a local dependency cache still lists them; it is stale).</p>
+  <p><a href="https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_fieldhistoryarchive.htm">Salesforce: FieldHistoryArchive object reference</a> — archived history is a big object with a HistoryId field; checked 2026-11-08.</p>
+  <p><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm">Salesforce: Set an Access Mode for Database Operations</a> — user-mode queries; checked 2026-11-08.</p>
+  <p>Illustrative data: the raw-row cards, the traced save (its rows, the 40-second gap and its sentence) and the grouping-window example are illustrative and contain no QA data. Versions, counts and rules come from the cited repository files and a live QA check on 8 Nov 2026. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

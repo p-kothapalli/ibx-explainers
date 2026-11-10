@@ -15,6 +15,7 @@
     "new": "node scripts/new-explainer.mjs",
     "new:page": "node scripts/new-page.mjs",
     "index:artifact": "node scripts/ibx/index-artifact.mjs",
+    "render:page": "node scripts/ibx/render-page.mjs",
     "validate": "node scripts/validate-content.mjs",
     "check": "node scripts/check-pages.mjs",
     "test": "node --test",

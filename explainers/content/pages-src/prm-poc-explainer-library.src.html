@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>Seven ideas for one goal: fewer repeated looks at the same file</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-st { fill: var(--st, var(--accent)); font-weight: 600; }
+svg .t-mono { fill: var(--text); font-size: 15px; font-family: var(--font-mono, monospace); }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-mono { font-size: 14px; }
+.meta, .sources p, section p, section li { overflow-wrap: anywhere; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.ve-n.dot .sh { stroke-dasharray: 2 4; }
+svg .card-box { fill: none; stroke: var(--st, var(--border-bright)); stroke-width: 1.75; }
+svg .card-box.dotted { stroke-dasharray: 2 4; }
+svg .lk { fill: none; stroke: var(--st, var(--text)); stroke-width: 1.75; }
+svg .lk.dotted { stroke-dasharray: 2 4; }
+svg .lk.dashed { stroke-dasharray: 6 4; }
+.lib { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--s-5); max-width: none; }
+.lib .jr { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.lib .jr.new { border-top: 2px dashed var(--accent); }
+.lib h3 { margin: 0 0 var(--s-2); font-size: var(--t-small); color: var(--text-dim); }
+.lib ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-2); }
+.lib li a { font-weight: 600; }
+.lib li small { display: block; color: var(--text-dim); }
+.tl { list-style: none; padding: 0; margin: 0 0 0 7.5rem; border-left: 2px solid var(--border-bright); max-width: none; }
+.tl li { position: relative; padding: var(--s-3) 0 var(--s-3) var(--s-5); }
+.tl time { position: absolute; left: -7.5rem; width: 6.5rem; text-align: right; font-family: var(--font-mono, monospace); font-size: var(--t-small); font-variant-numeric: tabular-nums; color: var(--text-dim); }
+.tl li::before { content: ""; position: absolute; left: -8px; top: calc(var(--s-3) + 0.3em); width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--text-dim); }
+.tl li.ok::before { background: var(--ok); border-color: var(--ok); }
+.tl li.risk::before { border-color: var(--risk); border-style: dashed; }
+.tl li.key::before { background: var(--accent); border-color: var(--accent); }
+.tl li.key time { color: var(--accent); }
+.legend { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s-4); max-width: none; }
+.legend li { border-top: 1px solid var(--border); padding-top: var(--s-2); }
+.legend b { font-variant-numeric: tabular-nums; }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means h3 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+@media (max-width: 640px) { .tl { margin-left: 0; } .tl time { position: static; display: block; text-align: left; width: auto; } }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#goal">Goal</a><a href="#journeys">Journeys</a><a href="#maturity">Maturity</a><a href="#timeline">Timeline</a><a href="#path">Presenter path</a><a href="#labels">Data labels</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a></p>
+  <p class="eyebrow">PRM credentialing · POC explainer library</p>
+  <h1>Seven ideas for one goal: <span class="num">fewer repeated looks</span> at the same file</h1>
+  <p class="lead">Five proofs of concept and two proposed dashboards, each aimed at one part of a credentialing request’s life. Three were built and later removed by a sandbox refresh, one was removed on purpose, one is a concept, and two are proposals. <b>None of them is deployed in QA today.</b></p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip ok">Checked against QA on 8 Nov 2026</span> · also links the new <a href="practice-location-duplicate-check.html">Practice Location Duplicate Check</a> (solution design, not built)</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 960 340" aria-label="Eight explainers sorted by maturity. Concept: Review Once. Proposed: Operations Dashboard and Admin Operations. Solution design: Duplicate Check. Built but not deployed: Cred Agent, Tile Dashboard and CAQH Viewer, wiped by the 7 August refresh. Removed and parked: Location History, removed 15 October. Every path into QA is blocked: zero items are in QA today.">
+    <rect class="ve-bnd" x="20" y="20" width="172" height="208" rx="8"/>
+    <text class="ve-bnd-t" x="32" y="40">concept</text>
+    <rect class="ve-bnd" x="212" y="20" width="172" height="208" rx="8"/>
+    <text class="ve-bnd-t" x="224" y="40">proposed</text>
+    <rect class="ve-bnd" x="404" y="20" width="172" height="208" rx="8"/>
+    <text class="ve-bnd-t" x="416" y="40">solution design</text>
+    <rect class="ve-bnd" x="596" y="20" width="172" height="208" rx="8"/>
+    <text class="ve-bnd-t" x="608" y="40">built · wiped</text>
+    <rect class="ve-bnd" x="788" y="20" width="172" height="208" rx="8"/>
+    <text class="ve-bnd-t" x="800" y="40">removed · parked</text>
+
+    <path class="ve-e is-async" d="M106 228 V272"/>
+    <text class="ve-x" x="106" y="256">✕</text>
+    <text class="ve-el l" x="94" y="258">never built</text>
+    <path class="ve-e is-async" d="M298 228 V272"/>
+    <text class="ve-x" x="298" y="256">✕</text>
+    <text class="ve-el l" x="286" y="258">not built</text>
+    <path class="ve-e is-async" d="M490 228 V272"/>
+    <text class="ve-x" x="490" y="256">✕</text>
+    <text class="ve-el l" x="478" y="258">not built</text>
+    <path class="ve-e is-hot" d="M682 228 V272"/>
+    <text class="ve-x" x="682" y="256">✕</text>
+    <text class="ve-el l" x="670" y="258">wiped 7 Aug</text>
+    <path class="ve-e" d="M874 228 V272"/>
+    <text class="ve-x" x="874" y="256">✕</text>
+    <text class="ve-el l" x="862" y="258">removed 15 Oct</text>
+
+    <g class="ve-n dot" data-ref="concept"><rect class="sh" x="28" y="56" width="156" height="44" rx="6"/><text x="106" y="78">Review Once</text></g>
+    <g class="ve-n dash" data-ref="proposed"><rect class="sh" x="220" y="56" width="156" height="44" rx="6"/><text x="298" y="78">Ops Dashboard</text></g>
+    <g class="ve-n dash" data-ref="proposed"><rect class="sh" x="220" y="112" width="156" height="44" rx="6"/><text x="298" y="134">Admin Operations</text></g>
+    <g class="ve-n dash is-new"><rect class="sh" x="412" y="56" width="156" height="44" rx="6"/><text x="490" y="78">Duplicate Check</text></g>
+    <g class="ve-n" data-ref="built"><rect class="sh" x="604" y="56" width="156" height="44" rx="6"/><text x="682" y="78">Cred Agent</text></g>
+    <g class="ve-n" data-ref="built"><rect class="sh" x="604" y="112" width="156" height="44" rx="6"/><text x="682" y="134">Tile Dashboard</text></g>
+    <g class="ve-n" data-ref="built"><rect class="sh" x="604" y="168" width="156" height="44" rx="6"/><text x="682" y="190">CAQH Viewer</text></g>
+    <g class="ve-n is-gone"><rect class="sh" x="796" y="56" width="156" height="44" rx="6"/><text x="874" y="78">Location History</text></g>
+
+    <rect class="ve-bnd" x="20" y="272" width="940" height="56" rx="8"/>
+    <text class="ve-bnd-t" x="32" y="292">deployed in QA today · live check 8 Nov 2026</text>
+    <text class="ve-tag key" x="490" y="314" text-anchor="middle">0 items in QA</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>Every item is blocked from QA today: three were wiped, one was removed on purpose, and four were never built.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">POCs and proposals</span><span class="val"><span data-count="7">7</span><span class="unit">items</span></span><small>plus 1 new solution design</small></div>
+  <div class="kpi"><span class="ve-label">Deployed in QA today</span><span class="val"><span data-count="0">0</span><span class="unit">items</span></span><small>live check, 8 Nov 2026</small></div>
+  <div class="kpi"><span class="ve-label">Built, then wiped</span><span class="val"><span data-count="3">3</span><span class="unit">POCs</span></span><small>7 Aug 2026 sandbox refresh</small></div>
+  <div class="kpi"><span class="ve-label">Org Apex limit, reached</span><span class="val"><span data-count="6">6</span><span class="unit">M chars</span></span><small>6,000,000 characters · blocks Cred Agent</small></div>
+</div>
+
+<section id="goal" data-step="goal">
+  <p class="ve-label caps">1 · The shared goal</p>
+  <h2>Look once, keep the evidence, and show it to whoever needs it next</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1250 230" aria-label="A credentialing request passes Intake, App Review, PSV, QC and Provider data. Intake hands off; App Review, PSV and QC each look again at the same facts and keep notes the next team cannot reuse; provider data changes later.">
+      <path class="ve-e" d="M150 98 H290"/>
+      <text class="ve-el" x="220" y="89">hands off</text>
+      <path class="ve-e is-hot" d="M420 98 H560"/>
+      <text class="ve-el" x="490" y="89">looks again</text>
+      <path class="ve-e is-hot" d="M690 98 H830"/>
+      <text class="ve-el" x="760" y="89">looks again</text>
+      <path class="ve-e is-async" d="M960 98 H1100"/>
+      <text class="ve-el" x="1030" y="89">changes later</text>
+
+      <g class="ve-n"><rect class="sh" x="20" y="70" width="130" height="56" rx="6"/><text x="85" y="98">Intake</text></g>
+      <g class="ve-n"><rect class="sh" x="290" y="70" width="130" height="56" rx="6"/><text x="355" y="98">App Review</text></g>
+      <g class="ve-n"><rect class="sh" x="560" y="70" width="130" height="56" rx="6"/><text x="625" y="98">PSV</text></g>
+      <g class="ve-n"><rect class="sh" x="830" y="70" width="130" height="56" rx="6"/><text x="895" y="98">QC</text></g>
+      <g class="ve-n"><rect class="sh" x="1100" y="70" width="140" height="56" rx="6"/><text x="1170" y="98">Provider data</text></g>
+
+      <g class="ve-dim is-key"><path class="ext" d="M290 134 V164 M960 134 V164"/><path class="ln" d="M290 158 H960 M286 162 l8 -8 M956 162 l8 -8"/><text x="625" y="152">same facts, different places</text></g>
+      <text class="ve-tag" x="355" y="196" text-anchor="middle">own notes</text>
+      <text class="ve-tag" x="625" y="196" text-anchor="middle">own notes</text>
+      <text class="ve-tag" x="895" y="196" text-anchor="middle">own notes</text>
+      <text class="ve-tag risk" x="625" y="220" text-anchor="middle">the next team can’t reuse them</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>Every item here attacks the same waste: several teams look at the same facts and keep notes the next team can’t reuse.</figcaption>
+  </figure>
+  <p>The items differ in who they help and how far along they are.</p>
+</section>
+
+<section id="journeys" data-step="journeys">
+  <p class="ve-label caps">2 · Six journeys</p>
+  <h2>Each item belongs to one part of a request’s life</h2>
+  <div class="lib" role="list" aria-label="Explainers by journey">
+    <div class="jr" role="listitem"><h3>Intake and App Review</h3><ul>
+      <li><a href="cred-agent-caqh-match.html">Cred Agent</a> <span class="chip warn">Built · not deployed</span></li>
+      <li><a href="caqh-profile-viewer.html">CAQH Profile Viewer</a> <span class="chip warn">Built · not deployed</span></li>
+    </ul></div>
+    <div class="jr" role="listitem"><h3>Specialist workspace</h3><ul>
+      <li><a href="credentialing-tile-dashboard.html">Credentialing Tile Dashboard</a> <span class="chip warn">Built · not deployed</span></li>
+    </ul></div>
+    <div class="jr" role="listitem"><h3>Cross-team carry-forward</h3><ul>
+      <li><a href="review-once-carry-forward.html">Review Once / Carry Forward</a> <span class="chip info">Concept</span></li>
+    </ul></div>
+    <div class="jr" role="listitem"><h3>Supervisor operations</h3><ul>
+      <li><a href="credentialing-operations-dashboard.html">Credentialing Operations Dashboard</a> <span class="chip info">Proposed</span></li>
+    </ul></div>
+    <div class="jr" role="listitem"><h3>Admin and platform health</h3><ul>
+      <li><a href="admin-operations-dashboard.html">Admin Operations Dashboard</a> <span class="chip info">Proposed</span></li>
+    </ul></div>
+    <div class="jr" role="listitem"><h3>Post-credentialing provider data</h3><ul>
+      <li><a href="practice-location-change-history.html">Practice Location Change History</a> <span class="chip risk">Removed · parked</span></li>
+    </ul></div>
+    <div class="jr new" role="listitem"><h3>New · PAR form data entry</h3><ul>
+      <li><a href="practice-location-duplicate-check.html">Practice Location Duplicate Check</a> <span class="chip info">Solution design · not built</span><small>How the PAR form will rank look-alike Practice Locations by facility NPI and current address; only an exact match holds Next.</small></li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="maturity" data-step="maturity">
+  <p class="ve-label caps">3 · Maturity and evidence</p>
+  <h2>Built is not deployed, and proposed is not built</h2>
+  <p>Each page carries two labels. Maturity says how far the item got. Evidence says what backs the claims.</p>
+  <ul class="legend" aria-label="Evidence levels">
+    <li><b>E1</b> · deployed and tested in QA at some point; source in the repo.</li>
+    <li><b>E2</b> · source only.</li>
+    <li><b>E3</b> · specification or plan, a mockup and QA queries.</li>
+  </ul>
+  <div class="ve-table"><table>
+    <caption>Maturity and evidence for each item, as of 8 Nov 2026</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col">Maturity</th><th scope="col">Evidence</th><th scope="col">In QA today</th></tr></thead>
+    <tbody>
+      <tr><td><a href="cred-agent-caqh-match.html">Cred Agent</a></td><td><span class="chip warn">Built · not deployed</span></td><td>E1</td><td><span class="chip risk">No</span></td></tr>
+      <tr><td><a href="credentialing-tile-dashboard.html">Tile Dashboard</a></td><td><span class="chip warn">Built · not deployed</span></td><td>E1</td><td><span class="chip risk">No</span></td></tr>
+      <tr><td><a href="caqh-profile-viewer.html">CAQH Profile Viewer</a></td><td><span class="chip warn">Built · not deployed</span></td><td>E1</td><td><span class="chip risk">No</span></td></tr>
+      <tr><td><a href="practice-location-change-history.html">Location History</a></td><td><span class="chip risk">Removed · parked</span></td><td>E1 then; E2 now</td><td><span class="chip risk">No</span></td></tr>
+      <tr><td><a href="review-once-carry-forward.html">Review Once</a></td><td><span class="chip info">Concept</span></td><td>E3</td><td><span class="chip risk">No</span></td></tr>
+      <tr><td><a href="credentialing-operations-dashboard.html">Operations Dashboard</a></td><td><span class="chip info">Proposed</span></td><td>E3</td><td><span class="chip risk">No</span></td></tr>
+      <tr><td><a href="admin-operations-dashboard.html">Admin Operations</a></td><td><span class="chip info">Proposed</span></td><td>E3</td><td><span class="chip risk">No</span></td></tr>
+      <tr><td><a href="practice-location-duplicate-check.html">Duplicate Check</a> <small>added after the 8 Nov check</small></td><td><span class="chip info">Solution design · not built</span></td><td>Design prompt v1.1 <small>no E level assigned here</small></td><td><span class="chip risk">No</span> <small>nothing built to deploy</small></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">
+    <p><span class="chip ok">Verified 8 Nov 2026</span> A live query of the QA org found none of the POC Apex classes or components. Only pre-existing pieces they reuse are present.</p>
+  </div>
+</section>
+
+<section id="timeline" data-step="timeline">
+  <p class="ve-label caps">4 · How we got here</p>
+  <h2>Built in June, wiped in August, proposals in November</h2>
+  <figure>
+    <ol class="tl" aria-label="POC timeline from June to November 2026">
+      <li class="ok"><time datetime="2026-06">Jun 2026</time><span class="chip ok">Deployed</span> Cred Agent, Tiles and CAQH Viewer deployed to QA</li>
+      <li class="risk"><time datetime="2026-08-07">7 Aug</time><span class="chip risk">Removed</span> Sandbox refresh removes the June deployments</li>
+      <li class="ok"><time datetime="2026-09-24">24 Sep</time><span class="chip ok">Built</span> Location History built in QA</li>
+      <li class="risk"><time datetime="2026-10-15">15 Oct</time><span class="chip risk">Removed</span> Location History removed by decision</li>
+      <li><time datetime="2026-11-03">3–4 Nov</time><span class="chip info">Specified</span> Operations and Admin dashboards specified</li>
+      <li class="key"><time datetime="2026-11-08">8 Nov</time><span class="chip info">Checked</span> Live check: no POC component in QA</li>
+      <li><time datetime="2026-11-09">9 Nov</time><span class="chip info">Designed</span> Practice Location Duplicate Check solution design v1.1</li>
+    </ol>
+    <figcaption><span class="fig-n">Fig. 3</span>Filled dots were built; dashed dots were removed; the 8 Nov live check is the latest fact this index rests on.</figcaption>
+  </figure>
+  <p>Three POCs were deployed in June and removed by the 7 Aug sandbox refresh. The Cred Agent cannot be redeployed while the org is at its 6,000,000-character Apex limit.</p>
+  <p>Location History was built in September and removed by decision in October. Both dashboards were specified in early November.</p>
+  <div class="means">
+    <div><h3>Nothing is live</h3><p>Every demo today runs from source or a mockup.</p></div>
+    <div><h3>Space first</h3><p>Redeploying built POCs needs Apex headroom.</p></div>
+  </div>
+</section>
+
+<section id="path" data-step="path">
+  <p class="ve-label caps">5 · Presenter path</p>
+  <h2>Start with the waste, then show each fix in the order a file meets it</h2>
+  <figure class="ve-steps">
+    <ve-flow label="Presenter path: Review Once states the problem and the goal, then Cred Agent compares once, CAQH Profile Viewer shows the source, Tile Dashboard is the specialist's board, Operations Dashboard the supervisor's view, Admin Operations the platform view, and Location History covers what happens after credentialing.">
+      <ve-node id="ro" at="1 1" sub="problem + goal" key data-s="1">Review Once</ve-node>
+      <ve-node id="ca" at="2 1" sub="compare once" data-s="2">Cred Agent</ve-node>
+      <ve-node id="cv" at="3 1" sub="see the source" data-s="3">CAQH Viewer</ve-node>
+      <ve-node id="td" at="4 1" sub="specialist" data-s="4">Tiles</ve-node>
+      <ve-node id="od" at="4 2" sub="supervisor view" data-s="5">Ops Dashboard</ve-node>
+      <ve-node id="ao" at="3 2" sub="platform view" data-s="6">Admin Ops</ve-node>
+      <ve-node id="lh" at="2 2" sub="after cred." data-s="7">Loc. History</ve-node>
+      <ve-edge from="ro" to="ca" label="then" data-s="2"/>
+      <ve-edge from="ca" to="cv" label="then" data-s="3"/>
+      <ve-edge from="cv" to="td" label="then" data-s="4"/>
+      <ve-edge from="td" to="od" label="then" data-s="5"/>
+      <ve-edge from="od" to="ao" label="then" data-s="6"/>
+      <ve-edge from="ao" to="lh" label="then" data-s="7"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/7">Review Once — the problem and the goal.</li>
+        <li data-n="2/7">Cred Agent — compare once.</li>
+        <li data-n="3/7">CAQH Profile Viewer — see the source.</li>
+        <li data-n="4/7">Tile Dashboard — the specialist’s board.</li>
+        <li data-n="5/7">Operations Dashboard — the supervisor’s view.</li>
+        <li data-n="6/7">Admin Operations — the platform view.</li>
+        <li data-n="7/7">Location History — after credentialing.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>The path follows a file from the problem to after credentialing; each page ends with its own demo and discussion guide.</figcaption>
+  </figure>
+  <ol>
+    <li><a href="review-once-carry-forward.html">Review Once</a> — the problem and the goal</li>
+    <li><a href="cred-agent-caqh-match.html">Cred Agent</a> — compare once</li>
+    <li><a href="caqh-profile-viewer.html">CAQH Profile Viewer</a> — see the source</li>
+    <li><a href="credentialing-tile-dashboard.html">Tile Dashboard</a> — the specialist’s board</li>
+    <li><a href="credentialing-operations-dashboard.html">Operations Dashboard</a> — the supervisor’s view</li>
+    <li><a href="admin-operations-dashboard.html">Admin Operations</a> — the platform view</li>
+    <li><a href="practice-location-change-history.html">Location History</a> — after credentialing</li>
+  </ol>
+  <p>The <a href="practice-location-duplicate-check.html">Practice Location Duplicate Check</a> is not yet on this path.</p>
+  <div class="means">
+    <div><h3>Decide the order</h3><p>The presenter path is a starting point for prioritization.</p></div>
+  </div>
+  <p>Two questions are open and need an owner. Pick an answer to include it in your reply.</p>
+  <div class="asks">
+    <ve-ask id="redeploy" multi q="Which built POCs should be redeployed, given the Apex size limit?">
+      <ve-opt value="cred-agent">Cred Agent</ve-opt>
+      <ve-opt value="tiles">Tile Dashboard</ve-opt>
+      <ve-opt value="caqh-viewer">CAQH Profile Viewer</ve-opt>
+      <ve-opt value="location-history">Location History</ve-opt>
+    </ve-ask>
+    <ve-ask id="order" q="What order of investment?">
+      <ve-opt value="path">Follow the presenter path</ve-opt>
+      <ve-opt value="redeploy-first">Redeploy built POCs first</ve-opt>
+      <ve-opt value="proposals-first">Build the proposals first</ve-opt>
+    </ve-ask>
+  </div>
+</section>
+
+<section id="labels" data-step="labels">
+  <p class="ve-label caps">6 · Reading the pages</p>
+  <h2>Every page labels its data and separates estimates from facts</h2>
+  <div class="cases">
+    <div class="case"><span class="chip info">Illustrative</span><h3>Invented to explain</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Illustrative: a value linked by a dotted line to an invented source, used to explain behaviour.">
+        <rect class="card-box dotted" x="8" y="20" width="80" height="48" rx="4"/><text class="t-mono" x="48" y="49" text-anchor="middle">N</text>
+        <path class="lk dotted" d="M88 44 H140"/><text class="t" x="148" y="49">invented</text>
+        <text class="t-dim" x="8" y="104">explains behaviour</text></svg></div>
+    <div class="case" data-st="ok"><span class="chip ok">QA-derived</span><h3>Counted in QA</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="QA-derived: a value linked by a solid line to the QA org; includes test data; identities removed.">
+        <rect class="card-box" x="8" y="20" width="80" height="48" rx="4"/><text class="t-mono" x="48" y="49" text-anchor="middle">N</text>
+        <path class="lk" d="M88 44 H140"/><text class="t t-st" x="148" y="49">QA org</text>
+        <text class="t-dim" x="8" y="98">includes test data</text><text class="t-dim" x="8" y="118">identities removed</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Estimate</span><h3>To validate</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Estimate: an approximate value linked by a dashed line to a plan; a planning figure to validate, not a result.">
+        <rect class="card-box" x="8" y="20" width="80" height="48" rx="4"/><text class="t-mono" x="48" y="49" text-anchor="middle">~N</text>
+        <path class="lk dashed" d="M88 44 H140"/><text class="t t-st" x="148" y="49">plan</text>
+        <text class="t-dim" x="8" y="98">planning figure,</text><text class="t-dim" x="8" y="118">not a result</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Unverified</span><h3>Not reproduced</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Unverified: a value whose link to its source is broken; stated somewhere, but not reproduced.">
+        <rect class="card-box" x="8" y="20" width="80" height="48" rx="4"/><text class="t-mono" x="48" y="49" text-anchor="middle">N?</text>
+        <path class="lk" d="M88 44 H102 M126 44 H140"/><text class="t t-st" x="114" y="50" text-anchor="middle">✕</text><text class="t" x="148" y="49">stated</text>
+        <text class="t-dim" x="8" y="104">not reproduced</text></svg></div>
+  </div>
+  <p>No page shows real operational performance.</p>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/POC_Showcase/POC_Demo_Showcase.html</code> (checked 2026-11-08) — the combined showcase these explainers replace.</p>
+  <p><code>requirements/AgenticAI/CredAgent_LiveCAQH_Check_2026-10-19.md</code> line 12 (checked 2026-11-08) — the 7 Aug 2026 refresh removed the June deployments.</p>
+  <p><code>requirements/PracticeLocation_ChangeHistory_POC_ChangeLog.md</code> line 20 (checked 2026-11-08) — removal on 15 Oct 2026.</p>
+  <p><code>requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md</code> (checked 2026-11-08) — the live check behind every maturity label.</p>
+  <p>The Duplicate Check entry comes from its own page, <a href="practice-location-duplicate-check.html">Practice Location Duplicate Check</a>. Each POC page lists its own sources.</p>
+  <p>This index uses no illustrative data; each linked page labels its own. The “N” values in the data-label cards are placeholders, not numbers. Maturity reflects a live QA check on 8 Nov 2026. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

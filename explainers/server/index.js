@@ -26,6 +26,13 @@ export const STATIC_DIRS = {
     path.join(ROOT, "node_modules/@fontsource-variable/geist-mono/files")
 };
 
+export function withScriptNonce(html, nonce) {
+  return html.replace(
+    /<script(?![^>]*\bnonce=)(?![^>]*\bsrc=)/gi,
+    `<script nonce="${nonce}"`
+  );
+}
+
 export async function createApp(env = loadEnv()) {
   if (env.production) {
     const confidentialityFindings = scanContentTree(env.contentDir);
@@ -186,12 +193,17 @@ export async function createApp(env = loadEnv()) {
         (error) => (error ? next() : undefined)
       );
     }
-    return res
-      .set(
-        "Cache-Control",
-        env.production ? "public, max-age=3600" : "no-cache"
-      )
-      .sendFile(path.join(env.contentDir, "pages", page.file));
+    const cacheControl = env.production ? "public, max-age=3600" : "no-cache";
+    const pageFile = path.join(env.contentDir, "pages", page.file);
+    if (page.engine === "visual-explainer") {
+      // Rendered visual-explainer pages carry their kit as one inline script.
+      const html = withScriptNonce(
+        fs.readFileSync(pageFile, "utf8"),
+        res.locals.nonce
+      );
+      return res.set("Cache-Control", cacheControl).type("html").send(html);
+    }
+    return res.set("Cache-Control", cacheControl).sendFile(pageFile);
   });
 
   app.use((_req, res) => page(res, renderNotFound(common(res)), 404));
