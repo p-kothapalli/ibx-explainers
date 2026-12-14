@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>E08 PEAR credentialing status: only 11 Off-Cycle cases carry the link PEAR needs</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+.ve-n.dot .sh { stroke-dasharray: 2 4; }
+.meta, .sources p, section p, section li, td { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3 { margin: 0 0 var(--s-2); }
+.means p, .means ul { margin: 0; }
+.means ul { padding-left: 1.1rem; }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; }
+.facts { color: var(--text-dim); font-size: var(--t-small); }
+.case p { margin: var(--s-2) 0 0; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+h3.sub-h { margin-top: var(--s-6); }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Story map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#s04">S04</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E08 · CF-12, CF-13</p>
+  <h1>Only <span class="num">11</span> of 3,157 Off-Cycle cases carry the link PEAR would need; E08 adds it, with status fields PEAR can read</h1>
+  <p class="lead">The PEAR provider portal is live in QA, but portal users cannot read a credentialing case, and the case has no short status for them to read. A PAR association step already runs; Off-Cycle has none. <b>E08 spends 55 baseline days, about 31 expected, on status fields, a read-only portal path and the Off-Cycle and PAR associations.</b></p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Org checked in QA on 11 Nov 2026</span> <span class="chip warn">PAR step already exists</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 450" aria-label="Today QA has the Case Manager with a 33-value status, a live PEAR portal with 1,746 portal users and no read access to cases, about 2.35 million case association rows, and a PAR association step that already runs with its feature flag on. E08 adds four proposed stories: S01 status fields 13 days, S02 read-only portal path 8 days, S03 Off-Cycle association 17 days and S04 PAR association 17 days. The PEAR Portal Provider Contact, a proposed persona, is shown the status of a case PEAR can find.">
+    <rect class="ve-bnd" x="20" y="30" width="300" height="400" rx="8"/>
+    <text class="ve-bnd-t" x="32" y="50">exists in QA today</text>
+    <rect class="ve-bnd" x="380" y="30" width="380" height="400" rx="8"/>
+    <text class="ve-bnd-t" x="392" y="50">E08 adds · 55 days · proposed</text>
+
+    <path class="ve-e" d="M300 100 H400"/>
+    <text class="ve-el" x="350" y="92">adds fields</text>
+    <path class="ve-e" d="M300 190 H400"/>
+    <text class="ve-el" x="350" y="182">needs read</text>
+    <path class="ve-e" d="M300 280 H400"/>
+    <text class="ve-el" x="350" y="272">extends</text>
+    <path class="ve-e is-async" d="M300 370 H400"/>
+    <text class="ve-el" x="350" y="362">overlaps?</text>
+    <path class="ve-e" d="M740 100 H790 V215 H850"/>
+    <path class="ve-e is-hot" d="M740 190 H770 V230 H850"/>
+    <path class="ve-e" d="M740 280 H790 V245 H850"/>
+    <path class="ve-e" d="M740 370 H810 V260 H850"/>
+
+    <g class="ve-n"><rect class="sh" x="40" y="70" width="260" height="60" rx="6"/><text x="170" y="92">Case Manager</text><text class="sub" x="170" y="114">Status · 33 values</text></g>
+    <g class="ve-n"><rect class="sh" x="40" y="160" width="260" height="60" rx="6"/><text x="170" y="182">PEAR portal</text><text class="sub" x="170" y="204">Live · no case read</text></g>
+    <g class="ve-n"><rect class="sh" x="40" y="250" width="260" height="60" rx="6"/><text x="170" y="272">Case associations</text><text class="sub" x="170" y="294">2.35M rows</text></g>
+    <g class="ve-n"><rect class="sh" x="40" y="340" width="260" height="60" rx="6"/><text x="170" y="362">PAR association step</text><text class="sub" x="170" y="384">flag on · IP v31</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="74" width="340" height="52" rx="6"/><text x="570" y="100">S01 status fields · 13 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="164" width="340" height="52" rx="6"/><text x="570" y="190">S02 read-only portal path · 8 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="254" width="340" height="52" rx="6"/><text x="570" y="280">S03 Off-Cycle association · 17 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="344" width="340" height="52" rx="6"/><text x="570" y="370">S04 PAR association · 17 d</text></g>
+    <g class="ve-n is-key"><rect class="sh" x="850" y="180" width="230" height="100" rx="6"/><text x="965" y="220">Provider contact</text><text class="sub" x="965" y="246">persona proposed</text></g>
+    <text class="ve-tag" x="965" y="310" text-anchor="middle">sees status · cannot edit</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>Every input E08 needs exists in QA except the status fields and the Off-Cycle link; the PAR link may already be half built.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="55">55</span><span class="unit">days</span></span><small>440 hours · CF-12 21 + CF-13 34</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="31">31</span><span class="unit">days</span></span><small>31.4 expected · 42.9% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="4">4</span><span class="unit">stories</span></span><small>two per sheet row</small></div>
+  <div class="kpi"><span class="ve-label">Off-Cycle cases linked</span><span class="val"><span data-count="11">11</span><span class="unit">of 3,157</span></span><small>QA, 11 Nov 2026 · Query 3</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">1 · The ask</p>
+  <h2>Two sheet rows ask for PEAR credentialing status; the team limited it to a few case fields plus the Off-Cycle and PAR link</h2>
+  <div class="means">
+    <div><h3>CF-12 · XL · 21 days</h3><p>“Credentialing status via PEAR.” Sub-feature: “Expand this to include two-way communication to Providers in case something additional is needed to support credentialing/re-cred.” Team note: “PIE Work Efforts only (to add couple fields in cred case manager).”</p></div>
+    <div><h3>CF-13 · 1XL · 34 days</h3><p>“— (companion to CF-12).” Sub-feature: “CaseManager Association for Offcycle and Par (Mandatory with above).”</p></div>
+    <div><h3>Our reading</h3><p>One feature (FG-06). Add a small set of status fields on the credentialing Case Manager, make them readable but not editable from the portal path, and create associations for Off-Cycle and PAR so PEAR can find those cases (decision D-11).</p></div>
+    <div class="out"><h3>Not included</h3><p>The portal page itself, two-way messaging (a scope gap with no points, D-12), and July’s PEAR self-service maintenance, which sits in CF-14 under D-4 (<a href="ibx-2027-e09-maintenance.html">E09</a>). “Mandatory” does not mean every case must have an association.</p></div>
+  </div>
+  <p>Credentialing Specialists set the status; Provider Data Admin (PDA) Specialists own the associations; the reader is a <b>PEAR Portal Provider Contact</b>, a persona marked <span class="chip warn">proposed — confirm</span> (D-17). July has no equivalent: its Feature 1 Part A is PEAR self-service, not credentialing status. Sheet and ROM both total <b>55 days</b>, variance 0, marked <span class="chip info">not directly comparable</span>.</p>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">2 · Today</p>
+  <h2>The portal is live and the association object is busy, but Off-Cycle and most PAR cases have no link and portal users cannot read a case</h2>
+  <div class="ve-table"><table>
+    <caption>What exists in QA for E08’s two rows, checked on 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Capability</th><th scope="col">Today</th><th scope="col">How we know</th></tr></thead>
+    <tbody>
+      <tr><td>PEAR portal</td><td><span class="chip ok">Live</span> One Experience site, <code>ProviderIE</code>; 1,746 active users on the PDM Portal User profile.</td><td><small>Query 9 (re-verified from the E09 check)</small></td></tr>
+      <tr><td>Components named after PEAR</td><td><span class="chip info">None</span> No Apex, Lightning, Flow, OmniStudio or page component starts with PEAR.</td><td><small><code>sf_deps.py survey --prefix PEAR</code>; Query 1</small></td></tr>
+      <tr><td>Portal read of a credentialing case</td><td><span class="chip risk">None granted</span> The portal profile and its permission sets grant no read on the Case Manager, the association or Case.</td><td><small>Query 10</small></td></tr>
+      <tr><td>A short status to read</td><td><span class="chip risk">None</span> The Case Manager has a 33-value status, a 20-value stage and a 3-value processing status; nothing is shaped for a provider.</td><td><small><code>describe IndividualApplication</code></small></td></tr>
+      <tr><td>Case Manager Association object</td><td><span class="chip ok">Exists</span> About 2.35 million rows, 20 record types, 18 lookups, no status field.</td><td><small>Queries 1, 5</small></td></tr>
+      <tr><td>PAR association step</td><td><span class="chip warn">Runs</span> The active PAR record procedure (v31) calls a remote action that queues association creation; the org feature flag is on.</td><td><small>Queries 6, 7; <code>PRM_ParFormCmaCreation.cls</code></small></td></tr>
+      <tr><td>Off-Cycle association step</td><td><span class="chip risk">None</span> The active Off-Cycle procedure (v22) has five remote actions; none creates an association.</td><td><small>Queries 7, 8</small></td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <ve-bars unit="%" max="100" label="Share of Case Managers in QA with at least one case association, by type: Provider Change 78.7 percent, PAR 1.3 percent, Off-Cycle 0.3 percent, re-credentialing 0.03 percent"><ve-bar value="78.7">Prov chg</ve-bar><ve-bar value="1.3">PAR</ve-bar><ve-bar value="0.3" hot>Off-Cycle</ve-bar><ve-bar value="0.03">Re-cred</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 2</span>Provider Change cases are mostly linked; 11 of 3,157 Off-Cycle and 295 of 23,357 PAR cases are, so PEAR could find almost none of them.</figcaption>
+  </figure>
+  <figure class="ve-steps">
+    <ve-flow label="Today in QA, a submitted PAR form runs the active record procedure, version 31. Its remote action runs when a Case Manager Id is present, checks the org feature flag, which is on, and queues a batch that writes one association per record the form created. The active Off-Cycle record procedure, version 22, has no such step.">
+      <ve-node id="par" at="1 1" sub="submitted" data-s="1">PAR form</ve-node>
+      <ve-node id="ip" at="2 1" sub="v31 · active" data-s="1">Record IP</ve-node>
+      <ve-node id="ra" at="3 1" sub="if CM Id set" key data-s="2">Remote action</ve-node>
+      <ve-node id="flag" at="3 2" sub="on in QA" data-s="3">Feature flag</ve-node>
+      <ve-node id="q" at="4 1" sub="queue + batch" data-s="4">Async job</ve-node>
+      <ve-node id="cma" at="4 2" sub="per record" data-s="5">Associations</ve-node>
+      <ve-node id="oc" at="1 2" sub="v22 · no step" data-s="6">Off-Cycle IP</ve-node>
+      <ve-edge from="par" to="ip" label="runs" data-s="1"/>
+      <ve-edge from="ip" to="ra" label="calls" data-s="2"/>
+      <ve-edge from="flag" to="ra" label="gates" async data-s="3"/>
+      <ve-edge from="ra" to="q" label="enqueues" data-s="4"/>
+      <ve-edge from="q" to="cma" label="writes" hot data-s="5"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">A PAR form is submitted and the active PAR record procedure, version 31, creates the case records.</li>
+        <li data-n="2/6">Its last remote action runs only when a Case Manager Id is present.</li>
+        <li data-n="3/6">The action checks the PAR association feature flag, which is on for the whole QA org.</li>
+        <li data-n="4/6">It queues a job that runs a batch and the association service, off the user’s transaction.</li>
+        <li data-n="5/6">One association is written per case-scoped record, linking the PAR case to what it created.</li>
+        <li data-n="6/6">The active Off-Cycle record procedure, version 22, has five remote actions and none of them writes an association.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 3</span>PAR already writes associations through the power-form procedure; Off-Cycle has nothing to extend except the object.</figcaption>
+  </figure>
+  <p>Since 1 July 2026, when the PAR association classes were created, 292 of 3,314 new PAR cases and 11 of 431 new Off-Cycle cases have an association (Query 4). Why the other PAR cases have none was not verified; other intake paths and test data are both possible. Today a provider contact learns status by asking; the portal shows no credentialing status at all.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">3 · Target</p>
+  <h2>A provider contact can be shown where credentialing stands, cannot change it, and Off-Cycle and PAR cases are findable</h2>
+  <div class="ve-table"><table>
+    <caption>Before and after for the PEAR Portal Provider Contact (proposed persona)</caption>
+    <thead><tr><th scope="col">Question</th><th scope="col">Today (verified)</th><th scope="col">After E08 (proposed)</th></tr></thead>
+    <tbody>
+      <tr><td>Is there a status PEAR can read?</td><td>Only internal values: 33 statuses, 20 stages</td><td>A small agreed set of status fields on the case (S01)</td></tr>
+      <tr><td>A field is blank</td><td>Not applicable</td><td>PEAR is expected to show “unknown”, not a guess (S01)</td></tr>
+      <tr><td>Can the portal read it?</td><td>No read granted on the case</td><td>Read-only path; no access means the read fails closed (S02)</td></tr>
+      <tr><td>Can PEAR find an Off-Cycle case?</td><td>11 of 3,157 have a link</td><td>Each qualifying Off-Cycle case gets one (S03)</td></tr>
+      <tr><td>Can PEAR find a PAR case?</td><td>295 of 23,357 have a link</td><td>Each qualifying PAR case gets one, or a visible gap (S04)</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="ve-steps">
+    <ve-flow label="Target mechanism. A Credentialing Specialist updates the existing Case Manager, which sets proposed status fields. A proposed read contract exposes them read-only to the existing PEAR portal. An Off-Cycle case gets a proposed association pointing at the same case, and a PAR case gets one through proposed PAR rules on the existing step, so PEAR can find both.">
+      <ve-node id="sp" at="1 1" sub="existing role" data-s="1">Specialist</ve-node>
+      <ve-node id="cm" at="2 1" sub="existing" data-s="1">Case Manager</ve-node>
+      <ve-node id="sf" at="3 1" sub="S01 · proposed" new data-s="2">Status fields</ve-node>
+      <ve-node id="rd" at="4 1" sub="S02 · proposed" new data-s="3">Read contract</ve-node>
+      <ve-node id="pe" at="4 2" sub="Live in QA" key data-s="3">PEAR portal</ve-node>
+      <ve-node id="oc" at="1 2" sub="existing" data-s="4">Off-Cycle case</ve-node>
+      <ve-node id="as" at="2 2" sub="S03 · proposed" new data-s="4">Association</ve-node>
+      <ve-node id="par" at="1 3" sub="step exists" data-s="5">PAR case</ve-node>
+      <ve-node id="pr" at="2 3" sub="S04 · proposed" new data-s="5">PAR rules</ve-node>
+      <ve-edge from="sp" to="cm" label="updates" data-s="1"/>
+      <ve-edge from="cm" to="sf" label="sets" data-s="2"/>
+      <ve-edge from="sf" to="rd" label="exposes" data-s="3"/>
+      <ve-edge from="rd" to="pe" label="read only" hot data-s="3"/>
+      <ve-edge from="oc" to="as" label="links" data-s="4"/>
+      <ve-edge from="as" to="sf" label="finds case" data-s="4"/>
+      <ve-edge from="par" to="pr" label="links" data-s="5"/>
+      <ve-edge from="pr" to="as" label="same object" async data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">A Credentialing Specialist updates credentialing progress on the Case Manager, as today.</li>
+        <li data-n="2/6">The agreed status fields change with it; their names and values are a design task.</li>
+        <li data-n="3/6">A read contract exposes those fields to the portal path, read-only. The portal page is not funded here.</li>
+        <li data-n="4/6">A qualifying Off-Cycle case gets an association, so a status read can find it.</li>
+        <li data-n="5/6">A qualifying PAR case gets one through PAR-specific rules on the step that already runs.</li>
+        <li data-n="6/6">Both use the one existing association object; no second object is forked.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>The status fields are the hub: the read contract exposes them and both associations point PEAR at the case that holds them.</figcaption>
+  </figure>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">4 · Story map</p>
+  <h2>Everything waits on S01’s status fields, and the PAR story also waits on the Off-Cycle pattern</h2>
+  <figure>
+    <ve-flow label="CF-12: S01 status fields, 13 days, comes before S02 read-only portal path, 8 days. CF-13: S01 comes before S03 Off-Cycle association, 17 days, which comes before S04 PAR association, 17 days. Decision D-11 scopes S03 and S04; D-17 names the S02 persona; D-12 keeps two-way messaging out.">
+      <ve-node id="s01" at="2 1" sub="13 d · CF-12" key>S01 fields</ve-node>
+      <ve-node id="s02" at="3 1" sub="8 d · CF-12">S02 read</ve-node>
+      <ve-node id="s03" at="2 2" sub="17 d · CF-13">S03 Off-Cycle</ve-node>
+      <ve-node id="s04" at="3 2" sub="17 d · CF-13">S04 PAR</ve-node>
+      <ve-node id="d11" at="1 2" sub="what to link">D-11</ve-node>
+      <ve-node id="d17" at="4 1" sub="persona">D-17</ve-node>
+      <ve-node id="d12" at="1 1" sub="no messaging">D-12</ve-node>
+      <ve-edge from="s01" to="s02" label="needs"/>
+      <ve-edge from="s01" to="s03" label="needs"/>
+      <ve-edge from="s03" to="s04" label="pattern" hot/>
+      <ve-edge from="d11" to="s03" label="scopes" async/>
+      <ve-edge from="d17" to="s02" label="names" async/>
+      <ve-edge from="d12" to="s01" label="limits" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 5</span>S01 is the only story with no predecessor; S02 and S03 can then run side by side, and S04 follows S03.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E08 stories in ROM order</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01</a> Add the credentialing status fields PEAR will read <small>CF-12</small></td><td>Credentialing Specialist</td><td class="num">13</td><td class="num">7.23</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#s02">S02</a> Make those status fields readable for PEAR <small>CF-12</small></td><td>PEAR Portal Provider Contact <small>proposed — confirm</small></td><td class="num">8</td><td class="num">4.73</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#s03">S03</a> Associate an Off-Cycle case so PEAR can show its status <small>CF-13</small></td><td>Provider Data Admin (PDA) Specialist</td><td class="num">17</td><td class="num">9.72</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s04">S04</a> Associate a PAR case so PEAR can show its status <small>CF-13</small></td><td>Provider Data Admin (PDA) Specialist</td><td class="num">17</td><td class="num">9.72</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>55</b></td><td class="num"><b>31.40</b></td><td><span class="chip warn">Medium</span></td><td><small>CF-12 11.96 · CF-13 19.44</small></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E08-S01 · CF-12 · FG-06</p>
+  <h2>A specialist’s progress update changes a short status on the case, and a blank field reads as unknown</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> a small set of credentialing status fields on the case that PEAR can read, <b>so that</b> a provider contact can be shown where credentialing stands</p>
+    <p class="chips"><span class="chip">Credentialing Specialist</span> <span class="chip">13 days baseline</span> <span class="chip">7.23 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>The agreed status fields are on the credentialing case and a specialist can see them.</p></div>
+    <div><h3>Scope</h3><p>PIE fields only, as the sheet’s dev-team note limits this row.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Two-way messaging, portal screens, and Off-Cycle or PAR association (CF-13).</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Status set</span><h3>Progress updated</h3><p><b>Given</b> the field list is agreed <b>When</b> a Credentialing Specialist updates credentialing progress <b>Then</b> the status fields on the case change and are available for PEAR to read</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Blank</span><h3>Shown as unknown</h3><p><b>Given</b> the field list is agreed <b>When</b> a field is left blank <b>Then</b> PEAR is expected to show the status as unknown rather than a guessed value</p></div>
+  </div>
+  <figure>
+    <ve-flow label="S01 mechanism. A Credentialing Specialist updates the existing Case Manager, whose existing status has 33 values and stage 20. Proposed status fields are set from that progress; the field list is a design task. PEAR reads them through S02. A blank field is shown as unknown, which the portal must honour.">
+      <ve-node id="sp" at="1 1" sub="existing role">Specialist</ve-node>
+      <ve-node id="cm" at="2 1" sub="33 statuses">Case Manager</ve-node>
+      <ve-node id="sf" at="3 1" sub="proposed" new key>Status fields</ve-node>
+      <ve-node id="rd" at="4 1" sub="via S02">PEAR read</ve-node>
+      <ve-node id="fl" at="3 2" sub="design task" new>Field list</ve-node>
+      <ve-node id="un" at="4 2" sub="shown if blank" new>Unknown</ve-node>
+      <ve-edge from="sp" to="cm" label="updates"/>
+      <ve-edge from="cm" to="sf" label="sets" hot/>
+      <ve-edge from="fl" to="sf" label="defines"/>
+      <ve-edge from="sf" to="rd" label="read by"/>
+      <ve-edge from="rd" to="un" label="blank" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 6</span>The fields sit on the Case Manager that already holds 33 internal statuses; the hard part is agreeing the short list, not adding the fields.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 220" aria-label="S01 baseline days by work type and days saved: metadata 4, saves 1.3; Apex 3, saves 2.0; developer testing and deploy 3, saves 0.3; Apex tests 2, saves 1.5; tech docs 1, saves 0.7.">
+      <rect class="bb" x="250" y="16" width="34" height="16"/><text class="t-dim" x="292" y="29">baseline days</text>
+      <rect class="bs" x="440" y="16" width="34" height="16"/><text class="t-dim" x="482" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Metadata</text><rect class="bb" x="250" y="60" width="240" height="18"/><rect class="bs" x="250" y="60" width="80" height="18"/><text class="t-num" x="500" y="74">4 · 1.5× · saves 1.3</text>
+      <text class="t" x="20" y="106">Apex</text><rect class="bb" x="250" y="92" width="180" height="18"/><rect class="bs" x="250" y="92" width="120" height="18"/><text class="t-num" x="440" y="106">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="20" y="138">Dev testing and deploy</text><rect class="bb" x="250" y="124" width="180" height="18"/><rect class="bs" x="250" y="124" width="16.4" height="18"/><text class="t-num" x="440" y="138">3 · 1.1× · saves 0.3</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="250" y="156" width="120" height="18"/><rect class="bs" x="250" y="156" width="90" height="18"/><text class="t-num" x="380" y="170">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="20" y="202">Tech docs</text><rect class="bb" x="250" y="188" width="60" height="18"/><rect class="bs" x="250" y="188" width="40" height="18"/><text class="t-num" x="320" y="202">1 · 3.0× · saves 0.7</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>Metadata is S01’s largest work type but saves only a third; Apex and its tests supply most of the 5.8-day saving.</figcaption>
+  </figure>
+  <p class="facts">Mixed · assist Medium · custom code 38.5% · AI-eligible 76.9% · whole-story reduction 44.4% (saves 5.77 days)</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p>Nothing. It is the foundation for <a href="#s02">S02</a>, <a href="#s03">S03</a> and <a href="#s04">S04</a>, planned in Q2.</p></div>
+    <div><h3>Risks and assumptions</h3><p>Full two-way communication from the sub-feature text is a scope gap with no points (D-12). D-2: business UAT is outside the 13 days. The field list is a design task, not a guessed recipe; field names are proposed.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts bulk-safe Apex services and selectors, test-data builders with bulk, negative and failure tests, technical notes, a deployment checklist and metadata descriptions.</p></div>
+    <div><h3>Still needs people</h3><p>Agreeing which statuses a provider may see, data-mapping approval, org configuration, end-to-end testing, production deployment and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E08-S02 · CF-12 · FG-06</p>
+  <h2>The portal path can read the status but never change it, and a missing permission blocks the read instead of the case</h2>
+  <div class="story">
+    <p><b>As a</b> PEAR Portal Provider Contact (proposed — confirm), <b>I want</b> the status fields readable by the portal path and not editable from the portal, <b>so that</b> I can see credentialing status and I cannot change it</p>
+    <p class="chips"><span class="chip warn">PEAR Portal Provider Contact · proposed</span> <span class="chip">8 days baseline</span> <span class="chip">4.73 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A PEAR Portal Provider Contact can be shown the status, and cannot edit it.</p></div>
+    <div><h3>Scope</h3><p>Read access for the portal integration or community user that already reaches PIE.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Building the portal page, and writing messages back.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Read only</span><h3>Values match</h3><p><b>Given</b> a case has status fields <b>When</b> the portal path reads them <b>Then</b> the values match the case and cannot be edited from the portal</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Fails closed</span><h3>No access</h3><p><b>Given</b> a case has status fields <b>When</b> the portal path has no access <b>Then</b> the read fails closed and the case is not updated</p></div>
+  </div>
+  <figure>
+    <ve-flow label="S02 mechanism. The status fields from S01 are exposed by a proposed read contract. A proposed read permission grants read and no edit. The existing portal users, 1,746 in QA, get the values read-only. A portal path without access fails closed and the case is not updated.">
+      <ve-node id="sf" at="1 1" sub="from S01">Status fields</ve-node>
+      <ve-node id="rc" at="2 1" sub="proposed" new key>Read contract</ve-node>
+      <ve-node id="pm" at="2 2" sub="read, no edit" new>Permission</ve-node>
+      <ve-node id="pu" at="3 1" sub="1,746 in QA">Portal users</ve-node>
+      <ve-node id="fc" at="3 2" sub="case untouched" new>Fails closed</ve-node>
+      <ve-edge from="sf" to="rc" label="exposes"/>
+      <ve-edge from="pm" to="rc" label="grants"/>
+      <ve-edge from="rc" to="pu" label="read only" hot/>
+      <ve-edge from="pu" to="fc" label="no access" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 8</span>Today no portal profile or permission set reads the Case Manager, so S02 grants the first read; it must not widen into edit.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 220" aria-label="S02 baseline days by work type and days saved: metadata 3, saves 1.0; developer testing and deploy 2, saves 0.2; Apex 1, saves 0.7; Apex tests 1, saves 0.8; tech docs 1, saves 0.7.">
+      <rect class="bb" x="250" y="16" width="34" height="16"/><text class="t-dim" x="292" y="29">baseline days</text>
+      <rect class="bs" x="440" y="16" width="34" height="16"/><text class="t-dim" x="482" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Metadata</text><rect class="bb" x="250" y="60" width="180" height="18"/><rect class="bs" x="250" y="60" width="60" height="18"/><text class="t-num" x="440" y="74">3 · 1.5× · saves 1.0</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="250" y="92" width="120" height="18"/><rect class="bs" x="250" y="92" width="10.9" height="18"/><text class="t-num" x="380" y="106">2 · 1.1× · saves 0.2</text>
+      <text class="t" x="20" y="138">Apex</text><rect class="bb" x="250" y="124" width="60" height="18"/><rect class="bs" x="250" y="124" width="40" height="18"/><text class="t-num" x="320" y="138">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="250" y="156" width="60" height="18"/><rect class="bs" x="250" y="156" width="45" height="18"/><text class="t-num" x="320" y="170">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="20" y="202">Tech docs</text><rect class="bb" x="250" y="188" width="60" height="18"/><rect class="bs" x="250" y="188" width="40" height="18"/><text class="t-num" x="320" y="202">1 · 3.0× · saves 0.7</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>S02 is mostly permission metadata, which compresses least, so it saves 3.3 of 8 days.</figcaption>
+  </figure>
+  <p class="facts">Mixed · assist Medium · custom code 25.0% · AI-eligible 75.0% · whole-story reduction 40.8% (saves 3.27 days)</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p><a href="#s01">S01</a>, which creates the fields.</p></div>
+    <div><h3>Risks and assumptions</h3><p>The persona is proposed (D-17). D-12 and D-2 apply. No portal build is funded here, so the “unknown” display in S01 relies on portal work outside this row. The portal’s attestation Apex runs without sharing (E09 check); the read contract must not inherit that.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts the read-contract Apex, its access-denied tests, technical notes and permission notes for a person to apply.</p></div>
+    <div><h3>Still needs people</h3><p>Security review of portal access, choosing integration user versus community user, end-to-end testing with the portal team and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E08-S03 · CF-13 · FG-06</p>
+  <h2>A qualifying Off-Cycle case gains the association PEAR uses to find it, and other cases are left alone</h2>
+  <div class="story">
+    <p><b>As a</b> Provider Data Admin (PDA) Specialist, <b>I want</b> an Off-Cycle case to carry the association PEAR needs in order to find credentialing status, <b>so that</b> Off-Cycle credentialing is visible the same way as other credentialing</p>
+    <p class="chips"><span class="chip">Provider Data Admin (PDA) Specialist</span> <span class="chip">17 days baseline</span> <span class="chip">9.72 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>An Off-Cycle case that should show in PEAR has the association, and one that should not is left alone.</p></div>
+    <div><h3>Scope</h3><p>Case Manager Association for Off-Cycle only.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>PAR association, and the status fields themselves.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Associated</span><h3>Step completed</h3><p><b>Given</b> an Off-Cycle case is in credentialing <b>When</b> the Provider Data Admin completes the step that creates the association <b>Then</b> the case can be found for a PEAR status read</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Not created</span><h3>Not Off-Cycle</h3><p><b>Given</b> an Off-Cycle case is in credentialing <b>When</b> the case is not an Off-Cycle credentialing case <b>Then</b> no association is created</p></div>
+  </div>
+  <figure>
+    <ve-flow label="S03 mechanism. The existing Off-Cycle guided form, active version 64, submits to the existing Off-Cycle record procedure, active version 22. A proposed association step checks the case type; an Off-Cycle credentialing case gets an association on the existing object, and any other case gets none.">
+      <ve-node id="os" at="1 1" sub="v64 · active">Off-Cycle form</ve-node>
+      <ve-node id="ip" at="2 1" sub="v22 · active">Record IP</ve-node>
+      <ve-node id="st" at="3 1" sub="proposed" new key>Link step</ve-node>
+      <ve-node id="cma" at="4 1" sub="object exists">Associations</ve-node>
+      <ve-node id="no" at="3 2" sub="other cases">Not created</ve-node>
+      <ve-edge from="os" to="ip" label="submits"/>
+      <ve-edge from="ip" to="st" label="calls"/>
+      <ve-edge from="st" to="cma" label="creates" hot/>
+      <ve-edge from="st" to="no" label="not Off-Cycle" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 10</span>The object and the procedure exist; only the step between them is new, and the PAR step in Fig. 3 is the pattern to copy.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 220" aria-label="S03 baseline days by work type and days saved: Apex 6, saves 4.0; developer testing and deploy 4, saves 0.4; Apex tests 3, saves 2.3; metadata 2, saves 0.7; OmniStudio 2, saves 0.">
+      <rect class="bb" x="250" y="16" width="34" height="16"/><text class="t-dim" x="292" y="29">baseline days</text>
+      <rect class="bs" x="440" y="16" width="34" height="16"/><text class="t-dim" x="482" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="250" y="60" width="360" height="18"/><rect class="bs" x="250" y="60" width="240" height="18"/><text class="t-num" x="620" y="74">6 · 3.0× · saves 4.0</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="250" y="92" width="240" height="18"/><rect class="bs" x="250" y="92" width="21.8" height="18"/><text class="t-num" x="500" y="106">4 · 1.1× · saves 0.4</text>
+      <text class="t" x="20" y="138">Apex tests</text><rect class="bb" x="250" y="124" width="180" height="18"/><rect class="bs" x="250" y="124" width="135" height="18"/><text class="t-num" x="440" y="138">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="20" y="170">Metadata</text><rect class="bb" x="250" y="156" width="120" height="18"/><rect class="bs" x="250" y="156" width="40" height="18"/><text class="t-num" x="380" y="170">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="20" y="202">OmniStudio</text><rect class="bb" x="250" y="188" width="120" height="18"/><text class="t-num" x="380" y="202">2 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>Apex and its tests save 6.3 of S03’s 7.3 days; the 2 OmniStudio days to wire the step save nothing.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist Medium · custom code 52.9% · AI-eligible 64.7% · whole-story reduction 42.8% (saves 7.28 days)</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p><a href="#s01">S01</a>. Decision D-11 should close first.</p></div>
+    <div><h3>Risks and assumptions</h3><p>D-11 default: a required companion to CF-12, not a rule that every case must have an association. D-2 applies. The ROM says to re-verify the object; it exists in QA (Query 1). Which Off-Cycle cases “should show in PEAR” is not defined.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts the association service and selectors, bulk and negative tests, and metadata descriptions.</p></div>
+    <div><h3>Still needs people</h3><p>Defining a qualifying Off-Cycle case, OmniStudio activation of the new step, end-to-end testing and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="s04" data-step="s04">
+  <p class="ve-label caps">Story E08-S04 · CF-13 · FG-06</p>
+  <h2>A PAR case gains the same association, or shows why it could not, using the PAR step that already runs</h2>
+  <div class="story">
+    <p><b>As a</b> Provider Data Admin (PDA) Specialist, <b>I want</b> a PAR case to carry the same association, <b>so that</b> PAR credentialing status can show in PEAR</p>
+    <p class="chips"><span class="chip">Provider Data Admin (PDA) Specialist</span> <span class="chip">17 days baseline</span> <span class="chip">9.72 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A PAR case that should show in PEAR has the association.</p></div>
+    <div><h3>Scope</h3><p>Case Manager Association for PAR only.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Off-Cycle, and portal messaging.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Associated</span><h3>Step completed</h3><p><b>Given</b> a PAR case is in credentialing <b>When</b> the Provider Data Admin completes the associating step <b>Then</b> the case can be found for a PEAR status read</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Gap visible</span><h3>PAR data missing</h3><p><b>Given</b> a PAR case is in credentialing <b>When</b> required PAR data is missing <b>Then</b> the association is not created and the gap is visible</p></div>
+  </div>
+  <figure>
+    <ve-flow label="S04 mechanism. The existing PAR record procedure, active version 31, calls the existing remote action, gated by the existing feature flag, which is on. Proposed PAR rules decide whether the case qualifies; a qualifying case gets an association on the existing object, and missing PAR data produces a proposed visible gap.">
+      <ve-node id="ip" at="1 1" sub="v31 · active">PAR record IP</ve-node>
+      <ve-node id="ra" at="2 1" sub="existing">Remote action</ve-node>
+      <ve-node id="fl" at="2 2" sub="on in QA">Feature flag</ve-node>
+      <ve-node id="ru" at="3 1" sub="proposed" new key>PAR rules</ve-node>
+      <ve-node id="cma" at="4 1" sub="object exists">Associations</ve-node>
+      <ve-node id="gap" at="3 2" sub="proposed" new>Gap visible</ve-node>
+      <ve-edge from="ip" to="ra" label="calls"/>
+      <ve-edge from="fl" to="ra" label="gates" async/>
+      <ve-edge from="ra" to="ru" label="checks"/>
+      <ve-edge from="ru" to="cma" label="creates" hot/>
+      <ve-edge from="ru" to="gap" label="data missing" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 12</span>Three of the five parts already run for PAR, so S04’s 17 days need a decision on what is genuinely new.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 220" aria-label="S04 baseline days by work type and days saved: Apex 6, saves 4.0; developer testing and deploy 4, saves 0.4; Apex tests 3, saves 2.3; metadata 2, saves 0.7; OmniStudio 2, saves 0.">
+      <rect class="bb" x="250" y="16" width="34" height="16"/><text class="t-dim" x="292" y="29">baseline days</text>
+      <rect class="bs" x="440" y="16" width="34" height="16"/><text class="t-dim" x="482" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="250" y="60" width="360" height="18"/><rect class="bs" x="250" y="60" width="240" height="18"/><text class="t-num" x="620" y="74">6 · 3.0× · saves 4.0</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="250" y="92" width="240" height="18"/><rect class="bs" x="250" y="92" width="21.8" height="18"/><text class="t-num" x="500" y="106">4 · 1.1× · saves 0.4</text>
+      <text class="t" x="20" y="138">Apex tests</text><rect class="bb" x="250" y="124" width="180" height="18"/><rect class="bs" x="250" y="124" width="135" height="18"/><text class="t-num" x="440" y="138">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="20" y="170">Metadata</text><rect class="bb" x="250" y="156" width="120" height="18"/><rect class="bs" x="250" y="156" width="40" height="18"/><text class="t-num" x="380" y="170">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="20" y="202">OmniStudio</text><rect class="bb" x="250" y="188" width="120" height="18"/><text class="t-num" x="380" y="202">2 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>S04 has the same profile as S03; if the existing PAR step covers most of it, the 6 Apex days are where scope would shrink.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist Medium · custom code 52.9% · AI-eligible 64.7% · whole-story reduction 42.8% (saves 7.28 days)</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p><a href="#s01">S01</a> and <a href="#s03">S03</a>. Same association pattern as Off-Cycle, with PAR-specific rules; do not fork a second object.</p></div>
+    <div><h3>Risks and assumptions</h3><p>D-11 and D-2 apply. The ROM does not mention the PAR association step created on 30 June 2026 and switched on in QA. Only 292 of 3,314 PAR cases since July carry an association, cause not verified.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts the PAR rule service, bulk and missing-data tests, and metadata descriptions.</p></div>
+    <div><h3>Still needs people</h3><p>Deciding what S04 adds over the existing step, defining “required PAR data”, end-to-end testing and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">9 · Effort</p>
+  <h2>E08 saves 23.6 of 55 days, and Apex with its tests supplies 17.4 of them</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 258" aria-label="E08 baseline days by work type and days saved: Apex 16, saves 10.7; developer testing and deploy 13, saves 1.2; metadata 11, saves 3.7; Apex tests 9, saves 6.8; OmniStudio 4, saves 0; tech docs 2, saves 1.3.">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="450" y="16" width="34" height="16"/><text class="t-dim" x="492" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="260" y="60" width="440" height="18"/><rect class="bs" x="260" y="60" width="293.3" height="18"/><text class="t-num" x="710" y="74">16 · 3.0× · saves 10.7</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="260" y="92" width="357.5" height="18"/><rect class="bs" x="260" y="92" width="32.5" height="18"/><text class="t-num" x="628" y="106">13 · 1.1× · saves 1.2</text>
+      <text class="t" x="20" y="138">Metadata</text><rect class="bb" x="260" y="124" width="302.5" height="18"/><rect class="bs" x="260" y="124" width="100.8" height="18"/><text class="t-num" x="573" y="138">11 · 1.5× · saves 3.7</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="260" y="156" width="247.5" height="18"/><rect class="bs" x="260" y="156" width="185.6" height="18"/><text class="t-num" x="518" y="170">9 · 4.0× · saves 6.8</text>
+      <text class="t" x="20" y="202">OmniStudio</text><rect class="bb" x="260" y="188" width="110" height="18"/><text class="t-num" x="380" y="202">4 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="234">Tech docs</text><rect class="bb" x="260" y="220" width="55" height="18"/><rect class="bs" x="260" y="220" width="36.7" height="18"/><text class="t-num" x="325" y="234">2 · 3.0× · saves 1.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 14</span>Apex and Apex tests save 17.4 of the 23.6 days; 13 days of developer integration testing shrink by only 1.2.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars unit="d" max="8" label="Days saved per story, expected: S01 5.8, S02 3.3, S03 7.3, S04 7.3"><ve-bar value="5.8">S01</ve-bar><ve-bar value="3.3">S02</ve-bar><ve-bar value="7.3" hot>S03</ve-bar><ve-bar value="7.3">S04</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 15</span>The two association stories save the most because they carry the most Apex; S02 saves least because it is mostly permissions.</figcaption>
+  </figure>
+  <p>Expected saving is 23.60 days, or 42.9% of the 55-day baseline. CF-12 goes from 21 to 11.96 days and CF-13 from 34 to 19.44.</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org configuration, OmniStudio activation, end-to-end testing, production deployment and business acceptance. Business UAT is outside these days (D-2). This is not autonomous delivery.</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">10 · Dependencies</p>
+  <h2>E08 is a Q2 foundation that the PEAR leftovers in E09 build beside, and it overlaps nothing in the plan</h2>
+  <figure>
+    <ve-flow label="FG-06 is E08’s own feature group: S01 status fields are the foundation CF-13 needs. Decisions D-11, D-12 and D-17 shape E08. E09A, the PEAR self-service leftovers in CF-14, shares the proposed portal persona and the live portal but not the build. The existing PAR association step is an unplanned overlap reported here.">
+      <ve-node id="dec" at="1 1" sub="D-11 · 12 · 17">Decisions</ve-node>
+      <ve-node id="e08" at="2 1" sub="Q2 · 31.4 d" key>E08</ve-node>
+      <ve-node id="e09" at="3 1" sub="Q1 + Q3">E09A PEAR</ve-node>
+      <ve-node id="par" at="1 2" sub="overlaps S04">PAR link step</ve-node>
+      <ve-node id="pt" at="2 2" sub="Live in QA">PEAR portal</ve-node>
+      <ve-edge from="dec" to="e08" label="scope" hot/>
+      <ve-edge from="e08" to="e09" label="same persona" async/>
+      <ve-edge from="par" to="e08" async/>
+      <ve-edge from="e08" to="pt" label="read by"/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 16</span>No other epic must finish first; the decisions and the existing PAR step are what can change E08’s days.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars unit="d" max="35" label="E08 expected days by quarter: Q1 0, Q2 31.4, Q3 0, Q4 0"><ve-bar value="0">Q1</ve-bar><ve-bar value="31.4" hot>Q2</ve-bar><ve-bar value="0">Q3</ve-bar><ve-bar value="0">Q4</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 17</span>The timeline places all of E08 in Q2, in the Intake and Feeds workstream beside E14 PAR intake.</figcaption>
+  </figure>
+  <ul>
+    <li><b>FG-06</b> is the sheet’s feature group for both rows. The dependency map lists “Case status fields” (CF-12) as a shared foundation that CF-13’s associations point at: one feature, two rows.</li>
+    <li><b>CF-12 and CF-13</b>: overlap 0 days; companion scope, not duplicate scope.</li>
+    <li><b>E09</b> (<a href="ibx-2027-e09-maintenance.html">maintenance and reserve</a>): E09A builds PEAR self-service leftovers in Q3 with the same proposed persona. It must not rebuild the status read. Credentialing status fields stay in CF-12.</li>
+    <li><b>E14</b> (<a href="ibx-2027-e14-direct-pie-intake.html">direct PIE intake</a>): shares Q2 and the workstream, and creates PAR cases a new way. Whether those cases also need the association is not stated in the ROM.</li>
+    <li><b>Existing PAR association step</b>: built in a 2026 story and live in QA. Reported here as a potential overlap with S04, not netted.</li>
+  </ul>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">11 · Risks</p>
+  <h2>The main risks are paying again for the PAR link and opening a portal path that can do more than read</h2>
+  <div class="ve-table"><table>
+    <caption>E08 risks and how the plan should handle them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How to handle it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">PAR link already built</span></td><td>An active PAR procedure step writes associations with its flag on. Decide what S04 adds (rules, gap visibility, other PAR paths) before spending 17 days.</td></tr>
+      <tr><td><span class="chip risk">Portal read widens access</span></td><td>No portal read on the Case Manager exists today, and portal Apex runs without sharing. Keep the read contract field-limited and read-only; the access-denied path must fail closed.</td></tr>
+      <tr><td><span class="chip warn">Low PAR coverage unexplained</span></td><td>Only 292 of 3,314 PAR cases since July have an association. Find out which intake paths skip the step before S04 is scoped.</td></tr>
+      <tr><td><span class="chip warn">Status vocabulary</span></td><td>33 statuses and 20 stages must collapse to a small provider-facing set. The field list is a design task with an owner, not a guess.</td></tr>
+      <tr><td><span class="chip warn">Portal display not funded</span></td><td>The “unknown” outcome and any status screen depend on portal work outside CF-12. Name who builds it.</td></tr>
+      <tr><td><span class="chip warn">Persona unconfirmed</span></td><td>“PEAR Portal Provider Contact” is proposed (D-17). Confirm it before S02 is refined.</td></tr>
+      <tr><td><span class="chip info">Two-way messaging gap</span></td><td>The sub-feature asks for two-way communication; it has no points (D-12). Record it as a gap, not as E08 scope.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance:</b> none to explain. July has no credentialing-status or Off-Cycle/PAR association item; its Feature 1 Part A is PEAR self-service maintenance, which the ROM places in CF-14. Sheet and ROM agree at 55 days (variance 0, PASS). <b>Lower bound:</b> no; E08 is not flagged as a lower bound, though the PAR overlap could make it an upper bound.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">12 · Decisions</p>
+  <h2>Three open decisions name CF-12 or CF-13, and two plan-wide defaults set E08’s numbers</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. The last two questions are raised by this page’s org check and are not yet in the clarification log.</p>
+  <div class="asks">
+    <ve-ask id="d11" q="D-11: what does “Case Manager Association for Off-Cycle and PAR” require?">
+      <ve-opt value="ensure">Create or ensure associations so PEAR can show status for those case types (the ROM default)</ve-opt>
+      <ve-opt value="mandatory">Make association mandatory on every Off-Cycle and PAR case</ve-opt>
+      <ve-opt value="other">Something else; the product owner will define it</ve-opt>
+    </ve-ask>
+    <ve-ask id="d12" q="D-12: is CF-12 PIE fields only, with two-way messaging a scope gap?">
+      <ve-opt value="fields">Yes, PIE fields only (the ROM default)</ve-opt>
+      <ve-opt value="messaging">No, two-way messaging must be sized and added</ve-opt>
+    </ve-ask>
+    <ve-ask id="d17" q="D-17: what is the PEAR portal persona called?">
+      <ve-opt value="proposed">PEAR Portal Provider Contact (the ROM proposal)</ve-opt>
+      <ve-opt value="other">Another name; the product owner will supply it</ve-opt>
+    </ve-ask>
+    <ve-ask id="d2" q="D-2: is business UAT outside E08’s 55 days?">
+      <ve-opt value="out">Yes, outside (the ROM default)</ve-opt>
+      <ve-opt value="in">No, it must fit inside the 55</ve-opt>
+    </ve-ask>
+    <ve-ask id="d1" q="D-1: are the 55 days a traditional estimate, so the 23.6-day saving stands?">
+      <ve-opt value="traditional">Yes, traditional (the ROM default)</ve-opt>
+      <ve-opt value="ai">No, they already assume AI; drop the saving</ve-opt>
+    </ve-ask>
+    <ve-ask id="par" q="Raised here: what should S04 add to the PAR association step that already runs?">
+      <ve-opt value="rules">PAR rules and gap visibility only; re-size S04 down</ve-opt>
+      <ve-opt value="paths">Cover the PAR intake paths the step misses</ve-opt>
+      <ve-opt value="keep">Keep S04 at 17 days as written</ve-opt>
+    </ve-ask>
+    <ve-ask id="src" q="Raised here: where do the status fields get their values?">
+      <ve-opt value="derive">Derived from today’s status and stage</ve-opt>
+      <ve-opt value="manual">Set by the Credentialing Specialist directly</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="means">
+    <div><h3>What we verified</h3><ul>
+      <li>PEAR portal live; 1,746 active portal users (live SOQL).</li>
+      <li>No component named PEAR in the org (org dependency index).</li>
+      <li>No portal read on the Case Manager, association or Case.</li>
+      <li>Association object exists; 11 of 3,157 Off-Cycle and 295 of 23,357 PAR cases linked.</li>
+      <li>Active PAR procedure v31 calls the association remote action; flag on. Off-Cycle v22 does not.</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>Why most PAR cases since July have no association.</li>
+      <li>How PEAR would identify a provider’s cases (the read key).</li>
+      <li>Whether the seven inactive case DataRaptors E09 found matter here.</li>
+      <li>Production counts; QA includes test data.</li>
+      <li>Who builds the portal display.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_08_PEAR_Credentialing_Status_ROM.md</code> (checked 2026-11-11): stories, personas, acceptance outcomes, days, work-type profiles.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> rows CF-12 and CF-13, and <code>requirements/2027_Confirmed_Features_ROM_Breakdown_Prompt.md</code> lines 114–115 and 134–135 (checked 2026-11-11): sheet wording, size, July comparison.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11): speed-ups and per-story AI figures.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code>, <code>05_Clarification_Log.md</code>, <code>06_Delivery_Timeline.md</code> (checked 2026-11-11): FG-06 foundation, D-1, D-2, D-11, D-12, D-17, Q2 placement.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E08.md</code> Queries 1–10 (checked 2026-11-11): live QA counts and configuration on this page.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E09.md</code> (checked 2026-11-11): portal attestation Apex runs without sharing; inactive case DataRaptors.</p>
+  <p><code>force-app/main/default/classes/PRM_ParFormCmaCreation.cls</code> and <code>PRM_GetCMAforCaseManager.cls</code> (checked 2026-11-11): PAR association remote action and feature flag; the org dependency index confirms the queue, batch and service chain.</p>
+  <p>All effort figures are planning numbers. QA counts include test data. This page uses no invented data. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

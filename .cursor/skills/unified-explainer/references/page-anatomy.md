@@ -1,9 +1,15 @@
 # Durable HTML page anatomy
 
-Published pages use the **visual-explainer engine**: a long-form document with
-hand-drawn figures, rendered once and served by the Explainer Kit. The reference
-page is `explainers/content/pages-src/practice-location-duplicate-check.src.html`;
-match its structure and density.
+Published pages use the **visual-explainer engine**: hand-drawn figures,
+rendered once and served by the Explainer Kit. Two layouts:
+
+- **`stage`** (`<html data-layout="stage">`): the default for a feature or
+  requirement explained to a business reader. A full-width hero and a sticky
+  figure beside the story. The reference page is
+  `explainers/content/pages-src/practice-location-duplicate-check.src.html`;
+  match its structure and density.
+- **`document`** (no `data-layout`): one long column, for references and
+  technical reviews.
 
 ## Files
 
@@ -13,7 +19,8 @@ match its structure and density.
 | `content/pages/<slug>.html` | The rendered page the site serves; never edit by hand |
 | `content/page-metadata/<slug>.json` | Metadata; must include `"engine": "visual-explainer"` |
 
-Scaffold with `npm run new:page -- "Title" --slug <slug>`, then edit the source
+Scaffold with `npm run new:page -- "Title" --slug <slug> --feature [--reader <reader>]`
+(stage layout and the feature story) or without `--feature` (document layout), then edit the source
 and run `npm run render:page -- <slug>`. Fix every ✗ the renderer reports with
 small edits to the source, then re-render. The renderer moves its contact sheets
 to `.check/render/<slug>/`; look at them once.
@@ -38,9 +45,41 @@ hand-drawn SVG). Do not read the kit's CSS or JS.
 6. **Sources:** `<section class="sources">` with repository paths and checked
    dates, and a sentence naming all illustrative data.
 
+## Stage layout
+
+`scripts/ibx/render-page.mjs` inlines `public/kit/ibx/stage.css` and `stage.js`
+for a `data-layout="stage"` source. Do not copy them into the page.
+
+1. **Hero:** `<header class="hero">` holding
+   - `.hero-top`: back link, eyebrow, and an `<h1>` that spans the width in at
+     most two lines at 1440 px, with one `.num` highlight;
+   - `.hero-body`: the `.lead` (≤ 70ch), a `.status` line with a status chip
+     and dated prerequisites, and a collapsed
+     `<details class="sources-summary">` with one `<li>` per metadata source;
+   - `<ul class="parts">`: 2–4 `<li data-tone="1–4"><b>Part</b><span>what it does</span></li>`.
+2. **Story:** `<div class="story">` with
+   - `.story-stage`: one `<figure>` drawn about 600 units wide. Mark each part
+     `data-part="<key>"` and give it the same `data-tone` as its parts chip;
+   - `.story-steps`: three to six `<section data-step data-focus="<keys>">`.
+     Each has a `.ve-label caps kicker` reading `NN · Part`, a business-claim
+     `<h2>`, and short copy. The step in view lights the parts its
+     `data-focus` names.
+   - Below 1180 px the figure sits above the steps at natural size.
+3. **Below the story, full width:** remaining steps (small multiples, tables,
+   `<ve-ask>` decisions), then `<ol class="remember">`, then
+   `<details class="appendix">`, then `<section class="sources">`.
+4. Big-picture rows use `<ul class="rows">` with
+   `<li data-tone><b>Part</b><span>plain role</span></li>`.
+
+Tones 1–4 map to info, ok, warn, and accent. Keep risk for the bad path. Never
+use colour alone: each tone also has its part's name.
+
 ## Metadata rules
 
 - `steps` must list the `data-step` values in page order.
+- A business page records `reader`, `layout`, `remember` (3–6 items, equal to the
+  `.remember` list), and `businessReviewer`. Add `businessReviewed` (a date) only
+  after that person has reviewed the page.
 - Keep `draft: true` and `classification: internal` until publication is approved.
 - If `illustrative` is true, the page text must contain the word “illustrative”.
 - A simulation page keeps a `data-run` control and a `data-outcome="bad"`

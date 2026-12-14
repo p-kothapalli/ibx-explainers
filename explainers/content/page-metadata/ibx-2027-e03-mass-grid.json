@@ -1,0 +1,33 @@
+{
+  "title": "E03 Mass grid and request types",
+  "slug": "ibx-2027-e03-mass-grid",
+  "file": "ibx-2027-e03-mass-grid.html",
+  "summary": "In-depth analysis of epic E03 (CF-07): one shared Mass Grid of 53 days hosts 15 request types at 12 days each, for 233 baseline days and about 104.7 AI-assisted days. A live QA check shows Phase 1 mass upload runs five update types, no grid or request type exists yet, and four types may overlap deployed processes.",
+  "eyebrow": "2027 confirmed features · E03",
+  "group": "2027 confirmed features",
+  "level": 201,
+  "order": 130,
+  "updated": "2026-11-11",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "engine": "visual-explainer",
+  "illustrative": false,
+  "steps": ["ask", "today", "target", "map", "a-s01", "a-s02", "a-s03", "b-s01", "b-s02", "b-s03", "b-s04", "b-s05", "c-s01", "c-s02", "c-s03", "c-s04", "c-s05", "c-s06", "d-s01", "d-s02", "d-s03", "d-s04", "effort", "depends", "risks", "decisions"],
+  "sources": [
+    { "label": "E03A epic ROM", "path": "requirements/2027_Confirmed_Features_ROM/Epic_03A_Mass_Grid_Shared_ROM.md", "checked": "2026-11-11" },
+    { "label": "E03B epic ROM", "path": "requirements/2027_Confirmed_Features_ROM/Epic_03B_Mass_Grid_Location_Network_ROM.md", "checked": "2026-11-11" },
+    { "label": "E03C epic ROM", "path": "requirements/2027_Confirmed_Features_ROM/Epic_03C_Mass_Grid_Identity_Roster_ROM.md", "checked": "2026-11-11" },
+    { "label": "E03D epic ROM", "path": "requirements/2027_Confirmed_Features_ROM/Epic_03D_Mass_Grid_Contact_ROM.md", "checked": "2026-11-11" },
+    { "label": "Effort analysis", "path": "requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md", "checked": "2026-11-11" },
+    { "label": "Feature reconciliation", "path": "requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md", "checked": "2026-11-11" },
+    { "label": "Dependencies and risks", "path": "requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md", "checked": "2026-11-11" },
+    { "label": "Clarification log", "path": "requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md", "checked": "2026-11-11" },
+    { "label": "2027 delivery timeline", "path": "requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md", "checked": "2026-11-11" },
+    { "label": "Sheet wording", "path": "requirements/2027_Confirmed_Features_ROM_Breakdown_Prompt.md", "checked": "2026-11-11" },
+    { "label": "Mass Update hub mockup", "path": "docs/implementation-plan/prmMassUpdateHub_Mockup.html", "checked": "2026-11-11" },
+    { "label": "Mass Grid reuse analysis", "path": "requirements/Enhancements/MassGrid_Reuse_And_CrossFlow_Analysis.md", "checked": "2026-11-11" },
+    { "label": "Live QA grounding queries", "path": "requirements/SOQL/2026-11-11_2027Explainer_E03.md", "checked": "2026-11-11" },
+    { "label": "Org dependency index", "path": "scripts/dependency-graph/sf_deps.py", "checked": "2026-11-11" }
+  ]
+}

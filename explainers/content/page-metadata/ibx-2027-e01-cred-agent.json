@@ -1,0 +1,30 @@
+{
+  "title": "E01 Credentialing agent and reconciliation",
+  "slug": "ibx-2027-e01-cred-agent",
+  "file": "ibx-2027-e01-cred-agent.html",
+  "summary": "Full analysis of epic E01 (CF-01 to CF-04): a supervised Cred Agent that lists, retrieves and recommends, plus compliance, welcome and termination notices reconciled against SDS. 165 baseline days, about 98.8 expected, grounded in a live QA check that found the June agent absent and no letter with delivery proof.",
+  "eyebrow": "2027 confirmed features · E01",
+  "group": "2027 confirmed features",
+  "level": 201,
+  "order": 110,
+  "updated": "2026-11-11",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "engine": "visual-explainer",
+  "illustrative": false,
+  "steps": ["ask", "today", "target", "map", "s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "effort", "depends", "risks", "decisions"],
+  "sources": [
+    { "label": "E01 epic ROM", "path": "requirements/2027_Confirmed_Features_ROM/Epic_01_Cred_PSV_Automation_ROM.md", "checked": "2026-11-11" },
+    { "label": "Confirmed feature reconciliation", "path": "requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md", "checked": "2026-11-11" },
+    { "label": "Effort analysis", "path": "requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md", "checked": "2026-11-11" },
+    { "label": "Dependencies and risks", "path": "requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md", "checked": "2026-11-11" },
+    { "label": "Clarification log", "path": "requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md", "checked": "2026-11-11" },
+    { "label": "2027 delivery timeline", "path": "requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md", "checked": "2026-11-11" },
+    { "label": "Cred Agent live CAQH check", "path": "requirements/AgenticAI/CredAgent_LiveCAQH_Check_2026-10-19.md", "checked": "2026-11-11" },
+    { "label": "July Feature 2 TDD", "path": "requirements/2027_ROM_TDD/Feature2_Credentialing_TDD_Estimation.md", "checked": "2026-11-11" },
+    { "label": "Letter reports and MuleSoft pickup story", "path": "requirements/Letter_Reports_And_MuleSoft_Pickup_Dashboard_UserStory.md", "checked": "2026-11-11" },
+    { "label": "Live QA grounding queries", "path": "requirements/SOQL/2026-11-11_2027Explainer_E01.md", "checked": "2026-11-11" },
+    { "label": "Re-credentialing OmniScript source", "path": "force-app/main/default/omniScripts/PRM_ReCredUpdate_English_7.os-meta.xml", "checked": "2026-11-11" }
+  ]
+}

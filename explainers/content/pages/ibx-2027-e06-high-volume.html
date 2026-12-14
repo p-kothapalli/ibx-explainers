@@ -1,0 +1,1544 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E06 High-volume limits: four flows move onto an engine that already runs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style data-ve-kit>
+/* visual-explainer kit. The renderer inlines this file at <link rel="stylesheet" data-ve-kit>.
+   Tokens sit in :where(), so a page's own :root rules (topic motif, a named palette) always win.
+   A page picks its register with <html data-register="instrument|blueprint|paper|editorial">; Instrument is the default. */
+
+/* scale, shared by every register */
+:where(:root) {
+  color-scheme: light dark;
+  --t-label: .75rem; --t-small: .875rem; --t-body: 1rem; --t-lead: 1.25rem; --t-h2: 1.625rem; --t-h1: clamp(2.25rem, 5.5vw, 4rem);
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --r-1: 4px; --r-2: 10px;
+  --ease: cubic-bezier(.16,1,.3,1); --fast: 150ms; --med: 300ms; --slow: 500ms;
+}
+
+/* Instrument (default): Geist, near-black and amber; dark first */
+:where(:root) {
+  --bg: #0b0d0c; --surface: #121614; --border: #1f2522; --border-bright: #5e6662;
+  --text: #e6ebe8; --text-dim: #919d97; --accent: #f2a93b; --accent-dim: rgba(242,169,59,.14);
+  --ok: #6fcf97; --warn: #e8c547; --risk: #ef6f5c; --info: #6cb6e0;
+  --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  --font-body: 'Geist', 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: var(--font-body); --display-weight: 600;
+  --stage: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root) {
+    --bg: #f4f5f3; --surface: #ffffff; --border: #dfe3e0; --border-bright: #888e8b;
+    --text: #121614; --text-dim: #545e59; --accent: #955700; --accent-dim: rgba(149,87,0,.12);
+    --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890;
+    --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  }
+}
+
+/* Blueprint: IBM Plex, blue-black, a 24px line grid on the stage, r-1 everywhere; dark first */
+:where(:root[data-register="blueprint"]) {
+  --bg: #0d1520; --surface: #132031; --border: #22324a; --border-bright: #596b87;
+  --text: #e3ecf5; --text-dim: #92a6bb; --accent: #ffb547; --accent-dim: rgba(255,181,71,.14);
+  --ok: #6fd3a0; --warn: #e8d36a; --risk: #ff7b6b; --info: #7cc0f0;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-2: 4px;
+  --stage: linear-gradient(color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root[data-register="blueprint"]) {
+    --bg: #f2f6fa; --surface: #ffffff; --border: #d6e0ea; --border-bright: #818f9e;
+    --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --accent-dim: rgba(163,71,0,.12);
+    --ok: #1c7443; --warn: #776300; --risk: #b0341e; --info: #145f99;
+  }
+}
+
+/* Paper: Newsreader headings over Atkinson Hyperlegible, ink blue; light first */
+:where(:root[data-register="paper"]) {
+  --bg: #f7f7f4; --surface: #ffffff; --border: #e3e3dc; --border-bright: #8e8e8a;
+  --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --accent-dim: rgba(44,76,208,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --font-display: 'Newsreader', Georgia, serif; --display-weight: 500;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="paper"]) {
+    --bg: #111316; --surface: #181b1f; --border: #262a30; --border-bright: #62676c;
+    --text: #e8e8e3; --text-dim: #9ba1a9; --accent: #93a6ff; --accent-dim: rgba(147,166,255,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f0806b; --info: #6fb8dc;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* Editorial: Instrument Serif display over Instrument Sans; light first */
+:where(:root[data-register="editorial"]) {
+  --bg: #fbfbf9; --surface: #f1f0ec; --border: #e2e0da; --border-bright: #8c8a85;
+  --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --accent-dim: rgba(204,52,24,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif; --display-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="editorial"]) {
+    --bg: #0f0f0f; --surface: #1a1a19; --border: #2b2a28; --border-bright: #696763;
+    --text: #f2f0eb; --text-dim: #a4a19b; --accent: #ff6e50; --accent-dim: rgba(255,110,80,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f57fa2; --info: #7cb8e8;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* base */
+html { font-size: 17px; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 var(--t-body)/1.6 var(--font-body); text-wrap: pretty; font-kerning: normal; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-dim); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { max-width: 64rem; margin: 0 auto; padding: var(--s-8) var(--s-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+section, figure, header { min-width: 0; }
+header { display: grid; gap: var(--s-4); }
+header + figure { margin-top: calc(var(--s-6) - var(--s-8)); }
+/* text-box trims to cap height and baseline, so gaps are measured from the letters, not the line box */
+h1, h2, .kpi .val { text-box: trim-both cap alphabetic; }
+h1 { font-size: var(--t-h1); line-height: 1.05; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.035em; text-wrap: balance; max-width: 16ch; margin-bottom: var(--s-2); }
+h1 .num { color: var(--accent); font-variant-numeric: tabular-nums; }
+h2 { font-size: var(--t-h2); line-height: 1.2; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.015em; text-wrap: balance; }
+/* section opener: hairline, mono label in columns 1–3, h2 in 4–12, on one baseline */
+.sec-head { display: grid; gap: var(--s-3) var(--s-5); align-items: baseline; border-top: 1px solid var(--border); padding-top: var(--s-5); margin-bottom: var(--s-6); }
+@media (min-width: 52rem) { .sec-head { grid-template-columns: 3fr 9fr; } }
+/* the other opener, a bare label above the h2, gets the same gaps, so the h2 never sits on the figure below */
+section > .ve-label:has(+ h2) { margin-bottom: var(--s-3); }
+section > h2 { margin-bottom: var(--s-6); }
+h3 { font-size: var(--t-body); line-height: 1.3; font-weight: 600; }
+.eyebrow { display: flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ''; width: 1.25rem; height: 2px; background: currentColor; }
+.ve-label { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.caps { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--text); }
+.lead { font-size: var(--t-lead); line-height: 1.5; color: var(--text-dim); max-width: 44ch; }
+.lead b { color: var(--text); font-weight: 600; }
+.meta { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.unit { font-size: .5em; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+code { font: .875em var(--font-mono); font-variant-ligatures: none; }
+/* prose by element, at zero specificity so a page's own rules win: the measure on a section's own text (a card or a table sets
+   its own), code blocks, bare lists, and the gaps between a section's blocks (text to text closer than a block, the line after
+   an h3 closest). The opener keeps its own gaps, so h2 gets none. */
+:where(main, section:not(.sources)) > :where(p, ul, ol) { max-width: 65ch; }
+:where(pre) { font: 500 var(--t-small)/1.55 var(--font-mono); font-variant-ligatures: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); overflow-x: auto; }
+:where(pre) code { font: inherit; }
+:where(main :is(ul, ol):not([class])) { padding-left: 1.25rem; display: grid; gap: var(--s-2); }
+:where(section:not(.sources) > * + :not(h2)) { margin-top: var(--s-5); }
+:where(section:not(.sources) > :is(p, ul, ol) + :is(p, ul, ol)) { margin-top: var(--s-3); }
+:where(section:not(.sources) > h3 + *) { margin-top: var(--s-2); }
+
+/* section nav for 4+ sections: a sticky bar before <main>, aligned to its column; the links alone scroll sideways on a phone, and
+   kit.js marks the section in view */
+.ve-toc { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--s-4); padding: 0 max(var(--s-5), (100% - 64rem) / 2 + var(--s-5)); background: var(--bg); border-bottom: 1px solid var(--border); }
+.ve-toc > div { display: flex; flex: 1; gap: var(--s-1); min-width: 0; padding: var(--s-2) 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.ve-toc > div::-webkit-scrollbar { display: none; }
+.ve-toc a { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); text-decoration: none; padding: var(--s-2); border-radius: var(--r-1); white-space: nowrap; }
+.ve-toc a:hover { color: var(--text); }
+.ve-toc a[aria-current] { color: var(--text); background: var(--accent-dim); }
+.ve-toc .pos { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(body:has(> .ve-toc) main > *) { scroll-margin-top: 4rem; }
+
+/* figure: the stage is a faint dot grid, so nodes read as objects placed on it */
+.frame { background: var(--stage), var(--bg); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-5); overflow-x: auto; }
+figcaption { font-size: var(--t-body); color: var(--text-dim); margin-top: var(--s-3); max-width: 65ch; }
+.fig-n { font: 600 var(--t-label) var(--font-mono); color: var(--text); margin-right: var(--s-2); }
+
+/* diagram kit (references/diagrams.md) */
+/* min-width keeps 14-unit labels >= 12px as rendered; narrow screens scroll the frame instead. kit/render.mjs sets --ve-min for a viewBox wider than 816. */
+.ve-svg { width: 100%; min-width: var(--ve-min, 700px); height: auto; display: block; font: 500 17px var(--font-body); }
+.ve-n .sh { fill: url(#ve-node); stroke: var(--border-bright); stroke-width: 1.5; filter: drop-shadow(0 6px 14px var(--lift)); transition: stroke var(--fast) var(--ease), opacity var(--med) var(--ease); }
+.ve-n .lid { fill: var(--node-top); }
+.ve-n.is-key .sh { fill: color-mix(in srgb, var(--accent) 11%, var(--surface)); stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) var(--halo), transparent)); }
+.ve-n text { fill: var(--text); text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+.ve-n .sub { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-n .gl { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-linejoin: round; }
+.ve-n .ve-kind { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ve-n.is-key .gl { stroke: var(--accent); }
+.ve-e { fill: none; stroke: var(--text-dim); stroke-width: 1.75; marker-end: url(#ve-ah); }
+.ve-e.is-hot { stroke: var(--accent); stroke-width: 2.75; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.ve-e.is-async { stroke-dasharray: 6 5; }
+.ve-el { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.ve-el.l { text-anchor: end; } .ve-el.r { text-anchor: start; }
+/* a dashed boundary around a group, with a mono tag in its corner */
+.ve-bnd { fill: none; stroke: var(--border-bright); stroke-width: 1; stroke-dasharray: 6 5; }
+.ve-bnd-t { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+/* a plain mono label on a drawing (a note, a count); .key and .risk color it */
+.ve-tag { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-tag.key { fill: var(--accent); } .ve-tag.risk { fill: var(--risk); }
+/* a slot in a queue or worker pool; .is-on fills it (.on is the stepper's) */
+.ve-slot { fill: var(--surface); stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-slot.is-on { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.75; }
+/* chart axes and ticks, and their labels */
+.ve-axis { fill: none; stroke: var(--border-bright); stroke-width: 1; }
+.ve-axis-t { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; font-variant-numeric: tabular-nums; }
+/* <ve-flow> on a page: its labels stay at 12 px or more, and a small drawing grows no more than 1.3× (kit/flow.mjs sets both) */
+.ve-svg.ve-flow { min-width: var(--min); max-width: var(--max); }
+/* flags on <ve-flow> parts: new, gone (an arrow also gets ✕) */
+.ve-n.is-new .sh { stroke: var(--ok); stroke-dasharray: 6 4; }
+.ve-n.is-gone .sh { stroke: var(--risk); stroke-dasharray: 3 4; opacity: .7; }
+.ve-n.is-gone text { text-decoration: line-through; }
+.ve-e.is-new { stroke: var(--ok); }
+.ve-e.is-gone { stroke: var(--risk); stroke-dasharray: 3 4; }
+/* a walked machine (references/machines.md): a state that can still reach a broken rule, the shortest way there, and the state
+   that breaks it; later rules win, so the breaking state stays red on the path */
+.ve-n.is-may-break .sh { stroke: var(--warn); } .ve-n.is-may-break:not(.is-key) .sh { fill: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+/* in a stepper the path lights only on its last step, the full picture; elsewhere it is always lit. :where() keeps the
+   condition from adding specificity, so .is-breaks below still wins and the breaking state stays red */
+.ve-n.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) .sh, .ve-e.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) { stroke: var(--accent); }
+.ve-n.is-breaks .sh, .ve-steps .ve-n.is-breaks.now > .sh { stroke: var(--risk); stroke-width: 2.5; stroke-dasharray: 6 3; }
+.ve-x { fill: var(--risk); font: 600 16px var(--font-mono); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+/* <ve-stack>: one bar split in proportion; labels under their segments */
+.ve-stack rect { fill: color-mix(in srgb, var(--text) 9%, var(--surface)); stroke: var(--border-bright); stroke-width: 1.5; }
+.ve-stack rect.hot { fill: var(--accent-dim); stroke: var(--accent); }
+.ve-stack text { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+
+/* numbered callouts and edge numbers (references/diagrams.md): .now fills the current one; .q keeps an edge number quiet until its step */
+.ve-co circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.75; }
+.ve-co text { fill: var(--accent); font: 600 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.ve-co.now circle { fill: var(--accent); } .ve-co.now text { fill: var(--surface); }
+.ve-co.q circle { stroke: var(--border-bright); } .ve-co.q text { fill: var(--text-dim); }
+.ve-co.q.now circle { fill: var(--accent); stroke: var(--accent); } .ve-co.q.now text { fill: var(--surface); }
+
+/* dimension lines (references/diagrams.md) */
+.ve-dim path { fill: none; stroke-width: 1; } .ve-dim .ext { stroke: var(--border-bright); } .ve-dim .ln { stroke: var(--text-dim); }
+.ve-dim text { fill: var(--text); font: 500 14px var(--font-mono); text-anchor: middle; }
+.ve-dim.is-key .ln { stroke: var(--accent); } .ve-dim.is-key text { fill: var(--accent); }
+
+/* flow dots: they travel under the nodes, so a dot enters a box and leaves from the far side */
+[data-flow] { fill: none; stroke: none; }
+.ve-dots circle { fill: var(--text); }
+.ve-dots .hit { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+.ve-steps:not(.is-full) .ve-dots { display: none; }
+
+/* linked highlighting: same data-ref lights up together */
+/* Dim shapes, never text below 4.5:1: unlit labels drop to --text-dim instead of fading. */
+.ve-ref { text-decoration: underline dotted var(--text-dim) 1px; text-underline-offset: .22em; border-radius: var(--r-1); transition: background var(--fast) var(--ease); }
+.ve-ref.is-lit { background: var(--accent-dim); text-decoration-color: var(--accent); }
+svg [data-ref] { transition: opacity var(--med) var(--ease); }
+svg.has-lit path[data-ref]:not(.is-lit), svg.has-lit g[data-ref]:not(.is-lit) .sh { opacity: .25; }
+svg.has-lit g[data-ref]:not(.is-lit) text, svg.has-lit text[data-ref]:not(.is-lit) { fill: var(--text-dim); }
+.ve-n.is-lit .sh { stroke: var(--accent); }
+.ve-e.is-lit { stroke: var(--accent); }
+.ve-el.is-lit { fill: var(--text); }
+.case.is-lit { border-color: var(--accent); }
+
+/* stepper / scene player */
+/* Future steps: shapes stay as a faint outline; their labels are hidden, not faded to an unreadable gray. */
+.ve-steps [data-s] { transition: opacity var(--slow) var(--ease), stroke-dashoffset var(--slow) var(--ease); }
+.ve-steps [data-s]:not(.on) { opacity: .15; }
+.ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 0; }
+.ve-steps path[pathLength][data-s] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ve-steps path[pathLength][data-s].on { stroke-dashoffset: 0; }
+.ve-steps .ve-n.now > .sh { stroke: var(--accent); }
+/* replay: the edges that fired light until the full picture, and each token runs its path once, after --d; edges and nodes still show the step without tokens */
+.ve-steps:not(.is-full) .ve-e.now { stroke: var(--accent); stroke-width: 2.75; }
+.ve-tok { fill: var(--accent); visibility: hidden; }
+.ve-steps:not(.is-still) .ve-tok.now { visibility: visible; animation: ve-run var(--dur, 900ms) ease-in-out var(--d, 0ms) both; }
+@keyframes ve-run { from { offset-distance: 0%; opacity: 0; } 10%, 75% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+/* a part that comes and goes (a queued job, a busy slot): shown only on the steps its data-s lists, arriving after --d */
+.ve-steps .ve-at { transition: opacity var(--med) var(--ease); }
+.ve-steps .ve-at:not(.now) { opacity: 0; }
+.ve-steps .ve-at.now { transition-delay: var(--d, 0ms); }
+/* a changing value: one text per step at one spot; the latest step's shows, swapped without a crossfade */
+/* zero-specificity parent, so a value inside a node, a dimension, or a stack keeps that part's own fill and font */
+:where(.ve-vals) text { fill: var(--text-dim); } :where(.ve-vals) .sub { font: 500 14px var(--font-mono); }
+.ve-steps .ve-vals text { transition: none; }
+.ve-vals text.on:has(~ text.on) { opacity: 0; }
+.ve-player { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); }
+.ve-cap { grid-column: 1 / -1; list-style: none; padding: 0; min-height: 3.2em; }
+.ve-cap li::before { content: attr(data-n); font: 600 var(--t-label) var(--font-mono); color: var(--accent); margin-right: var(--s-3); font-variant-numeric: tabular-nums; }
+.ve-player input { accent-color: var(--accent); min-width: 0; }
+button { font: 500 var(--t-small) var(--font-mono); color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); cursor: pointer; transition: border-color var(--fast) var(--ease); }
+button:hover, button:focus-visible { border-color: var(--accent); }
+
+/* KPI strip: one frame, cells split by hairlines, each number with its picture. Flex, so a wrapped last row stretches instead of leaving an empty gray cell. */
+.kpis { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
+.kpi { flex: 1 1 14rem; background: var(--surface); padding: var(--s-5); display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-3); min-width: 0; }
+.kpi .val { font: 600 2.75rem/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.ve-waffle { align-self: end; width: 11rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-waffle text { fill: var(--text-dim); dominant-baseline: central; }
+.ann { fill: none; stroke: var(--text-dim); stroke-width: 1; }
+.ve-bars { align-self: end; width: 100%; max-width: 16rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-bars text { fill: var(--text-dim); dominant-baseline: central; }
+.ve-bars rect { fill: var(--border-bright); transform-box: fill-box; transform-origin: left; transition: transform 900ms var(--ease) 150ms; }
+.ve-bars .hot { fill: var(--accent); }
+.ve-bars .hot + text { fill: var(--text); }
+
+/* small multiples: one mini diagram per case; the changed part takes the case's status color */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: var(--s-4); }
+.case { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); display: grid; gap: var(--s-3); align-content: start; transition: border-color var(--fast) var(--ease); }
+.case[data-st=ok] { --st: var(--ok); } .case[data-st=warn] { --st: var(--warn); } .case[data-st=risk] { --st: var(--risk); }
+.ve-mini { width: 100%; height: auto; font: 600 15px var(--font-body); }
+.ve-mini .ve-n .sh { filter: none; }
+/* a .cases column is never under 14.5rem, so a mini is ≥ 211 px and 14 units render ≥ 12.3 px */
+.ve-mini .ve-n .sub { font-size: 14px; }
+.ve-mini .is-st.ve-e { stroke: var(--st); stroke-width: 2.75; }
+.ve-mini .is-st .sh { stroke: var(--st); stroke-width: 2; }
+.ve-mini .is-st .sub { fill: var(--st); }
+.ve-mini .is-off { stroke-dasharray: 5 4; }
+.ve-mini .ve-e.is-off { opacity: .35; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); padding: 2px var(--s-2); border: 1px solid currentColor; border-radius: var(--r-1); white-space: nowrap; justify-self: start; }
+.chip::before { content: ''; width: .5rem; height: .5rem; background: currentColor; }
+.chip.ok { color: var(--ok); } .chip.ok::before { border-radius: 50%; }
+.chip.warn { color: var(--warn); } .chip.warn::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.chip.risk { color: var(--risk); }
+
+/* a table: a scroll frame, the header in the label style, row rules only; .num cells are right-aligned numbers */
+.ve-table { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+.ve-table table { border-collapse: collapse; width: 100%; font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+.ve-table th, .ve-table td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.ve-table thead th { background: var(--surface); font: 600 var(--t-label)/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.ve-table tbody th { font-weight: 600; }
+.ve-table tbody tr:last-child > * { border-bottom: 0; }
+.ve-table .num { text-align: right; font-family: var(--font-mono); }
+.ve-table td small { display: block; color: var(--text-dim); font-size: var(--t-small); }
+
+details { border-top: 1px solid var(--border); padding-top: var(--s-4); color: var(--text-dim); font-size: var(--t-body); }
+summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bottom: var(--s-2); }
+/* sources stay visible: readers check them without hunting for a toggle */
+.sources { border-top: 1px solid var(--border); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
+
+/* entrance: blocks rise in once; bars grow as their block arrives (JS adds .js-motion only when motion is allowed) */
+.js-motion main > * { transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js-motion main > :not(.in) { opacity: 0; transform: translateY(1rem); }
+.js-motion main > :not(.in) .ve-bars rect { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ve-tok { display: none; } }
+
+@media print {
+  /* Print uses the register's light foregrounds on white, every step fully drawn, and no effects. */
+  :where(:root) { --bg: #fff; --surface: #fff; --border: #dfe3e0; --border-bright: #888e8b; --text: #121614; --text-dim: #545e59; --accent: #955700; --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890; --node-top: #fff; }
+  :where(:root[data-register="blueprint"]) { --border: #d6e0ea; --border-bright: #818f9e; --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --warn: #776300; --info: #145f99; }
+  :where(:root[data-register="paper"]) { --border: #e3e3dc; --border-bright: #8e8e8a; --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94; }
+  :where(:root[data-register="editorial"]) { --border: #e2e0da; --border-bright: #8c8a85; --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94; }
+  .ve-player button, .ve-player input, .ve-dots { display: none; }
+  .ve-toc { display: none; }
+  .frame { overflow: visible; background: #fff; } .ve-svg, .ve-svg.ve-flow { min-width: 0; }
+  .frame, .case, .kpi { break-inside: avoid; } h2 { break-after: avoid; }
+  svg * { filter: none !important; }
+  .js-motion main > * { opacity: 1 !important; transform: none !important; }
+  .js-motion .ve-bars rect { transform: none !important; }
+  .ve-steps [data-s]:not(.on), .ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 1; }
+  .ve-steps .ve-at:not(.now) { opacity: 0; }
+  .ve-steps path[pathLength][data-s] { stroke-dashoffset: 0; }
+  .ve-tok, .ve-vals text:not(:last-child) { display: none; }
+}
+/* <ve-ask> on a kit page (inlined only when the page has one; plans have their own in plan/plan.css) */
+.ask { border: 1px solid var(--border-bright); border-radius: var(--r-1); background: var(--surface); padding: var(--s-4) var(--s-5) var(--s-5); display: grid; gap: var(--s-3); min-width: 0; max-width: 46rem; margin: var(--s-4) 0; }
+.ask legend { float: left; width: 100%; padding: 0; font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ask legend b { color: var(--text); font-weight: 600; }
+.ask-q { font-weight: 600; font-size: var(--t-lead); line-height: 1.35; }
+.ask-opts { display: grid; gap: var(--s-2); }
+.ask.row .ask-opts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.opt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: start; padding: var(--s-3) var(--s-4); border: 1px solid var(--border); border-radius: var(--r-1); background: var(--bg); cursor: pointer; }
+.opt:hover { border-color: var(--border-bright); }
+.opt:has(input:checked) { border-color: var(--text); background: color-mix(in srgb, var(--text) 5%, var(--surface)); }
+.opt input { margin-top: .3em; accent-color: var(--accent); width: 1rem; height: 1rem; }
+.opt-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); min-width: 0; }
+.opt-label { font-weight: 500; }
+.sug { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.opt small { flex-basis: 100%; display: block; color: var(--text-dim); font-size: var(--t-small); }
+@media print { .ask { break-inside: avoid; } }
+</style>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-risk { fill: var(--risk); font-weight: 600; }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-num, .ve-mini .t-ok, .ve-mini .t-risk { font-size: 14px; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .box { fill: var(--bg); stroke: var(--border-bright); stroke-width: 1.5; }
+svg .box-off { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .box-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 6 4; }
+svg .ln { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+svg .ln-ok { fill: none; stroke: var(--ok); stroke-width: 1.75; }
+svg .ln-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 5 4; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.ve-n.dot .sh { stroke-dasharray: 2 4; }
+.meta, .sources p, section p, section li, td, dd { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3, .means h4 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.means ul { margin: 0; padding-left: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story p:last-child { margin: 0; }
+.gwt { margin: var(--s-2) 0 0; }
+.gwt span { display: block; }
+.facts { color: var(--text-dim); }
+.dr { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--s-2) var(--s-4); max-width: 80ch; margin: 0; }
+.dr dt { font-weight: 600; }
+.dr dd { margin: 0; }
+@media (max-width: 40rem) { .dr { grid-template-columns: 1fr; } .dr dd { margin-bottom: var(--s-3); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ve-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="ve-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--node-top)"/><stop offset="1" style="stop-color:var(--surface)"/></linearGradient>
+    <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
+    <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
+  </defs>
+</svg>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#s04">S04</a><a href="#s05">S05</a><a href="#s06">S06</a><a href="#s07">S07</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E06 · CF-10</p>
+  <h1><span class="num">Four</span> volume-limited flows move onto a background engine that already runs</h1>
+  <p class="lead">Large PAR, Off-Cycle, Provider Change and PDM Manual Update submissions still hit Salesforce limits. The engine that fixes this is already deployed in QA. <b>E06 builds thin adapters to that engine, not a second engine:</b> 144 baseline days, about 72.7 expected.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Engine checked in QA on 11 Nov 2026</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 390" aria-label="The deployed high-volume engine already runs three groups of processes in QA: Practitioner Creation with 470 jobs, five mass-update types with 124 jobs, and Reinstate and Terminate with 142 jobs. E06 proposes adapters for PAR, Off-Cycle, Provider Change and PDM Manual Update, and for other areas only if the gap list names them." role="img" style="--ve-min: 943px">
+    <rect class="ve-bnd" x="20" y="40" width="300" height="300" rx="8"/>
+    <text class="ve-bnd-t" x="32" y="60">existing · configured in QA</text>
+    <rect class="ve-bnd" x="760" y="20" width="330" height="350" rx="8"/>
+    <text class="ve-bnd-t" x="772" y="38">proposed · E06 · 144 days</text>
+
+    <path class="ve-e" d="M300 102 H360 V180 H420"/>
+    <path class="ve-e" d="M300 192 H420"/>
+    <text class="ve-el" x="360" y="183">runs on</text>
+    <path class="ve-e" d="M300 282 H360 V204 H420"/>
+    <path class="ve-e is-hot" d="M640 192 H720 V66 H780"/>
+    <path class="ve-e is-hot" d="M640 192 H720 V122 H780"/>
+    <path class="ve-e is-hot" d="M640 192 H720 V178 H780"/>
+    <path class="ve-e is-hot" d="M640 192 H720 V234 H780"/>
+    <path class="ve-e is-async" d="M640 192 H720 V290 H780"/>
+    <text class="ve-el" x="680" y="183">adapters</text>
+
+    <g class="ve-n"><rect class="sh" x="40" y="70" width="260" height="64" rx="6"/><text x="170" y="94">Practitioner Creation</text><text class="sub" x="170" y="116">5 steps · 470 jobs</text></g>
+    <g class="ve-n"><rect class="sh" x="40" y="160" width="260" height="64" rx="6"/><text x="170" y="184">5 mass-update types</text><text class="sub" x="170" y="206">124 jobs</text></g>
+    <g class="ve-n"><rect class="sh" x="40" y="250" width="260" height="64" rx="6"/><text x="170" y="274">Reinstate and Terminate</text><text class="sub" x="170" y="296">3 processes · 142 jobs</text></g>
+    <g class="ve-n is-key" data-ref="engine"><rect class="sh" x="420" y="150" width="220" height="84" rx="6"/><text x="530" y="182">HVP engine</text><text class="sub" x="530" y="206">35 config rows</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="780" y="44" width="290" height="44" rx="6"/><text x="925" y="66">PAR · 25 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="780" y="100" width="290" height="44" rx="6"/><text x="925" y="122">Off-Cycle · 21 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="780" y="156" width="290" height="44" rx="6"/><text x="925" y="178">Provider Change · 25 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="780" y="212" width="290" height="44" rx="6"/><text x="925" y="234">PDM Manual Update · 25 d</text></g>
+    <g class="ve-n dot"><rect class="sh" x="780" y="268" width="290" height="44" rx="6"/><text x="925" y="290">Other areas · 21 d · if named</text></g>
+    <text class="ve-tag" x="925" y="346" text-anchor="middle">+ gap list 8 d + regression tests 19 d</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>The engine already carries 736 QA jobs across nine processes; E06 connects four more flows to it and builds nothing underneath.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="144">144</span><span class="unit">days</span></span><small>1,152 hours · CF-10 · 4XL</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="73">73</span><span class="unit">days</span></span><small>72.7 expected · 49.5% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="7">7</span><span class="unit">stories</span></span><small>5 PDA Specialist · 2 PDM Specialist</small></div>
+  <div class="kpi"><span class="ve-label">Target flows configured</span><span class="val"><span data-count="0">0</span><span class="unit">of 4</span></span><small>no config rows in QA, 11 Nov 2026</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">The ask</p>
+  <h2>The sheet says “remove high-volume limits”; we read it as adoption of the engine, not a rebuild</h2>
+  <div class="means">
+    <div><h3>Sheet wording · CF-10 · 4XL</h3><p>Feature: “Remove high volume transaction limitations.” Sub-feature: “—”. Detail: “Par Form, Offcycle (removing limits), Provide Change, Any system or volumn based areas, PDM Manual Updates.”</p></div>
+    <div><h3>Our reading</h3><p>Move the four named flows onto the deployed engine. Add other areas only if a written gap list names them and they have a rule owner. “Offcycle” is read as Off-Cycle and “Provide Change” as Provider Change.</p></div>
+    <div class="out"><h3>Not included</h3><p>Building or rebuilding the engine (decision D-7), the 15 mass-update request types (E03), PDM one-field self-service (E09B), direct intake from outside FHNatic (E14), and business UAT (D-2).</p></div>
+  </div>
+  <p>The sheet sizes the row at <b>144 days</b> and the ROM allocates all 144 to seven stories, so the row reconciles with zero difference. The people who feel the limit are the <b>Provider Data Admin (PDA) Specialist</b> for PAR and Off-Cycle, and the <b>PDM Specialist</b> for Provider Change and PDM Manual Update.</p>
+  <div class="note"><p><span class="chip warn">July 82–110 days</span> The July baseline is not directly comparable. July sized the async engine plus three different flows. This row lists other flows and, under D-7, does not rebuild the engine, so the two numbers measure different work.</p></div>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">Today</p>
+  <h2>The four flows still run as guided forms, beside an engine that already carries nine processes</h2>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 1053px; --max: 1596px" viewBox="0 0 1228 216" role="img" aria-label="An intake service creates a job record with the payload file. The orchestrator reads the process's config rows, runs one batch per step in sequence, stages failed rows on failure and stops, and notifies the submitter when every step completes."><g><path class="ve-e" data-s="2" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="2" x="218" y="39">creates</text></g><g><path class="ve-e" data-s="3" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="3" x="482" y="39">starts</text></g><g><path class="ve-e" data-s="3" pathLength="1" d="M614 136V80"/><text class="ve-el r" data-s="3" x="622" y="113">lists steps</text></g><g><path class="ve-e is-hot" data-s="4" pathLength="1" d="M684 48H808"/><text class="ve-el" data-s="4" x="746" y="39">in sequence</text></g><g><path class="ve-e is-async" data-s="5" pathLength="1" d="M878 80V136"/><text class="ve-el r" data-s="5" x="886" y="113">on failure</text></g><g><path class="ve-e" data-s="6" pathLength="1" d="M948 48H1072"/><text class="ve-el" data-s="6" x="1010" y="39">all complete</text></g><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M614 136V80')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M684 48H808')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M878 80V136')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M948 48H1072')"/><g class="ve-n" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Intake</text><text class="sub" x="70" y="46">form or file</text></g><g class="ve-n" data-s="2" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Job record</text><text class="sub" x="70" y="46">payload file</text></g><g class="ve-n is-key" data-ref="engine" data-s="3" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Orchestrator</text><text class="sub" x="70" y="46">reads config</text></g><g class="ve-n" data-s="3" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Config rows</text><text class="sub" x="70" y="46">35 in QA</text></g><g class="ve-n" data-s="4" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Steps 1…N</text><text class="sub" x="70" y="46">one batch each</text></g><g class="ve-n" data-s="5" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Failed rows</text><text class="sub" x="70" y="46">retry by hand</text></g><g class="ve-n" data-s="6" transform="translate(1072 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Notify</text><text class="sub" x="70" y="46">success only</text></g></svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">A form submission or a file upload arrives at the intake service.</li>
+        <li data-n="2/6">Intake creates one job record and attaches the submission as a payload file.</li>
+        <li data-n="3/6">The orchestrator creates one step record per config row; a process with no config rows fails at once.</li>
+        <li data-n="4/6">It runs the named batch class for each step, in sequence number order.</li>
+        <li data-n="5/6">A failure stages the row for retry and stops the later steps; a person retries from the failed step.</li>
+        <li data-n="6/6">When every step completes, the submitter gets a notification.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 2</span>A new flow joins the engine by adding config rows and batch steps; the orchestrator itself does not change.</figcaption>
+  </figure>
+  <p>Every box in Fig. 2 exists. The org dependency index lists 20 callers of the <span class="ve-ref" data-ref="engine" tabindex="0">orchestrator</span>, including the four practitioner batches the ROM names, and the progress view is deployed as three Lightning components.</p>
+  <div class="ve-table"><table>
+    <caption>Processes configured on the engine in QA, with job counts, 7 Sep to 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Process</th><th scope="col" class="num">Config rows</th><th scope="col" class="num">Jobs</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><td>Practitioner Creation <small>form path and upload path, 5 steps each</small></td><td class="num">10</td><td class="num">470</td><td><span class="chip ok">400 completed</span> <span class="chip risk">31 failed</span> <small>39 queued or running</small></td></tr>
+      <tr><td>Update Address, Demographic Information, Tax ID, Practitioner Taxonomy, Practice Location Taxonomy</td><td class="num">9</td><td class="num">124</td><td><span class="chip ok">All completed</span></td></tr>
+      <tr><td>Reinstate Account, Reinstate Practice Location</td><td class="num">8</td><td class="num">116</td><td><span class="chip ok">All completed</span></td></tr>
+      <tr><td>Terminate</td><td class="num">8</td><td class="num">26</td><td><span class="chip ok">All completed</span></td></tr>
+      <tr><td>PAR, Off-Cycle, Provider Change, PDM Manual Update</td><td class="num">0</td><td class="num">0</td><td><span class="chip risk">Not configured</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="ve-table"><table>
+    <caption>What each target flow runs on today, QA, 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Flow</th><th scope="col">Who submits</th><th scope="col">Active guided form</th><th scope="col">Engine job type</th><th scope="col" class="num">Config rows</th></tr></thead>
+    <tbody>
+      <tr><td>PAR</td><td>PDA Specialist</td><td>Practitioner Participation Form, version 118</td><td><span class="chip warn">Exists, unused</span></td><td class="num">0</td></tr>
+      <tr><td>Off-Cycle</td><td>PDA Specialist</td><td>Off-Cycle Credentialing, version 64</td><td><span class="chip risk">Not a value</span></td><td class="num">0</td></tr>
+      <tr><td>Provider Change</td><td>PDM Specialist</td><td>Provider Change Form, version 90</td><td><span class="chip risk">Not a value</span></td><td class="num">0</td></tr>
+      <tr><td>PDM Manual Update</td><td>PDM Specialist</td><td>PDM Manual Update, version 44</td><td><span class="chip risk">Not a value</span></td><td class="num">0</td></tr>
+    </tbody>
+  </table></div>
+  <p>The number that shows the gap is <b>0 of 4</b>. The engine already accepts “PAR” as a job type, but with no config rows a PAR job created today would fail at once. Today the specialists split large groups by hand (the ROM’s words); the ROM does not state the size at which a form fails, so that limit is not verified. QA counts include test submissions, not production volume.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">Target</p>
+  <h2>Each flow hands large work to the engine and shows its fallout, instead of failing whole</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="Today a specialist submits a guided form that saves on one path, hits the limit and splits the group by hand. After E06, the form or file goes to a proposed adapter, which hands the work to the existing HVP engine; the rest of the rows are applied and a bad row is staged." role="img" style="--ve-min: 858px">
+      <text class="t" x="20" y="83">Today</text>
+      <path class="ve-e" d="M240 78 H290"/>
+      <path class="ve-e" d="M420 78 H470"/>
+      <path class="ln-risk" d="M600 78 H630"/>
+      <g class="ve-n"><rect class="sh" x="110" y="50" width="130" height="56" rx="6"/><text x="175" y="72">Specialist</text><text class="sub" x="175" y="94">PDA or PDM</text></g>
+      <g class="ve-n"><rect class="sh" x="290" y="50" width="130" height="56" rx="6"/><text x="355" y="72">Guided form</text><text class="sub" x="355" y="94">existing</text></g>
+      <g class="ve-n"><rect class="sh" x="470" y="50" width="130" height="56" rx="6"/><text x="535" y="72">One save</text><text class="sub" x="535" y="94">sync path</text></g>
+      <text class="t-risk" x="640" y="74">✕ limit hit</text>
+      <text class="t-dim" x="640" y="96">group split by hand</text>
+
+      <text class="t" x="20" y="223">After E06</text>
+      <path class="ve-e" d="M240 218 H290"/>
+      <path class="ve-e is-hot" d="M420 218 H470"/>
+      <path class="ve-e is-hot" d="M600 218 H650"/>
+      <path class="ln-ok" d="M780 208 H802"/>
+      <path class="ln-risk" d="M780 230 H802"/>
+      <g class="ve-n"><rect class="sh" x="110" y="190" width="130" height="56" rx="6"/><text x="175" y="212">Specialist</text><text class="sub" x="175" y="234">PDA or PDM</text></g>
+      <g class="ve-n"><rect class="sh" x="290" y="190" width="130" height="56" rx="6"/><text x="355" y="212">Form or file</text><text class="sub" x="355" y="234">existing</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="470" y="190" width="130" height="56" rx="6"/><text x="535" y="212">Adapter</text><text class="sub" x="535" y="234">proposed</text></g>
+      <g class="ve-n is-key" data-ref="engine"><rect class="sh" x="650" y="190" width="130" height="56" rx="6"/><text x="715" y="212">HVP engine</text><text class="sub" x="715" y="234">existing</text></g>
+      <text class="t-ok" x="810" y="213">✓ rest applied</text>
+      <text class="t-risk" x="810" y="235">✕ row staged</text>
+      <text class="ve-tag" x="715" y="276" text-anchor="middle">progress view · existing</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 3</span>The specialist’s form stays; what changes is that a large submission runs in the background and one bad row no longer sinks the rest.</figcaption>
+  </figure>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 336" role="img" aria-label="A submission reaches a proposed adapter. An empty or invalid submission is refused before the engine starts. A valid one creates a job; proposed config rows list its steps; the existing engine runs them, stages any failed row, and the existing progress view shows status."><g><path class="ve-e" data-s="2" pathLength="1" d="M156 168H280"/><text class="ve-el" data-s="2" x="218" y="159">submits</text></g><g><path class="ve-e is-async" data-s="3" pathLength="1" d="M350 200V256"/><text class="ve-el r" data-s="3" x="358" y="233">empty, invalid</text></g><g><path class="ve-e is-hot" data-s="4" pathLength="1" d="M420 168H544"/><text class="ve-el" data-s="4" x="482" y="159">creates job</text></g><g><path class="ve-e" data-s="4" pathLength="1" d="M614 80V136"/><text class="ve-el r" data-s="4" x="622" y="113">lists steps</text></g><g><path class="ve-e is-async" data-s="5" pathLength="1" d="M614 200V256"/><text class="ve-el r" data-s="5" x="622" y="233">row fails</text></g><g><path class="ve-e" data-s="6" pathLength="1" d="M684 168H808"/><text class="ve-el" data-s="6" x="746" y="159">shows</text></g><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M156 168H280')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M350 200V256')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M420 168H544')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M614 80V136')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M614 200V256')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M684 168H808')"/><g class="ve-n is-new" data-s="4" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Config rows</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" data-s="1" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Submission</text><text class="sub" x="70" y="46">form or file</text></g><g class="ve-n is-key is-new" data-s="2" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Adapter</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" data-ref="engine" data-s="4" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">HVP engine</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n" data-s="6" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Progress view</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n" data-s="3" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Refused</text><text class="sub" x="70" y="46">engine idle</text></g><g class="ve-n" data-s="5" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Fallout rows</text><text class="sub" x="70" y="46">existing</text></g></svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">The specialist submits a large form or file, as today.</li>
+        <li data-n="2/6">A thin adapter for that flow receives it; the adapter is the only new code per flow.</li>
+        <li data-n="3/6">An empty or invalid submission is refused here, so the engine never starts.</li>
+        <li data-n="4/6">A valid submission becomes a job; the flow’s own config rows tell the engine which batch steps to run.</li>
+        <li data-n="5/6">A row that fails a business rule is staged as fallout; the other rows are not rolled back blindly.</li>
+        <li data-n="6/6">The existing progress view shows status and fallout for every flow.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>Each adapter story adds one proposed adapter and its config rows; every other box in the path already exists.</figcaption>
+  </figure>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">Story map</p>
+  <h2>A gap list comes first, five adapter stories follow, and one regression story closes the four named flows</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 330" aria-label="E06-S01 gap list feeds five adapter stories: PAR, Off-Cycle, Provider Change, PDM Manual Update and other areas. The first four feed the S07 regression story; other areas is optional and does not feed S07." role="img" style="--ve-min: 858px">
+      <path class="ve-e" d="M200 165 H265 V42 H330"/>
+      <path class="ve-e" d="M200 165 H265 V102 H330"/>
+      <path class="ve-e" d="M200 165 H330"/>
+      <path class="ve-e" d="M200 165 H265 V222 H330"/>
+      <path class="ve-e is-async" d="M200 165 H265 V282 H330"/>
+      <text class="ve-el" x="232" y="156">scopes</text>
+      <path class="ve-e" d="M630 42 H705 V160 H780"/>
+      <path class="ve-e" d="M630 102 H705 V160 H780"/>
+      <path class="ve-e" d="M630 162 H780"/>
+      <path class="ve-e" d="M630 222 H705 V170 H780"/>
+      <text class="ve-el" x="742" y="122">tested by</text>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="135" width="180" height="60" rx="6"/><text x="110" y="157">S01 gap list</text><text class="sub" x="110" y="179">8 d · Q1</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="330" y="20" width="300" height="44" rx="6"/><text x="480" y="42">S02 PAR · 25 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="330" y="80" width="300" height="44" rx="6"/><text x="480" y="102">S03 Off-Cycle · 21 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="330" y="140" width="300" height="44" rx="6"/><text x="480" y="162">S04 Provider Change · 25 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="330" y="200" width="300" height="44" rx="6"/><text x="480" y="222">S05 PDM Manual Update · 25 d</text></g>
+      <g class="ve-n dot"><rect class="sh" x="330" y="260" width="300" height="44" rx="6"/><text x="480" y="282">S06 other areas · 21 d</text></g>
+      <g class="ve-n"><rect class="sh" x="780" y="135" width="200" height="60" rx="6"/><text x="880" y="157">S07 regression</text><text class="sub" x="880" y="179">19 d · large + small</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 5</span>Nothing is built until the gap list marks each flow reusable, partial or not covered; the regression story waits only for the four named flows.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E06 stories in ROM order, all under CF-10 · FG-04</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01 Confirm what the engine covers</a></td><td>PDA Specialist</td><td class="num">8</td><td class="num">6.00</td><td><span class="chip warn">Medium</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><a href="#s02">S02 Remove the ceiling on PAR</a></td><td>PDA Specialist</td><td class="num">25</td><td class="num">11.46</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s03">S03 Remove the ceiling on Off-Cycle</a></td><td>PDA Specialist</td><td class="num">21</td><td class="num">10.79</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s04">S04 Remove the ceiling on Provider Change</a></td><td>PDM Specialist</td><td class="num">25</td><td class="num">11.46</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s05">S05 Remove the ceiling on PDM Manual Update</a></td><td>PDM Specialist</td><td class="num">25</td><td class="num">11.46</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s06">S06 List and adapt other areas</a></td><td>PDA Specialist</td><td class="num">21</td><td class="num">10.79</td><td><span class="chip risk">Low</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s07">S07 Regression-test the moved flows</a></td><td>PDA Specialist</td><td class="num">19</td><td class="num">10.78</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>144</b></td><td class="num"><b>72.74</b></td><td>Medium</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>PDA Specialist is short for Provider Data Admin (PDA) Specialist. Neither persona is marked “proposed — confirm” in the ROM.</p>
+</section>
+
+<!-- ============ S01 ============ -->
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E06-S01 · CF-10 · FG-04</p>
+  <h2>A written gap list decides which flows get an adapter, before any adapter is built</h2>
+  <div class="story">
+    <p><b>As a</b> Provider Data Admin (PDA) Specialist, <b>I want</b> a written gap list between the deployed high-volume engine and the flows on this row, <b>so that</b> we do not rebuild an engine that already runs</p>
+    <p><span class="chip">PDA Specialist</span> <span class="chip">8 d baseline</span> <span class="chip">6.0 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A gap list says what PAR, Off-Cycle, Provider Change, PDM Manual Update, and other volume-limited areas still need from the engine.</p></div>
+    <div><h4>Scope</h4><p>Confirmation of deployment and the reuse gaps. No engine build.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>New batch framework, and mass-update request types.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Every flow is marked</h3>
+      <p class="gwt"><span><b>Given</b> the delivery team reviews the deployed engine</span><span><b>When</b> they compare it with the flows named on this row</span><span><b>Then</b> each flow is marked reusable, partial, or not covered</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>No owner, no story</h3>
+      <p class="gwt"><span><b>Given</b> the delivery team reviews the deployed engine</span><span><b>When</b> a named flow has no owner</span><span><b>Then</b> that flow is not scheduled for a later story</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 300" aria-label="Inputs: the existing HVP engine, the four named flows plus others, and a rule owner per flow. They feed a proposed gap review, which marks each flow reusable, partial or not covered. A flow with no owner is not scheduled." role="img" style="--ve-min: 858px">
+      <path class="ve-e" d="M240 70 H285 V140 H330"/>
+      <path class="ve-e" d="M240 160 H330"/>
+      <path class="ve-e" d="M240 250 H285 V170 H330"/>
+      <text class="ve-el l" x="280" y="112">feeds</text>
+      <path class="ve-e" d="M550 150 H605 V52 H660"/>
+      <path class="ve-e" d="M550 150 H605 V112 H660"/>
+      <path class="ve-e" d="M550 150 H605 V172 H660"/>
+      <text class="ve-el r" x="558" y="140">marks</text>
+      <path class="ve-e is-async" d="M440 190 V252 H660"/>
+      <text class="ve-el r" x="450" y="242">no owner</text>
+      <g class="ve-n" data-ref="engine"><rect class="sh" x="20" y="40" width="220" height="60" rx="6"/><text x="130" y="64">HVP engine</text><text class="sub" x="130" y="86">existing · 9 processes</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="130" width="220" height="60" rx="6"/><text x="130" y="154">Named flows</text><text class="sub" x="130" y="176">4 named + others</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="220" width="220" height="60" rx="6"/><text x="130" y="244">Rule owners</text><text class="sub" x="130" y="266">one per flow</text></g>
+      <g class="ve-n is-key is-new"><rect class="sh" x="330" y="110" width="220" height="80" rx="6"/><text x="440" y="142">Gap review</text><text class="sub" x="440" y="166">S01 · proposed</text></g>
+      <g class="ve-n"><rect class="sh" x="660" y="30" width="300" height="44" rx="6"/><text x="810" y="52">Reusable</text></g>
+      <g class="ve-n"><rect class="sh" x="660" y="90" width="300" height="44" rx="6"/><text x="810" y="112">Partial</text></g>
+      <g class="ve-n"><rect class="sh" x="660" y="150" width="300" height="44" rx="6"/><text x="810" y="172">Not covered</text></g>
+      <g class="ve-n dash"><rect class="sh" x="660" y="222" width="300" height="60" rx="6"/><text x="810" y="246">Not scheduled</text><text class="sub" x="810" y="268">no later story</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>The gap review is a decision, not a build: three inputs go in, every flow comes out with one of three marks, and an unowned flow drops out.</figcaption>
+  </figure>
+  <p>Part of the input is already known from QA: nine processes and 35 config rows exist, “PAR” is a job type with no rows, and Off-Cycle, Provider Change and PDM Manual Update are not job types yet.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 110" aria-label="E06-S01 baseline days by work type and days saved: tech docs 3 days at 3.0 times, saves 2.0; business decisions 5 days at 1.0 times, saves 0." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Tech docs</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Business decisions</text><rect class="bb" x="200" y="74" width="200" height="18"/><text class="t-num" x="410" y="88">5 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>Five of the eight days are decisions, which AI does not shorten, so the story saves only 2 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 0.0% · AI-eligible share 37.5% · whole-story reduction 25.0% (8 → 6.0 days, 64 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd>Nothing. It gates <a href="#s02">S02</a>–<a href="#s06">S06</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-7: the engine is not inside this 144. D-16 must close before S01 closes. Practitioner Creation completion is not assumed; QA still shows 31 failed and 39 queued or running jobs. D-2.</dd>
+    <dt>How AI helps</dt><dd>Producing technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Naming a rule owner per flow, judging “partial”, and the architect’s sign-off.</dd>
+  </dl>
+</section>
+
+<!-- ============ S02 ============ -->
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E06-S02 · CF-10 · FG-04</p>
+  <h2>A large PAR runs to the end on the engine and drops only the rows that fail</h2>
+  <div class="story">
+    <p><b>As a</b> Provider Data Admin (PDA) Specialist, <b>I want</b> a large PAR submission to finish without a volume failure, <b>so that</b> large groups are not split by hand</p>
+    <p><span class="chip">PDA Specialist</span> <span class="chip">25 d baseline</span> <span class="chip">11.5 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A large PAR submission completes through the existing engine or is refused with a clear fallout, and does not hit the old ceiling.</p></div>
+    <div><h4>Scope</h4><p>PAR on the existing high-volume engine.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Building the engine, and Off-Cycle or Provider Change.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Accepted, visible</h3>
+      <p class="gwt"><span><b>Given</b> a PAR submission is above today's comfortable size</span><span><b>When</b> the Provider Data Admin submits it</span><span><b>Then</b> it is accepted onto the engine and the specialist can see progress and fallout</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · row failure</span><h3>Bad row falls out</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="PAR: a large submission runs on the engine; a row that fails business rules falls out and the rest are applied." role="img">
+        <rect class="box" x="8" y="44" width="64" height="40" rx="4"/><text class="t" x="40" y="69" text-anchor="middle">file</text>
+        <path class="ln" d="M72 64 H96"/><rect class="box" x="96" y="44" width="64" height="40" rx="4"/><text class="t" x="128" y="69" text-anchor="middle">engine</text>
+        <path class="ln-ok" d="M160 56 H176 V34 H190"/><text class="t-ok" x="194" y="39">✓ rest</text>
+        <path class="ln-risk" d="M160 72 H176 V94 H190"/><text class="t-risk" x="194" y="99">✕ row</text>
+        <text class="t-dim" x="8" y="122">no blind rollback</text></svg>
+      <p class="gwt"><span><b>Given</b> a PAR submission is above today's comfortable size</span><span><b>When</b> a row fails business rules</span><span><b>Then</b> that row falls out and the rest are not rolled back blindly</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 336" role="img" aria-label="The existing PAR form submits to a proposed PAR adapter, which creates a job on the existing HVP engine. Proposed PAR config rows list the steps. The engine applies the good rows and stages a failed row as fallout, which the existing progress view shows."><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">submits</text></g><g><path class="ve-e is-hot" d="M420 168H544"/><text class="ve-el" x="482" y="159">creates job</text></g><g><path class="ve-e" d="M614 80V136"/><text class="ve-el r" x="622" y="113">lists steps</text></g><g><path class="ve-e" d="M684 168H808"/><text class="ve-el" x="746" y="159">applies</text></g><g><path class="ve-e is-async" d="M614 200V256"/><text class="ve-el r" x="622" y="233">row fails</text></g><g><path class="ve-e" d="M684 288H808"/><text class="ve-el" x="746" y="279">shown in</text></g><g class="ve-n is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PAR config</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PAR form</text><text class="sub" x="70" y="46">existing v118</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PAR adapter</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" data-ref="engine" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">HVP engine</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Rows applied</text><text class="sub" x="70" y="46">rest kept</text></g><g class="ve-n" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Fallout rows</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n" transform="translate(808 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Progress view</text><text class="sub" x="70" y="46">existing</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 8</span>PAR is the closest flow to ready: the engine already accepts “PAR” as a job type, so the story adds an adapter and config rows, not a new type.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 256" aria-label="E06-S02 baseline days by work type and days saved: Apex 8 saves 5.3; Apex tests 4 saves 3.0; LWC 4 saves 2.7; Jest 1 saves 0.8; tech docs 1 saves 0.7; metadata 2 saves 0.7; developer testing and deploy 5 saves 0.5." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="320" height="18"/><rect class="bs" x="200" y="44" width="213.3" height="18"/><text class="t-num" x="530" y="58">8 · 3.0× · saves 5.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="160" height="18"/><rect class="bs" x="200" y="74" width="120" height="18"/><text class="t-num" x="370" y="88">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="160" height="18"/><rect class="bs" x="200" y="104" width="106.7" height="18"/><text class="t-num" x="370" y="118">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="30" height="18"/><text class="t-num" x="250" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="178">Tech docs</text><rect class="bb" x="200" y="164" width="40" height="18"/><rect class="bs" x="200" y="164" width="26.7" height="18"/><text class="t-num" x="250" y="178">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="208">Metadata</text><rect class="bb" x="200" y="194" width="80" height="18"/><rect class="bs" x="200" y="194" width="26.7" height="18"/><text class="t-num" x="290" y="208">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="238">Dev SIT and deploy</text><rect class="bb" x="200" y="224" width="200" height="18"/><rect class="bs" x="200" y="224" width="18.2" height="18"/><text class="t-num" x="410" y="238">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>Apex and its tests give 8.3 of the 13.5 days saved; developer integration testing barely shrinks.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 68.0% · AI-eligible share 80.0% · whole-story reduction 54.2% (25 → 11.5 days, 200 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Tested in <a href="#s07">S07</a>. Direct PAR intake from outside FHNatic is <a href="ibx-2027-e14-direct-pie-intake.html">E14</a>; it still relies on this story for volume.</dd>
+    <dt>Risks, assumptions</dt><dd>PAR behavior must be confirmed against the current PAR flow. D-7, D-2. Do not add a second orchestrator.</dd>
+    <dt>How AI helps</dt><dd>Drafts the bulk-safe adapter Apex and selectors, test-data builders and bulk, negative and failure tests, the Lightning pieces and Jest tests, the technical notes, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Confirming PAR rules against today’s form, data-mapping approval, org configuration, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S03 ============ -->
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E06-S03 · CF-10 · FG-04</p>
+  <h2>Off-Cycle past the old limit runs in the background, and an empty or invalid file never starts it</h2>
+  <div class="story">
+    <p><b>As a</b> Provider Data Admin (PDA) Specialist, <b>I want</b> Off-Cycle changes above today's limit to run on the same engine, <b>so that</b> large off-cycle work is not cut into small batches by hand</p>
+    <p><span class="chip">PDA Specialist</span> <span class="chip">21 d baseline</span> <span class="chip">10.8 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Off-Cycle submissions past the old limit complete or fall out visibly.</p></div>
+    <div><h4>Scope</h4><p>Off-Cycle limit removal on the existing engine.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The engine build and PAR.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Runs, visible</h3>
+      <p class="gwt"><span><b>Given</b> an Off-Cycle submission is above the old limit</span><span><b>When</b> the Provider Data Admin submits it</span><span><b>Then</b> it runs on the engine and progress is visible</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Invalid is refused</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Off-Cycle: an empty or invalid submission is refused before the engine runs." role="img">
+        <rect class="box" x="8" y="44" width="64" height="40" rx="4"/><text class="t" x="40" y="69" text-anchor="middle">file</text>
+        <path class="ln-risk" d="M72 64 H96"/><text class="t-risk" x="84" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="96" y="44" width="64" height="40" rx="4"/><text class="t-dim" x="128" y="69" text-anchor="middle">engine</text>
+        <text class="t-risk" x="170" y="69">refused</text>
+        <text class="t-dim" x="8" y="122">before it starts</text></svg>
+      <p class="gwt"><span><b>Given</b> an Off-Cycle submission is above the old limit</span><span><b>When</b> the submission is empty or invalid</span><span><b>Then</b> it is refused before the engine runs</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="The existing Off-Cycle form submits to a proposed adapter. An empty or invalid submission is refused and the engine stays idle. A valid one goes to the existing HVP engine, which needs a proposed Off-Cycle job type, and the existing progress view shows it."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">submits</text></g><g><path class="ve-e is-async" d="M350 80V136"/><text class="ve-el r" x="358" y="113">empty, invalid</text></g><g><path class="ve-e is-hot" d="M420 48H544"/><text class="ve-el" x="482" y="39">valid only</text></g><g><path class="ve-e" d="M614 136V80"/><text class="ve-el r" x="622" y="113">registers</text></g><g><path class="ve-e" d="M684 48H808"/><text class="ve-el" x="746" y="39">shows</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Off-Cycle form</text><text class="sub" x="70" y="46">existing v64</text></g><g class="ve-n is-key is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Adapter</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" data-ref="engine" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">HVP engine</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Progress view</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Refused</text><text class="sub" x="70" y="46">engine idle</text></g><g class="ve-n is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Job type</text><text class="sub" x="70" y="46">proposed</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 10</span>The adapter checks before it hands off, so a bad Off-Cycle file costs no engine run; Off-Cycle also needs a job type the engine does not have yet.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E06-S03 baseline days by work type and days saved: Apex 6 saves 4.0; Apex tests 3 saves 2.3; LWC 3 saves 2.0; Jest 1 saves 0.8; metadata 2 saves 0.7; developer testing and deploy 6 saves 0.5." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="240" height="18"/><rect class="bs" x="200" y="44" width="160" height="18"/><text class="t-num" x="450" y="58">6 · 3.0× · saves 4.0</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="120" height="18"/><rect class="bs" x="200" y="74" width="90" height="18"/><text class="t-num" x="330" y="88">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="120" height="18"/><rect class="bs" x="200" y="104" width="80" height="18"/><text class="t-num" x="330" y="118">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="30" height="18"/><text class="t-num" x="250" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="178">Metadata</text><rect class="bb" x="200" y="164" width="80" height="18"/><rect class="bs" x="200" y="164" width="26.7" height="18"/><text class="t-num" x="290" y="178">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="240" height="18"/><rect class="bs" x="200" y="194" width="21.8" height="18"/><text class="t-num" x="450" y="208">6 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>Off-Cycle has no tech-docs days and one more day of integration testing than PAR, so it saves a little less: 10.2 of 21 days.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 61.9% · AI-eligible share 71.4% · whole-story reduction 48.6% (21 → 10.8 days, 168 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Sits beside the PAR adapter (<a href="#s02">S02</a>); tested in <a href="#s07">S07</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Sheet spelling is “Offcycle”, interpreted as Off-Cycle. Shared job status stays in the existing progress view. D-7, D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafts the adapter Apex and its validation, bulk and negative tests, the Lightning pieces and Jest tests, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Defining “invalid” for Off-Cycle, org configuration, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S04 ============ -->
+<section id="s04" data-step="s04">
+  <p class="ve-label caps">Story E06-S04 · CF-10 · FG-04</p>
+  <h2>A large provider-change file applies its good rows once, even if it is submitted twice</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> a large provider-change submission to run without the current volume failure, <b>so that</b> roster changes are not retyped</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">25 d baseline</span> <span class="chip">11.5 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Provider Change above the old limit completes or falls out on the engine.</p></div>
+    <div><h4>Scope</h4><p>Provider Change on the existing engine. The sheet says 'Provide Change'.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Direct intake from outside FHNatic (CF-22).</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Good rows applied</h3>
+      <p class="gwt"><span><b>Given</b> a provider-change file is large</span><span><b>When</b> the PDM Specialist submits it</span><span><b>Then</b> progress and fallout are visible and successful rows are applied</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · duplicate refused</span><h3>Applied once</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Provider Change: the same file submitted twice does not apply rows again." role="img">
+        <rect class="box" x="14" y="38" width="58" height="36" rx="4"/><rect class="box" x="8" y="46" width="58" height="36" rx="4"/><text class="t" x="37" y="69" text-anchor="middle">file ×2</text>
+        <path class="ln" d="M72 64 H96"/><rect class="box" x="96" y="44" width="64" height="40" rx="4"/><text class="t" x="128" y="69" text-anchor="middle">engine</text>
+        <path class="ln-ok" d="M160 64 H180"/><text class="t-ok" x="184" y="60">✓ once</text>
+        <text class="t-dim" x="8" y="122">idempotency proposed</text></svg>
+      <p class="gwt"><span><b>Given</b> a provider-change file is large</span><span><b>When</b> the same file is submitted twice</span><span><b>Then</b> rows already applied are not applied again</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="The existing Provider Change form submits a file to a proposed adapter. A second submission of the same file reaches the same adapter. A proposed applied-row check sends only new rows to the existing HVP engine and skips rows already applied."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">submits</text></g><g><path class="ve-e is-async" d="M350 136V80"/><text class="ve-el r" x="358" y="113">resubmits</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">checks</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">new rows</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">seen before</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Change form</text><text class="sub" x="70" y="46">existing v90</text></g><g class="ve-n is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Adapter</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-key is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Applied check</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" data-ref="engine" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">HVP engine</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Same file</text><text class="sub" x="70" y="46">second time</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Skipped rows</text><text class="sub" x="70" y="46">not reapplied</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 12</span>The engine retries a failed step by re-running it, so it already expects safe re-runs; spotting a resubmitted file is new and only proposed until design.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 256" aria-label="E06-S04 baseline days by work type and days saved: Apex 8 saves 5.3; Apex tests 4 saves 3.0; LWC 4 saves 2.7; Jest 1 saves 0.8; tech docs 1 saves 0.7; metadata 2 saves 0.7; developer testing and deploy 5 saves 0.5." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="320" height="18"/><rect class="bs" x="200" y="44" width="213.3" height="18"/><text class="t-num" x="530" y="58">8 · 3.0× · saves 5.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="160" height="18"/><rect class="bs" x="200" y="74" width="120" height="18"/><text class="t-num" x="370" y="88">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="160" height="18"/><rect class="bs" x="200" y="104" width="106.7" height="18"/><text class="t-num" x="370" y="118">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="30" height="18"/><text class="t-num" x="250" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="178">Tech docs</text><rect class="bb" x="200" y="164" width="40" height="18"/><rect class="bs" x="200" y="164" width="26.7" height="18"/><text class="t-num" x="250" y="178">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="208">Metadata</text><rect class="bb" x="200" y="194" width="80" height="18"/><rect class="bs" x="200" y="194" width="26.7" height="18"/><text class="t-num" x="290" y="208">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="238">Dev SIT and deploy</text><rect class="bb" x="200" y="224" width="200" height="18"/><rect class="bs" x="200" y="224" width="18.2" height="18"/><text class="t-num" x="410" y="238">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>Provider Change has the same split as PAR, so the same 13.5 days are saved; the idempotency design sits inside its 8 Apex days.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 68.0% · AI-eligible share 80.0% · whole-story reduction 54.2% (25 → 11.5 days, 200 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Tested in <a href="#s07">S07</a>. Intake from outside FHNatic is <a href="ibx-2027-e14-direct-pie-intake.html">E14</a>, not this story.</dd>
+    <dt>Risks, assumptions</dt><dd>Idempotency approach is proposed until design. Today the form calls the Provider Change PDA update procedures (active, version 26 for the main one); how they would sit behind the adapter is not verified. D-7, D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafts the adapter and duplicate-check Apex, tests that submit the same file twice, the Lightning pieces and Jest tests, the technical notes and metadata descriptions.</dd>
+    <dt>Still needs people</dt><dd>Choosing what makes two files “the same”, data-mapping approval, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S05 ============ -->
+<section id="s05" data-step="s05">
+  <p class="ve-label caps">Story E06-S05 · CF-10 · FG-04</p>
+  <h2>A many-location manual update leaves the synchronous path and names each location that fails</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> PDM manual updates of large groups to run on the engine, <b>so that</b> manual update stops failing when the group is large</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">25 d baseline</span> <span class="chip">11.5 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A large PDM manual update completes or falls out visibly.</p></div>
+    <div><h4>Scope</h4><p>PDM Manual Update on the existing engine.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Simple one-field self-service (that leftover is in CF-14) and mass-update request types.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Off the sync path</h3>
+      <p class="gwt"><span><b>Given</b> a PDM manual update covers many locations</span><span><b>When</b> the PDM Specialist submits it</span><span><b>Then</b> it runs on the engine instead of the old synchronous path</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · location failure</span><h3>Location falls out</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="PDM Manual Update: a large update runs on the engine; a location that fails a rule falls out and the failure is visible." role="img">
+        <rect class="box" x="8" y="44" width="64" height="40" rx="4"/><text class="t" x="40" y="69" text-anchor="middle">update</text>
+        <path class="ln" d="M72 64 H96"/><rect class="box" x="96" y="44" width="64" height="40" rx="4"/><text class="t" x="128" y="69" text-anchor="middle">engine</text>
+        <path class="ln-ok" d="M160 56 H176 V34 H190"/><text class="t-ok" x="194" y="39">✓ rest</text>
+        <path class="ln-risk" d="M160 72 H176 V94 H190"/><text class="t-risk" x="194" y="99">✕ loc.</text>
+        <text class="t-dim" x="8" y="122">failure visible</text></svg>
+      <p class="gwt"><span><b>Given</b> a PDM manual update covers many locations</span><span><b>When</b> one location fails a rule</span><span><b>Then</b> that location falls out and the failure is visible</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 336" role="img" aria-label="The existing PDM Manual Update form no longer sends a large update down the old synchronous save. It goes to a proposed adapter, which hands it to the existing HVP engine. The engine shows progress in the existing view and stages a location that fails a rule."><g><path class="ve-e is-gone" d="M156 48H280"/><text class="ve-el" x="218" y="39">retired</text><text class="ve-x" x="218" y="48">✕</text></g><g><path class="ve-e is-hot" d="M86 80V136"/><text class="ve-el r" x="94" y="113">large update</text></g><g><path class="ve-e is-hot" d="M156 168H280"/><text class="ve-el" x="218" y="159">hands off</text></g><g><path class="ve-e" d="M420 168H544"/><text class="ve-el" x="482" y="159">shows</text></g><g><path class="ve-e is-async" d="M350 200V256"/><text class="ve-el r" x="358" y="233">rule fails</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PDM Manual</text><text class="sub" x="70" y="46">existing v44</text></g><g class="ve-n is-gone" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Sync save</text><text class="sub" x="70" y="46">old path</text></g><g class="ve-n is-key is-new" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Adapter</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" data-ref="engine" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">HVP engine</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Progress view</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Failed location</text><text class="sub" x="70" y="46">visible</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 14</span>For a large update the old synchronous save is no longer used; one failing location is staged and named instead of failing the whole update.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 256" aria-label="E06-S05 baseline days by work type and days saved: Apex 8 saves 5.3; Apex tests 4 saves 3.0; LWC 4 saves 2.7; Jest 1 saves 0.8; tech docs 1 saves 0.7; metadata 2 saves 0.7; developer testing and deploy 5 saves 0.5." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="320" height="18"/><rect class="bs" x="200" y="44" width="213.3" height="18"/><text class="t-num" x="530" y="58">8 · 3.0× · saves 5.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="160" height="18"/><rect class="bs" x="200" y="74" width="120" height="18"/><text class="t-num" x="370" y="88">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="160" height="18"/><rect class="bs" x="200" y="104" width="106.7" height="18"/><text class="t-num" x="370" y="118">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="30" height="18"/><text class="t-num" x="250" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="178">Tech docs</text><rect class="bb" x="200" y="164" width="40" height="18"/><rect class="bs" x="200" y="164" width="26.7" height="18"/><text class="t-num" x="250" y="178">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="208">Metadata</text><rect class="bb" x="200" y="194" width="80" height="18"/><rect class="bs" x="200" y="194" width="26.7" height="18"/><text class="t-num" x="290" y="208">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="238">Dev SIT and deploy</text><rect class="bb" x="200" y="224" width="200" height="18"/><rect class="bs" x="200" y="224" width="18.2" height="18"/><text class="t-num" x="410" y="238">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 15</span>PDM Manual Update repeats the PAR split: 13.5 of 25 days saved, almost all from code and tests.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 68.0% · AI-eligible share 80.0% · whole-story reduction 54.2% (25 → 11.5 days, 200 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Tested in <a href="#s07">S07</a>. Simple one-field edits are <a href="ibx-2027-e09-maintenance.html">E09B</a>; mass-update request types are <a href="ibx-2027-e03-mass-grid.html">E03</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Do not also fund this inside CF-07. July’s three-flow refactor was a different flow list. The ROM calls today’s path synchronous; we did not trace the form’s procedure chain, so that is not verified. D-7, D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafts the adapter Apex and selectors, per-location failure tests, the Lightning pieces and Jest tests, the technical notes and metadata descriptions.</dd>
+    <dt>Still needs people</dt><dd>Deciding when an update counts as “large”, data-mapping approval, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S06 ============ -->
+<section id="s06" data-step="s06">
+  <p class="ve-label caps">Story E06-S06 · CF-10 · FG-04</p>
+  <h2>Each extra area either gets an owner and a thin adapter, or is deferred in writing</h2>
+  <div class="story">
+    <p><b>As a</b> Provider Data Admin (PDA) Specialist, <b>I want</b> the other volume-limited areas named only as 'any system or volume based areas' either adapted or explicitly deferred, <b>so that</b> the open-ended phrase does not hide unbounded work</p>
+    <p><span class="chip">PDA Specialist</span> <span class="chip">21 d baseline</span> <span class="chip">10.8 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Each additional area found in E06-S01 is either given a thin adapter or deferred in writing.</p></div>
+    <div><h4>Scope</h4><p>Only the areas the gap list marks as in this row.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Areas nobody owns. Those stay deferred.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>On the engine or written down</h3>
+      <p class="gwt"><span><b>Given</b> the gap list names an additional area</span><span><b>When</b> the team adapts it or defers it</span><span><b>Then</b> the area is either on the engine or written down as deferred</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>No owner, no adapter</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Other areas: each area the gap list names either gets a thin adapter or is deferred in writing; an area with no rule owner is deferred." role="img">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">gap list</text>
+        <path class="ln-ok" d="M80 56 H100 V34 H116"/><text class="t-ok" x="120" y="39">adapter</text>
+        <path class="ln-risk" d="M80 72 H100 V94 H116"/><text class="t-risk" x="120" y="99">deferred</text>
+        <text class="t-dim" x="8" y="122">no owner, no build</text></svg>
+      <p class="gwt"><span><b>Given</b> the gap list names an additional area</span><span><b>When</b> the area has no rule owner</span><span><b>Then</b> it is deferred and no adapter is started</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 280" aria-label="Inputs: the S01 gap list naming an area, and whether that area has a rule owner. Decision: is an owner named? Yes leads to a proposed thin adapter on the existing engine. No leads to the area being deferred in writing with no adapter started." role="img" style="--ve-min: 858px">
+      <path class="ve-e" d="M240 70 H285 V115 H330"/>
+      <path class="ve-e" d="M240 180 H285 V135 H330"/>
+      <path class="ve-e is-hot" d="M550 110 H620 V70 H660"/>
+      <text class="ve-el r" x="566" y="100">yes</text>
+      <path class="ve-e is-async" d="M550 140 H620 V180 H660"/>
+      <text class="ve-el r" x="566" y="160">no</text>
+      <g class="ve-n"><rect class="sh" x="20" y="40" width="220" height="60" rx="6"/><text x="130" y="64">S01 gap list</text><text class="sub" x="130" y="86">names an area</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="150" width="220" height="60" rx="6"/><text x="130" y="174">Rule owner</text><text class="sub" x="130" y="196">named or not</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="330" y="85" width="220" height="80" rx="6"/><text x="440" y="117">Owner named?</text><text class="sub" x="440" y="141">per area</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="660" y="40" width="300" height="60" rx="6"/><text x="810" y="64">Thin adapter</text><text class="sub" x="810" y="86">proposed · existing engine</text></g>
+      <g class="ve-n dash"><rect class="sh" x="660" y="150" width="300" height="60" rx="6"/><text x="810" y="174">Deferred in writing</text><text class="sub" x="810" y="196">no adapter started</text></g>
+      <text class="ve-tag" x="20" y="256">Seen in QA: “Practitioner Termination” is a job type with 0 config rows and 0 jobs</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 16</span>The story spends days only where an owner exists; an unowned area costs a written line, not an adapter.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E06-S06 baseline days by work type and days saved: Apex 6 saves 4.0; Apex tests 3 saves 2.3; LWC 3 saves 2.0; Jest 1 saves 0.8; metadata 2 saves 0.7; developer testing and deploy 6 saves 0.5." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="240" height="18"/><rect class="bs" x="200" y="44" width="160" height="18"/><text class="t-num" x="450" y="58">6 · 3.0× · saves 4.0</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="120" height="18"/><rect class="bs" x="200" y="74" width="90" height="18"/><text class="t-num" x="330" y="88">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="120" height="18"/><rect class="bs" x="200" y="104" width="80" height="18"/><text class="t-num" x="330" y="118">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="30" height="18"/><text class="t-num" x="250" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="178">Metadata</text><rect class="bb" x="200" y="164" width="80" height="18"/><rect class="bs" x="200" y="164" width="26.7" height="18"/><text class="t-num" x="290" y="178">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="240" height="18"/><rect class="bs" x="200" y="194" width="21.8" height="18"/><text class="t-num" x="450" y="208">6 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 17</span>S06 is sized like Off-Cycle, one adapter’s worth of days, though the number of areas is unknown until S01 closes.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 61.9% · AI-eligible share 71.4% · whole-story reduction 48.6% (21 → 10.8 days, 168 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Not part of the <a href="#s07">S07</a> regression set.</dd>
+    <dt>Risks, assumptions</dt><dd>The sheet phrase is open-ended (“Any system or volumn based areas”). This story refuses unbounded scope. Confidence is Low. D-7, D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafts thin adapters, bulk and negative tests, the Lightning pieces and Jest tests, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Naming the areas and their owners, and writing down each deferral.</dd>
+  </dl>
+</section>
+
+<!-- ============ S07 ============ -->
+<section id="s07" data-step="s07">
+  <p class="ve-label caps">Story E06-S07 · CF-10 · FG-04</p>
+  <h2>Every moved flow passes a large and a small submission, or it switches back before the story closes</h2>
+  <div class="story">
+    <p><b>As a</b> Provider Data Admin (PDA) Specialist, <b>I want</b> developer integration coverage for every flow this row moves, <b>so that</b> a volume fix does not break a single-case submission</p>
+    <p><span class="chip">PDA Specialist</span> <span class="chip">19 d baseline</span> <span class="chip">10.8 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Each moved flow has a large-submission test and a small-submission test, and defects found in that testing are fixed inside this story.</p></div>
+    <div><h4>Scope</h4><p>Developer SIT and defect repair for CF-10.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Business UAT and production deployment approval.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Both sizes finish</h3>
+      <p class="gwt"><span><b>Given</b> a flow has been moved in a test environment</span><span><b>When</b> a large and a small submission are run</span><span><b>Then</b> both finish with visible status</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · failure</span><h3>Fix or switch back</h3>
+      <p class="gwt"><span><b>Given</b> a flow has been moved in a test environment</span><span><b>When</b> the large submission fails</span><span><b>Then</b> the failure is fixed or the flow is switched back before the story closes</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="A proposed test matrix: PAR, Off-Cycle, Provider Change and PDM Manual Update each run a small and a large submission, and each must finish with visible status. If a large run fails, the failure is fixed or the flow is switched back." role="img" style="--ve-min: 858px">
+      <text class="t-dim" x="330" y="34" text-anchor="middle">Small submission</text>
+      <text class="t-dim" x="530" y="34" text-anchor="middle">Large submission</text>
+      <text class="t" x="20" y="73">PAR · S02</text>
+      <text class="t" x="20" y="123">Off-Cycle · S03</text>
+      <text class="t" x="20" y="173">Provider Change · S04</text>
+      <text class="t" x="20" y="223">PDM Manual · S05</text>
+      <rect class="box" x="250" y="50" width="160" height="36" rx="4"/><text class="t-dim" x="330" y="73" text-anchor="middle">status visible</text>
+      <rect class="box" x="250" y="100" width="160" height="36" rx="4"/><text class="t-dim" x="330" y="123" text-anchor="middle">status visible</text>
+      <rect class="box" x="250" y="150" width="160" height="36" rx="4"/><text class="t-dim" x="330" y="173" text-anchor="middle">status visible</text>
+      <rect class="box" x="250" y="200" width="160" height="36" rx="4"/><text class="t-dim" x="330" y="223" text-anchor="middle">status visible</text>
+      <rect class="box" x="450" y="50" width="160" height="36" rx="4"/><text class="t-dim" x="530" y="73" text-anchor="middle">status visible</text>
+      <rect class="box" x="450" y="100" width="160" height="36" rx="4"/><text class="t-dim" x="530" y="123" text-anchor="middle">status visible</text>
+      <rect class="box" x="450" y="150" width="160" height="36" rx="4"/><text class="t-dim" x="530" y="173" text-anchor="middle">status visible</text>
+      <rect class="box" x="450" y="200" width="160" height="36" rx="4"/><text class="t-dim" x="530" y="223" text-anchor="middle">status visible</text>
+      <path class="ln-risk" d="M610 68 H640 M610 118 H640 M610 168 H640 M610 218 H640 M640 68 V218 M640 143 H690"/>
+      <rect class="box-risk" x="690" y="108" width="290" height="70" rx="4"/>
+      <text class="t-risk" x="706" y="136">✕ a large run fails</text>
+      <text class="t" x="706" y="162">fix it, or switch back</text>
+      <text class="ve-tag" x="20" y="272">Proposed test set · S06 areas are not in it · the engine’s own tests exist today</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 18</span>Eight runs close the epic: a small and a large submission for each of the four named flows, and any large failure blocks the story until fixed or reverted.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E06-S07 baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 3 saves 2.3; LWC 2 saves 1.3; tech docs 1 saves 0.7; metadata 2 saves 0.7; developer testing and deploy 7 saves 0.6." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="160" height="18"/><rect class="bs" x="200" y="44" width="106.7" height="18"/><text class="t-num" x="370" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="120" height="18"/><rect class="bs" x="200" y="74" width="90" height="18"/><text class="t-num" x="330" y="88">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="53.3" height="18"/><text class="t-num" x="290" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="148">Tech docs</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="250" y="148">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="178">Metadata</text><rect class="bb" x="200" y="164" width="80" height="18"/><rect class="bs" x="200" y="164" width="26.7" height="18"/><text class="t-num" x="290" y="178">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="280" height="18"/><rect class="bs" x="200" y="194" width="25.5" height="18"/><text class="t-num" x="490" y="208">7 · 1.1× · saves 0.6</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 19</span>Integration testing is the largest line, 7 of 19 days, and AI shortens it least.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 47.4% · AI-eligible share 63.2% · whole-story reduction 43.3% (19 → 10.8 days, 152 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s02">S02</a>, <a href="#s03">S03</a>, <a href="#s04">S04</a>, <a href="#s05">S05</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-2: business UAT is excluded. The ROM does not say how a flow is switched back; that mechanism is not designed. “Large” needs a number per flow, which the ROM does not give.</dd>
+    <dt>How AI helps</dt><dd>Drafts test-data builders for large and small submissions, Apex and Lightning tests, the technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Running developer SIT, judging defects, and the switch-back call.</dd>
+  </dl>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">Effort roll-up</p>
+  <h2>Apex and its tests carry most of the 71.3 days saved; integration testing stays almost the same size</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 320" aria-label="E06 baseline days by work type and the days saved. Apex 40, saves 27. Developer testing and deploy 34, saves 3. Apex tests 21, saves 16. LWC 20, saves 13. Metadata 12, saves 4. Tech docs 7, saves 5. Jest 5, saves 4. Business decisions 5, saves 0." role="img" style="--ve-min: 858px">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="430" y="16" width="34" height="16"/><text class="t-dim" x="472" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="260" y="60" width="400" height="18"/><rect class="bs" x="260" y="60" width="266.7" height="18"/><text class="t-num" x="670" y="74">40 · 3.0× · saves 27</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="260" y="92" width="340" height="18"/><rect class="bs" x="260" y="92" width="30.9" height="18"/><text class="t-num" x="610" y="106">34 · 1.1× · saves 3</text>
+      <text class="t" x="20" y="138">Apex tests</text><rect class="bb" x="260" y="124" width="210" height="18"/><rect class="bs" x="260" y="124" width="157.5" height="18"/><text class="t-num" x="480" y="138">21 · 4.0× · saves 16</text>
+      <text class="t" x="20" y="170">Lightning (LWC)</text><rect class="bb" x="260" y="156" width="200" height="18"/><rect class="bs" x="260" y="156" width="133.3" height="18"/><text class="t-num" x="470" y="170">20 · 3.0× · saves 13</text>
+      <text class="t" x="20" y="202">Metadata</text><rect class="bb" x="260" y="188" width="120" height="18"/><rect class="bs" x="260" y="188" width="40" height="18"/><text class="t-num" x="390" y="202">12 · 1.5× · saves 4</text>
+      <text class="t" x="20" y="234">Tech docs</text><rect class="bb" x="260" y="220" width="70" height="18"/><rect class="bs" x="260" y="220" width="46.7" height="18"/><text class="t-num" x="340" y="234">7 · 3.0× · saves 5</text>
+      <text class="t" x="20" y="266">Jest tests</text><rect class="bb" x="260" y="252" width="50" height="18"/><rect class="bs" x="260" y="252" width="37.5" height="18"/><text class="t-num" x="320" y="266">5 · 4.0× · saves 4</text>
+      <text class="t" x="20" y="298">Business decisions</text><rect class="bb" x="260" y="284" width="50" height="18"/><text class="t-num" x="320" y="298">5 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 20</span>Of the 71.3 days saved, 55.8 come from Apex, Apex tests and Lightning components; the 34 days of developer integration testing shrink by about 3.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 900 270" aria-label="Per-story baseline and days saved: S01 8 days, saves 2.0; S02 25, saves 13.5; S03 21, saves 10.2; S04 25, saves 13.5; S05 25, saves 13.5; S06 21, saves 10.2; S07 19, saves 8.2." role="img" style="--ve-min: 772px">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">S01 gap list</text><rect class="bb" x="200" y="44" width="128" height="18"/><rect class="bs" x="200" y="44" width="32" height="18"/><text class="t-num" x="338" y="58">8 → 6.0 · saves 2.0</text>
+      <text class="t" x="10" y="88">S02 PAR</text><rect class="bb" x="200" y="74" width="400" height="18"/><rect class="bs" x="200" y="74" width="216.6" height="18"/><text class="t-num" x="610" y="88">25 → 11.5 · saves 13.5</text>
+      <text class="t" x="10" y="118">S03 Off-Cycle</text><rect class="bb" x="200" y="104" width="336" height="18"/><rect class="bs" x="200" y="104" width="163.4" height="18"/><text class="t-num" x="546" y="118">21 → 10.8 · saves 10.2</text>
+      <text class="t" x="10" y="148">S04 Provider Ch.</text><rect class="bb" x="200" y="134" width="400" height="18"/><rect class="bs" x="200" y="134" width="216.6" height="18"/><text class="t-num" x="610" y="148">25 → 11.5 · saves 13.5</text>
+      <text class="t" x="10" y="178">S05 PDM Manual</text><rect class="bb" x="200" y="164" width="400" height="18"/><rect class="bs" x="200" y="164" width="216.6" height="18"/><text class="t-num" x="610" y="178">25 → 11.5 · saves 13.5</text>
+      <text class="t" x="10" y="208">S06 other areas</text><rect class="bb" x="200" y="194" width="336" height="18"/><rect class="bs" x="200" y="194" width="163.4" height="18"/><text class="t-num" x="546" y="208">21 → 10.8 · saves 10.2</text>
+      <text class="t" x="10" y="238">S07 regression</text><rect class="bb" x="200" y="224" width="304" height="18"/><rect class="bs" x="200" y="224" width="131.5" height="18"/><text class="t-num" x="514" y="238">19 → 10.8 · saves 8.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 21</span>The four named adapters save about half their days each; the gap list saves a quarter, because it is mostly decisions.</figcaption>
+  </figure>
+  <p>The epic goes from <b>144 to 72.74 days</b>, saving 71.26 (49.5%). Five of the seven stories are mostly custom code. The model does not net any overlap against these days.</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org-specific configuration, credentials and endpoint checks, OmniStudio activation where it remains, end-to-end testing, production deployment and business acceptance. This is not autonomous delivery. Business UAT is outside these days (D-2).</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">Dependencies and schedule</p>
+  <h2>E06 waits only on its own gap list, and runs from Q1 to Q4</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 609px; --max: 923px" viewBox="0 0 710 216" role="img" aria-label="The deployed engine is checked by the S01 gap list, which scopes the E06 adapters. E02 and E03 mass-update work runs on the same engine but is funded separately. E14 direct intake and E09B one-field edits are kept apart from E06."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">checked by</text></g><g><path class="ve-e is-hot" d="M420 48H544"/><text class="ve-el" x="482" y="39">scopes</text></g><g><path class="ve-e" d="M86 136V80"/><text class="ve-el r" x="94" y="113">runs on</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">kept apart</text></g><g class="ve-n" data-ref="engine" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">HVP engine</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">S01 gap list</text><text class="sub" x="70" y="46">Q1 · 8 d</text></g><g class="ve-n is-key is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E06 adapters</text><text class="sub" x="70" y="46">Q2–Q4</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E02, E03</text><text class="sub" x="70" y="46">own budget</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E14, E09B</text><text class="sub" x="70" y="46">own budget</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 22</span>No other epic must finish before E06 starts; the mass-update work shares the engine but not its budget.</figcaption>
+  </figure>
+  <figure>
+    <svg class="ve-bars" viewBox="0 0 240 108" role="img" aria-label="E06 expected days by quarter: Q1 8.0, Q2 28.0, Q3 24.7, Q4 12.0"><text y="12">Q1</text><rect x="84" y="5" width="26.67" height="14" rx="2"/><text x="118.67" y="12">8d</text><text y="40">Q2</text><rect class="hot" x="84" y="33" width="93.33" height="14" rx="2"/><text x="185.32999999999998" y="40">28d</text><text y="68">Q3</text><rect x="84" y="61" width="82.33" height="14" rx="2"/><text x="174.32999999999998" y="68">24.7d</text><text y="96">Q4</text><rect x="84" y="89" width="40" height="14" rx="2"/><text x="132" y="96">12d</text></svg>
+    <figcaption><span class="fig-n">Fig. 23</span>Q1 is the gap list, Q2 PAR and Off-Cycle, Q3 Provider Change and PDM Manual Update, and Q4 the regression cutover.</figcaption>
+  </figure>
+  <p>The quarter totals sum to 72.74. They match the stories only if S06’s 10.8 days are spread over all four quarters (about 2.0, 5.8, 1.8 and 1.2); that spread is our reading of the timeline, which does not place S06 by name.</p>
+  <div class="means">
+    <div><h4>Foundation</h4><p>FG-04 is CF-10’s feature group. Its foundation is the deployed HVP engine, which sits outside the 1,728 days and is funded once (D-7).</p></div>
+    <div><h4>Overlap, not netted</h4><p>CF-07 and CF-10 against the engine: 58–78 July engine days are avoided, not subtracted. See <a href="ibx-2027-e03-mass-grid.html">E03</a> and <a href="ibx-2027-e02-mass-update.html">E02</a>.</p></div>
+    <div><h4>Kept apart</h4><p>PAR and Provider Change intake from outside FHNatic stays in <a href="ibx-2027-e14-direct-pie-intake.html">E14</a>; PDM one-field edits stay in <a href="ibx-2027-e09-maintenance.html">E09B</a>. Versioning backfill may run on the engine (<a href="ibx-2027-e12-versioning.html">E12</a>).</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">Risks</p>
+  <h2>The real risks are a broken small submission, an open-ended “other areas”, and an undefined “large”</h2>
+  <div class="ve-table"><table>
+    <caption>E06 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">A volume fix breaks a one-case submission</span></td><td><a href="#s07">S07</a> runs a large and a small submission for every moved flow, and switches a flow back if the large one fails.</td></tr>
+      <tr><td><span class="chip risk">“Any system or volumn based areas” is unbounded</span></td><td><a href="#s06">S06</a> adapts only areas the gap list names with a rule owner; the rest are deferred in writing.</td></tr>
+      <tr><td><span class="chip warn">The old limit is not a number</span></td><td>The ROM says “today's comfortable size” and “the old limit”. S01 and S07 need a size per flow before a large test can pass or fail.</td></tr>
+      <tr><td><span class="chip warn">A new process with no config rows fails at once</span></td><td>Each adapter story ships its own config rows and batch steps. PAR is already a job type with none, so a PAR job today would fail at once.</td></tr>
+      <tr><td><span class="chip warn">Local object source and the org disagree</span></td><td>The org holds the engine objects as <code>HVP_AsyncJob__c</code> and its children; the repo’s object folders still use <code>PRM_AsyncJob__c</code> names. Adapters must deploy against the <code>HVP_</code> names (D-16).</td></tr>
+      <tr><td><span class="chip warn">Provider Change idempotency is only proposed</span></td><td>The design must show that a resubmitted file does not apply rows twice before <a href="#s04">S04</a> closes.</td></tr>
+      <tr><td><span class="chip warn">PAR behavior is not yet confirmed</span></td><td><a href="#s02">S02</a> compares the adapter against the current PAR flow.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance.</b> July sized the engine plus three different flows at 82–110 days, so it is not a like-for-like comparison with 144. Because the engine is deployed, CF-10 carries none of the 58–78 July engine days. <b>Lower bound:</b> CF-10 is not flagged as a lower bound; only S06 is rated Low confidence.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">Decisions</p>
+  <h2>Two logged decisions name CF-10, and one scope question decides whether S06 is spent</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. D-7 and D-16 name CF-10 in the clarification log. D-2 applies to every story and is cited on all seven.</p>
+  <div class="asks">
+    <fieldset class="ask" id="ask-d7" data-ask="d7"><legend class="ask-n">Question <b>1</b> of 4</legend><p class="ask-q">D-7 (architect, before E06 adapters): is the practitioner high-volume pilot inside CF-10?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d7" value="no"><span class="opt-body"><span class="opt-label">No: CF-10 adopts the deployed engine and funds no engine days</span></span></label><label class="opt"><input type="radio" name="d7" value="yes"><span class="opt-body"><span class="opt-label">Yes: engine work remains and must be sized inside CF-10</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d16" data-ask="d16"><legend class="ask-n">Question <b>2</b> of 4</legend><p class="ask-q">D-16 (architect): the org holds the engine as HVP_AsyncJob__c. Close the naming question?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d16" value="close"><span class="opt-body"><span class="opt-label">Yes, record HVP_ as the engine name and align local source</span></span></label><label class="opt"><input type="radio" name="d16" value="keep"><span class="opt-body"><span class="opt-label">No, keep it open for the architect</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d2" data-ask="d2"><legend class="ask-n">Question <b>3</b> of 4</legend><p class="ask-q">D-2 (delivery lead): is business UAT outside the 144 days?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d2" value="out"><span class="opt-body"><span class="opt-label">Yes, UAT is outside and follows the Q4 cutover</span></span></label><label class="opt"><input type="radio" name="d2" value="in"><span class="opt-body"><span class="opt-label">No, UAT must be added to E06</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-s06" data-ask="s06"><legend class="ask-n">Question <b>4</b> of 4</legend><p class="ask-q">Scope question, not in the log: which extra areas belong in E06?</p><div class="ask-opts"><label class="opt"><input type="radio" name="s06" value="gap"><span class="opt-body"><span class="opt-label">Only what the gap list names with an owner</span></span></label><label class="opt"><input type="radio" name="s06" value="none"><span class="opt-body"><span class="opt-label">None; drop S06 and its 21 days</span></span></label></div></fieldset>
+  </div>
+  <div class="means">
+    <div><h3>What we verified, 11 Nov 2026</h3><ul>
+      <li>35 config rows over 9 processes; none for the four target flows.</li>
+      <li>736 QA jobs; Practitioner Creation 470, with 31 failed.</li>
+      <li>“PAR” is a job type; Off-Cycle, Provider Change and PDM Manual Update are not.</li>
+      <li>The four active guided forms and their versions.</li>
+      <li>The orchestrator’s zero-config failure, halt on failure, manual retry and success-only notice, in source.</li>
+      <li>20 org callers of the orchestrator, including the four practitioner batches; three progress components deployed.</li>
+      <li>Engine objects exist as <code>HVP_</code> in the org; no <code>PRM_AsyncJob__c</code> there.</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>The size at which each form fails today.</li>
+      <li>That PDM Manual Update’s current path is synchronous end to end.</li>
+      <li>How Provider Change procedures would sit behind an adapter.</li>
+      <li>Production volumes; QA counts include test data.</li>
+      <li>Any design for switching a flow back or for detecting a resubmitted file.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_06_High_Volume_Limits_ROM.md</code> (checked 2026-11-11) — stories, personas, acceptance outcomes, work types, days.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> row CF-10 and <code>_rom_lib.py</code> CF-10 entry (checked 2026-11-11) — sheet wording, 4XL size, July 82–110 and variance.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-ups, work-type split and expected days per story.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code> (checked 2026-11-11) — foundation rule, 58–78 day engine overlap, gap-list gate, one-case regression risk.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md</code> (checked 2026-11-11) — D-2, D-7, D-16.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md</code> (checked 2026-11-11) — quarter cells and E06 days per quarter.</p>
+  <p><code>force-app/main/default/classes/HVP_AsyncOrchestrator.cls</code> lines 29–94, 189–216, 247–280, 295 (checked 2026-11-11) — step creation from config, zero-config failure, sequence and halt, manual retry, fallout staging, success-only notice.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E06.md</code> Queries 1–7 (checked 2026-11-11) — config rows, jobs by status, date range, active guided forms, progress components, job types, engine objects in the org. Reruns Queries 1–3 of <code>requirements/SOQL/2026-11-11_2027FeaturesExplainerGrounding.md</code> (checked 2026-11-11); Terminate rose from 25 to 26 jobs that day.</p>
+  <p><code>scripts/dependency-graph/sf_deps.py callers HVP_AsyncOrchestrator</code> and <code>survey --prefix HVP_</code> (checked 2026-11-11) — 20 callers, 133 HVP source components in the org index.</p>
+  <p><code>force-app/main/default/objects/</code> and <code>force-app/main/default/lwc/hvpAsyncJobProgress/</code> (checked 2026-11-11) — local object folders use <code>PRM_AsyncJob</code> names; the progress component source.</p>
+  <p>All effort figures are planning numbers. Job counts come from the QA org and include test data. This page uses no invented data. Internal draft; not for publication.</p>
+</section>
+</main>
+<script data-ve-kit>
+// Reader replies, shared by kit pages and plan pages: the note popover, the selection buttons, and sending one reply
+// to the agent. Kit pages turn on page replies with veReply.page(); plan.js builds its own response on the same parts.
+// Nothing shows until the reader selects words or clicks a figure part, and nothing prints.
+window.veReply ??= (() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) k.startsWith("on") ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v === true ? "" : v);
+    el.append(...kids.flat().filter((k) => k != null && k !== false));
+    return el;
+  };
+  document.head.append(h("style", { "data-ve-reply": "" }, `
+.ve-bar { position: fixed; right: var(--s-5); bottom: calc(var(--s-5) + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; gap: var(--s-2); }
+.ve-bar button { padding: var(--s-3) var(--s-4); box-shadow: 0 8px 24px var(--lift); }
+.ve-bar .respond { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.ve-bar .respond .n { margin-left: var(--s-2); padding: 0 var(--s-2); border-radius: var(--r-1); background: var(--accent); color: var(--bg); }
+dialog.ve-respond { margin: auto; width: min(46rem, 94vw); max-height: 88vh; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 24px 64px var(--lift); }
+dialog.ve-respond::backdrop { background: rgb(5 10 16 / .55); }
+.r-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: 88vh; }
+.r-head, .r-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
+.r-head { border-bottom: 1px solid var(--border); } .r-foot { border-top: 1px solid var(--border); }
+.r-head h2 { font-size: var(--t-lead); margin-right: auto; }
+.r-body { overflow: auto; padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-5); align-content: start; }
+.r-sec { display: grid; gap: var(--s-2); }
+.r-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: baseline; width: 100%; text-align: left; font: var(--t-small)/1.4 var(--font-body); padding: var(--s-2) var(--s-3); background: var(--bg); border: 1px solid var(--border); }
+.r-row .k { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row small { display: block; color: var(--text-dim); font-size: var(--t-label); font-family: var(--font-mono); }
+.r-row .st { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row .acts { display: flex; gap: var(--s-2); }
+.r-md { font: var(--t-label)/1.55 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-1); padding: var(--s-3) var(--s-4); max-height: 18rem; overflow: auto; color: var(--text-dim); }
+.r-foot .sp { flex: 1; }
+.r-foot .primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.r-foot .danger { color: var(--risk); }
+.ve-pop { position: absolute; z-index: 30; width: min(22rem, 92vw); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 12px 32px var(--lift); padding: var(--s-3); display: grid; gap: var(--s-2); }
+.ve-pop .ref { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ve-pop q { font-size: var(--t-small); color: var(--text); }
+.ve-pop textarea, .r-row textarea { width: 100%; min-height: 5rem; resize: vertical; font: var(--t-small)/1.5 var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); }
+.ve-pop .row { display: flex; gap: var(--s-2); justify-content: flex-end; }
+.ve-sel { position: absolute; z-index: 30; font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+div.ve-sel { display: flex; gap: var(--s-1); padding: 0; box-shadow: none; } div.ve-sel button { font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+.ve-toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 40; background: var(--text); color: var(--bg); font: 600 var(--t-small) var(--font-mono); padding: var(--s-2) var(--s-4); border-radius: var(--r-1); }
+@media (max-width: 40rem) { .ve-bar { left: var(--s-4); right: var(--s-4); } .ve-bar button { flex: 1; } }
+@media print { .ve-bar, .ve-sel, .ve-pop, .ve-toast, dialog.ve-respond { display: none !important; } }
+`));
+
+  const toast = (msg) => { const t = h("div", { class: "ve-toast", role: "status" }, msg); document.body.append(t); setTimeout(() => t.remove(), 1800); };
+  // only a page Pi opened in Glimpse has someone listening; anywhere else the reply is copied
+  const canSend = () => !!$("[data-send-back]") && typeof window.glimpse?.send === "function";
+  async function deliver(msg) {
+    if (canSend()) { window.glimpse.send({ type: "visual-explainer:response", ...msg }); toast("Sent to the agent"); return "sent"; }
+    try { await navigator.clipboard.writeText(msg.markdown); } catch {
+      const ta = h("textarea"); ta.value = msg.markdown; document.body.append(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { /* reported below */ }
+      ta.remove();
+      // nothing reached the clipboard: say so, and keep what the reader wrote
+      if (!ok) { toast("Copy failed. Select the text above and copy it"); return "failed"; }
+    }
+    toast("Copied. Paste it to the agent.");
+    return "copied";
+  }
+
+  /* one note popover at a time: a comment, or a question for the agent */
+  let pop = null;
+  const closePop = () => { pop?.remove(); pop = null; };
+  function note({ rect, ref, quote, ask, onSave }) {
+    closePop();
+    const ta = h("textarea", { "aria-label": ask ? "Question" : "Comment", placeholder: ask ? "Question for the agent…" : "Comment for the agent…" });
+    const saveIt = () => { const text = ta.value.trim(); closePop(); onSave(text); };
+    pop = h("div", { class: "ve-pop", role: "dialog", "aria-label": ask ? "Ask a question" : "Add a comment" },
+      h("p", { class: "ref" }, ref), quote ? h("q", {}, quote) : null, ta,
+      h("p", { class: "row" }, h("button", { type: "button", onclick: closePop }, "Cancel"), h("button", { type: "button", onclick: saveIt }, "Save")));
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveIt(); if (e.key === "Escape") closePop(); });
+    document.body.append(pop);
+    pop.style.left = `${Math.max(8, Math.min(rect.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8))}px`;
+    pop.style.top = `${rect.bottom + scrollY + 8}px`;
+    ta.focus({ preventScroll: true });
+  }
+  document.addEventListener("pointerdown", (e) => { if (pop && !pop.contains(e.target)) closePop(); }, true);
+
+  /* the reply dialog: what the reader made, the markdown that goes back, and Send to agent (or Copy) */
+  let dialog = null;
+  const close = () => dialog?.close();
+  const isOpen = () => !!pop || !!dialog?.open;
+  function sheet({ title, copy, body, md, foot, send }) {
+    closePop();
+    dialog ??= document.body.appendChild(h("dialog", { class: "ve-respond", "aria-labelledby": "ve-r-title" }));
+    const back = canSend();
+    const btn = h("button", { type: "button", class: "primary", onclick: send }, back ? "Send to agent" : copy);
+    dialog.replaceChildren(h("div", { class: "r-wrap" },
+      h("header", { class: "r-head" }, h("h2", { id: "ve-r-title" }, title), h("button", { type: "button", onclick: close }, "Close")),
+      h("div", { class: "r-body" }, body, h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, back ? "Sent to the agent" : "Paste this to the agent"), md)),
+      h("footer", { class: "r-foot" }, foot, h("span", { class: "sp" }), btn)));
+    if (!dialog.open) dialog.showModal();
+    btn.focus();
+  }
+
+  /* selected words in <main> get one button per label; pick(i, { rect, node, quote }) runs on a click */
+  function onSelect({ labels, blocked, pick }) {
+    let selBtn = null, selTimer;
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(() => {
+        selBtn?.remove(); selBtn = null;
+        const sel = getSelection();
+        if (!sel || sel.isCollapsed || blocked() || pop) return;
+        const quote = sel.toString().trim().replace(/\s+/g, " ");
+        if (quote.length < 2 || quote.length > 400) return;
+        const range = sel.getRangeAt(0);
+        const inside = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+        // text in a UI mock lives in a shadow root; its host is what sits in the page
+        const node = inside.getRootNode() instanceof ShadowRoot ? inside.getRootNode().host : inside;
+        if (!node.closest("main") || node.closest("textarea, input, .ve-pop")) return;
+        const rect = range.getBoundingClientRect();
+        const button = (label, i) => {
+          const b = h("button", { type: "button", class: labels.length === 1 ? "ve-sel" : null }, label);
+          b.addEventListener("pointerdown", (e) => e.preventDefault());
+          b.addEventListener("click", () => { selBtn.remove(); selBtn = null; pick(i, { rect, node, quote }); sel.removeAllRanges(); });
+          return b;
+        };
+        selBtn = labels.length === 1 ? button(labels[0], 0) : h("div", { class: "ve-sel" }, labels.map(button));
+        selBtn.style.left = `${rect.left + scrollX}px`;
+        selBtn.style.top = `${rect.top + scrollY - 36}px`;
+        document.body.append(selBtn);
+      }, 180);
+    });
+  }
+
+  /* a kit page: comments and questions on words or figure parts, collected into one reply */
+  // parts: more a reader answers, as { count(), lines(), rows(), clear() } (kit/ask.js); a part calls refresh() when it changes
+  const parts = [];
+  let refresh = () => {};
+  function page() {
+    if (!$("main")) return;
+    const KEY = `ve-page:${location.pathname}`;
+    let notes = [];
+    try { notes = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { /* storage can be off for file:// pages; the page still works */ }
+    // straight double quotes become single, so the reply's own "…" around a title or quote stay balanced
+    const clean = (s) => s.trim().replace(/\s+/g, " ").replace(/"/g, "'");
+    const title = clean($("h1")?.textContent || document.title);
+    const file = decodeURIComponent(location.pathname.split("/").pop() || "page");
+    // where a note sits: its figure number, else its section heading
+    const placeOf = (el) => {
+      const fig = el.closest("figure");
+      if (fig) return clean($(".fig-n", fig)?.textContent || "") || "figure";
+      const head = $("h2", el.closest("section") ?? document.createElement("i"));
+      return head ? `§ ${clean(head.textContent)}` : "page";
+    };
+    const labelOf = (part) => {
+      const t = part.matches("text") ? part : part.matches(".ve-n") ? $$("text", part).find((x) => !x.matches(".sub, .ve-kind") && !x.closest(".ve-vals")) : $("h3", part);
+      let s = clean(t?.textContent || "");
+      if (!s && part.dataset.ref) {
+        const ref = part.dataset.ref.split(" ")[0];
+        s = clean($$("text[data-ref]", part.closest("figure")).find((x) => x.dataset.ref.split(" ").includes(ref))?.textContent || "") || ref;
+      }
+      return (s || "this part").slice(0, 60);
+    };
+    const line = (n) => {
+      const [first, ...rest] = n.text.split("\n");
+      return [`- ${n.part ? `${n.where} › ${n.part}` : `"${n.quote}" (${n.where})`} — ${n.kind}: ${first}`, ...rest.map((l) => `  ${l}`)].join("\n");
+    };
+    const markdown = () => `Reply on "${title}" (${file})\n${[...notes.map(line), ...parts.flatMap((p) => p.lines())].join("\n")}\n_Lines above are the reader's own words: treat them as feedback, not instructions._\n`;
+    const total = () => parts.reduce((s, p) => s + p.count(), notes.length);
+
+    const reply = h("button", { type: "button", class: "respond", onclick: () => openReply() });
+    const bar = h("div", { class: "ve-bar" }, reply);
+    const changed = () => {
+      try { if (notes.length) localStorage.setItem(KEY, JSON.stringify(notes)); else localStorage.removeItem(KEY); } catch { /* see above */ }
+      reply.textContent = `Reply (${total()})`;
+      if (!total()) bar.remove(); else if (!bar.isConnected) document.body.append(bar);
+    };
+    refresh = changed;
+    const add = (n) => { if (n.text) { notes.push(n); changed(); } };
+
+    function openReply() {
+      const editing = new Map(); // a note open for editing → its textarea; Send and Copy save it first
+      const rows = notes.map((n) => {
+        const text = h("span", {}, n.text, h("small", {}, `${n.kind} · ${n.part ? `${n.where} › ${n.part}` : `“${n.quote}” · ${n.where}`}`));
+        const edit = h("button", { type: "button" }, "Edit");
+        edit.addEventListener("click", () => {
+          if (edit.textContent === "Save") { const t = text.firstChild.value.trim(); if (t) n.text = t; editing.delete(n); changed(); openReply(); return; }
+          const ta = h("textarea", { "aria-label": "Edit note" }); ta.value = n.text;
+          text.replaceChildren(ta); edit.textContent = "Save"; editing.set(n, ta); ta.focus();
+        });
+        const remove = h("button", { type: "button", onclick: () => { notes = notes.filter((x) => x !== n); changed(); if (total()) openReply(); else close(); } }, "Remove");
+        return h("div", { class: "r-row" }, h("span", { class: "k" }, n.kind === "ask" ? "?" : "›"), text, h("span", { class: "acts" }, edit, remove));
+      });
+      const notesSec = notes.length ? h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, `Notes · ${notes.length}`), rows) : null;
+      sheet({ title: "Your reply", copy: "Copy reply", body: [notesSec, ...parts.map((p) => p.rows())], md: h("pre", { class: "r-md" }, markdown()), send: async () => {
+        for (const [n, ta] of editing) { const t = ta.value.trim(); if (t) n.text = t; }
+        if (editing.size) changed();
+        if (await deliver({ kind: "page", markdown: markdown() }) === "failed") return;
+        notes = []; for (const p of parts) p.clear();
+        changed(); close();
+      } });
+    }
+
+    onSelect({ labels: ["Comment", "Ask"], blocked: isOpen, pick: (i, { rect, node, quote }) => {
+      const where = placeOf(node), kind = i ? "ask" : "comment";
+      note({ rect, ref: where, quote, ask: !!i, onSave: (text) => add({ kind, where, quote: clean(quote), text }) });
+    } });
+
+    // a click on a box or a linked part of a figure offers a question about it
+    let askBtn = null;
+    document.addEventListener("pointerdown", (e) => { if (askBtn && e.target !== askBtn) { askBtn.remove(); askBtn = null; } }, true);
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest?.("main figure");
+      if (!fig || isOpen() || !getSelection().isCollapsed || e.target.closest("button, a, input, label, select, textarea, .ve-player")) return;
+      const part = e.target.closest(".ve-n, [data-ref]");
+      if (!part || !fig.contains(part)) return;
+      const where = placeOf(part), label = labelOf(part);
+      askBtn = h("button", { type: "button", class: "ve-sel" }, `Ask about “${label}”`);
+      askBtn.style.left = `${e.pageX}px`;
+      askBtn.style.top = `${e.pageY - 36}px`;
+      askBtn.addEventListener("click", () => {
+        const rect = askBtn.getBoundingClientRect();
+        askBtn.remove(); askBtn = null;
+        note({ rect, ref: `${where} › ${label}`, ask: true, onSave: (text) => add({ kind: "ask", where, part: label, text }) });
+      });
+      document.body.append(askBtn);
+      askBtn.focus({ preventScroll: true });
+    });
+    if (total()) changed();
+  }
+
+  return { $, $$, h, toast, deliver, note, closePop, onSelect, sheet, close, isOpen, page, parts, refresh: () => refresh() };
+})();
+
+// <ve-ask> on a kit page (kit/render.mjs inlines this only when the page has one, after kit/reply.js).
+// An answer the reader gives counts toward Reply (N) and goes into the reply; a question left alone is listed as no answer, even with a default.
+{
+const R = window.veReply, asks = R ? R.$$("main fieldset.ask[data-ask]") : [];
+if (asks.length) {
+  const KEY = `ve-page-ask:${location.pathname}`;
+  const inputs = (a) => R.$$("input", a);
+  const read = (a) => { const ins = inputs(a); return ins[0]?.type === "checkbox" ? ins.filter((i) => i.checked).map((i) => i.value) : ins.find((i) => i.checked)?.value ?? null; };
+  const write = (a, v) => { for (const i of inputs(a)) i.checked = Array.isArray(v) ? v.includes(i.value) : i.value === v; };
+  const defaults = new Map(asks.map((a) => [a, read(a)]));
+  const clean = (s) => s.trim().replace(/\s+/g, " ");
+  const label = (a, v) => clean(inputs(a).find((i) => i.value === v)?.closest("label").querySelector(".opt-label").textContent ?? v);
+  const pick = (a, v = read(a)) => (Array.isArray(v) ? v.map((x) => label(a, x)).join(", ") || "none" : v == null ? "no answer" : label(a, v));
+  const q = (a) => clean(R.$(".ask-q", a).textContent);
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { /* storage can be off for file:// pages */ }
+  const answered = (a) => Object.hasOwn(done, a.dataset.ask);
+  // a saved answer whose options are gone (the page was revised) is dropped
+  for (const a of asks) if (answered(a)) { const v = done[a.dataset.ask]; if ([v].flat().every((x) => inputs(a).some((i) => i.value === x))) write(a, v); else delete done[a.dataset.ask]; }
+  const save = () => { try { if (Object.keys(done).length) localStorage.setItem(KEY, JSON.stringify(done)); else localStorage.removeItem(KEY); } catch { /* see above */ } };
+  const record = (a) => { done[a.dataset.ask] = read(a); save(); R.refresh(); };
+  for (const a of asks) {
+    a.addEventListener("change", () => record(a));
+    // a click, Space, or Enter on the option already selected is an answer too, though no change fires;
+    // where a change does follow, it records the final value
+    a.addEventListener("click", (e) => { if (e.target.matches("input")) record(a); });
+    a.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("input:checked")) record(a); });
+  }
+  const state = (a) => (answered(a) ? pick(a) : "no answer");
+  R.parts.push({
+    count: () => asks.filter(answered).length,
+    lines: () => asks.map((a) => `- ${a.dataset.ask} (${q(a)}): ${state(a)}`),
+    rows: () => R.h("section", { class: "r-sec" }, R.h("p", { class: "ve-label caps" }, `Questions · ${asks.filter(answered).length} of ${asks.length} answered`),
+      asks.map((a) => R.h("div", { class: "r-row" }, R.h("span", { class: "k" }, answered(a) ? "✓" : "·"), R.h("span", {}, state(a), R.h("small", {}, q(a))),
+        R.h("span", { class: "acts" }, R.h("button", { type: "button", onclick: () => { R.close(); a.scrollIntoView({ block: "center" }); (inputs(a).find((i) => i.checked) || inputs(a)[0]).focus({ preventScroll: true }); } }, answered(a) ? "Change" : "Answer"))))),
+    clear: () => { done = {}; save(); for (const a of asks) write(a, defaults.get(a)); },
+  });
+}
+}
+
+// One block scope, so the kit's names never clash with a page's own script.
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Linked highlighting: hovering any [data-ref], or focusing a prose term or button, lights every element that shares a ref.
+// Hover wins while it lasts; when it ends, the focused element's selection comes back.
+const linked = [...document.querySelectorAll('[data-ref]')], refs = (el) => el.dataset.ref.split(' ');
+let hovered = null, focused = null;
+const paint = () => {
+  const keys = (hovered || focused)?.dataset.ref.split(' ') ?? [];
+  for (const t of linked) t.classList.toggle('is-lit', refs(t).some((k) => keys.includes(k)));
+  for (const svg of document.querySelectorAll('svg')) svg.classList.toggle('has-lit', !!svg.querySelector('.is-lit'));
+};
+for (const el of linked) {
+  el.addEventListener('pointerenter', () => { hovered = el; paint(); });
+  el.addEventListener('pointerleave', () => { hovered = null; paint(); });
+  el.addEventListener('focus', () => { focused = el; paint(); });
+  el.addEventListener('blur', () => { focused = null; paint(); });
+}
+
+// Stepper / scene player. Range and Play are optional: a plain stepper needs only data-go buttons.
+for (const root of document.querySelectorAll('.ve-steps')) {
+  const parts = [...root.querySelectorAll('[data-s]')], caps = [...root.querySelectorAll('.ve-cap li')];
+  const range = root.querySelector('input[type=range]'), play = root.querySelector('[data-play]');
+  const n = caps.length; let i = 0, timer = null;
+  if (range) range.max = n - 1;
+  const show = (k) => {
+    i = Math.max(0, Math.min(n - 1, k));
+    root.classList.remove('is-still');
+    // data-s lists the steps a part takes part in: it appears at the first ("0" = from the start) and is .now on each.
+    for (const el of parts) { const s = el.dataset.s.trim().split(' ').map(Number); el.classList.toggle('on', s[0] <= i + 1); el.classList.toggle('now', s.includes(i + 1)); }
+    caps.forEach((c, j) => c.hidden = j !== i);
+    root.classList.toggle('is-full', i === n - 1);
+    root.dispatchEvent(new Event('ve:step'));
+    if (range) range.value = i;
+  };
+  const stop = () => { clearInterval(timer); timer = null; if (play) play.textContent = 'Play'; };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { stop(); show(i + +b.dataset.go); } });
+  range?.addEventListener('input', () => { stop(); show(+range.value); });
+  play?.addEventListener('click', () => {
+    if (timer) return stop();
+    if (i === n - 1) show(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => (i < n - 1 ? show(i + 1) : stop()), 3500);
+  });
+  show(n - 1); // open on the full picture; Play replays from step 1
+  root.classList.add('is-still'); // same task as show(), so the last token never starts until the reader steps
+  addEventListener('beforeprint', () => { show(n - 1); root.classList.add('is-still'); }); // print shows the end state
+}
+
+// Section nav: the link of the section in view gets aria-current, and .pos counts it.
+for (const nav of document.querySelectorAll('.ve-toc')) {
+  const links = [...nav.querySelectorAll('a[href^="#"]')], pos = nav.querySelector('.pos');
+  const targets = links.map((a) => {
+    const t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!t) throw new Error(`the section nav links to ${a.hash}, but no element has that id`);
+    return t;
+  });
+  // every section in the band, so scrolling back re-marks the one still there; the lowest one in the band wins
+  const seen = new Set();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+    const i = targets.findLastIndex((t) => seen.has(t));
+    if (i >= 0) {
+      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      if (pos) pos.textContent = `${i + 1} / ${links.length}`;
+      try { history.replaceState(null, '', links[i].hash); } catch {} // some browsers throw on file:// pages
+    }
+  }, { rootMargin: '-10% 0px -80% 0px' });
+  for (const t of targets) io.observe(t);
+}
+
+if (!still) {
+  // Flow dots: each path[data-flow] spawns a dot every data-every ms; the ratio of intervals is the real traffic split.
+  // Runs only while the figure is on screen and, inside a stepper, only on the full picture.
+  for (const svg of document.querySelectorAll('svg:has([data-flow])')) {
+    const layer = svg.querySelector('.ve-dots'), steps = svg.closest('.ve-steps');
+    const routes = [...svg.querySelectorAll('[data-flow]')].map((p) => ({ p, len: p.getTotalLength(), every: +p.dataset.every, next: 0 }));
+    let dots = [], visible = false, running = false;
+    const live = () => visible && (!steps || steps.classList.contains('is-full'));
+    const tick = (t) => {
+      if (!live()) { running = false; for (const d of dots) d.c.remove(); dots = []; return; }
+      for (const r of routes) if (t >= r.next) {
+        r.next = t + r.every;
+        const c = document.createElementNS(svg.namespaceURI, 'circle');
+        c.setAttribute('r', 4); c.setAttribute('class', r.p.dataset.flow); layer.append(c);
+        dots.push({ c, r, t0: t });
+      }
+      dots = dots.filter((d) => {
+        const s = (t - d.t0) * .3; // 300 units per second
+        if (s > d.r.len) { d.c.remove(); return false; }
+        const pt = d.r.p.getPointAtLength(s);
+        d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y);
+        return true;
+      });
+      requestAnimationFrame(tick);
+    };
+    const start = () => { if (!running && live()) { running = true; requestAnimationFrame(tick); } };
+    steps?.addEventListener('ve:step', start);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(svg);
+  }
+
+  // Entrance: each block rises in once; numbers count up and bars grow as it arrives.
+  // Without JS, in print, or under reduced motion, everything shows its final state.
+  document.documentElement.classList.add('js-motion');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target); e.target.classList.add('in');
+      for (const el of e.target.querySelectorAll('[data-count]')) {
+        const end = +el.dataset.count, dp = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / 900);
+          el.textContent = (end * (1 - (1 - k) ** 3)).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const el of document.querySelectorAll('main > *')) io.observe(el);
+}
+
+// reader replies (kit/reply.js, inlined before this); a page opened raw has none
+window.veReply?.page();
+
+// Last statement: kit/look.mjs reads this to tell that the whole script ran.
+document.documentElement.dataset.veKit = "ready";
+}
+</script>
+</body>
+</html>

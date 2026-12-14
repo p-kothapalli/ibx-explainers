@@ -1,0 +1,31 @@
+{
+  "title": "E10 Assignment and duplicate cases",
+  "slug": "ibx-2027-e10-assignment-duplicates",
+  "file": "ibx-2027-e10-assignment-duplicates.html",
+  "summary": "In-depth analysis of epic E10 (CF-16, CF-17): rotation for credentialing cases, an out-of-office notice, duplicate detection on the inbound process and a monitoring dashboard, set against the assignment logic that already runs in QA. 42 baseline days, about 24 expected, all in Q1 and gated by decision D-14.",
+  "eyebrow": "2027 confirmed features · E10",
+  "group": "2027 confirmed features",
+  "level": 201,
+  "order": 200,
+  "updated": "2026-11-11",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "engine": "visual-explainer",
+  "illustrative": false,
+  "steps": ["ask", "today", "target", "map", "s01", "s02", "s03", "s04", "effort", "depends", "risks", "decisions"],
+  "sources": [
+    { "label": "E10 assignment and duplicates ROM", "path": "requirements/2027_Confirmed_Features_ROM/Epic_10_Assignment_And_Duplicates_ROM.md", "checked": "2026-11-11" },
+    { "label": "Feature reconciliation", "path": "requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md", "checked": "2026-11-11" },
+    { "label": "Sheet transcription", "path": "requirements/2027_Confirmed_Features_ROM_Breakdown_Prompt.md", "checked": "2026-11-11" },
+    { "label": "Effort analysis", "path": "requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md", "checked": "2026-11-11" },
+    { "label": "Dependencies and risks", "path": "requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md", "checked": "2026-11-11" },
+    { "label": "Clarification log", "path": "requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md", "checked": "2026-11-11" },
+    { "label": "2027 delivery timeline", "path": "requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md", "checked": "2026-11-11" },
+    { "label": "Live QA assignment and duplicate checks", "path": "requirements/SOQL/2026-11-11_2027Explainer_E10.md", "checked": "2026-11-11" },
+    { "label": "Case assignment handler", "path": "force-app/main/default/classes/PRM_CaseTriggerHandler.cls", "checked": "2026-11-11" },
+    { "label": "Out-of-office handler", "path": "force-app/main/default/classes/PRM_OutOfOfficeLogTriggerHandler.cls", "checked": "2026-11-11" },
+    { "label": "Duplicate QC case root cause", "path": "requirements/Duplicate_QC_Cases_RootCause_Analysis.md", "checked": "2026-11-11" },
+    { "label": "Townhall metrics queries", "path": "requirements/SOQL/2026-09-21_TownhallLeadershipMetrics.md", "checked": "2026-11-11" }
+  ]
+}

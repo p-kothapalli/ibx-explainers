@@ -1,0 +1,78 @@
+{
+  "title": "Group Name Fuzzy Match",
+  "slug": "group-name-fuzzy-match",
+  "file": "group-name-fuzzy-match.html",
+  "summary": "How real QA group names become Confirmed through exact cleaning or Probable through an 80% character-pair score — and why the design's 85% cut is not what the code does.",
+  "eyebrow": "POC · Duplicate prevention",
+  "group": "PRM credentialing POCs",
+  "level": 201,
+  "order": 19,
+  "updated": "2026-11-10",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "engine": "visual-explainer",
+  "illustrative": true,
+  "steps": [
+    "why",
+    "clean",
+    "core",
+    "score",
+    "class",
+    "cases",
+    "card",
+    "drift"
+  ],
+  "sources": [
+    {
+      "label": "Match normalizer (80% threshold, Dice score)",
+      "path": "IBXQA/force-app/main/default/classes/PRM_DuplicateMatchNormalizer.cls",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "Normalizer unit tests",
+      "path": "IBXQA/force-app/main/default/classes/PRM_DuplicateMatchNormalizerTest.cls",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "Match service (rules, reasons, caps)",
+      "path": "IBXQA/force-app/main/default/classes/PRM_DuplicateMatchService.cls",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "Match service tests",
+      "path": "IBXQA/force-app/main/default/classes/PRM_DuplicateMatchServiceTest.cls",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "Similar groups panel (card wording)",
+      "path": "IBXQA/force-app/main/default/lwc/prmSimilarRecordsPanel/prmSimilarRecordsPanel.js",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "QA demo inputs (replayed 10 Nov 2026)",
+      "path": "IBXQA/requirements/SOQL/2026-11-05_DuplicateGroupCheckDemoExamples.md",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "QA activation check",
+      "path": "IBXQA/requirements/SOQL/2026-11-10_DuplicateGroupExplainerActivationCheck.md",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "QA population counts",
+      "path": "IBXQA/requirements/SOQL/2026-11-04_DuplicateGroupCheckDesign.md",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "Group POC developer spec",
+      "path": "IBXQA/requirements/DuplicatePrevention/Duplicate_Group_Check_POC_Developer_Spec.md",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "Original group duplicate check design",
+      "path": "IBXQA/requirements/DuplicatePrevention/Duplicate_Group_Check_Solution_Design.md",
+      "checked": "2026-11-10"
+    }
+  ]
+}

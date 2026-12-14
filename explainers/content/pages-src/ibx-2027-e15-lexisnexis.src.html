@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>E15 LexisNexis: four stories let a LexisNexis update reach PIE without FHNatic keying</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-risk { fill: var(--risk); font-weight: 600; }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-num, .ve-mini .t-ok, .ve-mini .t-risk { font-size: 14px; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .box { fill: var(--bg); stroke: var(--border-bright); stroke-width: 1.5; }
+svg .box-off { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .box-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 6 4; }
+svg .ln { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+svg .ln-ok { fill: none; stroke: var(--ok); stroke-width: 1.75; }
+svg .ln-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 5 4; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.ve-n.dot .sh { stroke-dasharray: 2 4; }
+.meta, .sources p, section p, section li, td, dd { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3, .means h4 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.means ul { margin: 0; padding-left: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story p:last-child { margin: 0; }
+.gwt { margin: var(--s-2) 0 0; }
+.gwt span { display: block; }
+.facts { color: var(--text-dim); }
+.dr { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--s-2) var(--s-4); max-width: 80ch; margin: 0; }
+.dr dt { font-weight: 600; }
+.dr dd { margin: 0; }
+@media (max-width: 40rem) { .dr { grid-template-columns: 1fr; } .dr dd { margin-bottom: var(--s-3); } }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#s04">S04</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E15 · CF-23</p>
+  <h1><span class="num">Four</span> stories let a LexisNexis update reach PIE without FHNatic keying</h1>
+  <p class="lead">Today a LexisNexis change reaches the provider record only through FHNatic, and nothing LexisNexis-specific runs in the org. <b>E15 has MuleSoft match each update on a PIE identifier, apply only the agreed fields, and queue everything else:</b> 55 baseline days, about 33.2 expected.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Org checked in QA on 11 Nov 2026</span> <span class="chip warn">Possibly under-sized</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 380" aria-label="A LexisNexis update goes to a proposed MuleSoft pickup, then a proposed match on a PIE identifier. A unique match goes to a proposed update service that applies the agreed fields in PIE. No match, many matches, or a failed PIE rule go to a proposed exception queue. A signed contract from story S01 gates the build. Today the update reaches PIE through FHNatic keying.">
+    <rect class="ve-bnd" x="230" y="12" width="855" height="300" rx="8"/>
+    <text class="ve-bnd-t" x="242" y="32">proposed · E15 · 55 days</text>
+
+    <path class="ln" d="M370 98 V150 M570 98 V150"/>
+    <path class="ve-e" d="M180 182 H250"/>
+    <text class="ve-el" x="215" y="172">sends</text>
+    <path class="ve-e" d="M430 182 H480"/>
+    <path class="ve-e is-hot" d="M660 172 H710 V88 H770"/>
+    <text class="ve-el r" x="718" y="140">unique</text>
+    <path class="ve-e is-async" d="M660 192 H710 V268 H770"/>
+    <text class="ve-el r" x="718" y="228">none or many</text>
+    <path class="ve-e is-async" d="M1040 116 V240"/>
+    <text class="ve-el l" x="1030" y="182">rule fails</text>
+
+    <g class="ve-n"><rect class="sh" x="20" y="150" width="160" height="64" rx="6"/><text x="100" y="174">LexisNexis</text><text class="sub" x="100" y="196">external feed</text></g>
+    <g class="ve-n dash"><rect class="sh" x="290" y="46" width="360" height="52" rx="6"/><text x="470" y="68">S01 contract · 8 d</text><text class="sub" x="470" y="88">gates the build</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="250" y="150" width="180" height="64" rx="6"/><text x="340" y="174">MuleSoft pickup</text><text class="sub" x="340" y="196">S02 · proposed</text></g>
+    <g class="ve-n is-key is-new" data-ref="match"><rect class="sh" x="480" y="150" width="180" height="64" rx="6"/><text x="570" y="174">PIE ID match</text><text class="sub" x="570" y="196">S02 · 16 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="770" y="60" width="300" height="56" rx="6"/><text x="920" y="82">Apply agreed fields</text><text class="sub" x="920" y="104">S03 · 18 d · proposed</text></g>
+    <g class="ve-n is-new" data-ref="queue"><rect class="sh" x="770" y="240" width="300" height="56" rx="6"/><text x="920" y="262">Exception queue</text><text class="sub" x="920" y="284">S04 · 13 d · proposed</text></g>
+    <path class="ln-risk" d="M100 214 V330 H230"/>
+    <text class="t-risk" x="240" y="335">✕ today: FHNatic keying (ROM)</text>
+    <text class="t-dim" x="240" y="360">the path E15 replaces for this update; FHNatic itself is not retired here</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>E15 replaces one manual path with one automated one: match on a PIE identifier, apply only agreed fields, and queue every update that cannot be applied.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="55">55</span><span class="unit">days</span></span><small>440 hours · CF-23 · 2XL</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="33">33</span><span class="unit">days</span></span><small>33.2 expected · 39.6% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="4">4</span><span class="unit">stories</span></span><small>all PDM Specialist</small></div>
+  <div class="kpi"><span class="ve-label">July baseline</span><span class="val"><span data-count="94">94</span><span class="unit">–140 days</span></span><small>includes a termination cascade E15 drops</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">The ask</p>
+  <h2>The sheet asks for a LexisNexis feed that ends FHNatic keying; we read it as match-and-apply with an exception queue</h2>
+  <div class="means">
+    <div><h3>Sheet wording · CF-23 · 2XL</h3><p>Feature: “Lexis Nexis implementation (needed to remove FHNatic)”. Sub-feature: “—”. Detail: “Mulesoft - picking up auto update with PIE ID to make updates”.</p></div>
+    <div><h3>Our reading</h3><p>MuleSoft receives LexisNexis updates, matches on PIE ID, applies updates, and parks exceptions on a work queue (D-10). It is an implementation, not a migration, and its purpose is removing the FHNatic dependency for that update.</p></div>
+    <div class="out"><h3>Not included</h3><p>The termination cascade, compliance mandates, and decommissioning FHNatic as a program of its own. Direct form intake is <a href="ibx-2027-e14-direct-pie-intake.html">E14</a>. Business UAT is out (D-2).</p></div>
+  </div>
+  <p>The sheet sizes the row at <b>55 days</b>, and the ROM allocates all 55 to four stories, so the row reconciles with zero difference. Every story is for the <b>PDM Specialist</b>, the person whose provider records the update changes. The ROM does not mark this persona “proposed — confirm”.</p>
+  <div class="note"><p><span class="chip warn">July 94–140 days · possibly under-sized</span> July sized LexisNexis at 94–140 days, and that figure includes a practitioner termination cascade (full, non-par, last-man-standing) across about 15 object types. D-10 assumes no cascade. The flag stands until the integration owner confirms the narrower scope.</p></div>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">Today</p>
+  <h2>The org has a switched-off LexisNexis toggle and an unused flag, but no LexisNexis code, job type, match field or queue</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 340" aria-label="In QA, four pieces exist: a LexisNexis feature toggle that is off, a LexisNexis flag on migration settings used by 0 of 86 rows, the roster-sync async-process pattern with 4 job types and 2,412 finished jobs, and two staging objects with 0 rows. Four pieces are absent: LexisNexis Apex, a field named as a PIE identifier, a LexisNexis or PDM exception queue, and a LexisNexis async-process type.">
+      <text class="t" x="20" y="30">Exists in QA, not used for LexisNexis</text>
+      <text class="t" x="520" y="30">Absent in QA</text>
+      <g class="ve-n"><rect class="sh" x="20" y="50" width="460" height="56" rx="6"/><text x="250" y="72">LexisNexis feature toggle</text><text class="sub" x="250" y="94">exists · set to off</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="120" width="460" height="56" rx="6"/><text x="250" y="142">LexisNexis flag, migration settings</text><text class="sub" x="250" y="164">0 of 86 rows set</text></g>
+      <g class="ve-n is-key" data-ref="async"><rect class="sh" x="20" y="190" width="460" height="56" rx="6"/><text x="250" y="212">Roster-sync async-process pattern</text><text class="sub" x="250" y="234">4 types · 2,412 finished jobs</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="260" width="460" height="56" rx="6"/><text x="250" y="282">Roster and event staging objects</text><text class="sub" x="250" y="304">0 rows each</text></g>
+      <g class="ve-n dash"><rect class="sh" x="520" y="50" width="460" height="56" rx="6"/><text x="750" y="72">LexisNexis Apex</text><text class="sub" x="750" y="94">0 classes</text></g>
+      <g class="ve-n dash" data-ref="match"><rect class="sh" x="520" y="120" width="460" height="56" rx="6"/><text x="750" y="142">Field named as a PIE identifier</text><text class="sub" x="750" y="164">none on 4 provider objects</text></g>
+      <g class="ve-n dash" data-ref="queue"><rect class="sh" x="520" y="190" width="460" height="56" rx="6"/><text x="750" y="212">LexisNexis or PDM exception queue</text><text class="sub" x="750" y="234">0 of 14 queues</text></g>
+      <g class="ve-n dash"><rect class="sh" x="520" y="260" width="460" height="56" rx="6"/><text x="750" y="282">LexisNexis async-process type</text><text class="sub" x="750" y="304">not a picklist value</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>Everything the org holds for LexisNexis is a switch or a flag; the pieces E15 actually needs (code, a match key, a queue) do not exist yet.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>What the QA org holds for LexisNexis, checked 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col">How we checked</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><td>Feature toggle <code>PRM_EnableLexisNexis__c</code> on the feature configuration setting</td><td>SOQL, Query 1</td><td><span class="chip risk">Off</span> <small>PIE toggle on</small></td></tr>
+      <tr><td>Flag <code>PRM_IsLexisNexisApplicable__c</code> on data migration settings</td><td>SOQL, Query 2</td><td class="num">0 of 86</td></tr>
+      <tr><td>Apex classes named for LexisNexis or FHNatic</td><td>Tooling SOQL, Query 3</td><td class="num">0</td></tr>
+      <tr><td>Roster-sync async processes: Letter 761, Future-dated 1,428, SendGrid 190, Reinstate 33</td><td>SOQL, Query 5</td><td><span class="chip ok">All finished</span> <small>no LexisNexis type</small></td></tr>
+      <tr><td>Roster attestation and event staging objects</td><td>Tooling SOQL and counts, Queries 4 and 6</td><td class="num">0 rows</td></tr>
+      <tr><td>Field named PIE, Lexis, FHN or source case on Account, Healthcare Provider, Practitioner Facility, Facility</td><td>Tooling SOQL, Query 7</td><td class="num">0</td></tr>
+      <tr><td>Queue named LexisNexis, PDM or Exception</td><td>SOQL, Query 8</td><td class="num">0 of 14</td></tr>
+    </tbody>
+  </table></div>
+  <p>In source, the toggle is read by one utility method (<code>PRM_Utility.getFeatureConfigurationSettings</code>), and a constant for duplicate LexisNexis phone cases is declared but used nowhere. What the toggle gates in OmniStudio is not verified. The ROM says updates are keyed in FHNatic and “matched by a person retyping them”; FHNatic is outside the org, so who keys, and how many updates a month, is not verified. The number that shows the gap is <b>0</b>: no deployed component reads a LexisNexis update today.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">Target</p>
+  <h2>A matched update changes only the agreed fields, and anything doubtful waits on a queue for the PDM Specialist</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="Today a LexisNexis update is keyed by a person through FHNatic before it reaches the PIE record. After E15, a proposed MuleSoft pickup and a proposed PIE identifier match send a unique match to the existing PIE record with the agreed fields changed; anything else goes to a proposed queue.">
+      <text class="t" x="20" y="83">Today</text>
+      <path class="ve-e" d="M240 78 H290"/>
+      <path class="ve-e" d="M420 78 H470"/>
+      <path class="ve-e" d="M600 78 H650"/>
+      <g class="ve-n"><rect class="sh" x="110" y="50" width="130" height="56" rx="6"/><text x="175" y="72">LN update</text><text class="sub" x="175" y="94">external</text></g>
+      <g class="ve-n"><rect class="sh" x="290" y="50" width="130" height="56" rx="6"/><text x="355" y="72">Person keys it</text><text class="sub" x="355" y="94">ROM’s words</text></g>
+      <g class="ve-n"><rect class="sh" x="470" y="50" width="130" height="56" rx="6"/><text x="535" y="72">FHNatic</text><text class="sub" x="535" y="94">outside org</text></g>
+      <g class="ve-n"><rect class="sh" x="650" y="50" width="130" height="56" rx="6"/><text x="715" y="72">PIE record</text><text class="sub" x="715" y="94">existing</text></g>
+      <text class="t-risk" x="800" y="83">✕ retyped by hand</text>
+
+      <text class="t" x="20" y="223">After E15</text>
+      <path class="ve-e" d="M240 218 H290"/>
+      <path class="ve-e is-hot" d="M420 218 H470"/>
+      <path class="ve-e is-hot" d="M600 218 H650"/>
+      <path class="ln-ok" d="M780 208 H802"/>
+      <path class="ln-risk" d="M780 230 H802"/>
+      <g class="ve-n"><rect class="sh" x="110" y="190" width="130" height="56" rx="6"/><text x="175" y="212">LN update</text><text class="sub" x="175" y="234">external</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="290" y="190" width="130" height="56" rx="6"/><text x="355" y="212">MuleSoft</text><text class="sub" x="355" y="234">proposed</text></g>
+      <g class="ve-n is-new is-key" data-ref="match"><rect class="sh" x="470" y="190" width="130" height="56" rx="6"/><text x="535" y="212">PIE ID match</text><text class="sub" x="535" y="234">proposed</text></g>
+      <g class="ve-n"><rect class="sh" x="650" y="190" width="130" height="56" rx="6"/><text x="715" y="212">PIE record</text><text class="sub" x="715" y="234">existing</text></g>
+      <text class="t-ok" x="810" y="213">✓ agreed fields</text>
+      <text class="t-risk" x="810" y="235">✕ to the queue</text>
+      <text class="ve-tag" x="715" y="276" text-anchor="middle">source of the change visible</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 3</span>For the PDM Specialist the change is that matching moves from a person to a rule, and the person only sees the updates the rule could not place.</figcaption>
+  </figure>
+  <figure class="ve-steps">
+    <ve-flow label="A LexisNexis update arrives at a proposed MuleSoft pickup, which hands it to a proposed match on a PIE identifier. A unique match goes to a proposed update service, which changes the agreed fields on the existing PIE record. No match, many matches, or a failed PIE rule go to a proposed exception queue, which a PDM Specialist resolves or rejects.">
+      <ve-node id="upd" at="1 1" sub="external" data-s="1">LN update</ve-node>
+      <ve-node id="mule" at="2 1" sub="proposed" new data-s="2">MuleSoft</ve-node>
+      <ve-node id="match" at="3 1" sub="proposed" new key data-s="3" data-ref="match">PIE ID match</ve-node>
+      <ve-node id="svc" at="4 1" sub="proposed" new data-s="4">Update service</ve-node>
+      <ve-node id="pie" at="5 1" sub="existing" data-s="4">PIE record</ve-node>
+      <ve-node id="un" at="3 2" sub="not applied" data-s="5">Unmatched</ve-node>
+      <ve-node id="q" at="4 2" sub="proposed" new data-s="5" data-ref="queue">Exception queue</ve-node>
+      <ve-node id="spec" at="5 2" sub="resolves" data-s="6">PDM Specialist</ve-node>
+      <ve-edge from="upd" to="mule" label="sends" data-s="2"/>
+      <ve-edge from="mule" to="match" label="hands over" data-s="3"/>
+      <ve-edge from="match" to="svc" label="unique" hot data-s="4"/>
+      <ve-edge from="svc" to="pie" label="agreed fields" hot data-s="4"/>
+      <ve-edge from="match" to="un" label="none or many" async data-s="5"/>
+      <ve-edge from="un" to="q" label="queued" async data-s="5"/>
+      <ve-edge from="svc" to="q" label="rule fails" async data-s="5"/>
+      <ve-edge from="q" to="spec" label="shown to" data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">LexisNexis publishes an update for a provider; the event and its fields come from the S01 contract.</li>
+        <li data-n="2/6">MuleSoft picks the update up; no person retypes it.</li>
+        <li data-n="3/6">The update is matched on its PIE identifier; only a unique match continues.</li>
+        <li data-n="4/6">The update service changes the agreed fields on the PIE record and records where the change came from.</li>
+        <li data-n="5/6">No match, more than one match, or a failed PIE rule sends the update to the exception queue, unapplied.</li>
+        <li data-n="6/6">A PDM Specialist with access sees the update and the reason, and resolves or rejects it.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>Every box between LexisNexis and the PIE record is proposed; the only existing piece in the path is the provider record itself.</figcaption>
+  </figure>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">Story map</p>
+  <h2>A signed contract comes first, the match follows, and apply and queue both hang off the match</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 300" aria-label="E15-S01 contract gates S02 pickup and match. S02 feeds S03 apply and S04 queue. S03 also sends failed updates to the S04 queue. S04 may share list chrome with E14-S07, an overlap of about 5 days that is not netted.">
+      <path class="ve-e" d="M220 150 H290"/>
+      <text class="ve-el" x="255" y="140">gates</text>
+      <path class="ve-e" d="M500 140 H530 V70 H580"/>
+      <path class="ve-e" d="M500 160 H530 V230 H580"/>
+      <text class="ve-el r" x="538" y="125">feeds</text>
+      <path class="ve-e is-async" d="M700 100 V200"/>
+      <text class="ve-el r" x="710" y="155">failures</text>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="120" width="200" height="60" rx="6"/><text x="120" y="142">S01 contract</text><text class="sub" x="120" y="164">8 d · Q1 · Low</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="290" y="120" width="210" height="60" rx="6"/><text x="395" y="142">S02 pickup, match</text><text class="sub" x="395" y="164">16 d · Medium</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="580" y="40" width="260" height="60" rx="6"/><text x="710" y="62">S03 apply in PIE</text><text class="sub" x="710" y="84">18 d · Medium</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="580" y="200" width="260" height="60" rx="6"/><text x="710" y="222">S04 exception queue</text><text class="sub" x="710" y="244">13 d · Medium</text></g>
+      <text class="ve-tag" x="580" y="290">E14-S07 list overlap · ~5 d · not netted</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 5</span>Nothing is built before the contract is signed; after the match exists, applying and queueing can be built side by side.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E15 stories in ROM order, all under CF-23 · FG-15</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01 Confirm the event, match and failure contract</a></td><td>PDM Specialist</td><td class="num">8</td><td class="num">6.00</td><td><span class="chip risk">Low</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><a href="#s02">S02 Pick up updates and match on PIE identifier</a></td><td>PDM Specialist</td><td class="num">16</td><td class="num">10.60</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#s03">S03 Apply a matched update in PIE</a></td><td>PDM Specialist</td><td class="num">18</td><td class="num">9.43</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s04">S04 Queue updates that cannot be applied</a></td><td>PDM Specialist</td><td class="num">13</td><td class="num">7.22</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>55</b></td><td class="num"><b>33.24</b></td><td>Medium</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>The rounded story figures add to 33.25; the ROM’s unrounded total is 33.24. Both are within the ±0.05 tolerance.</p>
+</section>
+
+<!-- ============ S01 ============ -->
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E15-S01 · CF-23 · FG-15</p>
+  <h2>A signed contract names the event, the match key, the changeable fields and the failure path before MuleSoft work starts</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the event, the PIE identifier match, the fields that may change, and the failure path written down, <b>so that</b> MuleSoft work does not guess the payload</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">8 d baseline</span> <span class="chip">6.0 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A signed contract for match-on-PIE-ID and a work queue for exceptions. The July termination cascade is out unless added.</p></div>
+    <div><h4>Scope</h4><p>Contract discovery.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Building the interface, and FHNatic retirement itself.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Accepted or sent back</h3>
+      <p class="gwt"><span><b>Given</b> a sample LexisNexis payload is available</span><span><b>When</b> the PDM Specialist reviews the proposed match and update list</span><span><b>Then</b> the contract is accepted or sent back</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>No sample, no build</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Without a sample payload and a PIE identifier, the build does not start.">
+        <rect class="box-off" x="8" y="20" width="96" height="34" rx="4"/><text class="t-dim" x="56" y="42" text-anchor="middle">no sample</text>
+        <rect class="box-off" x="8" y="66" width="96" height="34" rx="4"/><text class="t-dim" x="56" y="88" text-anchor="middle">no PIE ID</text>
+        <path class="ln-risk" d="M104 37 H124 V60 M104 83 H124 V60 H144"/>
+        <text class="t-risk" x="150" y="65">✕ no build</text>
+        <text class="t-dim" x="8" y="122">S02 waits</text></svg>
+      <p class="gwt"><span><b>Given</b> a sample LexisNexis payload is available</span><span><b>When</b> there is no sample and no PIE identifier</span><span><b>Then</b> build does not start</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 300" aria-label="Four inputs, a sample payload, the PIE identifier, the list of fields that may change, and the failure path, feed a proposed contract review by the PDM Specialist. The review either accepts the contract, which lets S02 start, or sends it back. With no sample and no PIE identifier, the build does not start.">
+      <path class="ve-e" d="M240 45 H285 V130 H330"/>
+      <path class="ve-e" d="M240 115 H285 V140 H330"/>
+      <path class="ve-e" d="M240 185 H285 V160 H330"/>
+      <path class="ve-e" d="M240 255 H285 V170 H330"/>
+      <text class="ve-el r" x="292" y="98">feeds</text>
+      <path class="ve-e is-hot" d="M550 140 H605 V65 H660"/>
+      <text class="ve-el r" x="612" y="106">accepts</text>
+      <path class="ve-e" d="M550 150 H605 V145 H660"/>
+      <path class="ve-e is-async" d="M550 170 H580 V240 H660"/>
+      <text class="ve-el l" x="572" y="218">no inputs</text>
+      <g class="ve-n"><rect class="sh" x="20" y="20" width="220" height="50" rx="6"/><text x="130" y="40">Sample payload</text><text class="sub" x="130" y="60">from LexisNexis</text></g>
+      <g class="ve-n" data-ref="match"><rect class="sh" x="20" y="90" width="220" height="50" rx="6"/><text x="130" y="110">PIE identifier</text><text class="sub" x="130" y="130">the match key</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="160" width="220" height="50" rx="6"/><text x="130" y="180">Field list</text><text class="sub" x="130" y="200">what may change</text></g>
+      <g class="ve-n" data-ref="queue"><rect class="sh" x="20" y="230" width="220" height="50" rx="6"/><text x="130" y="250">Failure path</text><text class="sub" x="130" y="270">to a work queue</text></g>
+      <g class="ve-n is-key is-new"><rect class="sh" x="330" y="110" width="220" height="80" rx="6"/><text x="440" y="142">Contract review</text><text class="sub" x="440" y="166">S01 · proposed</text></g>
+      <g class="ve-n"><rect class="sh" x="660" y="40" width="300" height="50" rx="6"/><text x="810" y="60">Accepted</text><text class="sub" x="810" y="80">signed · S02 may start</text></g>
+      <g class="ve-n"><rect class="sh" x="660" y="120" width="300" height="50" rx="6"/><text x="810" y="140">Sent back</text><text class="sub" x="810" y="160">revise and review again</text></g>
+      <g class="ve-n dash"><rect class="sh" x="660" y="210" width="300" height="60" rx="6"/><text x="810" y="234">Build does not start</text><text class="sub" x="810" y="256">no sample, no PIE ID</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>S01 is a decision, not a build: four inputs go in and the contract comes out signed, sent back, or blocked.</figcaption>
+  </figure>
+  <p>Discovery starts from the July LexisNexis design (<code>requirements/2027_ROM_TDD/Feature8_LexisNexis_Compliance_TDD_Estimation.md</code>) and <code>requirements/vendor/</code>. The July design routed results through the roster-sync async-process pattern, which is live in QA (Fig. 2); the ROM does not say whether E15 reuses it, so that is a contract question.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 110" aria-label="E15-S01 baseline days by work type and days saved: tech docs 3 days at 3.0 times, saves 2.0; business decisions 5 days at 1.0 times, saves 0.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Tech docs</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Business decisions</text><rect class="bb" x="200" y="74" width="200" height="18"/><text class="t-num" x="410" y="88">5 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>Five of the eight days are business decisions, which AI does not shorten, so the contract saves only 2 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 0.0% · AI-eligible share 37.5% · whole-story reduction 25.0% (8 → 6.0 days, 64 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd>Nothing. It gates <a href="#s02">S02</a> and, through it, <a href="#s03">S03</a> and <a href="#s04">S04</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-10 default. July’s 94–140 includes a termination cascade this row does not assume. The under-sized flag stands until D-10 is confirmed. D-2.</dd>
+    <dt>How AI helps</dt><dd>Producing technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Getting a sample payload from LexisNexis, naming the PIE identifier, agreeing the field list, and the integration owner’s sign-off.</dd>
+  </dl>
+</section>
+
+<!-- ============ S02 ============ -->
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E15-S02 · CF-23 · FG-15</p>
+  <h2>An update with a unique PIE match moves on; no match or many matches leaves it unapplied</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> MuleSoft to pick up a LexisNexis update and match it to a PIE identifier, <b>so that</b> updates are not matched by a person retyping them</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">16 d baseline</span> <span class="chip">10.6 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A matched update is handed to PIE. An unmatched update is marked unmatched.</p></div>
+    <div><h4>Scope</h4><p>MuleSoft pickup and PIE ID match.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Applying the update inside PIE, and the termination cascade.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>One match returned</h3>
+      <p class="gwt"><span><b>Given</b> an update arrives with a PIE identifier</span><span><b>When</b> the match runs</span><span><b>Then</b> a unique PIE match is returned</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>None or many: not applied</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="An update whose identifier matches nothing or more than one record is marked unmatched and not applied.">
+        <rect class="box" x="8" y="44" width="64" height="40" rx="4"/><text class="t" x="40" y="69" text-anchor="middle">update</text>
+        <path class="ln" d="M72 64 H96"/><rect class="box" x="96" y="44" width="64" height="40" rx="4"/><text class="t" x="128" y="69" text-anchor="middle">match</text>
+        <path class="ln-risk" d="M160 56 H176 V34 H190"/><text class="t-risk" x="194" y="39">0 ✕</text>
+        <path class="ln-risk" d="M160 72 H176 V94 H190"/><text class="t-risk" x="194" y="99">2+ ✕</text>
+        <text class="t-dim" x="8" y="122">marked unmatched</text></svg>
+      <p class="gwt"><span><b>Given</b> an update arrives with a PIE identifier</span><span><b>When</b> the identifier matches nothing or matches more than one record</span><span><b>Then</b> the update is unmatched and is not applied</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A LexisNexis update reaches a proposed MuleSoft flow with DataWeave mapping. Proposed integration Apex runs the match against a PIE identifier field that is proposed until the contract names it. One match is handed to PIE; zero or several matches are marked unmatched and not applied.">
+      <ve-node id="key" at="3 1" sub="proposed" new data-ref="match">PIE ID field</ve-node>
+      <ve-node id="upd" at="1 2" sub="external">LN update</ve-node>
+      <ve-node id="mule" at="2 2" sub="proposed" new>MuleSoft flow</ve-node>
+      <ve-node id="m" at="3 2" sub="proposed" new key data-ref="match">PIE ID match</ve-node>
+      <ve-node id="ok" at="4 2" sub="to S03">Handed to PIE</ve-node>
+      <ve-node id="un" at="3 3" sub="not applied">Unmatched</ve-node>
+      <ve-edge from="upd" to="mule" label="picked up"/>
+      <ve-edge from="mule" to="m" label="maps, calls"/>
+      <ve-edge from="key" to="m" label="looked up"/>
+      <ve-edge from="m" to="ok" label="exactly one" hot/>
+      <ve-edge from="m" to="un" label="zero or 2+" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 8</span>The match refuses to guess: treating two matches as no match is what stops LexisNexis from updating the wrong provider.</figcaption>
+  </figure>
+  <p>No field named as a PIE identifier exists on Account, Healthcare Provider, Healthcare Practitioner Facility or Healthcare Facility in QA (Query 7). The key may be an existing field under another name; the ROM keeps it proposed until the contract names it. The sheet says ‘picking up auto update with PIE ID’.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E15-S02 baseline days by work type and days saved: integration Apex 2 saves 1.2; Apex tests 1 saves 0.8; tech docs 1 saves 0.7; MuleSoft 7 saves 2.3; developer testing and deploy 5 saves 0.5.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Integration Apex</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="48" height="18"/><text class="t-num" x="290" y="58">2 · 2.5× · saves 1.2</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="250" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="148">MuleSoft</text><rect class="bb" x="200" y="134" width="280" height="18"/><rect class="bs" x="200" y="134" width="93.3" height="18"/><text class="t-num" x="490" y="148">7 · 1.5× · saves 2.3</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="200" height="18"/><rect class="bs" x="200" y="164" width="18.2" height="18"/><text class="t-num" x="410" y="178">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>MuleSoft is 7 of the 16 days and speeds up only 1.5×, so this story saves 5.4 days, about a third.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 18.8% · AI-eligible share 68.8% · whole-story reduction 33.8% (16 → 10.6 days, 128 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Feeds <a href="#s03">S03</a> and <a href="#s04">S04</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>The PIE identifier field is proposed until the contract names it. A non-unique identifier could update the wrong provider; multiple matches count as unmatched. D-10, D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting integration Apex for inbound updates, test-data builders and bulk, negative and failure tests, MuleSoft mapping contracts and sample payloads, and technical notes.</dd>
+    <dt>Still needs people</dt><dd>MuleSoft credentials and endpoint checks, data-mapping approval, and end-to-end testing with LexisNexis.</dd>
+  </dl>
+</section>
+
+<!-- ============ S03 ============ -->
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E15-S03 · CF-23 · FG-15</p>
+  <h2>A matched update changes only the agreed fields, shows its source, and stops if a PIE rule fails</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> a matched update applied to the agreed fields, <b>so that</b> the provider record changes without FHNatic keying</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">18 d baseline</span> <span class="chip">9.4 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A matched update changes only the agreed fields, and a field that is not agreed is ignored.</p></div>
+    <div><h4>Scope</h4><p>PIE update for a matched event.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The July termination cascade (full, non-par, last-man-standing) unless D-10 is expanded.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Agreed fields, visible source</h3>
+      <p class="gwt"><span><b>Given</b> a unique match exists</span><span><b>When</b> the update is applied</span><span><b>Then</b> the agreed fields change and the source of the change is visible</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · failure</span><h3>Rule fails: not applied</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="When an agreed field fails a PIE rule, the update is not applied and an exception is raised.">
+        <rect class="box" x="8" y="44" width="64" height="40" rx="4"/><text class="t" x="40" y="69" text-anchor="middle">match</text>
+        <path class="ln-risk" d="M72 64 H96"/><text class="t-risk" x="84" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="96" y="44" width="64" height="40" rx="4"/><text class="t-dim" x="128" y="69" text-anchor="middle">record</text>
+        <path class="ln-risk" d="M128 84 V104 H170"/><text class="t-risk" x="174" y="109">queue</text>
+        <text class="t-dim" x="8" y="20">rule fails</text></svg>
+      <p class="gwt"><span><b>Given</b> a unique match exists</span><span><b>When</b> an agreed field fails a PIE rule</span><span><b>Then</b> the update is not applied and the exception is raised</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A matched update from S02 reaches a proposed Apex update service. The signed contract lists the agreed fields. The service changes only those fields on the existing PIE record and stamps the source of the change. A field not on the list is ignored. If an agreed field fails a PIE rule, nothing is applied and an exception goes to the S04 queue.">
+      <ve-node id="list" at="2 1" sub="others ignored">Agreed fields</ve-node>
+      <ve-node id="in" at="1 2" sub="from S02">Matched update</ve-node>
+      <ve-node id="svc" at="2 2" sub="proposed" new key>Update service</ve-node>
+      <ve-node id="pie" at="3 2" sub="source stamped">PIE record</ve-node>
+      <ve-node id="q" at="2 3" sub="S04 · proposed" new data-ref="queue">Exception</ve-node>
+      <ve-edge from="in" to="svc" label="applies"/>
+      <ve-edge from="list" to="svc" label="limits"/>
+      <ve-edge from="svc" to="pie" label="writes" hot/>
+      <ve-edge from="svc" to="q" label="rule fails" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 10</span>The write set is fenced by the contract: the service can change only listed fields, and a rule failure applies nothing rather than part of the update.</figcaption>
+  </figure>
+  <p>The ROM names no service class, so “update service” is a proposed role, not a component name. Which fields carry the visible source is a contract decision; July proposed a source case number field, and none exists by that name today (Query 7).</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E15-S03 baseline days by work type and days saved: Apex 6 saves 4.0; integration Apex 2 saves 1.2; Apex tests 3 saves 2.3; metadata 2 saves 0.7; developer testing and deploy 5 saves 0.5.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="240" height="18"/><rect class="bs" x="200" y="44" width="160" height="18"/><text class="t-num" x="450" y="58">6 · 3.0× · saves 4.0</text>
+      <text class="t" x="10" y="88">Integration Apex</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="48" height="18"/><text class="t-num" x="290" y="88">2 · 2.5× · saves 1.2</text>
+      <text class="t" x="10" y="118">Apex tests</text><rect class="bb" x="200" y="104" width="120" height="18"/><rect class="bs" x="200" y="104" width="90" height="18"/><text class="t-num" x="330" y="118">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="200" height="18"/><rect class="bs" x="200" y="164" width="18.2" height="18"/><text class="t-num" x="410" y="178">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>S03 is the most code-heavy story and saves the most, 8.6 of 18 days, mostly from Apex and its tests.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 61.1% · AI-eligible share 72.2% · whole-story reduction 47.6% (18 → 9.4 days, 144 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s02">S02</a>. Failures land in <a href="#s04">S04</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Removing FHNatic is the purpose; this story does not by itself decommission FHNatic. Do not import the July cascade objects. D-10, D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting the bulk-safe Apex service and selectors, integration Apex, test-data builders and bulk, negative and failure tests, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Approving the field list and PIE rules, org configuration, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S04 ============ -->
+<section id="s04" data-step="s04">
+  <p class="ve-label caps">Story E15-S04 · CF-23 · FG-15</p>
+  <h2>Every unmatched or failed update waits on a queue with its reason until a PDM Specialist closes it</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> unmatched and failed updates on a work queue a specialist can clear, <b>so that</b> exceptions are worked instead of lost</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">7.2 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A PDM Specialist can see unmatched and failed LexisNexis updates and close them with an outcome.</p></div>
+    <div><h4>Scope</h4><p>Exception queue for LexisNexis.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Direct-intake failures, except the reported overlap in list chrome.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Reason visible, closable</h3>
+      <p class="gwt"><span><b>Given</b> an update is unmatched or fails a rule</span><span><b>When</b> the PDM Specialist opens the queue</span><span><b>Then</b> the update and the reason are visible and can be resolved or rejected</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>No access, no queue</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A specialist without access does not see the queue.">
+        <rect class="box" x="8" y="44" width="80" height="40" rx="4"/><text class="t" x="48" y="69" text-anchor="middle">specialist</text>
+        <path class="ln-risk" d="M88 64 H120"/><text class="t-risk" x="104" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="120" y="44" width="80" height="40" rx="4"/><text class="t-dim" x="160" y="69" text-anchor="middle">queue</text>
+        <text class="t-dim" x="8" y="122">no access: not shown</text></svg>
+      <p class="gwt"><span><b>Given</b> an update is unmatched or fails a rule</span><span><b>When</b> the specialist has no access</span><span><b>Then</b> the queue is not shown</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="Unmatched updates from S02 and rule failures from S03 land on a proposed exception queue, shown in a proposed Lightning list. A PDM Specialist with access sees each update and its reason and resolves or rejects it. A specialist without access does not see the queue. The list chrome may be shared with E14-S07.">
+      <ve-node id="un" at="1 1" sub="from S02">Unmatched</ve-node>
+      <ve-node id="fail" at="1 2" sub="from S03">Rule failure</ve-node>
+      <ve-node id="q" at="2 1" sub="proposed" new key data-ref="queue">Exception queue</ve-node>
+      <ve-node id="ui" at="3 1" sub="proposed LWC" new>Queue list</ve-node>
+      <ve-node id="spec" at="4 1" sub="has access">PDM Specialist</ve-node>
+      <ve-node id="out" at="4 2" sub="with outcome">Closed</ve-node>
+      <ve-node id="no" at="3 2" sub="no access">Not shown</ve-node>
+      <ve-edge from="un" to="q" label="lands on"/>
+      <ve-edge from="fail" to="q" label="lands on"/>
+      <ve-edge from="q" to="ui" label="listed in"/>
+      <ve-edge from="ui" to="spec" label="shows reason" hot/>
+      <ve-edge from="spec" to="out" label="closes"/>
+      <ve-edge from="ui" to="no" label="hidden" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 12</span>Both failure paths end in one place, so no LexisNexis update is lost silently; access decides who can see it.</figcaption>
+  </figure>
+  <p>No queue named for LexisNexis, PDM or exceptions exists among the 14 queues in QA (Query 8). Whether the queue is a Salesforce queue, a custom object, or reuses an existing staging object is not decided in the ROM.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E15-S04 baseline days by work type and days saved: Apex 2 saves 1.3; Apex tests 1 saves 0.8; LWC 4 saves 2.7; metadata 2 saves 0.7; developer testing and deploy 4 saves 0.4.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="53.3" height="18"/><text class="t-num" x="290" y="58">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="160" height="18"/><rect class="bs" x="200" y="104" width="106.7" height="18"/><text class="t-num" x="370" y="118">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="160" height="18"/><rect class="bs" x="200" y="164" width="14.5" height="18"/><text class="t-num" x="370" y="178">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>The queue screen is the biggest line: Lightning components give 2.7 of the 5.8 days saved.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level Medium · custom-code share 53.8% · AI-eligible share 69.2% · whole-story reduction 44.5% (13 → 7.2 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s02">S02</a>. Also receives <a href="#s03">S03</a> failures. A shared list with E14-S07 on <a href="ibx-2027-e14-direct-pie-intake.html">E14</a> is a possible 5-day overlap and is not netted.</dd>
+    <dt>Risks, assumptions</dt><dd>The queue is proposed. Sharing it with E14 is list chrome only; the two epics keep separate builds. D-10, D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex and selectors, tests, the Lightning list and shared layout, and metadata and permission notes for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Deciding who has access, what “resolved” and “rejected” mean, and business acceptance.</dd>
+  </dl>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">Effort roll-up</p>
+  <h2>Code and tests carry two-thirds of the 21.8 days saved; MuleSoft, testing and decisions barely shrink</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 350" aria-label="E15 baseline days by work type and days saved. Developer testing and deploy 14, saves 1.3. Apex 8, saves 5.3. MuleSoft 7, saves 2.3. Apex tests 5, saves 3.8. Business decisions 5, saves 0. Integration Apex 4, saves 2.4. LWC 4, saves 2.7. Tech docs 4, saves 2.7. Metadata 4, saves 1.3.">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="430" y="16" width="34" height="16"/><text class="t-dim" x="472" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Dev testing and deploy</text><rect class="bb" x="260" y="60" width="350" height="18"/><rect class="bs" x="260" y="60" width="31.8" height="18"/><text class="t-num" x="620" y="74">14 · 1.1× · saves 1.3</text>
+      <text class="t" x="20" y="106">Apex</text><rect class="bb" x="260" y="92" width="200" height="18"/><rect class="bs" x="260" y="92" width="133.3" height="18"/><text class="t-num" x="470" y="106">8 · 3.0× · saves 5.3</text>
+      <text class="t" x="20" y="138">MuleSoft</text><rect class="bb" x="260" y="124" width="175" height="18"/><rect class="bs" x="260" y="124" width="58.3" height="18"/><text class="t-num" x="445" y="138">7 · 1.5× · saves 2.3</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="260" y="156" width="125" height="18"/><rect class="bs" x="260" y="156" width="93.8" height="18"/><text class="t-num" x="395" y="170">5 · 4.0× · saves 3.8</text>
+      <text class="t" x="20" y="202">Business decisions</text><rect class="bb" x="260" y="188" width="125" height="18"/><text class="t-num" x="395" y="202">5 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="234">Integration Apex</text><rect class="bb" x="260" y="220" width="100" height="18"/><rect class="bs" x="260" y="220" width="60" height="18"/><text class="t-num" x="370" y="234">4 · 2.5× · saves 2.4</text>
+      <text class="t" x="20" y="266">Lightning (LWC)</text><rect class="bb" x="260" y="252" width="100" height="18"/><rect class="bs" x="260" y="252" width="66.7" height="18"/><text class="t-num" x="370" y="266">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="298">Tech docs</text><rect class="bb" x="260" y="284" width="100" height="18"/><rect class="bs" x="260" y="284" width="66.7" height="18"/><text class="t-num" x="370" y="298">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="330">Metadata</text><rect class="bb" x="260" y="316" width="100" height="18"/><rect class="bs" x="260" y="316" width="33.3" height="18"/><text class="t-num" x="370" y="330">4 · 1.5× · saves 1.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 14</span>Apex, integration Apex, Apex tests and Lightning are 21 of the 55 days but give 14.1 of the 21.8 days saved; the 14 days of developer integration testing shrink by about 1.3.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 900 170" aria-label="Per-story baseline and days saved: S01 8 days, saves 2.0; S02 16, saves 5.4; S03 18, saves 8.6; S04 13, saves 5.8.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">S01 contract</text><rect class="bb" x="200" y="44" width="160" height="18"/><rect class="bs" x="200" y="44" width="40" height="18"/><text class="t-num" x="370" y="58">8 → 6.0 · saves 2.0</text>
+      <text class="t" x="10" y="88">S02 match</text><rect class="bb" x="200" y="74" width="320" height="18"/><rect class="bs" x="200" y="74" width="108" height="18"/><text class="t-num" x="530" y="88">16 → 10.6 · saves 5.4</text>
+      <text class="t" x="10" y="118">S03 apply</text><rect class="bb" x="200" y="104" width="360" height="18"/><rect class="bs" x="200" y="104" width="171.4" height="18"/><text class="t-num" x="570" y="118">18 → 9.4 · saves 8.6</text>
+      <text class="t" x="10" y="148">S04 queue</text><rect class="bb" x="200" y="134" width="260" height="18"/><rect class="bs" x="200" y="134" width="115.6" height="18"/><text class="t-num" x="470" y="148">13 → 7.2 · saves 5.8</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 15</span>The apply story saves almost half its days; the contract saves a quarter because it is mostly decisions.</figcaption>
+  </figure>
+  <p>The epic goes from <b>55 to 33.24 days</b>, saving 21.76 (39.6%). That is a smaller cut than code-heavy epics, because MuleSoft, developer integration testing and business decisions make up 26 of the 55 days and speed up 1.5× at most. The model does not net the E14 overlap against these days.</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org-specific configuration, credentials and endpoint checks, OmniStudio activation where it remains, end-to-end testing, production deployment and business acceptance. This is not autonomous delivery. Business UAT and calendar time waiting on LexisNexis are outside these days (D-2).</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">Dependencies and schedule</p>
+  <h2>E15 waits only on its own contract and shares nothing with E14 except a goal and a possible list</h2>
+  <figure>
+    <ve-flow label="D-10 and the S01 contract gate the E15 build. E15 and E14 both serve the decision to leave FHNatic, but their builds stay separate. The S04 queue and the E14 failure list may share about 5 days of list chrome, reported and not netted.">
+      <ve-node id="d10" at="1 1" sub="open">D-10</ve-node>
+      <ve-node id="s01" at="2 1" sub="Q1 · 8 d">S01 contract</ve-node>
+      <ve-node id="e15" at="3 1" sub="Q3–Q4" key new>E15 build</ve-node>
+      <ve-node id="goal" at="4 1" sub="shared goal">Leave FHNatic</ve-node>
+      <ve-node id="e14" at="5 1" sub="own budget">E14 intake</ve-node>
+      <ve-node id="q15" at="3 2" sub="proposed">S04 queue</ve-node>
+      <ve-node id="q14" at="5 2" sub="E14 budget">E14-S07 list</ve-node>
+      <ve-edge from="d10" to="s01" label="answers"/>
+      <ve-edge from="s01" to="e15" label="gates" hot/>
+      <ve-edge from="goal" to="e15" label="motivates"/>
+      <ve-edge from="goal" to="e14" label="motivates"/>
+      <ve-edge from="e15" to="q15" label="includes"/>
+      <ve-edge from="e14" to="q14" label="includes"/>
+      <ve-edge from="q15" to="q14" label="~5 d chrome" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 16</span>No other epic must finish before E15 starts; E14 shares the reason, not the build.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars unit="d" max="20" label="E15 expected days by quarter in the delivery timeline: Q1 8.0, Q2 0, Q3 18.0, Q4 7.24"><ve-bar value="8">Q1</ve-bar><ve-bar value="0">Q2</ve-bar><ve-bar value="18" hot>Q3</ve-bar><ve-bar value="7.24">Q4</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 17</span>The timeline puts the contract in Q1 (“E15 LN contract (D-10)”), match and apply in Q3, and the exception cutover in Q4, with nothing in Q2.</figcaption>
+  </figure>
+  <p>The quarter cells sum to 33.24 but do not follow the stories. Q1 holds 8.00, which is S01’s baseline days, not its 6.00 AI-assisted days; Q3 holds 18.00 against 20.03 for S02 plus S03; Q4 holds 7.24 against 7.22 for S04. We report this and do not correct it.</p>
+  <div class="means">
+    <div><h4>Foundation</h4><p>FG-15 is CF-23’s feature group. The ROM lists no shared foundation that E15 consumes. The July design reused the roster-sync async-process pattern; E15 does not commit to it.</p></div>
+    <div><h4>Overlap, not netted</h4><p>The CF-22 failure list and the CF-23 exception queue: about 5 days, reported. Each row keeps its days.</p></div>
+    <div><h4>Kept apart</h4><p>Direct form intake from outside FHNatic is <a href="ibx-2027-e14-direct-pie-intake.html">E14</a>. The two are joined only by the decision to leave FHNatic. Retiring FHNatic itself is in neither epic.</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">Risks</p>
+  <h2>The real risks are a wrong-provider update, a missing match key, and a scope that may grow back to July’s size</h2>
+  <div class="ve-table"><table>
+    <caption>E15 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">An update changes the wrong provider</span></td><td><a href="#s02">S02</a> treats more than one match as unmatched, so a non-unique PIE identifier never applies.</td></tr>
+      <tr><td><span class="chip risk">Scope grows to the July cascade</span></td><td>D-10 keeps the termination cascade out. Adding it is new scope and, per the timeline, spills past Q4.</td></tr>
+      <tr><td><span class="chip warn">No PIE identifier field exists by name</span></td><td>The field is proposed until <a href="#s01">S01</a> names it. Build does not start without it.</td></tr>
+      <tr><td><span class="chip warn">No sample payload</span></td><td>S01’s second outcome blocks the build until LexisNexis supplies one.</td></tr>
+      <tr><td><span class="chip warn">Partial writes</span></td><td><a href="#s03">S03</a> applies nothing when an agreed field fails a PIE rule, and raises an exception instead.</td></tr>
+      <tr><td><span class="chip warn">Exceptions are lost</span></td><td><a href="#s04">S04</a> puts every unmatched or failed update on one queue with its reason.</td></tr>
+      <tr><td><span class="chip warn">External calendar time</span></td><td>Waiting on LexisNexis and MuleSoft environments is not in the 55 days (D-2).</td></tr>
+      <tr><td><span class="chip warn">The existing toggle and flag are reused by accident</span></td><td>The org already holds a LexisNexis toggle (off) and an unused flag. What they gate is not verified; the contract should say whether E15 uses them.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance.</b> July’s 94–140 days covered phone updates, directory suppression, roster attestation, the termination cascade and live multi-system testing. CF-23 keeps match, apply and an exception queue. The ROM flags it <b>possibly under-sized</b> until D-10 is confirmed. <b>Lower bound:</b> CF-23 is not marked a lower bound; S01 is rated Low confidence.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">Decisions</p>
+  <h2>One logged decision names CF-23 and decides whether 55 days is enough</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. D-10 names CF-23 and is due before <a href="#s02">S02</a>. D-1 and D-2 apply to every row; D-2 is cited on all four stories.</p>
+  <div class="asks">
+    <ve-ask id="d10" q="D-10 (integration owner, before E15-S02): confirm the LexisNexis scope?">
+      <ve-opt value="narrow">Match on PIE ID, apply agreed fields, queue exceptions; no termination cascade</ve-opt>
+      <ve-opt value="cascade">Add the July termination cascade and re-size CF-23</ve-opt>
+      <ve-opt value="open">Keep open until a sample payload arrives</ve-opt>
+    </ve-ask>
+    <ve-ask id="d2" q="D-2 (delivery lead): are business UAT and LexisNexis calendar time outside the 55 days?">
+      <ve-opt value="out">Yes, both are outside</ve-opt>
+      <ve-opt value="in">No, add them to E15</ve-opt>
+    </ve-ask>
+    <ve-ask id="d1" q="D-1 (delivery lead): is the 55 a traditional estimate, so AI savings apply?">
+      <ve-opt value="trad">Yes, traditional; 33.2 days expected</ve-opt>
+      <ve-opt value="ai">No, it already assumes AI; plan on 55</ve-opt>
+    </ve-ask>
+    <ve-ask id="share" q="Scope question, not in the log: share the exception list with E14?">
+      <ve-opt value="share">Share list chrome with E14-S07</ve-opt>
+      <ve-opt value="separate">Keep separate lists</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="means">
+    <div><h3>What we verified, 11 Nov 2026</h3><ul>
+      <li>LexisNexis feature toggle exists and is off; PIE toggle is on.</li>
+      <li>0 of 86 migration-setting rows flagged for LexisNexis.</li>
+      <li>0 Apex classes named for LexisNexis or FHNatic.</li>
+      <li>Roster-sync async processes: 4 types, 2,412 jobs, all finished; no LexisNexis type.</li>
+      <li>Roster attestation and event staging objects hold 0 rows.</li>
+      <li>No field named as a PIE identifier on four provider objects; no LexisNexis, PDM or exception queue among 14.</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>Who keys LexisNexis updates in FHNatic today, and how many.</li>
+      <li>What the LexisNexis toggle gates in OmniStudio.</li>
+      <li>Whether a PIE identifier exists under another field name.</li>
+      <li>Any MuleSoft LexisNexis assets; they sit outside the org.</li>
+      <li>The July LexisNexis design document itself; we read only its July summary.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_15_LexisNexis_ROM.md</code> (checked 2026-11-11) — stories, persona, acceptance outcomes, work types, days.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> row CF-23 and <code>_rom_lib.py</code> CF-23 entry (checked 2026-11-11) — sheet wording, 2XL size, July 94–140 and the under-sized flag.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-ups, work-type split and expected days per story.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code> (checked 2026-11-11) — contract gate, 5-day overlap with CF-22, wrong-provider risk, scope risk.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md</code> (checked 2026-11-11) — D-1, D-2, D-10, and the CF-23 interpretation.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md</code> (checked 2026-11-11) — quarter cells and E15 days per quarter.</p>
+  <p><code>requirements/2027_ROM_TDD/Feature8_LexisNexis_Compliance_TDD_Estimation.md</code> (checked 2026-11-11) — July scope, the termination cascade and the async-process design.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E15.md</code> Queries 1–8 (checked 2026-11-11) — toggle, migration flag, Apex, staging objects, async-process types and counts, PIE field search, queues.</p>
+  <p><code>force-app/main/default/classes/PRM_Utility.cls</code> and <code>PRM_GlobalConstant.cls</code> (checked 2026-11-11) — the toggle reader and the unused LexisNexis phone constant. <code>scripts/dependency-graph/sf_deps.py</code> could not resolve fields, so field usage was checked by SOQL and repo search.</p>
+  <p>All effort figures are planning numbers. Counts come from the QA org and include test data. This page uses no invented data. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

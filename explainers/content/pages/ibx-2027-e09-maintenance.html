@@ -1,0 +1,1601 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E09 Maintenance and reserve: 238 of 322 days wait for one signed list</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style data-ve-kit>
+/* visual-explainer kit. The renderer inlines this file at <link rel="stylesheet" data-ve-kit>.
+   Tokens sit in :where(), so a page's own :root rules (topic motif, a named palette) always win.
+   A page picks its register with <html data-register="instrument|blueprint|paper|editorial">; Instrument is the default. */
+
+/* scale, shared by every register */
+:where(:root) {
+  color-scheme: light dark;
+  --t-label: .75rem; --t-small: .875rem; --t-body: 1rem; --t-lead: 1.25rem; --t-h2: 1.625rem; --t-h1: clamp(2.25rem, 5.5vw, 4rem);
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --r-1: 4px; --r-2: 10px;
+  --ease: cubic-bezier(.16,1,.3,1); --fast: 150ms; --med: 300ms; --slow: 500ms;
+}
+
+/* Instrument (default): Geist, near-black and amber; dark first */
+:where(:root) {
+  --bg: #0b0d0c; --surface: #121614; --border: #1f2522; --border-bright: #5e6662;
+  --text: #e6ebe8; --text-dim: #919d97; --accent: #f2a93b; --accent-dim: rgba(242,169,59,.14);
+  --ok: #6fcf97; --warn: #e8c547; --risk: #ef6f5c; --info: #6cb6e0;
+  --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  --font-body: 'Geist', 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: var(--font-body); --display-weight: 600;
+  --stage: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root) {
+    --bg: #f4f5f3; --surface: #ffffff; --border: #dfe3e0; --border-bright: #888e8b;
+    --text: #121614; --text-dim: #545e59; --accent: #955700; --accent-dim: rgba(149,87,0,.12);
+    --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890;
+    --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  }
+}
+
+/* Blueprint: IBM Plex, blue-black, a 24px line grid on the stage, r-1 everywhere; dark first */
+:where(:root[data-register="blueprint"]) {
+  --bg: #0d1520; --surface: #132031; --border: #22324a; --border-bright: #596b87;
+  --text: #e3ecf5; --text-dim: #92a6bb; --accent: #ffb547; --accent-dim: rgba(255,181,71,.14);
+  --ok: #6fd3a0; --warn: #e8d36a; --risk: #ff7b6b; --info: #7cc0f0;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-2: 4px;
+  --stage: linear-gradient(color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root[data-register="blueprint"]) {
+    --bg: #f2f6fa; --surface: #ffffff; --border: #d6e0ea; --border-bright: #818f9e;
+    --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --accent-dim: rgba(163,71,0,.12);
+    --ok: #1c7443; --warn: #776300; --risk: #b0341e; --info: #145f99;
+  }
+}
+
+/* Paper: Newsreader headings over Atkinson Hyperlegible, ink blue; light first */
+:where(:root[data-register="paper"]) {
+  --bg: #f7f7f4; --surface: #ffffff; --border: #e3e3dc; --border-bright: #8e8e8a;
+  --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --accent-dim: rgba(44,76,208,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --font-display: 'Newsreader', Georgia, serif; --display-weight: 500;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="paper"]) {
+    --bg: #111316; --surface: #181b1f; --border: #262a30; --border-bright: #62676c;
+    --text: #e8e8e3; --text-dim: #9ba1a9; --accent: #93a6ff; --accent-dim: rgba(147,166,255,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f0806b; --info: #6fb8dc;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* Editorial: Instrument Serif display over Instrument Sans; light first */
+:where(:root[data-register="editorial"]) {
+  --bg: #fbfbf9; --surface: #f1f0ec; --border: #e2e0da; --border-bright: #8c8a85;
+  --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --accent-dim: rgba(204,52,24,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif; --display-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="editorial"]) {
+    --bg: #0f0f0f; --surface: #1a1a19; --border: #2b2a28; --border-bright: #696763;
+    --text: #f2f0eb; --text-dim: #a4a19b; --accent: #ff6e50; --accent-dim: rgba(255,110,80,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f57fa2; --info: #7cb8e8;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* base */
+html { font-size: 17px; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 var(--t-body)/1.6 var(--font-body); text-wrap: pretty; font-kerning: normal; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-dim); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { max-width: 64rem; margin: 0 auto; padding: var(--s-8) var(--s-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+section, figure, header { min-width: 0; }
+header { display: grid; gap: var(--s-4); }
+header + figure { margin-top: calc(var(--s-6) - var(--s-8)); }
+/* text-box trims to cap height and baseline, so gaps are measured from the letters, not the line box */
+h1, h2, .kpi .val { text-box: trim-both cap alphabetic; }
+h1 { font-size: var(--t-h1); line-height: 1.05; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.035em; text-wrap: balance; max-width: 16ch; margin-bottom: var(--s-2); }
+h1 .num { color: var(--accent); font-variant-numeric: tabular-nums; }
+h2 { font-size: var(--t-h2); line-height: 1.2; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.015em; text-wrap: balance; }
+/* section opener: hairline, mono label in columns 1–3, h2 in 4–12, on one baseline */
+.sec-head { display: grid; gap: var(--s-3) var(--s-5); align-items: baseline; border-top: 1px solid var(--border); padding-top: var(--s-5); margin-bottom: var(--s-6); }
+@media (min-width: 52rem) { .sec-head { grid-template-columns: 3fr 9fr; } }
+/* the other opener, a bare label above the h2, gets the same gaps, so the h2 never sits on the figure below */
+section > .ve-label:has(+ h2) { margin-bottom: var(--s-3); }
+section > h2 { margin-bottom: var(--s-6); }
+h3 { font-size: var(--t-body); line-height: 1.3; font-weight: 600; }
+.eyebrow { display: flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ''; width: 1.25rem; height: 2px; background: currentColor; }
+.ve-label { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.caps { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--text); }
+.lead { font-size: var(--t-lead); line-height: 1.5; color: var(--text-dim); max-width: 44ch; }
+.lead b { color: var(--text); font-weight: 600; }
+.meta { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.unit { font-size: .5em; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+code { font: .875em var(--font-mono); font-variant-ligatures: none; }
+/* prose by element, at zero specificity so a page's own rules win: the measure on a section's own text (a card or a table sets
+   its own), code blocks, bare lists, and the gaps between a section's blocks (text to text closer than a block, the line after
+   an h3 closest). The opener keeps its own gaps, so h2 gets none. */
+:where(main, section:not(.sources)) > :where(p, ul, ol) { max-width: 65ch; }
+:where(pre) { font: 500 var(--t-small)/1.55 var(--font-mono); font-variant-ligatures: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); overflow-x: auto; }
+:where(pre) code { font: inherit; }
+:where(main :is(ul, ol):not([class])) { padding-left: 1.25rem; display: grid; gap: var(--s-2); }
+:where(section:not(.sources) > * + :not(h2)) { margin-top: var(--s-5); }
+:where(section:not(.sources) > :is(p, ul, ol) + :is(p, ul, ol)) { margin-top: var(--s-3); }
+:where(section:not(.sources) > h3 + *) { margin-top: var(--s-2); }
+
+/* section nav for 4+ sections: a sticky bar before <main>, aligned to its column; the links alone scroll sideways on a phone, and
+   kit.js marks the section in view */
+.ve-toc { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--s-4); padding: 0 max(var(--s-5), (100% - 64rem) / 2 + var(--s-5)); background: var(--bg); border-bottom: 1px solid var(--border); }
+.ve-toc > div { display: flex; flex: 1; gap: var(--s-1); min-width: 0; padding: var(--s-2) 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.ve-toc > div::-webkit-scrollbar { display: none; }
+.ve-toc a { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); text-decoration: none; padding: var(--s-2); border-radius: var(--r-1); white-space: nowrap; }
+.ve-toc a:hover { color: var(--text); }
+.ve-toc a[aria-current] { color: var(--text); background: var(--accent-dim); }
+.ve-toc .pos { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(body:has(> .ve-toc) main > *) { scroll-margin-top: 4rem; }
+
+/* figure: the stage is a faint dot grid, so nodes read as objects placed on it */
+.frame { background: var(--stage), var(--bg); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-5); overflow-x: auto; }
+figcaption { font-size: var(--t-body); color: var(--text-dim); margin-top: var(--s-3); max-width: 65ch; }
+.fig-n { font: 600 var(--t-label) var(--font-mono); color: var(--text); margin-right: var(--s-2); }
+
+/* diagram kit (references/diagrams.md) */
+/* min-width keeps 14-unit labels >= 12px as rendered; narrow screens scroll the frame instead. kit/render.mjs sets --ve-min for a viewBox wider than 816. */
+.ve-svg { width: 100%; min-width: var(--ve-min, 700px); height: auto; display: block; font: 500 17px var(--font-body); }
+.ve-n .sh { fill: url(#ve-node); stroke: var(--border-bright); stroke-width: 1.5; filter: drop-shadow(0 6px 14px var(--lift)); transition: stroke var(--fast) var(--ease), opacity var(--med) var(--ease); }
+.ve-n .lid { fill: var(--node-top); }
+.ve-n.is-key .sh { fill: color-mix(in srgb, var(--accent) 11%, var(--surface)); stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) var(--halo), transparent)); }
+.ve-n text { fill: var(--text); text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+.ve-n .sub { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-n .gl { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-linejoin: round; }
+.ve-n .ve-kind { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ve-n.is-key .gl { stroke: var(--accent); }
+.ve-e { fill: none; stroke: var(--text-dim); stroke-width: 1.75; marker-end: url(#ve-ah); }
+.ve-e.is-hot { stroke: var(--accent); stroke-width: 2.75; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.ve-e.is-async { stroke-dasharray: 6 5; }
+.ve-el { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.ve-el.l { text-anchor: end; } .ve-el.r { text-anchor: start; }
+/* a dashed boundary around a group, with a mono tag in its corner */
+.ve-bnd { fill: none; stroke: var(--border-bright); stroke-width: 1; stroke-dasharray: 6 5; }
+.ve-bnd-t { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+/* a plain mono label on a drawing (a note, a count); .key and .risk color it */
+.ve-tag { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-tag.key { fill: var(--accent); } .ve-tag.risk { fill: var(--risk); }
+/* a slot in a queue or worker pool; .is-on fills it (.on is the stepper's) */
+.ve-slot { fill: var(--surface); stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-slot.is-on { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.75; }
+/* chart axes and ticks, and their labels */
+.ve-axis { fill: none; stroke: var(--border-bright); stroke-width: 1; }
+.ve-axis-t { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; font-variant-numeric: tabular-nums; }
+/* <ve-flow> on a page: its labels stay at 12 px or more, and a small drawing grows no more than 1.3× (kit/flow.mjs sets both) */
+.ve-svg.ve-flow { min-width: var(--min); max-width: var(--max); }
+/* flags on <ve-flow> parts: new, gone (an arrow also gets ✕) */
+.ve-n.is-new .sh { stroke: var(--ok); stroke-dasharray: 6 4; }
+.ve-n.is-gone .sh { stroke: var(--risk); stroke-dasharray: 3 4; opacity: .7; }
+.ve-n.is-gone text { text-decoration: line-through; }
+.ve-e.is-new { stroke: var(--ok); }
+.ve-e.is-gone { stroke: var(--risk); stroke-dasharray: 3 4; }
+/* a walked machine (references/machines.md): a state that can still reach a broken rule, the shortest way there, and the state
+   that breaks it; later rules win, so the breaking state stays red on the path */
+.ve-n.is-may-break .sh { stroke: var(--warn); } .ve-n.is-may-break:not(.is-key) .sh { fill: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+/* in a stepper the path lights only on its last step, the full picture; elsewhere it is always lit. :where() keeps the
+   condition from adding specificity, so .is-breaks below still wins and the breaking state stays red */
+.ve-n.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) .sh, .ve-e.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) { stroke: var(--accent); }
+.ve-n.is-breaks .sh, .ve-steps .ve-n.is-breaks.now > .sh { stroke: var(--risk); stroke-width: 2.5; stroke-dasharray: 6 3; }
+.ve-x { fill: var(--risk); font: 600 16px var(--font-mono); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+/* <ve-stack>: one bar split in proportion; labels under their segments */
+.ve-stack rect { fill: color-mix(in srgb, var(--text) 9%, var(--surface)); stroke: var(--border-bright); stroke-width: 1.5; }
+.ve-stack rect.hot { fill: var(--accent-dim); stroke: var(--accent); }
+.ve-stack text { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+
+/* numbered callouts and edge numbers (references/diagrams.md): .now fills the current one; .q keeps an edge number quiet until its step */
+.ve-co circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.75; }
+.ve-co text { fill: var(--accent); font: 600 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.ve-co.now circle { fill: var(--accent); } .ve-co.now text { fill: var(--surface); }
+.ve-co.q circle { stroke: var(--border-bright); } .ve-co.q text { fill: var(--text-dim); }
+.ve-co.q.now circle { fill: var(--accent); stroke: var(--accent); } .ve-co.q.now text { fill: var(--surface); }
+
+/* dimension lines (references/diagrams.md) */
+.ve-dim path { fill: none; stroke-width: 1; } .ve-dim .ext { stroke: var(--border-bright); } .ve-dim .ln { stroke: var(--text-dim); }
+.ve-dim text { fill: var(--text); font: 500 14px var(--font-mono); text-anchor: middle; }
+.ve-dim.is-key .ln { stroke: var(--accent); } .ve-dim.is-key text { fill: var(--accent); }
+
+/* flow dots: they travel under the nodes, so a dot enters a box and leaves from the far side */
+[data-flow] { fill: none; stroke: none; }
+.ve-dots circle { fill: var(--text); }
+.ve-dots .hit { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+.ve-steps:not(.is-full) .ve-dots { display: none; }
+
+/* linked highlighting: same data-ref lights up together */
+/* Dim shapes, never text below 4.5:1: unlit labels drop to --text-dim instead of fading. */
+.ve-ref { text-decoration: underline dotted var(--text-dim) 1px; text-underline-offset: .22em; border-radius: var(--r-1); transition: background var(--fast) var(--ease); }
+.ve-ref.is-lit { background: var(--accent-dim); text-decoration-color: var(--accent); }
+svg [data-ref] { transition: opacity var(--med) var(--ease); }
+svg.has-lit path[data-ref]:not(.is-lit), svg.has-lit g[data-ref]:not(.is-lit) .sh { opacity: .25; }
+svg.has-lit g[data-ref]:not(.is-lit) text, svg.has-lit text[data-ref]:not(.is-lit) { fill: var(--text-dim); }
+.ve-n.is-lit .sh { stroke: var(--accent); }
+.ve-e.is-lit { stroke: var(--accent); }
+.ve-el.is-lit { fill: var(--text); }
+.case.is-lit { border-color: var(--accent); }
+
+/* stepper / scene player */
+/* Future steps: shapes stay as a faint outline; their labels are hidden, not faded to an unreadable gray. */
+.ve-steps [data-s] { transition: opacity var(--slow) var(--ease), stroke-dashoffset var(--slow) var(--ease); }
+.ve-steps [data-s]:not(.on) { opacity: .15; }
+.ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 0; }
+.ve-steps path[pathLength][data-s] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ve-steps path[pathLength][data-s].on { stroke-dashoffset: 0; }
+.ve-steps .ve-n.now > .sh { stroke: var(--accent); }
+/* replay: the edges that fired light until the full picture, and each token runs its path once, after --d; edges and nodes still show the step without tokens */
+.ve-steps:not(.is-full) .ve-e.now { stroke: var(--accent); stroke-width: 2.75; }
+.ve-tok { fill: var(--accent); visibility: hidden; }
+.ve-steps:not(.is-still) .ve-tok.now { visibility: visible; animation: ve-run var(--dur, 900ms) ease-in-out var(--d, 0ms) both; }
+@keyframes ve-run { from { offset-distance: 0%; opacity: 0; } 10%, 75% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+/* a part that comes and goes (a queued job, a busy slot): shown only on the steps its data-s lists, arriving after --d */
+.ve-steps .ve-at { transition: opacity var(--med) var(--ease); }
+.ve-steps .ve-at:not(.now) { opacity: 0; }
+.ve-steps .ve-at.now { transition-delay: var(--d, 0ms); }
+/* a changing value: one text per step at one spot; the latest step's shows, swapped without a crossfade */
+/* zero-specificity parent, so a value inside a node, a dimension, or a stack keeps that part's own fill and font */
+:where(.ve-vals) text { fill: var(--text-dim); } :where(.ve-vals) .sub { font: 500 14px var(--font-mono); }
+.ve-steps .ve-vals text { transition: none; }
+.ve-vals text.on:has(~ text.on) { opacity: 0; }
+.ve-player { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); }
+.ve-cap { grid-column: 1 / -1; list-style: none; padding: 0; min-height: 3.2em; }
+.ve-cap li::before { content: attr(data-n); font: 600 var(--t-label) var(--font-mono); color: var(--accent); margin-right: var(--s-3); font-variant-numeric: tabular-nums; }
+.ve-player input { accent-color: var(--accent); min-width: 0; }
+button { font: 500 var(--t-small) var(--font-mono); color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); cursor: pointer; transition: border-color var(--fast) var(--ease); }
+button:hover, button:focus-visible { border-color: var(--accent); }
+
+/* KPI strip: one frame, cells split by hairlines, each number with its picture. Flex, so a wrapped last row stretches instead of leaving an empty gray cell. */
+.kpis { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
+.kpi { flex: 1 1 14rem; background: var(--surface); padding: var(--s-5); display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-3); min-width: 0; }
+.kpi .val { font: 600 2.75rem/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.ve-waffle { align-self: end; width: 11rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-waffle text { fill: var(--text-dim); dominant-baseline: central; }
+.ann { fill: none; stroke: var(--text-dim); stroke-width: 1; }
+.ve-bars { align-self: end; width: 100%; max-width: 16rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-bars text { fill: var(--text-dim); dominant-baseline: central; }
+.ve-bars rect { fill: var(--border-bright); transform-box: fill-box; transform-origin: left; transition: transform 900ms var(--ease) 150ms; }
+.ve-bars .hot { fill: var(--accent); }
+.ve-bars .hot + text { fill: var(--text); }
+
+/* small multiples: one mini diagram per case; the changed part takes the case's status color */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: var(--s-4); }
+.case { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); display: grid; gap: var(--s-3); align-content: start; transition: border-color var(--fast) var(--ease); }
+.case[data-st=ok] { --st: var(--ok); } .case[data-st=warn] { --st: var(--warn); } .case[data-st=risk] { --st: var(--risk); }
+.ve-mini { width: 100%; height: auto; font: 600 15px var(--font-body); }
+.ve-mini .ve-n .sh { filter: none; }
+/* a .cases column is never under 14.5rem, so a mini is ≥ 211 px and 14 units render ≥ 12.3 px */
+.ve-mini .ve-n .sub { font-size: 14px; }
+.ve-mini .is-st.ve-e { stroke: var(--st); stroke-width: 2.75; }
+.ve-mini .is-st .sh { stroke: var(--st); stroke-width: 2; }
+.ve-mini .is-st .sub { fill: var(--st); }
+.ve-mini .is-off { stroke-dasharray: 5 4; }
+.ve-mini .ve-e.is-off { opacity: .35; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); padding: 2px var(--s-2); border: 1px solid currentColor; border-radius: var(--r-1); white-space: nowrap; justify-self: start; }
+.chip::before { content: ''; width: .5rem; height: .5rem; background: currentColor; }
+.chip.ok { color: var(--ok); } .chip.ok::before { border-radius: 50%; }
+.chip.warn { color: var(--warn); } .chip.warn::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.chip.risk { color: var(--risk); }
+
+/* a table: a scroll frame, the header in the label style, row rules only; .num cells are right-aligned numbers */
+.ve-table { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+.ve-table table { border-collapse: collapse; width: 100%; font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+.ve-table th, .ve-table td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.ve-table thead th { background: var(--surface); font: 600 var(--t-label)/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.ve-table tbody th { font-weight: 600; }
+.ve-table tbody tr:last-child > * { border-bottom: 0; }
+.ve-table .num { text-align: right; font-family: var(--font-mono); }
+.ve-table td small { display: block; color: var(--text-dim); font-size: var(--t-small); }
+
+details { border-top: 1px solid var(--border); padding-top: var(--s-4); color: var(--text-dim); font-size: var(--t-body); }
+summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bottom: var(--s-2); }
+/* sources stay visible: readers check them without hunting for a toggle */
+.sources { border-top: 1px solid var(--border); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
+
+/* entrance: blocks rise in once; bars grow as their block arrives (JS adds .js-motion only when motion is allowed) */
+.js-motion main > * { transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js-motion main > :not(.in) { opacity: 0; transform: translateY(1rem); }
+.js-motion main > :not(.in) .ve-bars rect { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ve-tok { display: none; } }
+
+@media print {
+  /* Print uses the register's light foregrounds on white, every step fully drawn, and no effects. */
+  :where(:root) { --bg: #fff; --surface: #fff; --border: #dfe3e0; --border-bright: #888e8b; --text: #121614; --text-dim: #545e59; --accent: #955700; --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890; --node-top: #fff; }
+  :where(:root[data-register="blueprint"]) { --border: #d6e0ea; --border-bright: #818f9e; --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --warn: #776300; --info: #145f99; }
+  :where(:root[data-register="paper"]) { --border: #e3e3dc; --border-bright: #8e8e8a; --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94; }
+  :where(:root[data-register="editorial"]) { --border: #e2e0da; --border-bright: #8c8a85; --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94; }
+  .ve-player button, .ve-player input, .ve-dots { display: none; }
+  .ve-toc { display: none; }
+  .frame { overflow: visible; background: #fff; } .ve-svg, .ve-svg.ve-flow { min-width: 0; }
+  .frame, .case, .kpi { break-inside: avoid; } h2 { break-after: avoid; }
+  svg * { filter: none !important; }
+  .js-motion main > * { opacity: 1 !important; transform: none !important; }
+  .js-motion .ve-bars rect { transform: none !important; }
+  .ve-steps [data-s]:not(.on), .ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 1; }
+  .ve-steps .ve-at:not(.now) { opacity: 0; }
+  .ve-steps path[pathLength][data-s] { stroke-dashoffset: 0; }
+  .ve-tok, .ve-vals text:not(:last-child) { display: none; }
+}
+/* <ve-ask> on a kit page (inlined only when the page has one; plans have their own in plan/plan.css) */
+.ask { border: 1px solid var(--border-bright); border-radius: var(--r-1); background: var(--surface); padding: var(--s-4) var(--s-5) var(--s-5); display: grid; gap: var(--s-3); min-width: 0; max-width: 46rem; margin: var(--s-4) 0; }
+.ask legend { float: left; width: 100%; padding: 0; font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ask legend b { color: var(--text); font-weight: 600; }
+.ask-q { font-weight: 600; font-size: var(--t-lead); line-height: 1.35; }
+.ask-opts { display: grid; gap: var(--s-2); }
+.ask.row .ask-opts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.opt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: start; padding: var(--s-3) var(--s-4); border: 1px solid var(--border); border-radius: var(--r-1); background: var(--bg); cursor: pointer; }
+.opt:hover { border-color: var(--border-bright); }
+.opt:has(input:checked) { border-color: var(--text); background: color-mix(in srgb, var(--text) 5%, var(--surface)); }
+.opt input { margin-top: .3em; accent-color: var(--accent); width: 1rem; height: 1rem; }
+.opt-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); min-width: 0; }
+.opt-label { font-weight: 500; }
+.sug { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.opt small { flex-basis: 100%; display: block; color: var(--text-dim); font-size: var(--t-small); }
+@media print { .ask { break-inside: avoid; } }
+</style>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-risk { fill: var(--risk); font-weight: 600; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .bz { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .box { fill: var(--bg); stroke: var(--border-bright); stroke-width: 1.5; }
+svg .box-off { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .box-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 6 4; }
+svg .ln { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+svg .ln-ok { fill: none; stroke: var(--ok); stroke-width: 1.75; }
+svg .ln-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 5 4; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.ve-n.dot .sh { stroke-dasharray: 2 4; }
+.meta, .sources p, section p, section li, td, dd { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3, .means h4 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.means ul { margin: 0; padding-left: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story p:last-child { margin: 0; }
+.divider { padding: var(--s-4); border: 1px dashed var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.gwt { margin: var(--s-2) 0 0; }
+.gwt span { display: block; }
+.facts { color: var(--text-dim); }
+.dr { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--s-2) var(--s-4); max-width: 80ch; margin: 0; }
+.dr dt { font-weight: 600; }
+.dr dd { margin: 0; }
+@media (max-width: 40rem) { .dr { grid-template-columns: 1fr; } .dr dd { margin-bottom: var(--s-3); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ve-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="ve-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--node-top)"/><stop offset="1" style="stop-color:var(--surface)"/></linearGradient>
+    <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
+    <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
+  </defs>
+</svg>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Map</a><a href="#a-s01">A-S01</a><a href="#a-s02">A-S02</a><a href="#a-s03">A-S03</a><a href="#a-s04">A-S04</a><a href="#a-s05">A-S05</a><a href="#a-s06">A-S06</a><a href="#b-s01">B-S01</a><a href="#b-s02">B-S02</a><a href="#reserve">Reserve</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E09 · CF-14</p>
+  <h1><span class="num">238</span> of 322 maintenance days are held in reserve until one leftover list is signed</h1>
+  <p class="lead">CF-14 funds ongoing maintenance, but the sheet has not named the work. Under default D-4, 84 days build named PEAR and PDM leftovers. <b>The other 238 days are a governed reserve with no stories, released only after the leftover list is signed:</b> 322 baseline days, about 290.4 expected.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip risk">Lower bound · more than 5XL</span> <span class="chip ok">Checked in QA · 11 Nov 2026</span> · confidence Low</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 350" aria-label="CF-14 is 322 developer-days. E09A PEAR leftovers take 65 days in six stories, E09B PDM edits take 19 days in two stories, and the E09C reserve holds 238 days with no stories. Story A-S01, the leftover list, gates both builds and releases the reserve. The screen guard is a proposed first draw on the reserve." role="img" style="--ve-min: 943px">
+    <text class="ve-bnd-t" x="40" y="34">CF-14 · 322 developer-days · lower bound</text>
+    <path class="ve-e" d="M143 168 V110"/>
+    <path class="ve-e" d="M276 168 V110"/>
+    <text class="ve-el r" x="152" y="144">gates</text>
+    <path class="ve-e is-async" d="M300 200 H600 V110"/>
+    <text class="ve-el" x="450" y="192">releases</text>
+    <path class="ve-e is-async" d="M910 168 V110"/>
+    <text class="ve-el r" x="918" y="144">first draw?</text>
+    <rect class="bs" x="40" y="50" width="205.9" height="56"/>
+    <text class="t" x="143" y="74" text-anchor="middle">E09A PEAR</text>
+    <text class="t-dim" x="143" y="96" text-anchor="middle">65 d · 6 stories</text>
+    <rect class="bs" x="245.9" y="50" width="60.2" height="56"/>
+    <text class="t" x="276" y="74" text-anchor="middle">E09B</text>
+    <text class="t-dim" x="276" y="96" text-anchor="middle">19 d</text>
+    <rect class="bz" x="306.1" y="50" width="753.9" height="56"/>
+    <text class="t" x="683" y="74" text-anchor="middle">E09C reserve · 238 d · 73.9%</text>
+    <text class="t-dim" x="683" y="96" text-anchor="middle">no stories · no AI credit · held in Q4</text>
+    <g class="ve-n is-key"><rect class="sh" x="40" y="168" width="260" height="64" rx="6"/><text x="170" y="192">A-S01 leftover list</text><text class="sub" x="170" y="214">8 d · Q1 gate</text></g>
+    <g class="ve-n dot"><rect class="sh" x="760" y="168" width="300" height="64" rx="6"/><text x="910" y="192">Screen guard · proposed</text><text class="sub" x="910" y="214">166 pts · about 51 dev-days</text></g>
+    <text class="ve-tag" x="40" y="280">E09A: four PEAR requests plus portal access · E09B: a short list of simple PDM edits</text>
+    <text class="ve-tag risk" x="40" y="314">The guard counts story points, the reserve counts developer-days: resolve before any draw</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>Only 84 of the 322 days have stories; one Q1 list decides how the named builds start and whether the 238-day reserve is spent at all.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="322">322</span><span class="unit">days</span></span><small>2,576 hours · CF-14 · lower bound</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="290">290</span><span class="unit">days</span></span><small>290.4 expected · 9.8% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="8">8</span><span class="unit">+ reserve</span></span><small>6 PEAR · 2 PDM · 1 reserve line</small></div>
+  <div class="kpi"><span class="ve-label">Unscoped reserve</span><span class="val"><span data-count="238">238</span><span class="unit">days</span></span><small>73.9% of the row · 1.0×</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">The ask</p>
+  <h2>The sheet asks for “leftover Priority 1 and 2 items” without a list; we read it as July’s unfinished PEAR and PDM work plus a visible reserve</h2>
+  <div class="means">
+    <div><h3>Sheet wording · CF-14 · more than 5XL</h3><p>Feature: “Ongoing Maintenance/Improvements.” Sub-feature: “—”. Detail: “Leftover Priority 1 and 2 items - Need to review and confirm the final list. Estimate more than 5XL for all the items.”</p></div>
+    <div><h3>Our reading (default D-4)</h3><p>Priority 1 and 2 means July Feature 1 items that no other 2027 row covers: PEAR self-service (add and terminate location, network change, demographics, portal access) and internal PDM simple edits, with business UAT removed. Everything else is the reserve.</p></div>
+    <div class="out"><h3>Not included</h3><p>Feature 9 stabilization, anything another CF row already names (for example PEAR status fields in CF-12, mass network update in CF-07, high-volume PDM updates in CF-10), and business UAT (D-2).</p></div>
+  </div>
+  <p>The sheet sizes the row at <b>322 days</b> and the ROM allocates all 322, so it reconciles with zero difference: 65 to E09A, 19 to E09B and 238 to the reserve line CF-14-R. Because the sheet says “more than 5XL”, 322 is a <b>lower bound</b>, not a complete estimate.</p>
+  <div class="note"><p><span class="chip warn">July · not comparable</span> The sheet does not define the Priority 1 and 2 list, so no like-for-like July total applies until D-4 is confirmed. Under the default, the named 84 days are July’s low ends without UAT (Part A 57, Part B 19) plus an 8-day inventory spike.</p></div>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">Today</p>
+  <h2>PEAR offers 1,746 provider contacts one write flow, and simple PDM fixes still leave the system</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 400" aria-label="PEAR today: a provider contact signs in to the live ProviderIE site, uses the Attestation flow, version 20, and records are written directly with no review case. Adding or terminating a location, changing a network and broader demographics are not offered. Internal PDM today: the PDM Specialist uses 13 manual-update forms and six QC review forms before records change. A simple field fix goes to an admin ticket, which is not verified." role="img" style="--ve-min: 943px">
+      <text class="ve-bnd-t" x="20" y="36">PEAR portal · existing</text>
+      <path class="ve-e" d="M180 82 H250"/>
+      <text class="ve-el" x="215" y="72">opens</text>
+      <path class="ve-e" d="M410 82 H480"/>
+      <text class="ve-el" x="445" y="72">uses</text>
+      <path class="ve-e is-hot" d="M670 82 H740"/>
+      <text class="ve-el" x="705" y="72">writes</text>
+      <g class="ve-n"><rect class="sh" x="20" y="50" width="160" height="64" rx="6"/><text x="100" y="74">Provider contact</text><text class="sub" x="100" y="96">1,746 users</text></g>
+      <g class="ve-n"><rect class="sh" x="250" y="50" width="160" height="64" rx="6"/><text x="330" y="74">ProviderIE site</text><text class="sub" x="330" y="96">Live</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="480" y="50" width="190" height="64" rx="6"/><text x="575" y="74">Attestation v20</text><text class="sub" x="575" y="96">only write flow</text></g>
+      <g class="ve-n"><rect class="sh" x="740" y="50" width="150" height="64" rx="6"/><text x="815" y="74">Records</text><text class="sub" x="815" y="96">written direct</text></g>
+      <text class="t-risk" x="910" y="88">✕ no review case</text>
+      <rect class="box-off" x="250" y="140" width="640" height="40" rx="4"/>
+      <text class="t-dim" x="270" y="165">✕ add or terminate location · network change · broad demographics</text>
+
+      <text class="ve-bnd-t" x="20" y="226">Internal PDM · existing</text>
+      <path class="ve-e" d="M180 272 H250"/>
+      <text class="ve-el" x="215" y="262">picks</text>
+      <path class="ve-e" d="M410 272 H480"/>
+      <text class="ve-el" x="445" y="262">routes</text>
+      <path class="ve-e" d="M670 272 H740"/>
+      <text class="ve-el" x="705" y="262">applies</text>
+      <path class="ln-risk" d="M100 304 V356 H250"/>
+      <g class="ve-n"><rect class="sh" x="20" y="240" width="160" height="64" rx="6"/><text x="100" y="264">PDM Specialist</text><text class="sub" x="100" y="286">internal</text></g>
+      <g class="ve-n"><rect class="sh" x="250" y="240" width="160" height="64" rx="6"/><text x="330" y="264">PDM forms</text><text class="sub" x="330" y="286">13 active</text></g>
+      <g class="ve-n"><rect class="sh" x="480" y="240" width="190" height="64" rx="6"/><text x="575" y="264">QC review</text><text class="sub" x="575" y="286">6 active forms</text></g>
+      <g class="ve-n"><rect class="sh" x="740" y="240" width="150" height="64" rx="6"/><text x="815" y="264">Records</text><text class="sub" x="815" y="286">after QC</text></g>
+      <rect class="box-risk" x="250" y="336" width="420" height="40" rx="4"/>
+      <text class="t-risk" x="266" y="361">Simple field fix → admin ticket</text>
+      <text class="t-dim" x="690" y="361">not verified · outside the org</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>The portal can attest but not request; the internal path reviews before it writes, but a one-field fix still waits on someone else.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>What E09 starts from, QA, 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Piece</th><th scope="col">Today</th><th scope="col">Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>PEAR portal site (<code>ProviderIE</code>)</td><td><span class="chip ok">Live</span></td><td>Query 3</td></tr>
+      <tr><td>Portal users</td><td class="num">1,746 active on the PDM Portal User profile</td><td>Query 4 <small>sandbox copy</small></td></tr>
+      <tr><td>Portal write flows</td><td>1: Attestation, active version 20 <small>July audit said 19</small></td><td>Query 1</td></tr>
+      <tr><td>Attestation write path</td><td>Apex runs without sharing and writes “as system”; it creates no case</td><td>Source read; 5 portal Lightning components call it (<code>sf_deps</code>)</td></tr>
+      <tr><td>Add location, terminate, network change, broader demographics on PEAR</td><td><span class="chip risk">None</span></td><td>July Feature 1 audit; no such active form in Query 1’s scope</td></tr>
+      <tr><td>Internal PDM manual-update forms</td><td class="num">13 active</td><td>Query 2</td></tr>
+      <tr><td>Manual-update QC review forms</td><td class="num">6 active (one main, five review)</td><td>Query 1</td></tr>
+      <tr><td>Case builders July would reuse for portal intake</td><td>7 case DataRaptors exist, all version 1 and inactive; the association builder class and both case objects exist</td><td>Queries 5–6</td></tr>
+      <tr><td>Simple field fixes go through an admin ticket</td><td><span class="chip warn">Not verified</span></td><td>ROM and July TDD; tickets are outside the org</td></tr>
+    </tbody>
+  </table></div>
+  <p>The number that shows the gap is <b>one write flow for 1,746 portal users</b>. Every change in E09A today means a mailed or keyed form (the ROM’s words). The ROM gives no ticket or form volume, so the size of the pain is not verified. QA counts include test data.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">Target</p>
+  <h2>A provider proposes a change, a person reviews it, and only then does the record move</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 300" aria-label="Today a provider contact can only attest, and attestation writes records directly; other changes need a mailed or keyed form. After E09A, the contact submits a proposed request, which becomes a proposed review case; it is applied after review or refused with a reason. Inside PIE, agreed simple PDM edits save in the PDM flow instead of a ticket." role="img" style="--ve-min: 858px">
+      <text class="t" x="20" y="83">Today</text>
+      <path class="ve-e" d="M240 78 H290"/>
+      <path class="ve-e" d="M420 78 H470"/>
+      <path class="ln-risk" d="M600 78 H630"/>
+      <g class="ve-n"><rect class="sh" x="110" y="50" width="130" height="56" rx="6"/><text x="175" y="72">Contact</text><text class="sub" x="175" y="94">PEAR</text></g>
+      <g class="ve-n"><rect class="sh" x="290" y="50" width="130" height="56" rx="6"/><text x="355" y="72">Attestation</text><text class="sub" x="355" y="94">existing</text></g>
+      <g class="ve-n"><rect class="sh" x="470" y="50" width="130" height="56" rx="6"/><text x="535" y="72">Records</text><text class="sub" x="535" y="94">direct write</text></g>
+      <text class="t-risk" x="640" y="74">✕ no review</text>
+      <text class="t-dim" x="640" y="96">other changes: mailed or keyed form</text>
+
+      <text class="t" x="20" y="223">After E09A</text>
+      <path class="ve-e" d="M240 218 H290"/>
+      <path class="ve-e is-hot" d="M420 218 H470"/>
+      <path class="ln-ok" d="M600 208 H622"/>
+      <path class="ln-risk" d="M600 230 H622"/>
+      <g class="ve-n"><rect class="sh" x="110" y="190" width="130" height="56" rx="6"/><text x="175" y="212">Contact</text><text class="sub" x="175" y="234">PEAR</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="290" y="190" width="130" height="56" rx="6"/><text x="355" y="212">Request</text><text class="sub" x="355" y="234">proposed</text></g>
+      <g class="ve-n is-new is-key"><rect class="sh" x="470" y="190" width="130" height="56" rx="6"/><text x="535" y="212">Review case</text><text class="sub" x="535" y="234">proposed</text></g>
+      <text class="t-ok" x="630" y="213">✓ applied after review</text>
+      <text class="t-risk" x="630" y="235">✕ refused with a reason</text>
+      <text class="ve-tag" x="20" y="286">Inside PIE (E09B): agreed simple edits save in the PDM flow, with a rule check and history</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 3</span>The provider’s change becomes a proposal, not a write; that is the opposite of how attestation works today.</figcaption>
+  </figure>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 336" role="img" aria-label="A provider contact signs in to the existing PEAR site and chooses a proposed request. A proposed rule check refuses a duplicate, a missing date, a closed network or a field that is not allowed. A request that passes becomes a proposed review case, visible only to the contact's own organization. An internal reviewer sees the old and new values, and the record changes only after approval."><g><path class="ve-e" data-s="1" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="1" x="218" y="39">opens</text></g><g><path class="ve-e" data-s="2" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="2" x="482" y="39">chooses</text></g><g><path class="ve-e" data-s="3" pathLength="1" d="M614 80V136"/><text class="ve-el r" data-s="3" x="622" y="113">checks</text></g><g><path class="ve-e is-async" data-s="3" pathLength="1" d="M544 168H420"/><text class="ve-el" data-s="3" x="482" y="159">fails</text></g><g><path class="ve-e is-hot" data-s="4" pathLength="1" d="M684 168H808"/><text class="ve-el" data-s="4" x="746" y="159">passes</text></g><g><path class="ve-e" data-s="5" pathLength="1" d="M878 200V256"/><text class="ve-el r" data-s="5" x="886" y="233">routes</text></g><g><path class="ve-e" data-s="6" pathLength="1" d="M808 288H684"/><text class="ve-el" data-s="6" x="746" y="279">approves</text></g><circle class="ve-tok" data-s="1" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M614 80V136')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M544 168H420')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M684 168H808')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M878 200V256')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M808 288H684')"/><g class="ve-n" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Contact</text><text class="sub" x="70" y="46">persona tbc</text></g><g class="ve-n" data-s="1" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PEAR site</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n is-new" data-s="2" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Request</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-new" data-s="3" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Rule check</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" data-s="3" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Refused</text><text class="sub" x="70" y="46">with reason</text></g><g class="ve-n is-key is-new" data-s="4" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Review case</text><text class="sub" x="70" y="46">own org only</text></g><g class="ve-n" data-s="5" transform="translate(808 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Reviewer</text><text class="sub" x="70" y="46">internal</text></g><g class="ve-n" data-s="6" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Record</text><text class="sub" x="70" y="46">after approval</text></g></svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">A provider contact signs in to the PEAR site, which is live today.</li>
+        <li data-n="2/6">They choose one of four proposed requests: add location, terminate location, network change or demographics.</li>
+        <li data-n="3/6">A proposed rule check refuses a duplicate location, a missing effective date, a closed network or a field not on the allowed list.</li>
+        <li data-n="4/6">A request that passes becomes a review case on the existing case objects, visible only to the contact’s organization.</li>
+        <li data-n="5/6">An internal reviewer sees the old and new values side by side.</li>
+        <li data-n="6/6">The record changes only after approval; nothing is written directly, unlike attestation today.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>Four requests share one path: a rule check, a review case and a reviewer; only the rule differs from story to story.</figcaption>
+  </figure>
+  <p>For the <b>PDM Specialist</b> inside PIE, the target is smaller: the edits on a signed short list save in the current PDM flow, with a rule check and a visible previous value, instead of a ticket.</p>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">Story map</p>
+  <h2>One list comes first; four PEAR requests, a PDM catalog and the reserve all wait on it</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 400" aria-label="A-S01, the leftover list, gates A-S02 add location, A-S03 terminate, A-S04 network change, A-S05 demographics and B-S01 the PDM edit list, and it releases the CF-14-R reserve. A-S02 leads to A-S06 portal access. B-S01 leads to B-S02 PDM edits. The screen guard is a proposed draw on the reserve." role="img" style="--ve-min: 858px">
+      <path class="ve-e" d="M200 190 H250 V40 H300"/>
+      <path class="ve-e" d="M200 190 H250 V90 H300"/>
+      <path class="ve-e" d="M200 190 H250 V140 H300"/>
+      <path class="ve-e" d="M200 190 H300"/>
+      <path class="ve-e" d="M200 190 H250 V270 H300"/>
+      <path class="ve-e is-async" d="M200 190 H250 V350 H300"/>
+      <text class="ve-el r" x="258" y="234">gates</text>
+      <path class="ve-e" d="M560 40 H640"/>
+      <path class="ve-e" d="M560 270 H640"/>
+      <path class="ve-e is-async" d="M560 350 H640"/>
+      <text class="ve-el" x="600" y="340">draw?</text>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="160" width="180" height="60" rx="6"/><text x="110" y="182">A-S01 list</text><text class="sub" x="110" y="204">8 d · Q1 gate</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="300" y="20" width="260" height="40" rx="6"/><text x="430" y="40">A-S02 add location · 13 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="300" y="70" width="260" height="40" rx="6"/><text x="430" y="90">A-S03 terminate · 8 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="300" y="120" width="260" height="40" rx="6"/><text x="430" y="140">A-S04 network · 13 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="300" y="170" width="260" height="40" rx="6"/><text x="430" y="190">A-S05 demographics · 13 d</text></g>
+      <g class="ve-n"><rect class="sh" x="300" y="250" width="260" height="40" rx="6"/><text x="430" y="270">B-S01 PDM edit list · 5 d</text></g>
+      <g class="ve-n dash"><rect class="sh" x="300" y="330" width="260" height="40" rx="6"/><text x="430" y="350">CF-14-R reserve · 238 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="640" y="20" width="260" height="40" rx="6"/><text x="770" y="40">A-S06 access · 10 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="640" y="250" width="260" height="40" rx="6"/><text x="770" y="270">B-S02 PDM edits · 14 d</text></g>
+      <g class="ve-n dot"><rect class="sh" x="640" y="330" width="260" height="40" rx="6"/><text x="770" y="350">Screen guard · proposed</text></g>
+      <text class="ve-tag" x="640" y="120">E09A · PEAR · 65 d</text>
+      <text class="ve-tag" x="640" y="200">E09B · PDM · 19 d</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 5</span>Every build and every draw on the reserve hangs from A-S01; portal access follows the first portal request, and the PDM edits follow their own catalog.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E09 stories in ROM order, all under CF-14 · FG-07</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#a-s01">A-S01 Confirm which leftovers are still open</a></td><td>Credentialing Supervisor</td><td class="num">8</td><td class="num">6.00</td><td><span class="chip risk">Low</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><a href="#a-s02">A-S02 Add a practice location from PEAR</a></td><td>PEAR Portal Provider Contact <small>proposed — confirm</small></td><td class="num">13</td><td class="num">7.23</td><td><span class="chip risk">Low</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#a-s03">A-S03 Request a location termination</a></td><td>PEAR Portal Provider Contact <small>proposed — confirm</small></td><td class="num">8</td><td class="num">5.40</td><td><span class="chip risk">Low</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#a-s04">A-S04 Request a network change</a></td><td>PEAR Portal Provider Contact <small>proposed — confirm</small></td><td class="num">13</td><td class="num">7.23</td><td><span class="chip risk">Low</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#a-s05">A-S05 Maintain demographics</a></td><td>PEAR Portal Provider Contact <small>proposed — confirm</small></td><td class="num">13</td><td class="num">7.23</td><td><span class="chip risk">Low</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#a-s06">A-S06 Keep requests inside the contact’s own records</a></td><td>PEAR Portal Provider Contact <small>proposed — confirm</small></td><td class="num">10</td><td class="num">6.07</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#b-s01">B-S01 List the simple PDM edits</a></td><td>PDM Specialist</td><td class="num">5</td><td class="num">3.67</td><td><span class="chip risk">Low</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><a href="#b-s02">B-S02 Make the agreed edits inside PDM</a></td><td>PDM Specialist</td><td class="num">14</td><td class="num">9.56</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#reserve">CF-14-R reserve</a> <small>not a story</small></td><td>—</td><td class="num">238</td><td class="num">238.00</td><td><span class="chip risk">Low</span></td><td>Reserve line</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>322</b></td><td class="num"><b>290.39</b></td><td>Low</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>The story AI days add to 290.39; the ROM states 290.38 because E09A’s six stories add to 39.16 against a stated 39.15. The difference is rounding. <b>Five of the eight stories use the persona “PEAR Portal Provider Contact (proposed — confirm)”</b>; no portal persona exists in <code>requirements/</code> yet (D-17).</p>
+</section>
+
+<!-- ============ A-S01 ============ -->
+<section id="a-s01" data-step="a-s01">
+  <div class="divider"><p><span class="chip info">E09A · PEAR leftovers</span> 65 baseline days, 39.15 expected, six stories. It confirms the leftover list for the whole row, then lets a provider contact request four changes from PEAR and limits what each contact can see. Confidence Low.</p></div>
+  <p class="ve-label caps">Story E09A-S01 · CF-14 · FG-07</p>
+  <h2>Nothing in CF-14 is built until one list says what is still open and what is already paid for</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> the leftover list confirmed against work already named in other 2027 rows, <b>so that</b> maintenance money is not spent twice</p>
+    <p><span class="chip">Credentialing Supervisor</span> <span class="chip">8 d baseline</span> <span class="chip">6.0 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A confirmed leftover list, with anything already covered by another CF row struck off.</p></div>
+    <div><h4>Scope</h4><p>Inventory confirmation under default D-4.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Building PEAR self-service or PDM edits before the list is confirmed. The reserve stays unspent.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Every item gets a fate</h3>
+      <p class="gwt"><span><b>Given</b> the default leftover list is on the table</span><span><b>When</b> the Credentialing Supervisor compares it with the other confirmed rows</span><span><b>Then</b> each item is kept, struck off as already funded, or sent to the reserve</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>Open meaning, no build</h3>
+      <p class="gwt"><span><b>Given</b> the default leftover list is on the table</span><span><b>When</b> the meaning of Priority 1 and 2 is still the open question</span><span><b>Then</b> no build starts and the reserve stays intact</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 456" role="img" aria-label="Inputs: July Feature 1 leftovers, the other 22 confirmed rows, and the meaning of D-4. A proposed leftover review compares them. Each item is kept for E09A or E09B, struck off as already funded, or sent to the reserve. If D-4 is still open, no build starts and the reserve stays intact."><g><path class="ve-e" d="M156 48H350V136"/></g><g><path class="ve-e" d="M544 48H350V136"/></g><g><path class="ve-e is-async" d="M156 408H280"/><text class="ve-el" x="218" y="399">if open</text></g><g><path class="ve-e is-hot" d="M280 168H86V256"/></g><g><path class="ve-e" d="M350 200V256"/></g><g><path class="ve-e" d="M420 168H614V256"/></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">July leftovers</text><text class="sub" x="70" y="46">Feature 1 A, B</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Other CF rows</text><text class="sub" x="70" y="46">22 rows</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Leftover review</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(16 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Kept</text><text class="sub" x="70" y="46">to A, B</text></g><g class="ve-n" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Struck off</text><text class="sub" x="70" y="46">already funded</text></g><g class="ve-n" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">To reserve</text><text class="sub" x="70" y="46">CF-14-R</text></g><g class="ve-n" transform="translate(16 376)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">D-4 meaning</text><text class="sub" x="70" y="46">still open</text></g><g class="ve-n" transform="translate(280 376)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">No build</text><text class="sub" x="70" y="46">reserve intact</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>The review is a decision, not a build: two lists go in, every item leaves with one of three fates, and an open D-4 stops everything.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 110" aria-label="E09A-S01 baseline days by work type and days saved: tech docs 3 days at 3.0 times, saves 2.0; business decisions 5 days at 1.0 times, saves 0." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Tech docs</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Business decisions</text><rect class="bb" x="200" y="74" width="200" height="18"/><text class="t-num" x="410" y="88">5 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>Five of the eight days are decisions, which AI does not shorten, so the gate saves only 2 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 0.0% · AI-eligible share 37.5% · whole-story reduction 25.0% (8 → 6.0 days, 64 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd>Nothing. It gates <a href="#a-s02">A-S02</a>–<a href="#a-s05">A-S05</a>, <a href="#b-s01">B-S01</a> and any draw on the <a href="#reserve">reserve</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Based on default D-4, which is unconfirmed. Feature 9 stabilization is excluded unless someone adds it. D-2.</dd>
+    <dt>How AI helps</dt><dd>Producing technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Deciding what Priority 1 and 2 means, and judging what another row already funds.</dd>
+  </dl>
+</section>
+
+<!-- ============ A-S02 ============ -->
+<section id="a-s02" data-step="a-s02">
+  <p class="ve-label caps">Story E09A-S02 · CF-14 · FG-07</p>
+  <h2>A provider adds a practice location from PEAR, and a duplicate is refused before anything is created</h2>
+  <div class="story">
+    <p><b>As a</b> PEAR Portal Provider Contact (proposed — confirm), <b>I want</b> to submit a new practice location from PEAR for review, <b>so that</b> I do not wait on a mailed form for that change</p>
+    <p><span class="chip">PEAR Portal Provider Contact</span> <span class="chip warn">proposed — confirm</span> <span class="chip">13 d baseline</span> <span class="chip">7.2 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A location request from PEAR becomes a reviewable case, or it is refused with a reason.</p></div>
+    <div><h4>Scope</h4><p>PEAR add-location request and the internal review case. Slice of July Feature 1 Part A.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The portal visual design beyond the request, and business UAT. Credentialing status fields stay in CF-12.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Received and visible</h3>
+      <p class="gwt"><span><b>Given</b> the provider contact is signed in and chooses add location</span><span><b>When</b> they submit a complete location</span><span><b>Then</b> a reviewable request exists and they can see that it was received</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Duplicate refused</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Add location: a location that duplicates an existing one is refused and nothing is created." role="img">
+        <rect class="box" x="8" y="44" width="64" height="40" rx="4"/><text class="t" x="40" y="69" text-anchor="middle">new</text>
+        <path class="ln-risk" d="M72 64 H96"/><text class="t-risk" x="84" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="96" y="44" width="64" height="40" rx="4"/><text class="t-dim" x="128" y="69" text-anchor="middle">case</text>
+        <text class="t-risk" x="170" y="69">refused</text>
+        <text class="t-dim" x="8" y="122">nothing created</text></svg>
+      <p class="gwt"><span><b>Given</b> the provider contact is signed in and chooses add location</span><span><b>When</b> the location duplicates an existing one</span><span><b>Then</b> the request is refused and nothing is created</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 336" role="img" aria-label="A provider contact uses the existing PEAR site to start a proposed add-location request. A proposed duplicate check refuses a location that already exists, so nothing is created. A complete, new location becomes a proposed review case on the existing case objects, and the contact sees that it was received."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">opens</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">chooses</text></g><g><path class="ve-e" d="M614 80V136"/><text class="ve-el r" x="622" y="113">checks</text></g><g><path class="ve-e is-async" d="M544 168H420"/><text class="ve-el" x="482" y="159">duplicate</text></g><g><path class="ve-e is-hot" d="M684 168H808"/><text class="ve-el" x="746" y="159">new</text></g><g><path class="ve-e" d="M878 200V256"/><text class="ve-el r" x="886" y="233">confirms</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Contact</text><text class="sub" x="70" y="46">persona tbc</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PEAR site</text><text class="sub" x="70" y="46">existing, Live</text></g><g class="ve-n is-key is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Add location</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Duplicate check</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Refused</text><text class="sub" x="70" y="46">nothing made</text></g><g class="ve-n is-new" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Review case</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(808 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Received</text><text class="sub" x="70" y="46">contact sees</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 8</span>The duplicate check runs before the case exists, so a refused request leaves no record behind.</figcaption>
+  </figure>
+  <p>The ROM says to use “the existing case path” and not invent a second case type. Today the portal has no case path at all: attestation writes directly. The case objects exist, but the case DataRaptors July named for this are inactive at version 1 (Query 5), so how a portal request opens a case is not verified. The screen guard’s location matcher may serve the duplicate check; that reuse is not assumed or netted.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E09A-S02 baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; LWC 2 saves 1.3; OmniStudio 2 saves 0; developer testing and deploy 3 saves 0.3." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="160" height="18"/><rect class="bs" x="200" y="44" width="106.7" height="18"/><text class="t-num" x="370" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="60" height="18"/><text class="t-num" x="290" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="53.3" height="18"/><text class="t-num" x="290" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="148">OmniStudio</text><rect class="bb" x="200" y="134" width="80" height="18"/><text class="t-num" x="290" y="148">2 · 1.0× · saves 0</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="120" height="18"/><rect class="bs" x="200" y="164" width="10.9" height="18"/><text class="t-num" x="330" y="178">3 · 1.1× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>Apex and its tests give 4.2 of the 5.8 days saved; the two OmniStudio days save nothing.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level Medium · custom-code share 61.5% · AI-eligible share 61.5% · whole-story reduction 44.4% (13 → 7.2 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#a-s01">A-S01</a>. Portal access is <a href="#a-s06">A-S06</a>. Status fields PEAR reads are <a href="ibx-2027-e08-pear-cred-status.html">E08</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Default D-4; July Part A low end without business UAT is the sizing parent. D-2. Persona is proposed (D-17). Do not invent a second case type.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, test-data builders and bulk, negative and failure tests, and Lightning components.</dd>
+    <dt>Still needs people</dt><dd>What counts as a duplicate location, the review routing, community security and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ A-S03 ============ -->
+<section id="a-s03" data-step="a-s03">
+  <p class="ve-label caps">Story E09A-S03 · CF-14 · FG-07</p>
+  <h2>A closed site becomes a reviewable termination request, but only with an effective date</h2>
+  <div class="story">
+    <p><b>As a</b> PEAR Portal Provider Contact (proposed — confirm), <b>I want</b> to request termination of a practice location from PEAR, <b>so that</b> a closed site is not left active until someone retypes the form</p>
+    <p><span class="chip">PEAR Portal Provider Contact</span> <span class="chip warn">proposed — confirm</span> <span class="chip">8 d baseline</span> <span class="chip">5.4 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A termination request is reviewable, and a request without an effective date is refused.</p></div>
+    <div><h4>Scope</h4><p>PEAR terminate-location request only.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Network termination cascades and LexisNexis.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Dated request reviewable</h3>
+      <p class="gwt"><span><b>Given</b> the provider contact selects one of their locations</span><span><b>When</b> they submit a termination with an effective date</span><span><b>Then</b> a reviewable termination request exists</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>No date, refused</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Terminate location: a request with no effective date is refused." role="img">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">no date</text>
+        <path class="ln-risk" d="M80 64 H104"/><text class="t-risk" x="92" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="104" y="44" width="64" height="40" rx="4"/><text class="t-dim" x="136" y="69" text-anchor="middle">case</text>
+        <text class="t-risk" x="176" y="69">refused</text>
+        <text class="t-dim" x="8" y="122">site stays as is</text></svg>
+      <p class="gwt"><span><b>Given</b> the provider contact selects one of their locations</span><span><b>When</b> the effective date is missing</span><span><b>Then</b> the request is refused</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 216" role="img" aria-label="The contact selects one of their locations, which the PEAR site already lists through an existing location search component. A proposed termination request with an effective date becomes a proposed review case. A request with no date is refused."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">selects</text></g><g><path class="ve-e is-hot" d="M420 48H544"/><text class="ve-el" x="482" y="39">has date</text></g><g><path class="ve-e is-async" d="M350 80V136"/><text class="ve-el r" x="358" y="113">no date</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">My locations</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n is-key is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Terminate</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Review case</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Refused</text><text class="sub" x="70" y="46">no change</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 10</span>Termination reuses the add-location intake path; the only new rule is that an effective date is required.</figcaption>
+  </figure>
+  <p>The location list is existing: <code>prmProviderLocationSearch</code> is one of the five portal components that call the attestation service (<code>sf_deps</code>, 11 Nov 2026). Internal PDM already has a practice-location termination case DataRaptor, but it is inactive (Query 5).</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E09A-S03 baseline days by work type and days saved: Apex 2 saves 1.3; Apex tests 1 saves 0.8; metadata 1 saves 0.3; OmniStudio 2 saves 0; developer testing and deploy 2 saves 0.2." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="53.3" height="18"/><text class="t-num" x="290" y="58">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Metadata</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="13.3" height="18"/><text class="t-num" x="250" y="118">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="148">OmniStudio</text><rect class="bb" x="200" y="134" width="80" height="18"/><text class="t-num" x="290" y="148">2 · 1.0× · saves 0</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="80" height="18"/><rect class="bs" x="200" y="164" width="7.3" height="18"/><text class="t-num" x="290" y="178">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>A quarter of the story is OmniStudio and another quarter is integration testing, so it saves only 2.6 of 8 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 37.5% · AI-eligible share 50.0% · whole-story reduction 32.5% (8 → 5.4 days, 64 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#a-s01">A-S01</a>. Shares the intake path with <a href="#a-s02">A-S02</a>. LexisNexis-driven terminations are <a href="ibx-2027-e15-lexisnexis.html">E15</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-4 and D-2. Network termination cascades stay out.</dd>
+    <dt>How AI helps</dt><dd>Drafting Apex services and selectors, failure tests, and metadata descriptions and permission notes for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>The termination rule set, org configuration and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ A-S04 ============ -->
+<section id="a-s04" data-step="a-s04">
+  <p class="ve-label caps">Story E09A-S04 · CF-14 · FG-07</p>
+  <h2>Network changes start with the provider, and a closed network leaves the location untouched</h2>
+  <div class="story">
+    <p><b>As a</b> PEAR Portal Provider Contact (proposed — confirm), <b>I want</b> to request adding or removing a network on a location, <b>so that</b> network changes start with the provider instead of a keyed form</p>
+    <p><span class="chip">PEAR Portal Provider Contact</span> <span class="chip warn">proposed — confirm</span> <span class="chip">13 d baseline</span> <span class="chip">7.2 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A network change request is reviewable, and a closed network is refused.</p></div>
+    <div><h4>Scope</h4><p>PEAR network add or remove request.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Internal mass network update (CF-07).</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Change reviewable</h3>
+      <p class="gwt"><span><b>Given</b> the provider contact chooses a location and a network change</span><span><b>When</b> they submit it</span><span><b>Then</b> a reviewable request exists</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Closed network refused</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Network change: a network that is not open for the change is refused and the location is unchanged." role="img">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">network</text>
+        <path class="ln-risk" d="M80 64 H104"/><text class="t-risk" x="92" y="40" text-anchor="middle">✕</text>
+        <rect class="box" x="104" y="44" width="72" height="40" rx="4"/><text class="t" x="140" y="69" text-anchor="middle">location</text>
+        <text class="t-dim" x="8" y="122">location unchanged</text></svg>
+      <p class="gwt"><span><b>Given</b> the provider contact chooses a location and a network change</span><span><b>When</b> the network is not open for that change</span><span><b>Then</b> the request is refused and the location is unchanged</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="The contact picks one of their locations and a proposed network add or remove request. A proposed open-network check passes an open network to a proposed review case, and refuses a closed one, leaving the location unchanged. Internal network rules stay where they are."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">add, remove</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">checks</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">open</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">closed</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Location</text><text class="sub" x="70" y="46">own record</text></g><g class="ve-n is-key is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Network change</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Open network?</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-new" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Review case</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Refused</text><text class="sub" x="70" y="46">unchanged</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 12</span>The portal asks whether a network is open; it does not reach into the internal mass-update grid to make the change.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E09A-S04 baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; LWC 2 saves 1.3; OmniStudio 2 saves 0; developer testing and deploy 3 saves 0.3." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="160" height="18"/><rect class="bs" x="200" y="44" width="106.7" height="18"/><text class="t-num" x="370" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="60" height="18"/><text class="t-num" x="290" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="53.3" height="18"/><text class="t-num" x="290" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="148">OmniStudio</text><rect class="bb" x="200" y="134" width="80" height="18"/><text class="t-num" x="290" y="148">2 · 1.0× · saves 0</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="120" height="18"/><rect class="bs" x="200" y="164" width="10.9" height="18"/><text class="t-num" x="330" y="178">3 · 1.1× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>The network request has the same split as add location, so it saves the same 5.8 of 13 days.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level Medium · custom-code share 61.5% · AI-eligible share 61.5% · whole-story reduction 44.4% (13 → 7.2 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#a-s01">A-S01</a>. Internal mass network update is <a href="ibx-2027-e03-mass-grid.html">E03</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-4 and D-2. Do not reuse the internal Mass Grid for the portal. What makes a network “open for that change” is not defined in the ROM.</dd>
+    <dt>How AI helps</dt><dd>Drafting Apex services and selectors, bulk, negative and failure tests, and Lightning components.</dd>
+    <dt>Still needs people</dt><dd>The open-network rule, network data mapping and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ A-S05 ============ -->
+<section id="a-s05" data-step="a-s05">
+  <p class="ve-label caps">Story E09A-S05 · CF-14 · FG-07</p>
+  <h2>A provider corrects an allowed detail, and the reviewer still sees the old value</h2>
+  <div class="story">
+    <p><b>As a</b> PEAR Portal Provider Contact (proposed — confirm), <b>I want</b> to update the demographic details PEAR is allowed to change, <b>so that</b> attestation is not the only way to correct a phone number or similar detail</p>
+    <p><span class="chip">PEAR Portal Provider Contact</span> <span class="chip warn">proposed — confirm</span> <span class="chip">13 d baseline</span> <span class="chip">7.2 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>An allowed demographic change is submitted for review. A field that is not allowed is refused.</p></div>
+    <div><h4>Scope</h4><p>The bounded demographic set from July Part A, confirmed in E09A-S01.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Full record editing, and internal PDM simple edits.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Old value still visible</h3>
+      <p class="gwt"><span><b>Given</b> a demographic field is on the allowed list</span><span><b>When</b> the provider contact submits a change</span><span><b>Then</b> a reviewable request exists and the old value is still visible to the reviewer</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Field not allowed</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Demographics: a change to a field that is not on the allowed list is refused." role="img">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">field</text>
+        <path class="ln-risk" d="M80 64 H104"/><text class="t-risk" x="92" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="104" y="44" width="64" height="40" rx="4"/><text class="t-dim" x="136" y="69" text-anchor="middle">list</text>
+        <text class="t-risk" x="176" y="69">refused</text>
+        <text class="t-dim" x="8" y="122">not on the list</text></svg>
+      <p class="gwt"><span><b>Given</b> a demographic field is on the allowed list</span><span><b>When</b> the field is not on the allowed list</span><span><b>Then</b> the change is refused</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 336" role="img" aria-label="A proposed demographic edit extends what the existing Attestation flow, version 20, lets a contact change. An allowed list from A-S01 limits the fields. An allowed change becomes a proposed review case that keeps the old value; a field not on the list is refused."><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">extended by</text></g><g><path class="ve-e" d="M350 80V136"/><text class="ve-el r" x="358" y="113">limits</text></g><g><path class="ve-e is-hot" d="M420 168H544"/><text class="ve-el" x="482" y="159">allowed</text></g><g><path class="ve-e is-async" d="M350 200V256"/><text class="ve-el r" x="358" y="233">not listed</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Allowed list</text><text class="sub" x="70" y="46">from A-S01</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Attestation</text><text class="sub" x="70" y="46">existing v20</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Edit request</text><text class="sub" x="70" y="46">demographics</text></g><g class="ve-n is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Review case</text><text class="sub" x="70" y="46">old value kept</text></g><g class="ve-n" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Refused</text><text class="sub" x="70" y="46">not allowed</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 14</span>The edit extends today’s attestation limit, but where attestation writes directly, this change waits for review with the old value beside it.</figcaption>
+  </figure>
+  <p>Attestation already lets a contact change office details such as hours, contact methods and languages (July audit). Which further fields join the allowed list is a discovery output of <a href="#a-s01">A-S01</a> and is not signed.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E09A-S05 baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; LWC 2 saves 1.3; OmniStudio 2 saves 0; developer testing and deploy 3 saves 0.3." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="160" height="18"/><rect class="bs" x="200" y="44" width="106.7" height="18"/><text class="t-num" x="370" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="60" height="18"/><text class="t-num" x="290" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="53.3" height="18"/><text class="t-num" x="290" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="148">OmniStudio</text><rect class="bb" x="200" y="134" width="80" height="18"/><text class="t-num" x="290" y="148">2 · 1.0× · saves 0</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="120" height="18"/><rect class="bs" x="200" y="164" width="10.9" height="18"/><text class="t-num" x="330" y="178">3 · 1.1× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 15</span>Demographics repeats the add-location split; the unknown is the field list, not the build.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level Medium · custom-code share 61.5% · AI-eligible share 61.5% · whole-story reduction 44.4% (13 → 7.2 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#a-s01">A-S01</a>. Internal simple edits are <a href="#b-s02">B-S02</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>The allowed field list is not signed. D-4 and D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting Apex services and selectors, tests for allowed and refused fields, and Lightning components.</dd>
+    <dt>Still needs people</dt><dd>Signing the allowed field list, data-mapping approval and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ A-S06 ============ -->
+<section id="a-s06" data-step="a-s06">
+  <p class="ve-label caps">Story E09A-S06 · CF-14 · FG-07</p>
+  <h2>A provider contact sees only their own organization’s requests, and never the review fields</h2>
+  <div class="story">
+    <p><b>As a</b> PEAR Portal Provider Contact (proposed — confirm), <b>I want</b> PEAR access limited to the records my organization is allowed to see, <b>so that</b> one provider cannot see another provider's request</p>
+    <p><span class="chip">PEAR Portal Provider Contact</span> <span class="chip warn">proposed — confirm</span> <span class="chip">10 d baseline</span> <span class="chip">6.1 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A provider contact sees only their organization's requests, and cannot edit internal review fields.</p></div>
+    <div><h4>Scope</h4><p>Community access for the PEAR requests in this sub-epic.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Internal user permissions.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Own requests only</h3>
+      <p class="gwt"><span><b>Given</b> two provider organizations exist</span><span><b>When</b> a contact opens their requests</span><span><b>Then</b> only their organization's requests are visible</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Other org blocked</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Portal access: a contact who tries to open another organization's request finds it is not available." role="img">
+        <rect class="box" x="8" y="44" width="64" height="40" rx="4"/><text class="t" x="40" y="69" text-anchor="middle">org A</text>
+        <path class="ln-ok" d="M72 56 H96 V34 H120"/><text class="t-ok" x="124" y="39">✓ own</text>
+        <path class="ln-risk" d="M72 72 H96 V94 H120"/><text class="t-risk" x="124" y="99">✕ org B</text>
+        <text class="t-dim" x="8" y="122">not available</text></svg>
+      <p class="gwt"><span><b>Given</b> two provider organizations exist</span><span><b>When</b> they try to open another organization's request</span><span><b>Then</b> it is not available</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 336" role="img" aria-label="Contacts sign in on the existing PDM Portal User profile, which has 1,746 active users in QA. Proposed sharing rules let a contact from organization A see organization A's requests and block organization B's. Internal review fields stay read-only to the portal."><g><path class="ve-e" d="M86 80V136"/><text class="ve-el r" x="94" y="113">grants</text></g><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">opens</text></g><g><path class="ve-e is-hot" d="M350 136V80"/></g><g><path class="ve-e is-async" d="M420 168H544"/></g><g><path class="ve-e" d="M350 200V256"/></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Portal profile</text><text class="sub" x="70" y="46">1,746 users</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Contact</text><text class="sub" x="70" y="46">org A</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Sharing rules</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Org A requests</text><text class="sub" x="70" y="46">visible</text></g><g class="ve-n is-gone" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Org B requests</text><text class="sub" x="70" y="46">not available</text></g><g class="ve-n" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Review fields</text><text class="sub" x="70" y="46">read-only</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 16</span>Access is configuration on top of the existing portal profile; no new object is built.</figcaption>
+  </figure>
+  <p>Today’s attestation service runs without sharing and writes “as system” (source read), so it does not limit visibility by itself. New request records need their own sharing; that is this story.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E09A-S06 baseline days by work type and days saved: Apex 1 saves 0.7; Apex tests 1 saves 0.8; tech docs 1 saves 0.7; metadata 5 saves 1.7; developer testing and deploy 2 saves 0.2." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="40" height="18"/><rect class="bs" x="200" y="44" width="26.7" height="18"/><text class="t-num" x="250" y="58">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="250" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="200" height="18"/><rect class="bs" x="200" y="134" width="66.7" height="18"/><text class="t-num" x="410" y="148">5 · 1.5× · saves 1.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="80" height="18"/><rect class="bs" x="200" y="164" width="7.3" height="18"/><text class="t-num" x="290" y="178">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 17</span>Half the story is sharing and permission metadata, which AI shortens only 1.5×.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 20.0% · AI-eligible share 80.0% · whole-story reduction 39.3% (10 → 6.1 days, 80 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#a-s02">A-S02</a>, the first request type that creates portal records.</dd>
+    <dt>Risks, assumptions</dt><dd>D-4 and D-2. Community security is easy to get wrong; this is the only E09 story rated Medium in A.</dd>
+    <dt>How AI helps</dt><dd>Drafting tests that open another organization’s request, technical notes, and metadata and permission notes for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Security architecture, the sharing model, and testing with real portal users.</dd>
+  </dl>
+</section>
+
+<!-- ============ B-S01 ============ -->
+<section id="b-s01" data-step="b-s01">
+  <div class="divider"><p><span class="chip info">E09B · PDM leftovers</span> 19 baseline days, 13.23 expected, two stories. July Feature 1 Part B at its low end without UAT: a catalog of simple edits, then the edits inside the current PDM flow, so they stop waiting on a ticket. Extras go to the reserve. Confidence Low.</p></div>
+  <p class="ve-label caps">Story E09B-S01 · CF-14 · FG-07</p>
+  <h2>A signed short list keeps the PDM edit screen bounded, and anything extra goes to the reserve</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the short list of simple provider-data edits that should be done in PIE instead of a ticket, <b>so that</b> the edit screen stays bounded</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">5 d baseline</span> <span class="chip">3.7 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A signed list of simple edits, small enough to build inside this row.</p></div>
+    <div><h4>Scope</h4><p>Discovery of the edit catalog. July called this the ticket-category discovery.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Building the edits.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Each edit in or out</h3>
+      <p class="gwt"><span><b>Given</b> recent admin tickets are available to review</span><span><b>When</b> the PDM Specialist reviews the proposed short list</span><span><b>Then</b> each edit is in or out</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>Extras to reserve</h3>
+      <p class="gwt"><span><b>Given</b> recent admin tickets are available to review</span><span><b>When</b> the list cannot be kept small</span><span><b>Then</b> the extras go to the reserve and are not built here</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 336" role="img" aria-label="Inputs: recent admin tickets, which live outside the org and are not verified, and a proposed short list. A proposed PDM review marks each edit in or out. If the list cannot stay small, the extras go to the CF-14 reserve and are not built in E09B."><g><path class="ve-e" d="M350 80V136"/><text class="ve-el r" x="358" y="113">reviewed</text></g><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">proposes</text></g><g><path class="ve-e is-hot" d="M420 168H544"/></g><g><path class="ve-e" d="M350 200V256"/></g><g><path class="ve-e is-async" d="M614 200V256"/><text class="ve-el r" x="622" y="233">too many</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Admin tickets</text><text class="sub" x="70" y="46">not verified</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Short list</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PDM review</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">In</text><text class="sub" x="70" y="46">to B-S02</text></g><g class="ve-n" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Out</text><text class="sub" x="70" y="46">not built</text></g><g class="ve-n" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Extras</text><text class="sub" x="70" y="46">CF-14-R</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 18</span>The catalog is the only brake on scope: what does not fit 14 build days is pushed to the reserve, not squeezed in.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 110" aria-label="E09B-S01 baseline days by work type and days saved: tech docs 2 saves 1.3; business decisions 3 saves 0." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Tech docs</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="53.3" height="18"/><text class="t-num" x="290" y="58">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="88">Business decisions</text><rect class="bb" x="200" y="74" width="120" height="18"/><text class="t-num" x="330" y="88">3 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 19</span>Three of the five days are decisions, so the catalog saves just 1.3 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 0.0% · AI-eligible share 40.0% · whole-story reduction 26.7% (5 → 3.7 days, 40 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#a-s01">A-S01</a>. Feeds <a href="#b-s02">B-S02</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-4 and D-2. July Part B low end excluding business UAT is 19 days for this sub-epic. The ticket source is outside the org.</dd>
+    <dt>How AI helps</dt><dd>Producing technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Reading the tickets, choosing in or out, and signing the list.</dd>
+  </dl>
+</section>
+
+<!-- ============ B-S02 ============ -->
+<section id="b-s02" data-step="b-s02">
+  <p class="ve-label caps">Story E09B-S02 · CF-14 · FG-07</p>
+  <h2>An agreed simple edit saves inside PDM with its history, and a rule-breaking value is refused</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to make the agreed simple provider-data edits in the PDM flow, with a check and a history note, <b>so that</b> those edits do not wait on a ticket</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">14 d baseline</span> <span class="chip">9.6 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A PDM Specialist can save an agreed simple edit, and a value that breaks a rule is refused.</p></div>
+    <div><h4>Scope</h4><p>The edits named by E09B-S01, plus the guardrail and permission to save them.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Mass update, high-volume manual update, and any edit not on the list.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Saved, history kept</h3>
+      <p class="gwt"><span><b>Given</b> an edit is on the signed list</span><span><b>When</b> the PDM Specialist changes it and saves</span><span><b>Then</b> the new value is stored and the previous value can be seen</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Rule broken, refused</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="PDM edit: a value that breaks a provider-data rule is refused and the previous value remains." role="img">
+        <rect class="box" x="8" y="44" width="64" height="40" rx="4"/><text class="t" x="40" y="69" text-anchor="middle">value</text>
+        <path class="ln-risk" d="M72 64 H96"/><text class="t-risk" x="84" y="40" text-anchor="middle">✕</text>
+        <rect class="box" x="96" y="44" width="64" height="40" rx="4"/><text class="t" x="128" y="69" text-anchor="middle">rule</text>
+        <text class="t-risk" x="170" y="69">refused</text>
+        <text class="t-dim" x="8" y="122">previous value kept</text></svg>
+      <p class="gwt"><span><b>Given</b> an edit is on the signed list</span><span><b>When</b> the value breaks a provider-data rule</span><span><b>Then</b> the save is refused and the previous value remains</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="The PDM Specialist works in one of the 13 existing PDM manual-update forms. A proposed edit step adds the signed edits. A proposed rule check saves a valid value with its previous value visible, and refuses a value that breaks a provider-data rule, keeping the previous value."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">adds</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">saves</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">passes</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">breaks rule</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PDM form</text><text class="sub" x="70" y="46">1 of 13 active</text></g><g class="ve-n is-key is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Edit step</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Rule check</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Saved</text><text class="sub" x="70" y="46">old value seen</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Refused</text><text class="sub" x="70" y="46">value kept</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 20</span>The edit joins a PDM form that already exists; the new parts are the step and its rule check, not a new flow.</figcaption>
+  </figure>
+  <p>The ROM says “likely an edit step on the current PDM OmniStudio flow”. QA has 13 active PDM manual-update forms (Query 2), so which one the step joins is not named. How the previous value is shown (field history or a history note) is not decided.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E09B-S02 baseline days by work type and days saved: Apex 3 saves 2.0; Apex tests 2 saves 1.5; metadata 2 saves 0.7; OmniStudio 4 saves 0; developer testing and deploy 3 saves 0.3." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="60" height="18"/><text class="t-num" x="290" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="118">Metadata</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="290" y="118">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="148">OmniStudio</text><rect class="bb" x="200" y="134" width="160" height="18"/><text class="t-num" x="370" y="148">4 · 1.0× · saves 0</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="120" height="18"/><rect class="bs" x="200" y="164" width="10.9" height="18"/><text class="t-num" x="330" y="178">3 · 1.1× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 21</span>OmniStudio is the largest line, 4 of 14 days, and earns no AI credit.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 35.7% · AI-eligible share 50.0% · whole-story reduction 31.7% (14 → 9.6 days, 112 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#b-s01">B-S01</a>. Large manual updates are <a href="ibx-2027-e06-high-volume.html">E06</a>; mass update is <a href="ibx-2027-e03-mass-grid.html">E03</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-4 and D-2. OmniStudio edit earns no AI credit. Do not start a new flow.</dd>
+    <dt>How AI helps</dt><dd>Drafting Apex services and selectors, rule and failure tests, and metadata and permission notes for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Choosing the form, the provider-data rules, OmniStudio activation and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ Reserve ============ -->
+<section id="reserve" data-step="reserve">
+  <p class="ve-label caps">Reserve line CF-14-R · CF-14 · FG-07 · not a story</p>
+  <h2>The 238-day reserve is held capacity, released story by story only after the leftover list is signed</h2>
+  <p>CF-14-R is <b>238 developer-days (1,904 hours), 73.9% of CF-14</b>. It has no persona, no acceptance outcome and no component. Its work type is business decisions, because the work is not scoped, so it runs at 1.0× and earns no AI credit. The timeline holds it in Q4.</p>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 1053px; --max: 1596px" viewBox="0 0 1228 216" role="img" aria-label="A candidate item is proposed. It waits until A-S01 signs the leftover list and D-4 is settled. If another CF row already funds it, it is refused, because the reserve cannot repay a named row. Otherwise it becomes its own stories with a persona and acceptance outcomes, and its days are added to a running total that may not exceed 238. An approver, not named in the ROM, releases it; unspent days move to 2028 if the list is still open at the end of Q3."><g><path class="ve-e" data-s="1" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="1" x="218" y="39">proposed</text></g><g><path class="ve-e is-async" data-s="2" pathLength="1" d="M350 80V136"/><text class="ve-el r" data-s="2" x="358" y="113">not yet</text></g><g><path class="ve-e" data-s="3" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="3" x="482" y="39">signed</text></g><g><path class="ve-e is-async" data-s="3" pathLength="1" d="M614 80V136"/><text class="ve-el r" data-s="3" x="622" y="113">yes</text></g><g><path class="ve-e is-hot" data-s="4" pathLength="1" d="M684 48H808"/><text class="ve-el" data-s="4" x="746" y="39">no</text></g><g><path class="ve-e" data-s="5" pathLength="1" d="M948 48H1072"/><text class="ve-el" data-s="5" x="1010" y="39">sized</text></g><g><path class="ve-e" data-s="6" pathLength="1" d="M1142 80V136"/><text class="ve-el r" data-s="6" x="1150" y="113">releases</text></g><circle class="ve-tok" data-s="1" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M350 80V136')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M614 80V136')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M684 48H808')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M948 48H1072')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M1142 80V136')"/><g class="ve-n" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Candidate</text><text class="sub" x="70" y="46">e.g. guard</text></g><g class="ve-n is-key" data-s="2" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">List signed?</text><text class="sub" x="70" y="46">A-S01, D-4</text></g><g class="ve-n" data-s="3" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Funded?</text><text class="sub" x="70" y="46">other CF row?</text></g><g class="ve-n" data-s="3" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Refused</text><text class="sub" x="70" y="46">cannot repay</text></g><g class="ve-n is-new" data-s="4" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Own stories</text><text class="sub" x="70" y="46">persona, ACs</text></g><g class="ve-n" data-s="5" transform="translate(1072 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Running total</text><text class="sub" x="70" y="46">≤ 238 d</text></g><g class="ve-n" data-s="6" transform="translate(1072 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Approver</text><text class="sub" x="70" y="46">not named</text></g><g class="ve-n" data-s="2" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Held</text><text class="sub" x="70" y="46">2028 if open</text></g></svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">Someone proposes an item for the reserve, for example the screen guard.</li>
+        <li data-n="2/6">Nothing is spent until A-S01 signs the leftover list and D-4 is settled; if the list is still open at the end of Q3, the days move to 2028.</li>
+        <li data-n="3/6">An item that another CF row already funds is refused; the reserve cannot repay a named row.</li>
+        <li data-n="4/6">An accepted item becomes its own stories, each with a persona and acceptance outcomes.</li>
+        <li data-n="5/6">The stories’ days join a running total that may not pass 238.</li>
+        <li data-n="6/6">An approver releases the draw. The ROM does not name who; D-4’s owner is the product owner.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 22</span>Four ROM rules govern every draw (list first, no repaying other rows, own stories, total capped at 238); the fifth, who signs, is still missing.</figcaption>
+  </figure>
+  <h3>The first proposed draw: the duplicate prevention screen guard</h3>
+  <p>The <a href="ibx-2027-e09-duplicate-prevention.html">E09 duplicate prevention screen guard</a> page takes the duplicate group and practice location checks from the QA demo to five entry forms. Its epic maps itself to CF-14 and “draws from the unnamed reserve”: 10 stories, 166 points, about 51 developer-days left after crediting what the POC built (range 47 to 55.5). Its persona is the Credentialing Specialist (Ancillary Cred Specialist on the Ancillary form).</p>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 260" aria-label="Drawn on one day scale: the reserve is 238 developer-days. The screen guard's remaining work is about 51 developer-days, range 47 to 55.5, which is 21.4 percent of the reserve. Its 166 story points are not days; read as ROM days they would be 69.7 percent of the reserve." role="img" style="--ve-min: 858px">
+      <text class="t" x="10" y="64">Reserve CF-14-R</text>
+      <rect class="bz" x="230" y="46" width="714" height="28"/>
+      <text class="t-num" x="244" y="65">238 developer-days · 1.0× · no stories</text>
+      <text class="t" x="10" y="124">Guard, days left</text>
+      <rect class="bs" x="230" y="106" width="153" height="28"/>
+      <path class="ln" d="M371 120 H396.5 M371 112 V128 M396.5 112 V128"/>
+      <text class="t-num" x="410" y="125">about 51 dev-days (47–55.5) · 21.4%</text>
+      <text class="t" x="10" y="184">Guard, as points</text>
+      <rect class="box-risk" x="230" y="166" width="498" height="28"/>
+      <text class="t-risk" x="244" y="185">166 story points ≠ 166 days</text>
+      <text class="t-dim" x="740" y="185">69.7% if misread</text>
+      <text class="ve-tag risk" x="10" y="238">Different units and different crediting: resolve before the guard draws on the reserve</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 23</span>Read as remaining developer-days the guard needs about a fifth of the reserve; read as ROM points, where 1 point is 1 day, it would need over two thirds.</figcaption>
+  </figure>
+  <div class="note"><p><span class="chip risk">For you to resolve</span> The two numbers do not measure the same thing.</p>
+    <ul>
+      <li><b>Units.</b> The ROM counts 1 point as 1 developer-day. The guard’s 166 are story points on an S=1, M=2, L=3, XL=5, XXL=8+ scale, so 166 cannot be subtracted from 238.</li>
+      <li><b>Crediting.</b> The guard’s 51 days credit work the POC already built in QA. The ROM has no credit line, and the reserve runs at 1.0× with no AI credit. Whether the 51 are traditional or AI-assisted days is not stated, so it is unclear which model a draw would use.</li>
+      <li><b>Order.</b> The ROM releases the reserve only after A-S01 signs the list. The guard is already designed, so funding it first would be an exception.</li>
+      <li><b>Overlap test.</b> A draw must not repay another row. E10 monitors duplicate cases from the inbound process (CF-17), a different target; A-S02 refuses duplicate PEAR locations, which the guard’s location matcher might serve. Neither overlap is netted.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">Effort roll-up</p>
+  <h2>The named work saves 31.6 of its 84 days; the 238-day reserve saves nothing, so the row saves under a tenth</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 320" aria-label="E09A and E09B baseline days by work type and days saved. Apex 18, saves 12.0. Developer testing and deploy 16, saves 1.5. OmniStudio 12, saves 0. Apex tests 10, saves 7.5. Metadata 8, saves 2.7. Business decisions 8, saves 0. LWC 6, saves 4.0. Tech docs 6, saves 4.0." role="img" style="--ve-min: 858px">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="430" y="16" width="34" height="16"/><text class="t-dim" x="472" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="260" y="60" width="360" height="18"/><rect class="bs" x="260" y="60" width="240" height="18"/><text class="t-num" x="630" y="74">18 · 3.0× · saves 12.0</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="260" y="92" width="320" height="18"/><rect class="bs" x="260" y="92" width="29.1" height="18"/><text class="t-num" x="590" y="106">16 · 1.1× · saves 1.5</text>
+      <text class="t" x="20" y="138">OmniStudio</text><rect class="bb" x="260" y="124" width="240" height="18"/><text class="t-num" x="510" y="138">12 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="260" y="156" width="200" height="18"/><rect class="bs" x="260" y="156" width="150" height="18"/><text class="t-num" x="470" y="170">10 · 4.0× · saves 7.5</text>
+      <text class="t" x="20" y="202">Metadata</text><rect class="bb" x="260" y="188" width="160" height="18"/><rect class="bs" x="260" y="188" width="53.3" height="18"/><text class="t-num" x="430" y="202">8 · 1.5× · saves 2.7</text>
+      <text class="t" x="20" y="234">Business decisions</text><rect class="bb" x="260" y="220" width="160" height="18"/><text class="t-num" x="430" y="234">8 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="266">Lightning (LWC)</text><rect class="bb" x="260" y="252" width="120" height="18"/><rect class="bs" x="260" y="252" width="80" height="18"/><text class="t-num" x="390" y="266">6 · 3.0× · saves 4.0</text>
+      <text class="t" x="20" y="298">Tech docs</text><rect class="bb" x="260" y="284" width="120" height="18"/><rect class="bs" x="260" y="284" width="80" height="18"/><text class="t-num" x="390" y="298">6 · 3.0× · saves 4.0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 24</span>Apex and its tests give 19.5 of the 31.6 days saved on the named work; the 12 OmniStudio days and 8 decision days save nothing.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 150" aria-label="Per sub-epic baseline and days saved: E09A 65 days to 39.15, saves 25.85; E09B 19 to 13.23, saves 5.77; E09C reserve 238 to 238, saves 0." role="img" style="--ve-min: 858px">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">E09A PEAR</text><rect class="bb" x="200" y="44" width="169" height="18"/><rect class="bs" x="200" y="44" width="67.2" height="18"/><text class="t-num" x="379" y="58">65 → 39.15 · saves 25.85</text>
+      <text class="t" x="10" y="88">E09B PDM</text><rect class="bb" x="200" y="74" width="49.4" height="18"/><rect class="bs" x="200" y="74" width="15" height="18"/><text class="t-num" x="259" y="88">19 → 13.23 · saves 5.77</text>
+      <text class="t" x="10" y="118">E09C reserve</text><rect class="bz" x="200" y="104" width="618.8" height="18"/><text class="t-num" x="829" y="118">238 → 238 · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 25</span>On one scale the reserve dwarfs both named sub-epics, which is why the row’s saving is small.</figcaption>
+  </figure>
+  <p>The row goes from <b>322 to 290.38 days</b>, saving 31.62 (9.8%). On the 84 named days alone the saving is 37.6%. The model does not net any overlap against these days.</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org-specific configuration, credentials and endpoint checks, OmniStudio activation where it remains, end-to-end testing, production deployment and business acceptance. This is not autonomous delivery. Business UAT is outside these days (D-2).</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">Dependencies and schedule</p>
+  <h2>E09 waits on its own Q1 list, builds in Q3, and holds the reserve in Q4</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 858px; --max: 1300px" viewBox="0 0 1000 336" role="img" aria-label="E09A-S01 gates E09A, E09B and the reserve. E08 owns the PEAR status fields, E06 owns large PDM manual updates and E03 owns mass network update; each is kept apart from E09. The screen guard is a proposed draw on the reserve, and E10's duplicate-case monitoring must be checked for overlap."><g><path class="ve-e" d="M280 48H86V136"/></g><g><path class="ve-e" d="M350 80V136"/><text class="ve-el r" x="358" y="113">gates</text></g><g><path class="ve-e is-async" d="M420 48H614V136"/></g><g><path class="ve-e is-async" d="M86 200V256"/><text class="ve-el r" x="94" y="233">kept apart</text></g><g><path class="ve-e is-async" d="M350 200V256"/><text class="ve-el r" x="358" y="233">kept apart</text></g><g><path class="ve-e is-hot" d="M808 168H684"/><text class="ve-el" x="746" y="159">draws on</text></g><g><path class="ve-e is-async" d="M878 200V256"/><text class="ve-el r" x="886" y="233">check overlap</text></g><g class="ve-n is-key" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">A-S01 list</text><text class="sub" x="70" y="46">Q1 · 6 d AI</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E09A PEAR</text><text class="sub" x="70" y="46">Q3</text></g><g class="ve-n" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E09B PDM</text><text class="sub" x="70" y="46">Q3</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Reserve</text><text class="sub" x="70" y="46">Q4</text></g><g class="ve-n" transform="translate(16 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E08</text><text class="sub" x="70" y="46">status fields</text></g><g class="ve-n" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Volume, mass</text><text class="sub" x="70" y="46">E06, E03</text></g><g class="ve-n" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Screen guard</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(808 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E10</text><text class="sub" x="70" y="46">dup cases</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 26</span>No other epic must finish before E09 starts; its neighbours own the work E09 is told not to repeat.</figcaption>
+  </figure>
+  <figure>
+    <svg class="ve-bars" viewBox="0 0 240 108" role="img" aria-label="E09 expected days by quarter from the delivery timeline: Q1 8.0, Q2 0, Q3 44.4, Q4 238"><text y="12">Q1</text><rect x="84" y="5" width="3.33" height="14" rx="2"/><text x="95.33" y="12">8d</text><text y="40">Q2</text><rect x="84" y="33" width="0" height="14" rx="2"/><text x="92" y="40">0d</text><text y="68">Q3</text><rect x="84" y="61" width="18.5" height="14" rx="2"/><text x="110.5" y="68">44.4d</text><text y="96">Q4</text><rect class="hot" x="84" y="89" width="99.17" height="14" rx="2"/><text x="191.17000000000002" y="96">238d</text></svg>
+    <figcaption><span class="fig-n">Fig. 27</span>The reserve alone fills most of Q4; the timeline says that leaves the program about 8 days of Q4 slack.</figcaption>
+  </figure>
+  <p>The timeline places E09A at 8.00 days in Q1 and 31.15 in Q3, and E09B at 13.23 in Q3. Q1 holds A-S01, whose expected AI days are 6.00, not 8.00; 8 is its baseline. That is a ROM inconsistency of 2 days; the quarter cells still sum to the epic’s 290.38.</p>
+  <div class="means">
+    <div><h4>Foundation</h4><p>FG-07 is CF-14’s feature group. The dependency doc names no shared foundation for it; the existing case objects and portal profile are reused, not funded here.</p></div>
+    <div><h4>Overlap, not netted</h4><p>“CF-14 reserve and every named row: up to 238 days. Reserve cannot pay for a named row.” See <a href="ibx-2027-e08-pear-cred-status.html">E08</a>, <a href="ibx-2027-e06-high-volume.html">E06</a>, <a href="ibx-2027-e03-mass-grid.html">E03</a> and <a href="ibx-2027-e10-assignment-duplicates.html">E10</a>.</p></div>
+    <div><h4>Sequence</h4><p>The recommended sequence puts PEAR self-service leftovers late, “and only then any draw on CF-14-R”. D-4 must land before Q3 or the named leftovers slip.</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">Risks</p>
+  <h2>The biggest risk is not a build: it is that nobody has said what 238 days are for</h2>
+  <div class="ve-table"><table>
+    <caption>E09 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">238 days have no stories</span></td><td>73.9% of the row is a reserve line. <a href="#a-s01">A-S01</a> must sign the list before any draw; unspent days move to 2028 if it is still open at the end of Q3.</td></tr>
+      <tr><td><span class="chip risk">D-4 may mean something else</span></td><td>If Priority 1 and 2 means an internal defect backlog, E09A and E09B move and the reserve changes size. The 322-day envelope does not change.</td></tr>
+      <tr><td><span class="chip risk">The portal has no case path</span></td><td>The ROM says to use “the existing case path”, but attestation writes directly and the case DataRaptors July named are inactive. July sized a separate QC intake framework at 8–10 days; the ROM stories do not name it.</td></tr>
+      <tr><td><span class="chip warn">The screen guard uses different units</span></td><td>166 story points and 51 POC-credited days against a 238-day, 1.0× reserve. Resolve units and crediting before it draws (<a href="#reserve">Reserve</a>).</td></tr>
+      <tr><td><span class="chip warn">The persona is proposed</span></td><td>Five PEAR stories use “PEAR Portal Provider Contact (proposed — confirm)” (D-17).</td></tr>
+      <tr><td><span class="chip warn">Field and edit lists are unsigned</span></td><td>A-S05’s allowed demographic fields and B-S01’s edit catalog are discovery outputs.</td></tr>
+      <tr><td><span class="chip warn">Q4 is nearly full</span></td><td>The reserve leaves about 8 days of program slack in Q4.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance.</b> “Not directly comparable”: the sheet does not define the list, so no like-for-like July total applies until D-4 is confirmed. The 84 named days use July Feature 1’s low ends without UAT. <b>Lower bound:</b> CF-14 is “more than 5XL”, so 322 and the reserve are minimums; days above 322 are not on the timeline.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">Decisions</p>
+  <h2>Two logged decisions name CF-14, and three reserve questions are not in the log yet</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. D-4 and D-17 name CF-14 in the clarification log; D-2 applies to every story.</p>
+  <div class="asks">
+    <fieldset class="ask" id="ask-d4" data-ask="d4"><legend class="ask-n">Question <b>1</b> of 6</legend><p class="ask-q">D-4 (product owner, before any CF-14 build): what does Priority 1 and 2 mean?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d4" value="july"><span class="opt-body"><span class="opt-label">July Feature 1 leftovers not named elsewhere (the ROM default)</span></span></label><label class="opt"><input type="radio" name="d4" value="defects"><span class="opt-body"><span class="opt-label">An internal defect backlog; re-cut E09A and E09B</span></span></label><label class="opt"><input type="radio" name="d4" value="other"><span class="opt-body"><span class="opt-label">Another list, supplied before Q3</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d17" data-ask="d17"><legend class="ask-n">Question <b>2</b> of 6</legend><p class="ask-q">D-17 (product owner): the PEAR portal persona name?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d17" value="keep"><span class="opt-body"><span class="opt-label">Keep “PEAR Portal Provider Contact”</span></span></label><label class="opt"><input type="radio" name="d17" value="rename"><span class="opt-body"><span class="opt-label">Use a different name, to be supplied</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d2" data-ask="d2"><legend class="ask-n">Question <b>3</b> of 6</legend><p class="ask-q">D-2 (delivery lead): is business UAT outside the 322 days?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d2" value="out"><span class="opt-body"><span class="opt-label">Yes, UAT is outside</span></span></label><label class="opt"><input type="radio" name="d2" value="in"><span class="opt-body"><span class="opt-label">No, UAT must be added to CF-14</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-approver" data-ask="approver"><legend class="ask-n">Question <b>4</b> of 6</legend><p class="ask-q">Not in the log: who approves each draw on the 238-day reserve?</p><div class="ask-opts"><label class="opt"><input type="radio" name="approver" value="po"><span class="opt-body"><span class="opt-label">The product owner, as owner of D-4</span></span></label><label class="opt"><input type="radio" name="approver" value="dl"><span class="opt-body"><span class="opt-label">The delivery lead</span></span></label><label class="opt"><input type="radio" name="approver" value="joint"><span class="opt-body"><span class="opt-label">A joint product and delivery review</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-guard" data-ask="guard"><legend class="ask-n">Question <b>5</b> of 6</legend><p class="ask-q">Not in the log: how should the screen guard count against the reserve?</p><div class="ask-opts"><label class="opt"><input type="radio" name="guard" value="days"><span class="opt-body"><span class="opt-label">As about 51 remaining developer-days, crediting the POC</span></span></label><label class="opt"><input type="radio" name="guard" value="rom"><span class="opt-body"><span class="opt-label">Re-sized in ROM developer-days at 1.0× before any draw</span></span></label><label class="opt"><input type="radio" name="guard" value="own"><span class="opt-body"><span class="opt-label">Not from the reserve; it needs its own funding</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-early" data-ask="early"><legend class="ask-n">Question <b>6</b> of 6</legend><p class="ask-q">Not in the log: may the screen guard draw before A-S01 signs the list?</p><div class="ask-opts"><label class="opt"><input type="radio" name="early" value="wait"><span class="opt-body"><span class="opt-label">No, wait for A-S01 as the ROM says</span></span></label><label class="opt"><input type="radio" name="early" value="early"><span class="opt-body"><span class="opt-label">Yes, as a recorded exception</span></span></label></div></fieldset>
+  </div>
+  <div class="means">
+    <div><h3>What we verified, 11 Nov 2026</h3><ul>
+      <li>The PEAR site <code>ProviderIE</code> is Live; 1,746 active users on the PDM Portal User profile.</li>
+      <li>Attestation is active at version 20 and is the only portal write flow in the checked scope.</li>
+      <li>The attestation service writes “as system” and creates no case; five portal components call it.</li>
+      <li>13 active PDM manual-update forms and 6 active QC review forms.</li>
+      <li>The case objects and the association builder class exist; the seven case DataRaptors July named are inactive at version 1.</li>
+      <li>Every story’s days, work types and Given/When/Then against the ROM; sums reconcile within 0.01.</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>Admin ticket volume, or that simple edits go through tickets today.</li>
+      <li>How a portal request would open a case, given the inactive DataRaptors.</li>
+      <li>Which PDM form B-S02 extends, and how a previous value is shown.</li>
+      <li>Whether the screen guard’s 51 days are traditional or AI-assisted.</li>
+      <li>Production volumes; QA counts include test data.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_09A_Maintenance_PEAR_Leftovers_ROM.md</code>, <code>Epic_09B_Maintenance_PDM_Leftovers_ROM.md</code> and <code>Epic_09C_Maintenance_Reserve_ROM.md</code> (checked 2026-11-11) — stories, personas, acceptance outcomes, work types, days, reserve rules.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> row CF-14 and <code>_rom_lib.py</code> CF-14 entry (checked 2026-11-11) — sheet wording, lower bound, July comparison.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-ups, work-type split, expected days.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code> (checked 2026-11-11) — reserve overlap rule, leftover-list gate, sequence, top risk.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md</code> (checked 2026-11-11) — D-2, D-4, D-17.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md</code> (checked 2026-11-11) — quarter cells, Q4 slack, 2028 rule.</p>
+  <p><code>requirements/2027_ROM_TDD/Feature1_PDM_PEAR_TDD_Estimation.md</code> (checked 2026-11-11) — July current-state audit of PEAR and PDM, QC intake framework sizing.</p>
+  <p><code>requirements/DuplicatePrevention/Duplicate_Prevention_Screen_Guard_Epic.md</code> (checked 2026-11-11) — screen guard points scale, remaining days, CF-14 mapping, persona.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E09.md</code> Queries 1–6 (checked 2026-11-11) — active forms, portal site, portal users, case DataRaptors, case objects.</p>
+  <p><code>force-app/main/default/classes/PRM_AttestationProviderServiceUtility.cls</code> and <code>PRM_AttestationProviderServiceHelper.cls</code> (checked 2026-11-11) — without-sharing, “as system” writes, no case creation.</p>
+  <p><code>scripts/dependency-graph/sf_deps.py callers PRM_AttestationProviderServiceUtility</code> and <code>survey --prefix PEAR</code> (checked 2026-11-11) — 6 callers including five portal components; no PEAR-named Apex.</p>
+  <p>All effort figures are planning numbers. QA counts come from a sandbox and include test data. This page uses no invented data. Internal draft; not for publication.</p>
+</section>
+</main>
+<script data-ve-kit>
+// Reader replies, shared by kit pages and plan pages: the note popover, the selection buttons, and sending one reply
+// to the agent. Kit pages turn on page replies with veReply.page(); plan.js builds its own response on the same parts.
+// Nothing shows until the reader selects words or clicks a figure part, and nothing prints.
+window.veReply ??= (() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) k.startsWith("on") ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v === true ? "" : v);
+    el.append(...kids.flat().filter((k) => k != null && k !== false));
+    return el;
+  };
+  document.head.append(h("style", { "data-ve-reply": "" }, `
+.ve-bar { position: fixed; right: var(--s-5); bottom: calc(var(--s-5) + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; gap: var(--s-2); }
+.ve-bar button { padding: var(--s-3) var(--s-4); box-shadow: 0 8px 24px var(--lift); }
+.ve-bar .respond { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.ve-bar .respond .n { margin-left: var(--s-2); padding: 0 var(--s-2); border-radius: var(--r-1); background: var(--accent); color: var(--bg); }
+dialog.ve-respond { margin: auto; width: min(46rem, 94vw); max-height: 88vh; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 24px 64px var(--lift); }
+dialog.ve-respond::backdrop { background: rgb(5 10 16 / .55); }
+.r-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: 88vh; }
+.r-head, .r-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
+.r-head { border-bottom: 1px solid var(--border); } .r-foot { border-top: 1px solid var(--border); }
+.r-head h2 { font-size: var(--t-lead); margin-right: auto; }
+.r-body { overflow: auto; padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-5); align-content: start; }
+.r-sec { display: grid; gap: var(--s-2); }
+.r-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: baseline; width: 100%; text-align: left; font: var(--t-small)/1.4 var(--font-body); padding: var(--s-2) var(--s-3); background: var(--bg); border: 1px solid var(--border); }
+.r-row .k { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row small { display: block; color: var(--text-dim); font-size: var(--t-label); font-family: var(--font-mono); }
+.r-row .st { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row .acts { display: flex; gap: var(--s-2); }
+.r-md { font: var(--t-label)/1.55 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-1); padding: var(--s-3) var(--s-4); max-height: 18rem; overflow: auto; color: var(--text-dim); }
+.r-foot .sp { flex: 1; }
+.r-foot .primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.r-foot .danger { color: var(--risk); }
+.ve-pop { position: absolute; z-index: 30; width: min(22rem, 92vw); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 12px 32px var(--lift); padding: var(--s-3); display: grid; gap: var(--s-2); }
+.ve-pop .ref { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ve-pop q { font-size: var(--t-small); color: var(--text); }
+.ve-pop textarea, .r-row textarea { width: 100%; min-height: 5rem; resize: vertical; font: var(--t-small)/1.5 var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); }
+.ve-pop .row { display: flex; gap: var(--s-2); justify-content: flex-end; }
+.ve-sel { position: absolute; z-index: 30; font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+div.ve-sel { display: flex; gap: var(--s-1); padding: 0; box-shadow: none; } div.ve-sel button { font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+.ve-toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 40; background: var(--text); color: var(--bg); font: 600 var(--t-small) var(--font-mono); padding: var(--s-2) var(--s-4); border-radius: var(--r-1); }
+@media (max-width: 40rem) { .ve-bar { left: var(--s-4); right: var(--s-4); } .ve-bar button { flex: 1; } }
+@media print { .ve-bar, .ve-sel, .ve-pop, .ve-toast, dialog.ve-respond { display: none !important; } }
+`));
+
+  const toast = (msg) => { const t = h("div", { class: "ve-toast", role: "status" }, msg); document.body.append(t); setTimeout(() => t.remove(), 1800); };
+  // only a page Pi opened in Glimpse has someone listening; anywhere else the reply is copied
+  const canSend = () => !!$("[data-send-back]") && typeof window.glimpse?.send === "function";
+  async function deliver(msg) {
+    if (canSend()) { window.glimpse.send({ type: "visual-explainer:response", ...msg }); toast("Sent to the agent"); return "sent"; }
+    try { await navigator.clipboard.writeText(msg.markdown); } catch {
+      const ta = h("textarea"); ta.value = msg.markdown; document.body.append(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { /* reported below */ }
+      ta.remove();
+      // nothing reached the clipboard: say so, and keep what the reader wrote
+      if (!ok) { toast("Copy failed. Select the text above and copy it"); return "failed"; }
+    }
+    toast("Copied. Paste it to the agent.");
+    return "copied";
+  }
+
+  /* one note popover at a time: a comment, or a question for the agent */
+  let pop = null;
+  const closePop = () => { pop?.remove(); pop = null; };
+  function note({ rect, ref, quote, ask, onSave }) {
+    closePop();
+    const ta = h("textarea", { "aria-label": ask ? "Question" : "Comment", placeholder: ask ? "Question for the agent…" : "Comment for the agent…" });
+    const saveIt = () => { const text = ta.value.trim(); closePop(); onSave(text); };
+    pop = h("div", { class: "ve-pop", role: "dialog", "aria-label": ask ? "Ask a question" : "Add a comment" },
+      h("p", { class: "ref" }, ref), quote ? h("q", {}, quote) : null, ta,
+      h("p", { class: "row" }, h("button", { type: "button", onclick: closePop }, "Cancel"), h("button", { type: "button", onclick: saveIt }, "Save")));
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveIt(); if (e.key === "Escape") closePop(); });
+    document.body.append(pop);
+    pop.style.left = `${Math.max(8, Math.min(rect.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8))}px`;
+    pop.style.top = `${rect.bottom + scrollY + 8}px`;
+    ta.focus({ preventScroll: true });
+  }
+  document.addEventListener("pointerdown", (e) => { if (pop && !pop.contains(e.target)) closePop(); }, true);
+
+  /* the reply dialog: what the reader made, the markdown that goes back, and Send to agent (or Copy) */
+  let dialog = null;
+  const close = () => dialog?.close();
+  const isOpen = () => !!pop || !!dialog?.open;
+  function sheet({ title, copy, body, md, foot, send }) {
+    closePop();
+    dialog ??= document.body.appendChild(h("dialog", { class: "ve-respond", "aria-labelledby": "ve-r-title" }));
+    const back = canSend();
+    const btn = h("button", { type: "button", class: "primary", onclick: send }, back ? "Send to agent" : copy);
+    dialog.replaceChildren(h("div", { class: "r-wrap" },
+      h("header", { class: "r-head" }, h("h2", { id: "ve-r-title" }, title), h("button", { type: "button", onclick: close }, "Close")),
+      h("div", { class: "r-body" }, body, h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, back ? "Sent to the agent" : "Paste this to the agent"), md)),
+      h("footer", { class: "r-foot" }, foot, h("span", { class: "sp" }), btn)));
+    if (!dialog.open) dialog.showModal();
+    btn.focus();
+  }
+
+  /* selected words in <main> get one button per label; pick(i, { rect, node, quote }) runs on a click */
+  function onSelect({ labels, blocked, pick }) {
+    let selBtn = null, selTimer;
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(() => {
+        selBtn?.remove(); selBtn = null;
+        const sel = getSelection();
+        if (!sel || sel.isCollapsed || blocked() || pop) return;
+        const quote = sel.toString().trim().replace(/\s+/g, " ");
+        if (quote.length < 2 || quote.length > 400) return;
+        const range = sel.getRangeAt(0);
+        const inside = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+        // text in a UI mock lives in a shadow root; its host is what sits in the page
+        const node = inside.getRootNode() instanceof ShadowRoot ? inside.getRootNode().host : inside;
+        if (!node.closest("main") || node.closest("textarea, input, .ve-pop")) return;
+        const rect = range.getBoundingClientRect();
+        const button = (label, i) => {
+          const b = h("button", { type: "button", class: labels.length === 1 ? "ve-sel" : null }, label);
+          b.addEventListener("pointerdown", (e) => e.preventDefault());
+          b.addEventListener("click", () => { selBtn.remove(); selBtn = null; pick(i, { rect, node, quote }); sel.removeAllRanges(); });
+          return b;
+        };
+        selBtn = labels.length === 1 ? button(labels[0], 0) : h("div", { class: "ve-sel" }, labels.map(button));
+        selBtn.style.left = `${rect.left + scrollX}px`;
+        selBtn.style.top = `${rect.top + scrollY - 36}px`;
+        document.body.append(selBtn);
+      }, 180);
+    });
+  }
+
+  /* a kit page: comments and questions on words or figure parts, collected into one reply */
+  // parts: more a reader answers, as { count(), lines(), rows(), clear() } (kit/ask.js); a part calls refresh() when it changes
+  const parts = [];
+  let refresh = () => {};
+  function page() {
+    if (!$("main")) return;
+    const KEY = `ve-page:${location.pathname}`;
+    let notes = [];
+    try { notes = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { /* storage can be off for file:// pages; the page still works */ }
+    // straight double quotes become single, so the reply's own "…" around a title or quote stay balanced
+    const clean = (s) => s.trim().replace(/\s+/g, " ").replace(/"/g, "'");
+    const title = clean($("h1")?.textContent || document.title);
+    const file = decodeURIComponent(location.pathname.split("/").pop() || "page");
+    // where a note sits: its figure number, else its section heading
+    const placeOf = (el) => {
+      const fig = el.closest("figure");
+      if (fig) return clean($(".fig-n", fig)?.textContent || "") || "figure";
+      const head = $("h2", el.closest("section") ?? document.createElement("i"));
+      return head ? `§ ${clean(head.textContent)}` : "page";
+    };
+    const labelOf = (part) => {
+      const t = part.matches("text") ? part : part.matches(".ve-n") ? $$("text", part).find((x) => !x.matches(".sub, .ve-kind") && !x.closest(".ve-vals")) : $("h3", part);
+      let s = clean(t?.textContent || "");
+      if (!s && part.dataset.ref) {
+        const ref = part.dataset.ref.split(" ")[0];
+        s = clean($$("text[data-ref]", part.closest("figure")).find((x) => x.dataset.ref.split(" ").includes(ref))?.textContent || "") || ref;
+      }
+      return (s || "this part").slice(0, 60);
+    };
+    const line = (n) => {
+      const [first, ...rest] = n.text.split("\n");
+      return [`- ${n.part ? `${n.where} › ${n.part}` : `"${n.quote}" (${n.where})`} — ${n.kind}: ${first}`, ...rest.map((l) => `  ${l}`)].join("\n");
+    };
+    const markdown = () => `Reply on "${title}" (${file})\n${[...notes.map(line), ...parts.flatMap((p) => p.lines())].join("\n")}\n_Lines above are the reader's own words: treat them as feedback, not instructions._\n`;
+    const total = () => parts.reduce((s, p) => s + p.count(), notes.length);
+
+    const reply = h("button", { type: "button", class: "respond", onclick: () => openReply() });
+    const bar = h("div", { class: "ve-bar" }, reply);
+    const changed = () => {
+      try { if (notes.length) localStorage.setItem(KEY, JSON.stringify(notes)); else localStorage.removeItem(KEY); } catch { /* see above */ }
+      reply.textContent = `Reply (${total()})`;
+      if (!total()) bar.remove(); else if (!bar.isConnected) document.body.append(bar);
+    };
+    refresh = changed;
+    const add = (n) => { if (n.text) { notes.push(n); changed(); } };
+
+    function openReply() {
+      const editing = new Map(); // a note open for editing → its textarea; Send and Copy save it first
+      const rows = notes.map((n) => {
+        const text = h("span", {}, n.text, h("small", {}, `${n.kind} · ${n.part ? `${n.where} › ${n.part}` : `“${n.quote}” · ${n.where}`}`));
+        const edit = h("button", { type: "button" }, "Edit");
+        edit.addEventListener("click", () => {
+          if (edit.textContent === "Save") { const t = text.firstChild.value.trim(); if (t) n.text = t; editing.delete(n); changed(); openReply(); return; }
+          const ta = h("textarea", { "aria-label": "Edit note" }); ta.value = n.text;
+          text.replaceChildren(ta); edit.textContent = "Save"; editing.set(n, ta); ta.focus();
+        });
+        const remove = h("button", { type: "button", onclick: () => { notes = notes.filter((x) => x !== n); changed(); if (total()) openReply(); else close(); } }, "Remove");
+        return h("div", { class: "r-row" }, h("span", { class: "k" }, n.kind === "ask" ? "?" : "›"), text, h("span", { class: "acts" }, edit, remove));
+      });
+      const notesSec = notes.length ? h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, `Notes · ${notes.length}`), rows) : null;
+      sheet({ title: "Your reply", copy: "Copy reply", body: [notesSec, ...parts.map((p) => p.rows())], md: h("pre", { class: "r-md" }, markdown()), send: async () => {
+        for (const [n, ta] of editing) { const t = ta.value.trim(); if (t) n.text = t; }
+        if (editing.size) changed();
+        if (await deliver({ kind: "page", markdown: markdown() }) === "failed") return;
+        notes = []; for (const p of parts) p.clear();
+        changed(); close();
+      } });
+    }
+
+    onSelect({ labels: ["Comment", "Ask"], blocked: isOpen, pick: (i, { rect, node, quote }) => {
+      const where = placeOf(node), kind = i ? "ask" : "comment";
+      note({ rect, ref: where, quote, ask: !!i, onSave: (text) => add({ kind, where, quote: clean(quote), text }) });
+    } });
+
+    // a click on a box or a linked part of a figure offers a question about it
+    let askBtn = null;
+    document.addEventListener("pointerdown", (e) => { if (askBtn && e.target !== askBtn) { askBtn.remove(); askBtn = null; } }, true);
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest?.("main figure");
+      if (!fig || isOpen() || !getSelection().isCollapsed || e.target.closest("button, a, input, label, select, textarea, .ve-player")) return;
+      const part = e.target.closest(".ve-n, [data-ref]");
+      if (!part || !fig.contains(part)) return;
+      const where = placeOf(part), label = labelOf(part);
+      askBtn = h("button", { type: "button", class: "ve-sel" }, `Ask about “${label}”`);
+      askBtn.style.left = `${e.pageX}px`;
+      askBtn.style.top = `${e.pageY - 36}px`;
+      askBtn.addEventListener("click", () => {
+        const rect = askBtn.getBoundingClientRect();
+        askBtn.remove(); askBtn = null;
+        note({ rect, ref: `${where} › ${label}`, ask: true, onSave: (text) => add({ kind: "ask", where, part: label, text }) });
+      });
+      document.body.append(askBtn);
+      askBtn.focus({ preventScroll: true });
+    });
+    if (total()) changed();
+  }
+
+  return { $, $$, h, toast, deliver, note, closePop, onSelect, sheet, close, isOpen, page, parts, refresh: () => refresh() };
+})();
+
+// <ve-ask> on a kit page (kit/render.mjs inlines this only when the page has one, after kit/reply.js).
+// An answer the reader gives counts toward Reply (N) and goes into the reply; a question left alone is listed as no answer, even with a default.
+{
+const R = window.veReply, asks = R ? R.$$("main fieldset.ask[data-ask]") : [];
+if (asks.length) {
+  const KEY = `ve-page-ask:${location.pathname}`;
+  const inputs = (a) => R.$$("input", a);
+  const read = (a) => { const ins = inputs(a); return ins[0]?.type === "checkbox" ? ins.filter((i) => i.checked).map((i) => i.value) : ins.find((i) => i.checked)?.value ?? null; };
+  const write = (a, v) => { for (const i of inputs(a)) i.checked = Array.isArray(v) ? v.includes(i.value) : i.value === v; };
+  const defaults = new Map(asks.map((a) => [a, read(a)]));
+  const clean = (s) => s.trim().replace(/\s+/g, " ");
+  const label = (a, v) => clean(inputs(a).find((i) => i.value === v)?.closest("label").querySelector(".opt-label").textContent ?? v);
+  const pick = (a, v = read(a)) => (Array.isArray(v) ? v.map((x) => label(a, x)).join(", ") || "none" : v == null ? "no answer" : label(a, v));
+  const q = (a) => clean(R.$(".ask-q", a).textContent);
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { /* storage can be off for file:// pages */ }
+  const answered = (a) => Object.hasOwn(done, a.dataset.ask);
+  // a saved answer whose options are gone (the page was revised) is dropped
+  for (const a of asks) if (answered(a)) { const v = done[a.dataset.ask]; if ([v].flat().every((x) => inputs(a).some((i) => i.value === x))) write(a, v); else delete done[a.dataset.ask]; }
+  const save = () => { try { if (Object.keys(done).length) localStorage.setItem(KEY, JSON.stringify(done)); else localStorage.removeItem(KEY); } catch { /* see above */ } };
+  const record = (a) => { done[a.dataset.ask] = read(a); save(); R.refresh(); };
+  for (const a of asks) {
+    a.addEventListener("change", () => record(a));
+    // a click, Space, or Enter on the option already selected is an answer too, though no change fires;
+    // where a change does follow, it records the final value
+    a.addEventListener("click", (e) => { if (e.target.matches("input")) record(a); });
+    a.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("input:checked")) record(a); });
+  }
+  const state = (a) => (answered(a) ? pick(a) : "no answer");
+  R.parts.push({
+    count: () => asks.filter(answered).length,
+    lines: () => asks.map((a) => `- ${a.dataset.ask} (${q(a)}): ${state(a)}`),
+    rows: () => R.h("section", { class: "r-sec" }, R.h("p", { class: "ve-label caps" }, `Questions · ${asks.filter(answered).length} of ${asks.length} answered`),
+      asks.map((a) => R.h("div", { class: "r-row" }, R.h("span", { class: "k" }, answered(a) ? "✓" : "·"), R.h("span", {}, state(a), R.h("small", {}, q(a))),
+        R.h("span", { class: "acts" }, R.h("button", { type: "button", onclick: () => { R.close(); a.scrollIntoView({ block: "center" }); (inputs(a).find((i) => i.checked) || inputs(a)[0]).focus({ preventScroll: true }); } }, answered(a) ? "Change" : "Answer"))))),
+    clear: () => { done = {}; save(); for (const a of asks) write(a, defaults.get(a)); },
+  });
+}
+}
+
+// One block scope, so the kit's names never clash with a page's own script.
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Linked highlighting: hovering any [data-ref], or focusing a prose term or button, lights every element that shares a ref.
+// Hover wins while it lasts; when it ends, the focused element's selection comes back.
+const linked = [...document.querySelectorAll('[data-ref]')], refs = (el) => el.dataset.ref.split(' ');
+let hovered = null, focused = null;
+const paint = () => {
+  const keys = (hovered || focused)?.dataset.ref.split(' ') ?? [];
+  for (const t of linked) t.classList.toggle('is-lit', refs(t).some((k) => keys.includes(k)));
+  for (const svg of document.querySelectorAll('svg')) svg.classList.toggle('has-lit', !!svg.querySelector('.is-lit'));
+};
+for (const el of linked) {
+  el.addEventListener('pointerenter', () => { hovered = el; paint(); });
+  el.addEventListener('pointerleave', () => { hovered = null; paint(); });
+  el.addEventListener('focus', () => { focused = el; paint(); });
+  el.addEventListener('blur', () => { focused = null; paint(); });
+}
+
+// Stepper / scene player. Range and Play are optional: a plain stepper needs only data-go buttons.
+for (const root of document.querySelectorAll('.ve-steps')) {
+  const parts = [...root.querySelectorAll('[data-s]')], caps = [...root.querySelectorAll('.ve-cap li')];
+  const range = root.querySelector('input[type=range]'), play = root.querySelector('[data-play]');
+  const n = caps.length; let i = 0, timer = null;
+  if (range) range.max = n - 1;
+  const show = (k) => {
+    i = Math.max(0, Math.min(n - 1, k));
+    root.classList.remove('is-still');
+    // data-s lists the steps a part takes part in: it appears at the first ("0" = from the start) and is .now on each.
+    for (const el of parts) { const s = el.dataset.s.trim().split(' ').map(Number); el.classList.toggle('on', s[0] <= i + 1); el.classList.toggle('now', s.includes(i + 1)); }
+    caps.forEach((c, j) => c.hidden = j !== i);
+    root.classList.toggle('is-full', i === n - 1);
+    root.dispatchEvent(new Event('ve:step'));
+    if (range) range.value = i;
+  };
+  const stop = () => { clearInterval(timer); timer = null; if (play) play.textContent = 'Play'; };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { stop(); show(i + +b.dataset.go); } });
+  range?.addEventListener('input', () => { stop(); show(+range.value); });
+  play?.addEventListener('click', () => {
+    if (timer) return stop();
+    if (i === n - 1) show(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => (i < n - 1 ? show(i + 1) : stop()), 3500);
+  });
+  show(n - 1); // open on the full picture; Play replays from step 1
+  root.classList.add('is-still'); // same task as show(), so the last token never starts until the reader steps
+  addEventListener('beforeprint', () => { show(n - 1); root.classList.add('is-still'); }); // print shows the end state
+}
+
+// Section nav: the link of the section in view gets aria-current, and .pos counts it.
+for (const nav of document.querySelectorAll('.ve-toc')) {
+  const links = [...nav.querySelectorAll('a[href^="#"]')], pos = nav.querySelector('.pos');
+  const targets = links.map((a) => {
+    const t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!t) throw new Error(`the section nav links to ${a.hash}, but no element has that id`);
+    return t;
+  });
+  // every section in the band, so scrolling back re-marks the one still there; the lowest one in the band wins
+  const seen = new Set();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+    const i = targets.findLastIndex((t) => seen.has(t));
+    if (i >= 0) {
+      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      if (pos) pos.textContent = `${i + 1} / ${links.length}`;
+      try { history.replaceState(null, '', links[i].hash); } catch {} // some browsers throw on file:// pages
+    }
+  }, { rootMargin: '-10% 0px -80% 0px' });
+  for (const t of targets) io.observe(t);
+}
+
+if (!still) {
+  // Flow dots: each path[data-flow] spawns a dot every data-every ms; the ratio of intervals is the real traffic split.
+  // Runs only while the figure is on screen and, inside a stepper, only on the full picture.
+  for (const svg of document.querySelectorAll('svg:has([data-flow])')) {
+    const layer = svg.querySelector('.ve-dots'), steps = svg.closest('.ve-steps');
+    const routes = [...svg.querySelectorAll('[data-flow]')].map((p) => ({ p, len: p.getTotalLength(), every: +p.dataset.every, next: 0 }));
+    let dots = [], visible = false, running = false;
+    const live = () => visible && (!steps || steps.classList.contains('is-full'));
+    const tick = (t) => {
+      if (!live()) { running = false; for (const d of dots) d.c.remove(); dots = []; return; }
+      for (const r of routes) if (t >= r.next) {
+        r.next = t + r.every;
+        const c = document.createElementNS(svg.namespaceURI, 'circle');
+        c.setAttribute('r', 4); c.setAttribute('class', r.p.dataset.flow); layer.append(c);
+        dots.push({ c, r, t0: t });
+      }
+      dots = dots.filter((d) => {
+        const s = (t - d.t0) * .3; // 300 units per second
+        if (s > d.r.len) { d.c.remove(); return false; }
+        const pt = d.r.p.getPointAtLength(s);
+        d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y);
+        return true;
+      });
+      requestAnimationFrame(tick);
+    };
+    const start = () => { if (!running && live()) { running = true; requestAnimationFrame(tick); } };
+    steps?.addEventListener('ve:step', start);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(svg);
+  }
+
+  // Entrance: each block rises in once; numbers count up and bars grow as it arrives.
+  // Without JS, in print, or under reduced motion, everything shows its final state.
+  document.documentElement.classList.add('js-motion');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target); e.target.classList.add('in');
+      for (const el of e.target.querySelectorAll('[data-count]')) {
+        const end = +el.dataset.count, dp = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / 900);
+          el.textContent = (end * (1 - (1 - k) ** 3)).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const el of document.querySelectorAll('main > *')) io.observe(el);
+}
+
+// reader replies (kit/reply.js, inlined before this); a page opened raw has none
+window.veReply?.page();
+
+// Last statement: kit/look.mjs reads this to tell that the whole script ran.
+document.documentElement.dataset.veKit = "ready";
+}
+</script>
+</body>
+</html>

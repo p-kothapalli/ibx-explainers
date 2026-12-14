@@ -412,12 +412,12 @@ svg .lk.dashed { stroke-dasharray: 6 4; }
   <p class="meta"><a href="../">← All IBX explainers</a></p>
   <p class="eyebrow">PRM credentialing · POC explainer library</p>
   <h1>Seven ideas for one goal: <span class="num">fewer repeated looks</span> at the same file</h1>
-  <p class="lead">Five proofs of concept and two proposed dashboards, each aimed at one part of a credentialing request’s life. Three were built and later removed by a sandbox refresh, one was removed on purpose, one is a concept, and two are proposals. <b>None of them is deployed in QA today.</b></p>
-  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip ok">Checked against QA on 8 Nov 2026</span> · also links the new <a href="practice-location-duplicate-check.html">Practice Location Duplicate Check</a> (solution design, not built)</p>
+  <p class="lead">Five proofs of concept and two proposed dashboards, each aimed at one part of a credentialing request’s life. Three were built and later removed by a sandbox refresh, one was removed on purpose, one is a concept, and two are proposals. <b>None of the seven is deployed in QA today.</b> Two duplicate-prevention explainers sit beside them.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip ok">Checked against QA on 8 Nov 2026</span> · also links two duplicate-prevention explainers: <a href="practice-location-duplicate-check.html">Practice Location Duplicate Check</a> (solution design, not built) and <a href="group-name-fuzzy-match.html">Group Name Fuzzy Match</a> (built; QA components present but not wired into the PAR form, checked 10 Nov 2026)</p>
 </header>
 
 <figure>
-  <div class="frame"><svg class="ve-svg" viewBox="0 0 960 340" aria-label="Eight explainers sorted by maturity. Concept: Review Once. Proposed: Operations Dashboard and Admin Operations. Solution design: Duplicate Check. Built but not deployed: Cred Agent, Tile Dashboard and CAQH Viewer, wiped by the 7 August refresh. Removed and parked: Location History, removed 15 October. Every path into QA is blocked: zero items are in QA today." role="img" style="--ve-min: 823px">
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1170 340" aria-label="Nine explainers sorted by maturity. Concept: Review Once. Proposed: Operations Dashboard and Admin Operations. Solution design: Practice Location Duplicate Check. Built but not wired: Group Name Fuzzy Match, whose components are in QA but not used by the active PAR form. Built but wiped: Cred Agent, Tile Dashboard and CAQH Viewer, wiped by the 7 August refresh. Removed and parked: Location History, removed 15 October. No item is live in QA today." role="img" style="--ve-min: 1003px">
     <rect class="ve-bnd" x="20" y="20" width="172" height="208" rx="8"/>
     <text class="ve-bnd-t" x="32" y="40">concept</text>
     <rect class="ve-bnd" x="212" y="20" width="172" height="208" rx="8"/>
@@ -425,9 +425,11 @@ svg .lk.dashed { stroke-dasharray: 6 4; }
     <rect class="ve-bnd" x="404" y="20" width="172" height="208" rx="8"/>
     <text class="ve-bnd-t" x="416" y="40">solution design</text>
     <rect class="ve-bnd" x="596" y="20" width="172" height="208" rx="8"/>
-    <text class="ve-bnd-t" x="608" y="40">built · wiped</text>
+    <text class="ve-bnd-t" x="608" y="40">deployed only</text>
     <rect class="ve-bnd" x="788" y="20" width="172" height="208" rx="8"/>
-    <text class="ve-bnd-t" x="800" y="40">removed · parked</text>
+    <text class="ve-bnd-t" x="800" y="40">built · wiped</text>
+    <rect class="ve-bnd" x="980" y="20" width="172" height="208" rx="8"/>
+    <text class="ve-bnd-t" x="992" y="40">removed · parked</text>
 
     <path class="ve-e is-async" d="M106 228 V272"/>
     <text class="ve-x" x="106" y="256">✕</text>
@@ -438,32 +440,35 @@ svg .lk.dashed { stroke-dasharray: 6 4; }
     <path class="ve-e is-async" d="M490 228 V272"/>
     <text class="ve-x" x="490" y="256">✕</text>
     <text class="ve-el l" x="478" y="258">not built</text>
-    <path class="ve-e is-hot" d="M682 228 V272"/>
-    <text class="ve-x" x="682" y="256">✕</text>
-    <text class="ve-el l" x="670" y="258">wiped 7 Aug</text>
-    <path class="ve-e" d="M874 228 V272"/>
+    <path class="ve-e" d="M682 228 V272"/>
+    <text class="ve-el l" x="674" y="258">not wired</text>
+    <path class="ve-e is-hot" d="M874 228 V272"/>
     <text class="ve-x" x="874" y="256">✕</text>
-    <text class="ve-el l" x="862" y="258">removed 15 Oct</text>
+    <text class="ve-el l" x="862" y="258">wiped 7 Aug</text>
+    <path class="ve-e" d="M1066 228 V272"/>
+    <text class="ve-x" x="1066" y="256">✕</text>
+    <text class="ve-el l" x="1054" y="258">removed 15 Oct</text>
 
     <g class="ve-n dot" data-ref="concept"><rect class="sh" x="28" y="56" width="156" height="44" rx="6"/><text x="106" y="78">Review Once</text></g>
     <g class="ve-n dash" data-ref="proposed"><rect class="sh" x="220" y="56" width="156" height="44" rx="6"/><text x="298" y="78">Ops Dashboard</text></g>
     <g class="ve-n dash" data-ref="proposed"><rect class="sh" x="220" y="112" width="156" height="44" rx="6"/><text x="298" y="134">Admin Operations</text></g>
-    <g class="ve-n dash is-new"><rect class="sh" x="412" y="56" width="156" height="44" rx="6"/><text x="490" y="78">Duplicate Check</text></g>
-    <g class="ve-n" data-ref="built"><rect class="sh" x="604" y="56" width="156" height="44" rx="6"/><text x="682" y="78">Cred Agent</text></g>
-    <g class="ve-n" data-ref="built"><rect class="sh" x="604" y="112" width="156" height="44" rx="6"/><text x="682" y="134">Tile Dashboard</text></g>
-    <g class="ve-n" data-ref="built"><rect class="sh" x="604" y="168" width="156" height="44" rx="6"/><text x="682" y="190">CAQH Viewer</text></g>
-    <g class="ve-n is-gone"><rect class="sh" x="796" y="56" width="156" height="44" rx="6"/><text x="874" y="78">Location History</text></g>
+    <g class="ve-n dash"><rect class="sh" x="412" y="56" width="156" height="44" rx="6"/><text x="490" y="78">Location check</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="604" y="56" width="156" height="44" rx="6"/><text x="682" y="78">Group match</text></g>
+    <g class="ve-n" data-ref="built"><rect class="sh" x="796" y="56" width="156" height="44" rx="6"/><text x="874" y="78">Cred Agent</text></g>
+    <g class="ve-n" data-ref="built"><rect class="sh" x="796" y="112" width="156" height="44" rx="6"/><text x="874" y="134">Tile Dashboard</text></g>
+    <g class="ve-n" data-ref="built"><rect class="sh" x="796" y="168" width="156" height="44" rx="6"/><text x="874" y="190">CAQH Viewer</text></g>
+    <g class="ve-n is-gone"><rect class="sh" x="988" y="56" width="156" height="44" rx="6"/><text x="1066" y="78">Location History</text></g>
 
-    <rect class="ve-bnd" x="20" y="272" width="940" height="56" rx="8"/>
-    <text class="ve-bnd-t" x="32" y="292">deployed in QA today · live check 8 Nov 2026</text>
-    <text class="ve-tag key" x="490" y="314" text-anchor="middle">0 items in QA</text>
+    <rect class="ve-bnd" x="20" y="272" width="1132" height="56" rx="8"/>
+    <text class="ve-bnd-t" x="32" y="292">live in QA today · checks 8 Nov and 10 Nov 2026</text>
+    <text class="ve-tag key" x="586" y="314" text-anchor="middle">0 items live · Group Fuzzy Match is deployed but not wired</text>
   </svg></div>
-  <figcaption><span class="fig-n">Fig. 1</span>Every item is blocked from QA today: three were wiped, one was removed on purpose, and four were never built.</figcaption>
+  <figcaption><span class="fig-n">Fig. 1</span>No item is live in QA today: three were wiped, one was removed on purpose, four were never built, and the group match is deployed but not wired into the PAR form.</figcaption>
 </figure>
 
 <div class="kpis">
-  <div class="kpi"><span class="ve-label">POCs and proposals</span><span class="val"><span data-count="7">7</span><span class="unit">items</span></span><small>plus 1 new solution design</small></div>
-  <div class="kpi"><span class="ve-label">Deployed in QA today</span><span class="val"><span data-count="0">0</span><span class="unit">items</span></span><small>live check, 8 Nov 2026</small></div>
+  <div class="kpi"><span class="ve-label">POCs and proposals</span><span class="val"><span data-count="7">7</span><span class="unit">items</span></span><small>plus 2 duplicate-prevention pages</small></div>
+  <div class="kpi"><span class="ve-label">Live in QA today</span><span class="val"><span data-count="0">0</span><span class="unit">items</span></span><small>8 Nov check · group match not wired (10 Nov)</small></div>
   <div class="kpi"><span class="ve-label">Built, then wiped</span><span class="val"><span data-count="3">3</span><span class="unit">POCs</span></span><small>7 Aug 2026 sandbox refresh</small></div>
   <div class="kpi"><span class="ve-label">Org Apex limit, reached</span><span class="val"><span data-count="6">6</span><span class="unit">M chars</span></span><small>6,000,000 characters · blocks Cred Agent</small></div>
 </div>
@@ -524,6 +529,7 @@ svg .lk.dashed { stroke-dasharray: 6 4; }
     </ul></div>
     <div class="jr new" role="listitem"><h3>New · PAR form data entry</h3><ul>
       <li><a href="practice-location-duplicate-check.html">Practice Location Duplicate Check</a> <span class="chip info">Solution design · not built</span><small>How the PAR form will rank look-alike Practice Locations by facility NPI and current address; only an exact match holds Next.</small></li>
+      <li><a href="group-name-fuzzy-match.html">Group Name Fuzzy Match</a> <span class="chip warn">Built · QA components present</span><small>How real QA group names become Confirmed by exact cleaning or Probable at an 80% character-pair score; not yet wired into the active PAR form.</small></li>
     </ul></div>
   </div>
 </section>
@@ -538,7 +544,7 @@ svg .lk.dashed { stroke-dasharray: 6 4; }
     <li><b>E3</b> · specification or plan, a mockup and QA queries.</li>
   </ul>
   <div class="ve-table"><table>
-    <caption>Maturity and evidence for each item, as of 8 Nov 2026</caption>
+    <caption>Maturity and evidence for each item, as of 8 Nov 2026; Group Name Fuzzy Match checked 10 Nov 2026</caption>
     <thead><tr><th scope="col">Item</th><th scope="col">Maturity</th><th scope="col">Evidence</th><th scope="col">In QA today</th></tr></thead>
     <tbody>
       <tr><td><a href="cred-agent-caqh-match.html">Cred Agent</a></td><td><span class="chip warn">Built · not deployed</span></td><td>E1</td><td><span class="chip risk">No</span></td></tr>
@@ -549,10 +555,12 @@ svg .lk.dashed { stroke-dasharray: 6 4; }
       <tr><td><a href="credentialing-operations-dashboard.html">Operations Dashboard</a></td><td><span class="chip info">Proposed</span></td><td>E3</td><td><span class="chip risk">No</span></td></tr>
       <tr><td><a href="admin-operations-dashboard.html">Admin Operations</a></td><td><span class="chip info">Proposed</span></td><td>E3</td><td><span class="chip risk">No</span></td></tr>
       <tr><td><a href="practice-location-duplicate-check.html">Duplicate Check</a> <small>added after the 8 Nov check</small></td><td><span class="chip info">Solution design · not built</span></td><td>Design prompt v1.1 <small>no E level assigned here</small></td><td><span class="chip risk">No</span> <small>nothing built to deploy</small></td></tr>
+      <tr><td><a href="group-name-fuzzy-match.html">Group Name Fuzzy Match</a> <small>added 10 Nov</small></td><td><span class="chip warn">Built · QA components present</span></td><td>E1 <small>replayed in QA 10 Nov</small></td><td><span class="chip warn">Components only</span> <small>not wired into the active PAR form</small></td></tr>
     </tbody>
   </table></div>
   <div class="note">
     <p><span class="chip ok">Verified 8 Nov 2026</span> A live query of the QA org found none of the POC Apex classes or components. Only pre-existing pieces they reuse are present.</p>
+    <p><span class="chip ok">Verified 10 Nov 2026</span> The group duplicate check’s classes and panel are in QA, but the active PAR form and its active submit procedure reference neither.</p>
   </div>
 </section>
 
@@ -568,8 +576,9 @@ svg .lk.dashed { stroke-dasharray: 6 4; }
       <li><time datetime="2026-11-03">3–4 Nov</time><span class="chip info">Specified</span> Operations and Admin dashboards specified</li>
       <li class="key"><time datetime="2026-11-08">8 Nov</time><span class="chip info">Checked</span> Live check: no POC component in QA</li>
       <li><time datetime="2026-11-09">9 Nov</time><span class="chip info">Designed</span> Practice Location Duplicate Check solution design v1.1</li>
+      <li class="key"><time datetime="2026-11-10">10 Nov</time><span class="chip info">Checked</span> Group Name Fuzzy Match replayed in QA: components present, not wired into the PAR form</li>
     </ol>
-    <figcaption><span class="fig-n">Fig. 3</span>Filled dots were built; dashed dots were removed; the 8 Nov live check is the latest fact this index rests on.</figcaption>
+    <figcaption><span class="fig-n">Fig. 3</span>Filled dots were built; dashed dots were removed; the 8 Nov and 10 Nov live checks are the latest facts this index rests on.</figcaption>
   </figure>
   <p>Three POCs were deployed in June and removed by the 7 Aug sandbox refresh. The Cred Agent cannot be redeployed while the org is at its 6,000,000-character Apex limit.</p>
   <p>Location History was built in September and removed by decision in October. Both dashboards were specified in early November.</p>
@@ -610,7 +619,7 @@ svg .lk.dashed { stroke-dasharray: 6 4; }
     <li><a href="admin-operations-dashboard.html">Admin Operations</a> — the platform view</li>
     <li><a href="practice-location-change-history.html">Location History</a> — after credentialing</li>
   </ol>
-  <p>The <a href="practice-location-duplicate-check.html">Practice Location Duplicate Check</a> is not yet on this path.</p>
+  <p>The two duplicate-prevention explainers, <a href="practice-location-duplicate-check.html">Practice Location Duplicate Check</a> and <a href="group-name-fuzzy-match.html">Group Name Fuzzy Match</a>, are not yet on this path.</p>
   <div class="means">
     <div><h3>Decide the order</h3><p>The presenter path is a starting point for prioritization.</p></div>
   </div>
@@ -655,8 +664,9 @@ svg .lk.dashed { stroke-dasharray: 6 4; }
   <p><code>requirements/AgenticAI/CredAgent_LiveCAQH_Check_2026-10-19.md</code> line 12 (checked 2026-11-08) — the 7 Aug 2026 refresh removed the June deployments.</p>
   <p><code>requirements/PracticeLocation_ChangeHistory_POC_ChangeLog.md</code> line 20 (checked 2026-11-08) — removal on 15 Oct 2026.</p>
   <p><code>requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md</code> (checked 2026-11-08) — the live check behind every maturity label.</p>
-  <p>The Duplicate Check entry comes from its own page, <a href="practice-location-duplicate-check.html">Practice Location Duplicate Check</a>. Each POC page lists its own sources.</p>
-  <p>This index uses no illustrative data; each linked page labels its own. The “N” values in the data-label cards are placeholders, not numbers. Maturity reflects a live QA check on 8 Nov 2026. Internal draft; not for publication.</p>
+  <p><code>requirements/SOQL/2026-11-10_DuplicateGroupExplainerActivationCheck.md</code> (checked 2026-11-10) — the active PAR form and submit procedure do not reference the group duplicate check.</p>
+  <p>The two duplicate-prevention entries come from their own pages, <a href="practice-location-duplicate-check.html">Practice Location Duplicate Check</a> and <a href="group-name-fuzzy-match.html">Group Name Fuzzy Match</a>. Each POC page lists its own sources.</p>
+  <p>This index uses no illustrative data; each linked page labels its own. The “N” values in the data-label cards are placeholders, not numbers. Maturity reflects a live QA check on 8 Nov 2026; the Group Name Fuzzy Match entry was checked on 10 Nov 2026. Internal draft; not for publication.</p>
 </section>
 </main>
 <script data-ve-kit>

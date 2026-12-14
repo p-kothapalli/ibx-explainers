@@ -1,0 +1,1550 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E01 Credentialing agent and reconciliation: a supervised Cred Agent, three notices and delivery proof</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style data-ve-kit>
+/* visual-explainer kit. The renderer inlines this file at <link rel="stylesheet" data-ve-kit>.
+   Tokens sit in :where(), so a page's own :root rules (topic motif, a named palette) always win.
+   A page picks its register with <html data-register="instrument|blueprint|paper|editorial">; Instrument is the default. */
+
+/* scale, shared by every register */
+:where(:root) {
+  color-scheme: light dark;
+  --t-label: .75rem; --t-small: .875rem; --t-body: 1rem; --t-lead: 1.25rem; --t-h2: 1.625rem; --t-h1: clamp(2.25rem, 5.5vw, 4rem);
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --r-1: 4px; --r-2: 10px;
+  --ease: cubic-bezier(.16,1,.3,1); --fast: 150ms; --med: 300ms; --slow: 500ms;
+}
+
+/* Instrument (default): Geist, near-black and amber; dark first */
+:where(:root) {
+  --bg: #0b0d0c; --surface: #121614; --border: #1f2522; --border-bright: #5e6662;
+  --text: #e6ebe8; --text-dim: #919d97; --accent: #f2a93b; --accent-dim: rgba(242,169,59,.14);
+  --ok: #6fcf97; --warn: #e8c547; --risk: #ef6f5c; --info: #6cb6e0;
+  --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  --font-body: 'Geist', 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: var(--font-body); --display-weight: 600;
+  --stage: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root) {
+    --bg: #f4f5f3; --surface: #ffffff; --border: #dfe3e0; --border-bright: #888e8b;
+    --text: #121614; --text-dim: #545e59; --accent: #955700; --accent-dim: rgba(149,87,0,.12);
+    --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890;
+    --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  }
+}
+
+/* Blueprint: IBM Plex, blue-black, a 24px line grid on the stage, r-1 everywhere; dark first */
+:where(:root[data-register="blueprint"]) {
+  --bg: #0d1520; --surface: #132031; --border: #22324a; --border-bright: #596b87;
+  --text: #e3ecf5; --text-dim: #92a6bb; --accent: #ffb547; --accent-dim: rgba(255,181,71,.14);
+  --ok: #6fd3a0; --warn: #e8d36a; --risk: #ff7b6b; --info: #7cc0f0;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-2: 4px;
+  --stage: linear-gradient(color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root[data-register="blueprint"]) {
+    --bg: #f2f6fa; --surface: #ffffff; --border: #d6e0ea; --border-bright: #818f9e;
+    --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --accent-dim: rgba(163,71,0,.12);
+    --ok: #1c7443; --warn: #776300; --risk: #b0341e; --info: #145f99;
+  }
+}
+
+/* Paper: Newsreader headings over Atkinson Hyperlegible, ink blue; light first */
+:where(:root[data-register="paper"]) {
+  --bg: #f7f7f4; --surface: #ffffff; --border: #e3e3dc; --border-bright: #8e8e8a;
+  --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --accent-dim: rgba(44,76,208,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --font-display: 'Newsreader', Georgia, serif; --display-weight: 500;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="paper"]) {
+    --bg: #111316; --surface: #181b1f; --border: #262a30; --border-bright: #62676c;
+    --text: #e8e8e3; --text-dim: #9ba1a9; --accent: #93a6ff; --accent-dim: rgba(147,166,255,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f0806b; --info: #6fb8dc;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* Editorial: Instrument Serif display over Instrument Sans; light first */
+:where(:root[data-register="editorial"]) {
+  --bg: #fbfbf9; --surface: #f1f0ec; --border: #e2e0da; --border-bright: #8c8a85;
+  --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --accent-dim: rgba(204,52,24,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif; --display-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="editorial"]) {
+    --bg: #0f0f0f; --surface: #1a1a19; --border: #2b2a28; --border-bright: #696763;
+    --text: #f2f0eb; --text-dim: #a4a19b; --accent: #ff6e50; --accent-dim: rgba(255,110,80,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f57fa2; --info: #7cb8e8;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* base */
+html { font-size: 17px; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 var(--t-body)/1.6 var(--font-body); text-wrap: pretty; font-kerning: normal; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-dim); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { max-width: 64rem; margin: 0 auto; padding: var(--s-8) var(--s-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+section, figure, header { min-width: 0; }
+header { display: grid; gap: var(--s-4); }
+header + figure { margin-top: calc(var(--s-6) - var(--s-8)); }
+/* text-box trims to cap height and baseline, so gaps are measured from the letters, not the line box */
+h1, h2, .kpi .val { text-box: trim-both cap alphabetic; }
+h1 { font-size: var(--t-h1); line-height: 1.05; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.035em; text-wrap: balance; max-width: 16ch; margin-bottom: var(--s-2); }
+h1 .num { color: var(--accent); font-variant-numeric: tabular-nums; }
+h2 { font-size: var(--t-h2); line-height: 1.2; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.015em; text-wrap: balance; }
+/* section opener: hairline, mono label in columns 1–3, h2 in 4–12, on one baseline */
+.sec-head { display: grid; gap: var(--s-3) var(--s-5); align-items: baseline; border-top: 1px solid var(--border); padding-top: var(--s-5); margin-bottom: var(--s-6); }
+@media (min-width: 52rem) { .sec-head { grid-template-columns: 3fr 9fr; } }
+/* the other opener, a bare label above the h2, gets the same gaps, so the h2 never sits on the figure below */
+section > .ve-label:has(+ h2) { margin-bottom: var(--s-3); }
+section > h2 { margin-bottom: var(--s-6); }
+h3 { font-size: var(--t-body); line-height: 1.3; font-weight: 600; }
+.eyebrow { display: flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ''; width: 1.25rem; height: 2px; background: currentColor; }
+.ve-label { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.caps { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--text); }
+.lead { font-size: var(--t-lead); line-height: 1.5; color: var(--text-dim); max-width: 44ch; }
+.lead b { color: var(--text); font-weight: 600; }
+.meta { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.unit { font-size: .5em; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+code { font: .875em var(--font-mono); font-variant-ligatures: none; }
+/* prose by element, at zero specificity so a page's own rules win: the measure on a section's own text (a card or a table sets
+   its own), code blocks, bare lists, and the gaps between a section's blocks (text to text closer than a block, the line after
+   an h3 closest). The opener keeps its own gaps, so h2 gets none. */
+:where(main, section:not(.sources)) > :where(p, ul, ol) { max-width: 65ch; }
+:where(pre) { font: 500 var(--t-small)/1.55 var(--font-mono); font-variant-ligatures: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); overflow-x: auto; }
+:where(pre) code { font: inherit; }
+:where(main :is(ul, ol):not([class])) { padding-left: 1.25rem; display: grid; gap: var(--s-2); }
+:where(section:not(.sources) > * + :not(h2)) { margin-top: var(--s-5); }
+:where(section:not(.sources) > :is(p, ul, ol) + :is(p, ul, ol)) { margin-top: var(--s-3); }
+:where(section:not(.sources) > h3 + *) { margin-top: var(--s-2); }
+
+/* section nav for 4+ sections: a sticky bar before <main>, aligned to its column; the links alone scroll sideways on a phone, and
+   kit.js marks the section in view */
+.ve-toc { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--s-4); padding: 0 max(var(--s-5), (100% - 64rem) / 2 + var(--s-5)); background: var(--bg); border-bottom: 1px solid var(--border); }
+.ve-toc > div { display: flex; flex: 1; gap: var(--s-1); min-width: 0; padding: var(--s-2) 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.ve-toc > div::-webkit-scrollbar { display: none; }
+.ve-toc a { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); text-decoration: none; padding: var(--s-2); border-radius: var(--r-1); white-space: nowrap; }
+.ve-toc a:hover { color: var(--text); }
+.ve-toc a[aria-current] { color: var(--text); background: var(--accent-dim); }
+.ve-toc .pos { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(body:has(> .ve-toc) main > *) { scroll-margin-top: 4rem; }
+
+/* figure: the stage is a faint dot grid, so nodes read as objects placed on it */
+.frame { background: var(--stage), var(--bg); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-5); overflow-x: auto; }
+figcaption { font-size: var(--t-body); color: var(--text-dim); margin-top: var(--s-3); max-width: 65ch; }
+.fig-n { font: 600 var(--t-label) var(--font-mono); color: var(--text); margin-right: var(--s-2); }
+
+/* diagram kit (references/diagrams.md) */
+/* min-width keeps 14-unit labels >= 12px as rendered; narrow screens scroll the frame instead. kit/render.mjs sets --ve-min for a viewBox wider than 816. */
+.ve-svg { width: 100%; min-width: var(--ve-min, 700px); height: auto; display: block; font: 500 17px var(--font-body); }
+.ve-n .sh { fill: url(#ve-node); stroke: var(--border-bright); stroke-width: 1.5; filter: drop-shadow(0 6px 14px var(--lift)); transition: stroke var(--fast) var(--ease), opacity var(--med) var(--ease); }
+.ve-n .lid { fill: var(--node-top); }
+.ve-n.is-key .sh { fill: color-mix(in srgb, var(--accent) 11%, var(--surface)); stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) var(--halo), transparent)); }
+.ve-n text { fill: var(--text); text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+.ve-n .sub { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-n .gl { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-linejoin: round; }
+.ve-n .ve-kind { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ve-n.is-key .gl { stroke: var(--accent); }
+.ve-e { fill: none; stroke: var(--text-dim); stroke-width: 1.75; marker-end: url(#ve-ah); }
+.ve-e.is-hot { stroke: var(--accent); stroke-width: 2.75; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.ve-e.is-async { stroke-dasharray: 6 5; }
+.ve-el { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.ve-el.l { text-anchor: end; } .ve-el.r { text-anchor: start; }
+/* a dashed boundary around a group, with a mono tag in its corner */
+.ve-bnd { fill: none; stroke: var(--border-bright); stroke-width: 1; stroke-dasharray: 6 5; }
+.ve-bnd-t { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+/* a plain mono label on a drawing (a note, a count); .key and .risk color it */
+.ve-tag { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-tag.key { fill: var(--accent); } .ve-tag.risk { fill: var(--risk); }
+/* a slot in a queue or worker pool; .is-on fills it (.on is the stepper's) */
+.ve-slot { fill: var(--surface); stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-slot.is-on { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.75; }
+/* chart axes and ticks, and their labels */
+.ve-axis { fill: none; stroke: var(--border-bright); stroke-width: 1; }
+.ve-axis-t { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; font-variant-numeric: tabular-nums; }
+/* <ve-flow> on a page: its labels stay at 12 px or more, and a small drawing grows no more than 1.3× (kit/flow.mjs sets both) */
+.ve-svg.ve-flow { min-width: var(--min); max-width: var(--max); }
+/* flags on <ve-flow> parts: new, gone (an arrow also gets ✕) */
+.ve-n.is-new .sh { stroke: var(--ok); stroke-dasharray: 6 4; }
+.ve-n.is-gone .sh { stroke: var(--risk); stroke-dasharray: 3 4; opacity: .7; }
+.ve-n.is-gone text { text-decoration: line-through; }
+.ve-e.is-new { stroke: var(--ok); }
+.ve-e.is-gone { stroke: var(--risk); stroke-dasharray: 3 4; }
+/* a walked machine (references/machines.md): a state that can still reach a broken rule, the shortest way there, and the state
+   that breaks it; later rules win, so the breaking state stays red on the path */
+.ve-n.is-may-break .sh { stroke: var(--warn); } .ve-n.is-may-break:not(.is-key) .sh { fill: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+/* in a stepper the path lights only on its last step, the full picture; elsewhere it is always lit. :where() keeps the
+   condition from adding specificity, so .is-breaks below still wins and the breaking state stays red */
+.ve-n.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) .sh, .ve-e.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) { stroke: var(--accent); }
+.ve-n.is-breaks .sh, .ve-steps .ve-n.is-breaks.now > .sh { stroke: var(--risk); stroke-width: 2.5; stroke-dasharray: 6 3; }
+.ve-x { fill: var(--risk); font: 600 16px var(--font-mono); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+/* <ve-stack>: one bar split in proportion; labels under their segments */
+.ve-stack rect { fill: color-mix(in srgb, var(--text) 9%, var(--surface)); stroke: var(--border-bright); stroke-width: 1.5; }
+.ve-stack rect.hot { fill: var(--accent-dim); stroke: var(--accent); }
+.ve-stack text { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+
+/* numbered callouts and edge numbers (references/diagrams.md): .now fills the current one; .q keeps an edge number quiet until its step */
+.ve-co circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.75; }
+.ve-co text { fill: var(--accent); font: 600 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.ve-co.now circle { fill: var(--accent); } .ve-co.now text { fill: var(--surface); }
+.ve-co.q circle { stroke: var(--border-bright); } .ve-co.q text { fill: var(--text-dim); }
+.ve-co.q.now circle { fill: var(--accent); stroke: var(--accent); } .ve-co.q.now text { fill: var(--surface); }
+
+/* dimension lines (references/diagrams.md) */
+.ve-dim path { fill: none; stroke-width: 1; } .ve-dim .ext { stroke: var(--border-bright); } .ve-dim .ln { stroke: var(--text-dim); }
+.ve-dim text { fill: var(--text); font: 500 14px var(--font-mono); text-anchor: middle; }
+.ve-dim.is-key .ln { stroke: var(--accent); } .ve-dim.is-key text { fill: var(--accent); }
+
+/* flow dots: they travel under the nodes, so a dot enters a box and leaves from the far side */
+[data-flow] { fill: none; stroke: none; }
+.ve-dots circle { fill: var(--text); }
+.ve-dots .hit { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+.ve-steps:not(.is-full) .ve-dots { display: none; }
+
+/* linked highlighting: same data-ref lights up together */
+/* Dim shapes, never text below 4.5:1: unlit labels drop to --text-dim instead of fading. */
+.ve-ref { text-decoration: underline dotted var(--text-dim) 1px; text-underline-offset: .22em; border-radius: var(--r-1); transition: background var(--fast) var(--ease); }
+.ve-ref.is-lit { background: var(--accent-dim); text-decoration-color: var(--accent); }
+svg [data-ref] { transition: opacity var(--med) var(--ease); }
+svg.has-lit path[data-ref]:not(.is-lit), svg.has-lit g[data-ref]:not(.is-lit) .sh { opacity: .25; }
+svg.has-lit g[data-ref]:not(.is-lit) text, svg.has-lit text[data-ref]:not(.is-lit) { fill: var(--text-dim); }
+.ve-n.is-lit .sh { stroke: var(--accent); }
+.ve-e.is-lit { stroke: var(--accent); }
+.ve-el.is-lit { fill: var(--text); }
+.case.is-lit { border-color: var(--accent); }
+
+/* stepper / scene player */
+/* Future steps: shapes stay as a faint outline; their labels are hidden, not faded to an unreadable gray. */
+.ve-steps [data-s] { transition: opacity var(--slow) var(--ease), stroke-dashoffset var(--slow) var(--ease); }
+.ve-steps [data-s]:not(.on) { opacity: .15; }
+.ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 0; }
+.ve-steps path[pathLength][data-s] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ve-steps path[pathLength][data-s].on { stroke-dashoffset: 0; }
+.ve-steps .ve-n.now > .sh { stroke: var(--accent); }
+/* replay: the edges that fired light until the full picture, and each token runs its path once, after --d; edges and nodes still show the step without tokens */
+.ve-steps:not(.is-full) .ve-e.now { stroke: var(--accent); stroke-width: 2.75; }
+.ve-tok { fill: var(--accent); visibility: hidden; }
+.ve-steps:not(.is-still) .ve-tok.now { visibility: visible; animation: ve-run var(--dur, 900ms) ease-in-out var(--d, 0ms) both; }
+@keyframes ve-run { from { offset-distance: 0%; opacity: 0; } 10%, 75% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+/* a part that comes and goes (a queued job, a busy slot): shown only on the steps its data-s lists, arriving after --d */
+.ve-steps .ve-at { transition: opacity var(--med) var(--ease); }
+.ve-steps .ve-at:not(.now) { opacity: 0; }
+.ve-steps .ve-at.now { transition-delay: var(--d, 0ms); }
+/* a changing value: one text per step at one spot; the latest step's shows, swapped without a crossfade */
+/* zero-specificity parent, so a value inside a node, a dimension, or a stack keeps that part's own fill and font */
+:where(.ve-vals) text { fill: var(--text-dim); } :where(.ve-vals) .sub { font: 500 14px var(--font-mono); }
+.ve-steps .ve-vals text { transition: none; }
+.ve-vals text.on:has(~ text.on) { opacity: 0; }
+.ve-player { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); }
+.ve-cap { grid-column: 1 / -1; list-style: none; padding: 0; min-height: 3.2em; }
+.ve-cap li::before { content: attr(data-n); font: 600 var(--t-label) var(--font-mono); color: var(--accent); margin-right: var(--s-3); font-variant-numeric: tabular-nums; }
+.ve-player input { accent-color: var(--accent); min-width: 0; }
+button { font: 500 var(--t-small) var(--font-mono); color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); cursor: pointer; transition: border-color var(--fast) var(--ease); }
+button:hover, button:focus-visible { border-color: var(--accent); }
+
+/* KPI strip: one frame, cells split by hairlines, each number with its picture. Flex, so a wrapped last row stretches instead of leaving an empty gray cell. */
+.kpis { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
+.kpi { flex: 1 1 14rem; background: var(--surface); padding: var(--s-5); display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-3); min-width: 0; }
+.kpi .val { font: 600 2.75rem/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.ve-waffle { align-self: end; width: 11rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-waffle text { fill: var(--text-dim); dominant-baseline: central; }
+.ann { fill: none; stroke: var(--text-dim); stroke-width: 1; }
+.ve-bars { align-self: end; width: 100%; max-width: 16rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-bars text { fill: var(--text-dim); dominant-baseline: central; }
+.ve-bars rect { fill: var(--border-bright); transform-box: fill-box; transform-origin: left; transition: transform 900ms var(--ease) 150ms; }
+.ve-bars .hot { fill: var(--accent); }
+.ve-bars .hot + text { fill: var(--text); }
+
+/* small multiples: one mini diagram per case; the changed part takes the case's status color */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: var(--s-4); }
+.case { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); display: grid; gap: var(--s-3); align-content: start; transition: border-color var(--fast) var(--ease); }
+.case[data-st=ok] { --st: var(--ok); } .case[data-st=warn] { --st: var(--warn); } .case[data-st=risk] { --st: var(--risk); }
+.ve-mini { width: 100%; height: auto; font: 600 15px var(--font-body); }
+.ve-mini .ve-n .sh { filter: none; }
+/* a .cases column is never under 14.5rem, so a mini is ≥ 211 px and 14 units render ≥ 12.3 px */
+.ve-mini .ve-n .sub { font-size: 14px; }
+.ve-mini .is-st.ve-e { stroke: var(--st); stroke-width: 2.75; }
+.ve-mini .is-st .sh { stroke: var(--st); stroke-width: 2; }
+.ve-mini .is-st .sub { fill: var(--st); }
+.ve-mini .is-off { stroke-dasharray: 5 4; }
+.ve-mini .ve-e.is-off { opacity: .35; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); padding: 2px var(--s-2); border: 1px solid currentColor; border-radius: var(--r-1); white-space: nowrap; justify-self: start; }
+.chip::before { content: ''; width: .5rem; height: .5rem; background: currentColor; }
+.chip.ok { color: var(--ok); } .chip.ok::before { border-radius: 50%; }
+.chip.warn { color: var(--warn); } .chip.warn::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.chip.risk { color: var(--risk); }
+
+/* a table: a scroll frame, the header in the label style, row rules only; .num cells are right-aligned numbers */
+.ve-table { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+.ve-table table { border-collapse: collapse; width: 100%; font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+.ve-table th, .ve-table td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.ve-table thead th { background: var(--surface); font: 600 var(--t-label)/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.ve-table tbody th { font-weight: 600; }
+.ve-table tbody tr:last-child > * { border-bottom: 0; }
+.ve-table .num { text-align: right; font-family: var(--font-mono); }
+.ve-table td small { display: block; color: var(--text-dim); font-size: var(--t-small); }
+
+details { border-top: 1px solid var(--border); padding-top: var(--s-4); color: var(--text-dim); font-size: var(--t-body); }
+summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bottom: var(--s-2); }
+/* sources stay visible: readers check them without hunting for a toggle */
+.sources { border-top: 1px solid var(--border); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
+
+/* entrance: blocks rise in once; bars grow as their block arrives (JS adds .js-motion only when motion is allowed) */
+.js-motion main > * { transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js-motion main > :not(.in) { opacity: 0; transform: translateY(1rem); }
+.js-motion main > :not(.in) .ve-bars rect { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ve-tok { display: none; } }
+
+@media print {
+  /* Print uses the register's light foregrounds on white, every step fully drawn, and no effects. */
+  :where(:root) { --bg: #fff; --surface: #fff; --border: #dfe3e0; --border-bright: #888e8b; --text: #121614; --text-dim: #545e59; --accent: #955700; --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890; --node-top: #fff; }
+  :where(:root[data-register="blueprint"]) { --border: #d6e0ea; --border-bright: #818f9e; --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --warn: #776300; --info: #145f99; }
+  :where(:root[data-register="paper"]) { --border: #e3e3dc; --border-bright: #8e8e8a; --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94; }
+  :where(:root[data-register="editorial"]) { --border: #e2e0da; --border-bright: #8c8a85; --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94; }
+  .ve-player button, .ve-player input, .ve-dots { display: none; }
+  .ve-toc { display: none; }
+  .frame { overflow: visible; background: #fff; } .ve-svg, .ve-svg.ve-flow { min-width: 0; }
+  .frame, .case, .kpi { break-inside: avoid; } h2 { break-after: avoid; }
+  svg * { filter: none !important; }
+  .js-motion main > * { opacity: 1 !important; transform: none !important; }
+  .js-motion .ve-bars rect { transform: none !important; }
+  .ve-steps [data-s]:not(.on), .ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 1; }
+  .ve-steps .ve-at:not(.now) { opacity: 0; }
+  .ve-steps path[pathLength][data-s] { stroke-dashoffset: 0; }
+  .ve-tok, .ve-vals text:not(:last-child) { display: none; }
+}
+/* <ve-ask> on a kit page (inlined only when the page has one; plans have their own in plan/plan.css) */
+.ask { border: 1px solid var(--border-bright); border-radius: var(--r-1); background: var(--surface); padding: var(--s-4) var(--s-5) var(--s-5); display: grid; gap: var(--s-3); min-width: 0; max-width: 46rem; margin: var(--s-4) 0; }
+.ask legend { float: left; width: 100%; padding: 0; font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ask legend b { color: var(--text); font-weight: 600; }
+.ask-q { font-weight: 600; font-size: var(--t-lead); line-height: 1.35; }
+.ask-opts { display: grid; gap: var(--s-2); }
+.ask.row .ask-opts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.opt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: start; padding: var(--s-3) var(--s-4); border: 1px solid var(--border); border-radius: var(--r-1); background: var(--bg); cursor: pointer; }
+.opt:hover { border-color: var(--border-bright); }
+.opt:has(input:checked) { border-color: var(--text); background: color-mix(in srgb, var(--text) 5%, var(--surface)); }
+.opt input { margin-top: .3em; accent-color: var(--accent); width: 1rem; height: 1rem; }
+.opt-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); min-width: 0; }
+.opt-label { font-weight: 500; }
+.sug { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.opt small { flex-basis: 100%; display: block; color: var(--text-dim); font-size: var(--t-small); }
+@media print { .ask { break-inside: avoid; } }
+</style>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-warn { fill: var(--warn); font-weight: 600; }
+svg .t-risk { fill: var(--risk); font-weight: 600; }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-num, .ve-mini .t-ok, .ve-mini .t-warn, .ve-mini .t-risk { font-size: 14px; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .box { fill: var(--bg); stroke: var(--border-bright); stroke-width: 1.5; }
+svg .box-off { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .ln-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 5 4; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.meta, .sources p, section p, section li, td { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.note p { margin: 0 0 var(--s-2); }
+.note p:last-child { margin-bottom: 0; }
+.case p { margin: var(--s-2) 0 0; }
+.facts { font-size: var(--t-small); color: var(--text-dim); }
+.sub-h { margin-top: var(--s-6); }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ve-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="ve-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--node-top)"/><stop offset="1" style="stop-color:var(--surface)"/></linearGradient>
+    <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
+    <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
+  </defs>
+</svg>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">Ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#s04">S04</a><a href="#s05">S05</a><a href="#s06">S06</a><a href="#s07">S07</a><a href="#s08">S08</a><a href="#s09">S09</a><a href="#effort">Effort</a><a href="#depends">Depends</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E01 · CF-01, CF-02, CF-03, CF-04</p>
+  <h1><span class="num">165 days</span> buy a supervised Cred Agent, three provider notices and proof that they arrived</h1>
+  <p class="lead">Credentialing Specialists still hunt for missing documents by hand, and provider letters leave PIE with no proof of delivery. <b>E01 adds a Cred Agent that lists, retrieves and recommends while people keep the credentialing decision, plus compliance, welcome and termination notices reconciled against SDS:</b> 165 baseline days, about 98.8 expected.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip risk">CF-01 possibly under-sized</span> <span class="chip ok">Checked in QA on 11 Nov 2026</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 470" aria-label="The credentialing case feeds two groups of new work. CF-01, 89 days: S01 policy, S02 missing list, S03 retrieval, S04 recommendation and S05 exception queue, with the supervisor accepting or overriding every recommendation. CF-02, 34 days: S06 send and S07 history. CF-03, 21 days: S08 re-credentialing edit. CF-04, 21 days: S09 SDS reconciliation. Retrieval calls the existing CAQH callout. Sending hands off to the existing MuleSoft letter pickup, which returns results to S09. New work is dashed; verified QA components are solid." role="img" style="--ve-min: 943px">
+    <rect class="ve-bnd" x="240" y="20" width="620" height="200" rx="8"/>
+    <text class="ve-bnd-t" x="252" y="40">CF-01 Cred Agent · 89 d</text>
+    <rect class="ve-bnd" x="240" y="240" width="300" height="130" rx="8"/>
+    <text class="ve-bnd-t" x="252" y="260">CF-02 notices · 34 d</text>
+    <rect class="ve-bnd" x="560" y="240" width="140" height="130" rx="8"/>
+    <text class="ve-bnd-t" x="572" y="260">CF-03 · 21 d</text>
+    <rect class="ve-bnd" x="720" y="240" width="140" height="130" rx="8"/>
+    <text class="ve-bnd-t" x="732" y="260">CF-04 · 21 d</text>
+
+    <path class="ve-e" d="M200 214 H220 V108 H256"/>
+    <path class="ve-e" d="M200 236 H220 V310 H256"/>
+    <path class="ve-e" d="M364 108 H378"/>
+    <path class="ve-e" d="M486 108 H500"/>
+    <path class="ve-e" d="M608 108 H622"/>
+    <path class="ve-e" d="M730 108 H744"/>
+    <path class="ve-e is-hot" d="M554 80 V60 H990 V80"/>
+    <text class="ve-el" x="770" y="53">fetches files</text>
+    <path class="ve-e" d="M386 310 H400"/>
+    <path class="ve-e is-hot" d="M321 338 V400 H990 V338"/>
+    <text class="ve-el" x="640" y="393">hands off notices</text>
+    <path class="ve-e is-async" d="M900 310 H848"/>
+
+    <g class="ve-n" data-ref="case"><rect class="sh" x="20" y="190" width="180" height="70" rx="6"/><text x="110" y="214">Credentialing case</text><text class="sub" x="110" y="238">Existing · QA</text></g>
+    <g class="ve-n is-key dash"><rect class="sh" x="256" y="80" width="108" height="56" rx="6"/><text x="310" y="102">S01 policy</text><text class="sub" x="310" y="124">8 d</text></g>
+    <g class="ve-n is-new dash"><rect class="sh" x="378" y="80" width="108" height="56" rx="6"/><text x="432" y="102">S02 list</text><text class="sub" x="432" y="124">21 d</text></g>
+    <g class="ve-n is-new dash"><rect class="sh" x="500" y="80" width="108" height="56" rx="6"/><text x="554" y="102">S03 fetch</text><text class="sub" x="554" y="124">21 d</text></g>
+    <g class="ve-n is-new dash"><rect class="sh" x="622" y="80" width="108" height="56" rx="6"/><text x="676" y="102">S04 advise</text><text class="sub" x="676" y="124">21 d</text></g>
+    <g class="ve-n is-new dash"><rect class="sh" x="744" y="80" width="108" height="56" rx="6"/><text x="798" y="102">S05 queue</text><text class="sub" x="798" y="124">18 d</text></g>
+    <text class="ve-tag" x="550" y="182" text-anchor="middle">The supervisor accepts or overrides every recommendation</text>
+    <g class="ve-n is-new dash"><rect class="sh" x="256" y="282" width="130" height="56" rx="6"/><text x="321" y="304">S06 send</text><text class="sub" x="321" y="326">21 d</text></g>
+    <g class="ve-n is-new dash"><rect class="sh" x="400" y="282" width="126" height="56" rx="6"/><text x="463" y="304">S07 history</text><text class="sub" x="463" y="326">13 d</text></g>
+    <g class="ve-n is-new dash"><rect class="sh" x="572" y="282" width="116" height="56" rx="6"/><text x="630" y="304">S08 re-cred</text><text class="sub" x="630" y="326">edit</text></g>
+    <g class="ve-n is-new dash"><rect class="sh" x="732" y="282" width="116" height="56" rx="6"/><text x="790" y="304">S09 SDS</text><text class="sub" x="790" y="326">reconcile</text></g>
+    <g class="ve-n"><rect class="sh" x="900" y="80" width="180" height="56" rx="6"/><text x="990" y="102">CAQH callout</text><text class="sub" x="990" y="124">Existing · 4 IPs</text></g>
+    <g class="ve-n"><rect class="sh" x="900" y="282" width="180" height="56" rx="6"/><text x="990" y="304">MuleSoft pickup</text><text class="sub" x="990" y="326">Existing · QA</text></g>
+    <text class="ve-tag" x="550" y="450" text-anchor="middle">Dashed = proposed in the ROM · solid = verified in QA on 11 Nov 2026</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>Nine stories sit on two existing paths, the CAQH callout and the MuleSoft letter pickup; everything dashed is new, and no box makes the credentialing decision.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="165">165</span><span class="unit">days</span></span><small>1,320 hours · 4 sheet rows</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted, expected</span><span class="val"><span data-count="99">99</span><span class="unit">days</span></span><small>98.8 · 40.1% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="9">9</span><span class="unit">stories</span></span><small>CF-01 has 5 of them</small></div>
+  <div class="kpi"><span class="ve-label">Cred Agent classes in QA</span><span class="val"><span data-count="0">0</span><span class="unit">of 8</span></span><small>source intact · 11 Nov 2026</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">1 · The ask</p>
+  <h2>Four sheet rows under “Automate Cred PSV” become one supervised agent and one notice chain</h2>
+  <div class="ve-table"><table>
+    <caption>The four confirmed rows, their sheet wording, our reading and the July comparison</caption>
+    <thead><tr><th scope="col">Row</th><th scope="col">Sheet wording</th><th scope="col">Our reading</th><th scope="col" class="num">Days</th><th scope="col">July baseline</th></tr></thead>
+    <tbody>
+      <tr><td>CF-01</td><td>“Automate Cred PSV — System needs to be able to see what is missing”</td><td>Cred Agent finds missing credentialing documents, compares them, retrieves files, and supports policy evaluation. People accept or override.</td><td class="num">89</td><td>122–166 <span class="chip risk">Possibly under-sized</span></td></tr>
+      <tr><td>CF-02</td><td>“Automate Cred PSV — Include communication to providers (email/letters for compliance)”</td><td>Compliance, welcome and termination letters and emails on the existing communication path.</td><td class="num">34</td><td>— <small>not directly comparable</small></td></tr>
+      <tr><td>CF-03</td><td>“Automate Cred PSV — —” <small>no sub-feature wording on the sheet</small></td><td>Specialists correct re-credentialing primary-source data inside the guided review.</td><td class="num">21</td><td>— <small>not directly comparable</small></td></tr>
+      <tr><td>CF-04</td><td>“Automate Cred PSV — Letter and email reconciliation (Mulesoft / SDS)”</td><td>Reconcile letters and emails through MuleSoft and SDS. PIE does not replace SDS.</td><td class="num">21</td><td>— <small>not directly comparable</small></td></tr>
+    </tbody>
+  </table></div>
+  <div class="means">
+    <div><h3>In scope</h3><p>CF-01 to CF-04, 165 days: the missing-document policy, list, retrieval, recommendation and exception queue; three notice types with send history; the re-credentialing edit; SDS reconciliation.</p></div>
+    <div><h3>Who it serves</h3><p>The <b>Credentialing Specialist</b> on eight stories and the <b>Credentialing Supervisor</b> on the recommendation story (S04). PIE is the Salesforce org they work in.</p></div>
+    <div class="out"><h3>Not included</h3><p>Committee replacement, a new email vendor, tile redesign (E04 and E05), and business acceptance testing (decision D-2).</p></div>
+  </div>
+  <p>Every row allocates exactly its sheet total, so the reconciliation passes with zero difference. CF-01 is the only row with a July equivalent, and it sits below it.</p>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">2 · Today</p>
+  <h2>The June agent is gone from QA, and no letter carries proof that it arrived</h2>
+  <p>Today a Credentialing Specialist compares application values with CAQH by eye, across eight sections in three review lanes (Application Review, PSV and QC). CAQH profile data reaches PIE through a live callout; the document files do not, so the specialist downloads and re-attaches them. Notices go out as letters that MuleSoft picks up for print and mail.</p>
+  <figure>
+    <div class="cases">
+      <div class="case" data-st="risk"><span class="chip risk">CF-01</span><h3>Agent removed by refresh</h3>
+        <svg class="ve-mini" viewBox="0 0 240 128" aria-label="CF-01: the Cred Agent source is in the repository, but none of its eight classes is deployed in QA." role="img">
+          <rect class="box" x="8" y="40" width="80" height="40" rx="4"/><text class="t" x="48" y="65" text-anchor="middle">source</text>
+          <path class="ln-risk" d="M88 60 H130"/><text class="t-risk" x="109" y="50" text-anchor="middle">✕</text>
+          <rect class="box-off" x="130" y="40" width="90" height="40" rx="4"/><text class="t-dim" x="175" y="65" text-anchor="middle">QA</text>
+          <text class="t-dim" x="8" y="118">8 classes, 0 in QA</text></svg></div>
+      <div class="case" data-st="warn"><span class="chip warn">CF-02</span><h3>No compliance letter</h3>
+        <svg class="ve-mini" viewBox="0 0 240 128" aria-label="CF-02: Welcome and Termination letter types exist; there is no Compliance letter type and no credentialing email template." role="img">
+          <rect class="box" x="8" y="8" width="224" height="26" rx="3"/><text class="t" x="16" y="26">Welcome letter</text><text class="t-ok" x="222" y="26" text-anchor="end">✓</text>
+          <rect class="box" x="8" y="40" width="224" height="26" rx="3"/><text class="t" x="16" y="58">Termination letter</text><text class="t-ok" x="222" y="58" text-anchor="end">✓</text>
+          <rect class="box-off" x="8" y="72" width="224" height="26" rx="3"/><text class="t-dim" x="16" y="90">Compliance letter</text><text class="t-risk" x="222" y="90" text-anchor="end">✕</text>
+          <text class="t-dim" x="8" y="120">no cred email template</text></svg></div>
+      <div class="case" data-st="ok"><span class="chip ok">CF-03</span><h3>Re-cred screen is live</h3>
+        <svg class="ve-mini" viewBox="0 0 240 128" aria-label="CF-03: the re-credentialing OmniScript named in the ROM is active at version 7." role="img">
+          <rect class="box" x="8" y="40" width="160" height="40" rx="4"/><text class="t" x="88" y="65" text-anchor="middle">ReCredUpdate v7</text>
+          <text class="t-ok" x="176" y="65">active</text>
+          <text class="t-dim" x="8" y="118">last changed 8 Oct 2026</text></svg></div>
+      <div class="case" data-st="risk"><span class="chip risk">CF-04</span><h3>No delivery proof</h3>
+        <svg class="ve-mini" viewBox="0 0 240 128" aria-label="CF-04: 82,985 letters exist and none has a delivery confirmation date or DCN." role="img">
+          <text class="t-num" x="8" y="22">82,985 letters</text>
+          <rect class="bs" x="8" y="30" width="224" height="18"/>
+          <text class="t-num" x="8" y="76">0 delivery proofs</text>
+          <rect class="box-off" x="8" y="84" width="4" height="18"/>
+          <text class="t-dim" x="8" y="122">no DCN on any letter</text></svg></div>
+    </div>
+    <figcaption><span class="fig-n">Fig. 2</span>Only the re-credentialing screen is ready to extend; the agent, the compliance notice and delivery proof all start from nothing in QA.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 240" aria-label="Letters in QA by type and how many MuleSoft picked up: Recredentialing 69,130 with 100 picked up; Welcome 10,527, all picked up; Termination 1,984 with 100 picked up; ReAssessment 1,244 with 1,208 picked up; Preclusion 100, all picked up." role="img" style="--ve-min: 858px">
+      <rect class="bb" x="200" y="12" width="34" height="16"/><text class="t-dim" x="242" y="25">letters generated</text>
+      <rect class="bs" x="400" y="12" width="34" height="16"/><text class="t-dim" x="442" y="25">picked up by MuleSoft</text>
+      <text class="t" x="20" y="70">Recredentialing</text><rect class="bb" x="200" y="56" width="600" height="18"/><rect class="bs" x="200" y="56" width="0.9" height="18"/><text class="t-num" x="810" y="70">69,130 · 100 picked up</text>
+      <text class="t" x="20" y="106">Welcome</text><rect class="bb" x="200" y="92" width="91.4" height="18"/><rect class="bs" x="200" y="92" width="91.4" height="18"/><text class="t-num" x="301" y="106">10,527 · all picked up</text>
+      <text class="t" x="20" y="142">Termination</text><rect class="bb" x="200" y="128" width="17.2" height="18"/><rect class="bs" x="200" y="128" width="0.9" height="18"/><text class="t-num" x="227" y="142">1,984 · 100 picked up</text>
+      <text class="t" x="20" y="178">ReAssessment</text><rect class="bb" x="200" y="164" width="10.8" height="18"/><rect class="bs" x="200" y="164" width="10.5" height="18"/><text class="t-num" x="221" y="178">1,244 · 1,208 picked up</text>
+      <text class="t" x="20" y="214">Preclusion</text><rect class="bb" x="200" y="200" width="0.9" height="18"/><rect class="bs" x="200" y="200" width="0.9" height="18"/><text class="t-num" x="211" y="214">100 · all picked up</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 3</span>MuleSoft has picked up 100 of 69,130 Recredentialing and 100 of 1,984 Termination letters, so a “sent” letter today often has not even left PIE.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>What E01 builds on, as found in QA on 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Component</th><th scope="col">In the repo</th><th scope="col">In QA</th><th scope="col">How checked</th></tr></thead>
+    <tbody>
+      <tr><td>Cred Agent Apex from the June POC (8 classes)</td><td>Yes</td><td><span class="chip risk">0 of 8</span></td><td>Apex class query</td></tr>
+      <tr><td>Agent decision, decision step and CAQH match-weight objects</td><td>Yes</td><td><span class="chip risk">None</span></td><td>Tooling object query</td></tr>
+      <tr><td>CAQH match panel and CAQH profile viewer (Lightning)</td><td>Yes</td><td><span class="chip risk">Not found</span></td><td>Org dependency index does not resolve them</td></tr>
+      <tr><td>Four CAQH and NPI integration procedures the agent reuses</td><td>Yes</td><td><span class="chip ok">Active</span> <small>v34, v2, v8, v2</small></td><td>OmniProcess query</td></tr>
+      <tr><td>CAQH named credential</td><td>—</td><td><span class="chip ok">Present</span></td><td>Named credential query</td></tr>
+      <tr><td>Re-credentialing OmniScript <code>PRM_ReCredUpdate_English</code></td><td>v3–v7</td><td><span class="chip ok">v7 active</span></td><td>OmniProcess query</td></tr>
+      <tr><td>Letter object, five letter types, Welcome and Recredentialing letter batches, termination letter generation</td><td>Yes</td><td><span class="chip ok">In use</span> <small>82,985 letters</small></td><td>Letter query; batch callers resolve in the dependency index</td></tr>
+      <tr><td>Credentialing email templates</td><td>None found</td><td><span class="chip warn">None by name</span></td><td>Email template query</td></tr>
+      <tr><td>CAQH document-file retrieval</td><td>No</td><td><span class="chip risk">No</span></td><td>July Feature 2 TDD, gap G6</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><p><span class="chip warn">Apex size, re-measured</span> On 19 Oct 2026 the redeploy was rejected because QA’s non-test Apex sat at the 6,000,000-character limit (about 6.03M used; the agent adds about 79K). On 11 Nov the same code measures about <b>6.56M</b> characters, and QA has accepted 37 new non-test classes (about 0.48M) since 20 Oct. So the limit in force is no longer 6.0M; its current value is not verified, and the redeploy has not been retried.</p></div>
+  <p>QA counts include test data: 1,979 open Application Review cases, 18,208 open PSV cases and 126 open Recred Updates cases. They show where the check would run, not production volume.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">3 · Target</p>
+  <h2>The agent lists, fetches and advises; the supervisor decides; SDS confirms each notice</h2>
+  <div class="ve-table"><table>
+    <caption>The Credentialing Specialist’s work before and after E01</caption>
+    <thead><tr><th scope="col">Task</th><th scope="col">Today</th><th scope="col">After E01</th></tr></thead>
+    <tbody>
+      <tr><td>Find what is missing</td><td>Hunt through the file set by hand</td><td>The case shows a missing list with the time it ran (S01, S02)</td></tr>
+      <tr><td>Get a missing file</td><td>Download it and re-attach it</td><td>PIE retrieves it when the source holds it; a failure stays visible (S03)</td></tr>
+      <tr><td>Judge the file against policy</td><td>Redo the comparison by eye</td><td>The supervisor reads a recommendation and its reason, then accepts or overrides (S04)</td></tr>
+      <tr><td>Notify the provider</td><td>Letters only; no compliance letter type</td><td>Three notice types sent from the case, each sent or failed, with history (S06, S07)</td></tr>
+      <tr><td>Prove delivery</td><td>None; no letter has a confirmation</td><td>Delivered, rejected or unknown from SDS (S09)</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 1053px; --max: 1596px" viewBox="0 0 1228 216" role="img" aria-label="A credentialing case asks for a check. The check lists what is missing, retrieval fetches what the source holds, the recommendation advises the supervisor, who accepts or overrides. Anything that needs a person goes to the exception queue. The outcome triggers a notice, and the SDS result returns to the case."><g><path class="ve-e" data-s="2" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="2" x="218" y="39">asks</text></g><g><path class="ve-e" data-s="3" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="3" x="482" y="39">lists missing</text></g><g><path class="ve-e" data-s="4" pathLength="1" d="M684 48H808"/><text class="ve-el" data-s="4" x="746" y="39">file set</text></g><g><path class="ve-e is-hot" data-s="5" pathLength="1" d="M948 48H1072"/><text class="ve-el" data-s="5" x="1010" y="39">advises</text></g><g><path class="ve-e is-async" data-s="6" pathLength="1" d="M350 80V136"/><text class="ve-el r" data-s="6" x="358" y="113">needs person</text></g><g><path class="ve-e" data-s="7" pathLength="1" d="M1142 80V136"/><text class="ve-el r" data-s="7" x="1150" y="113">outcome</text></g><g><path class="ve-e" data-s="7" pathLength="1" d="M1072 168H948"/><text class="ve-el" data-s="7" x="1010" y="159">delivery</text></g><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M684 48H808')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M948 48H1072')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M350 80V136')"/><circle class="ve-tok" data-s="7" r="5" style="offset-path: path('M1142 80V136')"/><circle class="ve-tok" data-s="7" r="5" style="offset-path: path('M1072 168H948')"/><g class="ve-n" data-ref="case" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case</text><text class="sub" x="70" y="46">Existing · QA</text></g><g class="ve-n is-new" data-s="2" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Check</text><text class="sub" x="70" y="46">Proposed · S02</text></g><g class="ve-n is-new" data-s="3" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Retrieve</text><text class="sub" x="70" y="46">Proposed · S03</text></g><g class="ve-n is-new" data-s="4" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Recommend</text><text class="sub" x="70" y="46">Proposed · S04</text></g><g class="ve-n is-key" data-s="5" transform="translate(1072 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Supervisor</text><text class="sub" x="70" y="46">person decides</text></g><g class="ve-n is-new" data-s="6" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Queue</text><text class="sub" x="70" y="46">Proposed · S05</text></g><g class="ve-n is-new" data-s="7" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">SDS result</text><text class="sub" x="70" y="46">Proposed · S09</text></g><g class="ve-n is-new" data-s="7" transform="translate(1072 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Notice</text><text class="sub" x="70" y="46">Proposed · S06</text></g></svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/7">A Credentialing Specialist opens a credentialing case.</li>
+        <li data-n="2/7">PIE checks the file set against the signed missing-document policy and records when it ran.</li>
+        <li data-n="3/7">For each missing item the source can supply, PIE retrieves the file and attaches it.</li>
+        <li data-n="4/7">PIE drafts a policy recommendation with its reason and evidence links.</li>
+        <li data-n="5/7">The Credentialing Supervisor accepts or overrides it; the override is stored.</li>
+        <li data-n="6/7">A check, retrieval or recommendation that needs a person lands in the exception queue.</li>
+        <li data-n="7/7">The outcome sends the matching notice, and SDS reports delivered, rejected or unknown.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>Every step after the case is new, and the only box that decides is a person; failures route to the queue instead of passing silently.</figcaption>
+  </figure>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">4 · Story map</p>
+  <h2>The signed policy gates the agent; the notice chain and the re-cred edit start on their own</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 530" aria-label="Story dependencies grouped by sheet row. CF-01: S01 policy gates S02 missing list, which feeds S03 retrieve and S04 recommend; both feed S05 exception queue. CF-02: S06 send feeds S07 history. CF-03: S08 re-credentialing edit has no dependencies. CF-04: S09 SDS check depends on S06." role="img" style="--ve-min: 858px">
+      <rect class="ve-bnd" x="10" y="10" width="980" height="190" rx="8"/><text class="ve-bnd-t" x="22" y="32">CF-01 Cred Agent · 89 days</text>
+      <rect class="ve-bnd" x="10" y="215" width="980" height="90" rx="8"/><text class="ve-bnd-t" x="22" y="237">CF-02 notices · 34 days</text>
+      <rect class="ve-bnd" x="10" y="320" width="980" height="90" rx="8"/><text class="ve-bnd-t" x="22" y="342">CF-03 re-cred edit · 21 days</text>
+      <rect class="ve-bnd" x="10" y="425" width="980" height="90" rx="8"/><text class="ve-bnd-t" x="22" y="447">CF-04 SDS · 21 days</text>
+
+      <path class="ve-e is-hot" d="M190 118 H250"/><text class="ve-el" x="220" y="108">gates</text>
+      <path class="ve-e" d="M420 110 H450 V76 H480"/>
+      <path class="ve-e" d="M420 126 H450 V156 H480"/>
+      <path class="ve-e" d="M650 76 H690 V110 H730"/>
+      <path class="ve-e" d="M650 156 H690 V126 H730"/>
+      <path class="ve-e" d="M420 265 H480"/><text class="ve-el" x="450" y="256">then</text>
+      <path class="ve-e" d="M335 290 V480 H480"/><text class="ve-el" x="408" y="471">feeds</text>
+
+      <g class="ve-n is-key"><rect class="sh" x="40" y="90" width="150" height="56" rx="6"/><text x="115" y="112">S01 policy</text><text class="sub" x="115" y="134">8 d · Q1 gate</text></g>
+      <g class="ve-n"><rect class="sh" x="250" y="90" width="170" height="56" rx="6"/><text x="335" y="112">S02 missing list</text><text class="sub" x="335" y="134">21 d</text></g>
+      <g class="ve-n"><rect class="sh" x="480" y="48" width="170" height="56" rx="6"/><text x="565" y="70">S03 retrieve</text><text class="sub" x="565" y="92">21 d</text></g>
+      <g class="ve-n"><rect class="sh" x="480" y="128" width="170" height="56" rx="6"/><text x="565" y="150">S04 recommend</text><text class="sub" x="565" y="172">21 d · supervisor</text></g>
+      <g class="ve-n"><rect class="sh" x="730" y="90" width="200" height="56" rx="6"/><text x="830" y="112">S05 exception queue</text><text class="sub" x="830" y="134">18 d</text></g>
+      <g class="ve-n"><rect class="sh" x="250" y="240" width="170" height="50" rx="6"/><text x="335" y="265">S06 send · 21 d</text></g>
+      <g class="ve-n"><rect class="sh" x="480" y="240" width="170" height="50" rx="6"/><text x="565" y="265">S07 history · 13 d</text></g>
+      <g class="ve-n"><rect class="sh" x="40" y="350" width="230" height="50" rx="6"/><text x="155" y="375">S08 re-cred edit · 21 d</text></g>
+      <g class="ve-n"><rect class="sh" x="480" y="455" width="200" height="50" rx="6"/><text x="580" y="480">S09 SDS check · 21 d</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 5</span>S01’s signed list gates four of the five agent stories; S06 feeds both the history and the SDS check, and S08 waits on nothing inside E01.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E01 stories in ROM order, grouped by sheet row</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01</a> Agree what a missing document is <small>CF-01</small></td><td>Credentialing Specialist</td><td class="num">8</td><td class="num">6.00</td><td><span class="chip risk">Low</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><a href="#s02">S02</a> Show which documents are missing <small>CF-01</small></td><td>Credentialing Specialist</td><td class="num">21</td><td class="num">11.03</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s03">S03</a> Retrieve missing documents <small>CF-01</small></td><td>Credentialing Specialist</td><td class="num">21</td><td class="num">10.95</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s04">S04</a> AI-assisted policy recommendation <small>CF-01</small></td><td>Credentialing Supervisor</td><td class="num">21</td><td class="num">10.96</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s05">S05</a> Exception queue for agent results <small>CF-01</small></td><td>Credentialing Specialist</td><td class="num">18</td><td class="num">8.55</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s06">S06</a> Send compliance, welcome, termination <small>CF-02</small></td><td>Credentialing Specialist</td><td class="num">21</td><td class="num">13.71</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#s07">S07</a> Template and send history <small>CF-02</small></td><td>Credentialing Specialist</td><td class="num">13</td><td class="num">7.98</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#s08">S08</a> Correct re-cred verification data <small>CF-03</small></td><td>Credentialing Specialist</td><td class="num">21</td><td class="num">16.38</td><td><span class="chip risk">Low</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#s09">S09</a> Reconcile with MuleSoft and SDS <small>CF-04</small></td><td>Credentialing Specialist</td><td class="num">21</td><td class="num">13.25</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>165</b></td><td class="num"><b>98.81</b> <small>epic 98.80</small></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E01-S01 · CF-01 · FG-01</p>
+  <h2>One signed missing-document list comes before any agent code</h2>
+  <div class="note">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> a written list of the documents and comparisons that count as missing for initial and re-credentialing, <b>so that</b> the Cred Agent and the specialist apply the same rule</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">8 days baseline</span> <span class="chip">6.00 AI-assisted</span> <span class="chip risk">Confidence Low</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>Credentialing leadership has one approved missing-document policy before any agent is built.</p></div>
+    <div><h3>Scope</h3><p>Policy workshop and a signed comparison list for the credentialing files the sheet names.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Building the agent, retrieving files, or changing committee rules.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Outcome 1</span><h3>List accepted or returned</h3>
+      <p><b>Given</b> a credentialing policy owner is ready to confirm the document list<br><b>When</b> the owner reviews the proposed missing-document list<br><b>Then</b> the list is accepted or sent back with the open items named</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Exception path</span><h3>Owners disagree</h3>
+      <p><b>Given</b> a credentialing policy owner is ready to confirm the document list<br><b>When</b> two policy owners disagree on a document<br><b>Then</b> the item stays unresolved and is not treated as a build requirement</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 336" role="img" aria-label="Inputs: the CF-01 sheet wording and the questions already in the repository's agentic AI folder. Decision: a policy-owner workshop. Outputs: a signed list that gates S02, or unresolved items that are not built."><g><path class="ve-e" d="M350 80V136"/><text class="ve-el r" x="358" y="113">frames</text></g><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">seeds</text></g><g><path class="ve-e is-hot" d="M420 168H544"/><text class="ve-el" x="482" y="159">accepts</text></g><g><path class="ve-e is-async" d="M350 200V256"/><text class="ve-el r" x="358" y="233">disagree</text></g><g><path class="ve-e" d="M684 168H808"/><text class="ve-el" x="746" y="159">gates</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Sheet row</text><text class="sub" x="70" y="46">CF-01 wording</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Agent Qs</text><text class="sub" x="70" y="46">Existing repo</text></g><g class="ve-n is-key" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Workshop</text><text class="sub" x="70" y="46">policy owners</text></g><g class="ve-n is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Signed list</text><text class="sub" x="70" y="46">Proposed</text></g><g class="ve-n is-new" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Unresolved</text><text class="sub" x="70" y="46">not a req.</text></g><g class="ve-n" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">S02 check</text><text class="sub" x="70" y="46">next story</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>The workshop has two exits: a signed list that unlocks the build, or named open items that never become requirements.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 800 116" aria-label="S01 work types: business decisions 5 days, no saving; tech docs 3 days, saves 2.0." role="img">
+      <rect class="bb" x="250" y="12" width="34" height="16"/><text class="t-dim" x="292" y="25">baseline days</text>
+      <rect class="bs" x="420" y="12" width="34" height="16"/><text class="t-dim" x="462" y="25">days saved, expected</text>
+      <text class="t" x="20" y="66">Business decisions</text><rect class="bb" x="250" y="52" width="200" height="18"/><text class="t-num" x="460" y="66">5 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="98">Tech docs</text><rect class="bb" x="250" y="84" width="120" height="18"/><rect class="bs" x="250" y="84" width="80" height="18"/><text class="t-num" x="380" y="98">3 · 3.0× · saves 2.0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>Five of the eight days are decisions people make, so AI saves only the 2 days of write-up.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 0.0% · AI-eligible share 37.5% · whole-story reduction 25.0%</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p>Nothing. It is the Q1 discovery gate for the Cred Agent build.</p></div>
+    <div><h3>Risks and assumptions</h3><p>Policy content is not in the sheet. Confidence stays Low until credentialing leadership signs the list. Based on D-1 and D-2.</p></div>
+    <div><h3>How AI helps</h3><p>Technical notes and a deployment checklist. No component is named.</p></div>
+    <div><h3>Still needs people</h3><p>The policy itself: credentialing leadership owns every rule, plus the standard list in <a href="#effort">Effort</a>.</p></div>
+  </div>
+</section>
+
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E01-S02 · CF-01 · FG-01</p>
+  <h2>The case lists what is missing, and will not mark itself complete when it cannot check</h2>
+  <div class="note">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> each credentialing case to show which required documents and comparisons are still missing, <b>so that</b> I stop hunting through the file set by hand</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">21 days baseline</span> <span class="chip">11.03 AI-assisted</span> <span class="chip warn">Confidence Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A Credentialing Specialist sees a missing-document list on the case and can refresh it.</p></div>
+    <div><h3>Scope</h3><p>Comparison of the case file set against the policy from E01-S01, with a visible result.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Automatic retrieval, policy approval, and committee decisions.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Outcome 1</span><h3>Missing items shown</h3>
+      <p><b>Given</b> a credentialing case is open and the missing-document policy is approved<br><b>When</b> the Credentialing Specialist asks PIE to check what is missing<br><b>Then</b> PIE shows each missing item and each comparison that failed, and records when the check ran</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Exception path</span><h3>Check cannot run</h3>
+      <p><b>Given</b> a credentialing case is open and the missing-document policy is approved<br><b>When</b> the policy list is missing or the case has no file set<br><b>Then</b> PIE shows that the check could not run and does not mark the case complete</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 336" role="img" aria-label="The existing credentialing case and its file set are compared by a proposed check service against the signed policy. The result is a proposed missing list with the run time, or a could-not-run message that keeps the case open."><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">compared</text></g><g><path class="ve-e" d="M350 80V136"/><text class="ve-el r" x="358" y="113">rules</text></g><g><path class="ve-e is-hot" d="M420 168H544"/><text class="ve-el" x="482" y="159">shows</text></g><g><path class="ve-e is-async" d="M350 200V256"/><text class="ve-el r" x="358" y="233">no policy</text></g><g class="ve-n" data-ref="case" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case, files</text><text class="sub" x="70" y="46">Existing · QA</text></g><g class="ve-n is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Policy</text><text class="sub" x="70" y="46">from S01</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Check</text><text class="sub" x="70" y="46">Proposed Apex</text></g><g class="ve-n is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Missing list</text><text class="sub" x="70" y="46">Proposed LWC</text></g><g class="ve-n is-new" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Can’t run</text><text class="sub" x="70" y="46">stays open</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 8</span>The check reads only what is already on the case; without a signed policy or a file set it says so instead of passing.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 800 244" aria-label="S02 work types: Apex 7 days saves 4.7; developer testing and deploy 7 saves 0.6; Apex tests 4 saves 3.0; Lightning 1 saves 0.7; tech docs 1 saves 0.7; metadata 1 saves 0.3." role="img">
+      <rect class="bb" x="250" y="12" width="34" height="16"/><text class="t-dim" x="292" y="25">baseline days</text>
+      <rect class="bs" x="420" y="12" width="34" height="16"/><text class="t-dim" x="462" y="25">days saved, expected</text>
+      <text class="t" x="20" y="66">Apex</text><rect class="bb" x="250" y="52" width="280" height="18"/><rect class="bs" x="250" y="52" width="186.7" height="18"/><text class="t-num" x="540" y="66">7 · 3.0× · saves 4.7</text>
+      <text class="t" x="20" y="98">Dev testing and deploy</text><rect class="bb" x="250" y="84" width="280" height="18"/><rect class="bs" x="250" y="84" width="25.5" height="18"/><text class="t-num" x="540" y="98">7 · 1.1× · saves 0.6</text>
+      <text class="t" x="20" y="130">Apex tests</text><rect class="bb" x="250" y="116" width="160" height="18"/><rect class="bs" x="250" y="116" width="120" height="18"/><text class="t-num" x="420" y="130">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="20" y="162">Lightning (LWC)</text><rect class="bb" x="250" y="148" width="40" height="18"/><rect class="bs" x="250" y="148" width="26.7" height="18"/><text class="t-num" x="300" y="162">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="20" y="194">Tech docs</text><rect class="bb" x="250" y="180" width="40" height="18"/><rect class="bs" x="250" y="180" width="26.7" height="18"/><text class="t-num" x="300" y="194">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="20" y="226">Metadata</text><rect class="bb" x="250" y="212" width="40" height="18"/><rect class="bs" x="250" y="212" width="13.3" height="18"/><text class="t-num" x="300" y="226">1 · 1.5× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>Apex and its tests carry 7.7 of the 10.0 days saved; the 7 days of integration testing barely shrink.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 57.1% · AI-eligible share 66.7% · whole-story reduction 47.5%</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p><a href="#s01">S01</a>, the signed policy.</p></div>
+    <div><h3>Risks and assumptions</h3><p>Agent behavior is proposed until the policy is signed. The Cred Agent one-pager in the repository is the product sketch; component names beyond it are proposed. Based on D-2.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts a bulk-safe Apex service and selector, test-data builders and failure tests, and scaffolds the Lightning component.</p></div>
+    <div><h3>Still needs people</h3><p>Policy interpretation and end-to-end testing, plus the standard list in <a href="#effort">Effort</a>.</p></div>
+  </div>
+</section>
+
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E01-S03 · CF-01 · FG-01</p>
+  <h2>A file the source holds lands on the case; a failed fetch stays visibly missing</h2>
+  <div class="note">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> PIE to retrieve a missing credentialing document when the source can supply it, <b>so that</b> I do not download and re-attach the same file by hand</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">21 days baseline</span> <span class="chip">10.95 AI-assisted</span> <span class="chip warn">Confidence Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A retrievable missing document is attached to the case, and a failed retrieval stays visible as missing.</p></div>
+    <div><h3>Scope</h3><p>Retrieval for documents the approved policy says can be fetched from the credentialing source.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>A new document vendor, and committee use of the file.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Outcome 1</span><h3>Document attached</h3>
+      <p><b>Given</b> a case shows a missing document that the source is supposed to hold<br><b>When</b> the Credentialing Specialist asks PIE to retrieve it<br><b>Then</b> the document is attached to the case and the missing list updates</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Exception path</span><h3>Source has no file</h3>
+      <p><b>Given</b> a case shows a missing document that the source is supposed to hold<br><b>When</b> the source has no file or the retrieval fails<br><b>Then</b> the item stays missing, the failure is visible, and the case is not advanced</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="A missing item from S02 starts a proposed retrieval service. It calls out through the existing CAQH named credential to a CAQH document interface that has not been verified. A returned file is attached to the case files; a failure keeps the item missing and visible."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">asks</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">calls out</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">requests file</text></g><g><path class="ve-e" d="M350 80V136"/><text class="ve-el r" x="358" y="113">attaches</text></g><g><path class="ve-e is-async" d="M420 168H544"/><text class="ve-el" x="482" y="159">on failure</text></g><g class="ve-n is-new" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Missing item</text><text class="sub" x="70" y="46">from S02</text></g><g class="ve-n is-key is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Retrieval</text><text class="sub" x="70" y="46">Proposed Apex</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Named cred.</text><text class="sub" x="70" y="46">Existing · QA</text></g><g class="ve-n is-new" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Doc API</text><text class="sub" x="70" y="46">not verified</text></g><g class="ve-n" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case files</text><text class="sub" x="70" y="46">Existing · QA</text></g><g class="ve-n is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Still missing</text><text class="sub" x="70" y="46">visible</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 10</span>The callout path exists, but the CAQH document interface it needs has never been called from PIE; that unknown is the point of this story.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 800 244" aria-label="S03 work types: integration Apex 6 days saves 3.6; developer testing and deploy 5 saves 0.5; Apex tests 4 saves 3.0; MuleSoft 3 saves 1.0; Apex 2 saves 1.3; tech docs 1 saves 0.7." role="img">
+      <rect class="bb" x="250" y="12" width="34" height="16"/><text class="t-dim" x="292" y="25">baseline days</text>
+      <rect class="bs" x="420" y="12" width="34" height="16"/><text class="t-dim" x="462" y="25">days saved, expected</text>
+      <text class="t" x="20" y="66">Integration Apex</text><rect class="bb" x="250" y="52" width="240" height="18"/><rect class="bs" x="250" y="52" width="144" height="18"/><text class="t-num" x="500" y="66">6 · 2.5× · saves 3.6</text>
+      <text class="t" x="20" y="98">Dev testing and deploy</text><rect class="bb" x="250" y="84" width="200" height="18"/><rect class="bs" x="250" y="84" width="18.2" height="18"/><text class="t-num" x="460" y="98">5 · 1.1× · saves 0.5</text>
+      <text class="t" x="20" y="130">Apex tests</text><rect class="bb" x="250" y="116" width="160" height="18"/><rect class="bs" x="250" y="116" width="120" height="18"/><text class="t-num" x="420" y="130">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="20" y="162">MuleSoft</text><rect class="bb" x="250" y="148" width="120" height="18"/><rect class="bs" x="250" y="148" width="40" height="18"/><text class="t-num" x="380" y="162">3 · 1.5× · saves 1.0</text>
+      <text class="t" x="20" y="194">Apex</text><rect class="bb" x="250" y="180" width="80" height="18"/><rect class="bs" x="250" y="180" width="53.3" height="18"/><text class="t-num" x="340" y="194">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="20" y="226">Tech docs</text><rect class="bb" x="250" y="212" width="40" height="18"/><rect class="bs" x="250" y="212" width="26.7" height="18"/><text class="t-num" x="300" y="226">1 · 3.0× · saves 0.7</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>Integration Apex and tests save 6.6 of the 10.1 days; the MuleSoft handoff saves only a third of its 3 days.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 57.1% · AI-eligible share 76.2% · whole-story reduction 47.9%</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p><a href="#s02">S02</a>. Its retrieved files are shown by the CF-15 tiles in <a href="ibx-2027-e05-guided-flow-tiles.html">E05</a>, which do not fund retrieval again.</p></div>
+    <div><h3>Risks and assumptions</h3><p>Retrieval overlaps July’s CAQH document retrieval (33–46 days); CF-01’s 89 days include it, so CF-15 must not fund it again. The July TDD gated retrieval on a 4–6-day discovery spike. Based on D-2.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts integration Apex for the callout, failure tests and the MuleSoft mapping contract with sample payloads.</p></div>
+    <div><h3>Still needs people</h3><p>Credentials and endpoint checks and the CAQH entitlement, plus the standard list in <a href="#effort">Effort</a>.</p></div>
+  </div>
+</section>
+
+<section id="s04" data-step="s04">
+  <p class="ve-label caps">Story E01-S04 · CF-01 · FG-01</p>
+  <h2>The supervisor gets a recommendation with its reason, and nothing is approved silently</h2>
+  <div class="note">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> a recommendation on whether the file meets credentialing policy, with the reason beside it, <b>so that</b> I can accept or override it without redoing the comparison</p>
+    <p><span class="chip">Credentialing Supervisor</span> <span class="chip">21 days baseline</span> <span class="chip">10.96 AI-assisted</span> <span class="chip warn">Confidence Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A Credentialing Supervisor sees a recommendation, the reason, and an accept or override action. The override is stored.</p></div>
+    <div><h3>Scope</h3><p>Policy recommendation and human accept or override on the credentialing case.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Autonomous approval, committee replacement, and sanctions decisions.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Outcome 1</span><h3>Accept or override recorded</h3>
+      <p><b>Given</b> the missing-document check has run on a credentialing case<br><b>When</b> the Credentialing Supervisor opens the policy recommendation<br><b>Then</b> the recommendation, the reason, and the evidence links are visible, and an accept or override is recorded</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Exception path</span><h3>No recommendation</h3>
+      <p><b>Given</b> the missing-document check has run on a credentialing case<br><b>When</b> the recommendation cannot be produced<br><b>Then</b> the case stays with the supervisor and no silent approval is recorded</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 871px; --max: 1321px" viewBox="0 0 1016 216" role="img" aria-label="The S02 check result and the signed policy feed a proposed recommendation service. A proposed review panel shows the recommendation, reason and evidence to the supervisor, whose accept or override is written to a decision record. The June POC's decision objects exist only in the repository."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">evidence</text></g><g><path class="ve-e" d="M350 136V80"/><text class="ve-el r" x="358" y="113">rules</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">reason, links</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">advises</text></g><g><path class="ve-e" d="M878 80V136"/><text class="ve-el r" x="886" y="113">accept/override</text></g><g class="ve-n is-new" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Check result</text><text class="sub" x="70" y="46">from S02</text></g><g class="ve-n is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Policy</text><text class="sub" x="70" y="46">from S01</text></g><g class="ve-n is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Recommender</text><text class="sub" x="70" y="46">Proposed Apex</text></g><g class="ve-n is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Review panel</text><text class="sub" x="70" y="46">Proposed LWC</text></g><g class="ve-n is-key" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Supervisor</text><text class="sub" x="70" y="46">person decides</text></g><g class="ve-n is-new" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Decision rec.</text><text class="sub" x="70" y="46">repo only</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 12</span>The supervisor is the only node that decides; the June POC’s decision-audit objects are a pattern in the repo, not a component in QA.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 800 244" aria-label="S04 work types: Apex 6 days saves 4.0; developer testing and deploy 5 saves 0.5; Apex tests 3 saves 2.3; Lightning 3 saves 2.0; tech docs 2 saves 1.3; business decisions 2, no saving." role="img">
+      <rect class="bb" x="250" y="12" width="34" height="16"/><text class="t-dim" x="292" y="25">baseline days</text>
+      <rect class="bs" x="420" y="12" width="34" height="16"/><text class="t-dim" x="462" y="25">days saved, expected</text>
+      <text class="t" x="20" y="66">Apex</text><rect class="bb" x="250" y="52" width="240" height="18"/><rect class="bs" x="250" y="52" width="160" height="18"/><text class="t-num" x="500" y="66">6 · 3.0× · saves 4.0</text>
+      <text class="t" x="20" y="98">Dev testing and deploy</text><rect class="bb" x="250" y="84" width="200" height="18"/><rect class="bs" x="250" y="84" width="18.2" height="18"/><text class="t-num" x="460" y="98">5 · 1.1× · saves 0.5</text>
+      <text class="t" x="20" y="130">Apex tests</text><rect class="bb" x="250" y="116" width="120" height="18"/><rect class="bs" x="250" y="116" width="90" height="18"/><text class="t-num" x="380" y="130">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="20" y="162">Lightning (LWC)</text><rect class="bb" x="250" y="148" width="120" height="18"/><rect class="bs" x="250" y="148" width="80" height="18"/><text class="t-num" x="380" y="162">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="20" y="194">Tech docs</text><rect class="bb" x="250" y="180" width="80" height="18"/><rect class="bs" x="250" y="180" width="53.3" height="18"/><text class="t-num" x="340" y="194">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="20" y="226">Business decisions</text><rect class="bb" x="250" y="212" width="80" height="18"/><text class="t-num" x="340" y="226">2 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>Apex, tests and the review panel save 8.3 of the 10.0 days; the 2 days of policy decisions stay whole.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 57.1% · AI-eligible share 66.7% · whole-story reduction 47.8%</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p><a href="#s02">S02</a>.</p></div>
+    <div><h3>Risks and assumptions</h3><p>People remain accountable for the credentialing decision; this is not autonomous credentialing. Ground the prompt and audit pattern in the repository’s agentic AI folder rather than a new agent platform. Based on D-2.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts the Apex service, tests and the review component scaffold.</p></div>
+    <div><h3>Still needs people</h3><p>Architecture and security decisions on the prompt and audit trail, plus the standard list in <a href="#effort">Effort</a>.</p></div>
+  </div>
+</section>
+
+<section id="s05" data-step="s05">
+  <p class="ve-label caps">Story E01-S05 · CF-01 · FG-01</p>
+  <h2>Every agent result that needs a person lands in one credentialing queue</h2>
+  <div class="note">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> a queue of cases where the check, the retrieval, or the recommendation needs a person, <b>so that</b> exceptions do not sit unseen on the case</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">18 days baseline</span> <span class="chip">8.55 AI-assisted</span> <span class="chip warn">Confidence Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>Credentialing Specialists have one queue for agent exceptions and can send a case back to ordinary review.</p></div>
+    <div><h3>Scope</h3><p>Exception queue for the three agent outcomes in this feature.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>A general worklist redesign (that is CF-16) and inventory dashboards (CF-11).</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Outcome 1</span><h3>Completed or returned</h3>
+      <p><b>Given</b> an agent outcome needs a person<br><b>When</b> the Credentialing Specialist opens the exception queue<br><b>Then</b> the case appears with the reason and can be completed or returned</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Exception path</span><h3>Not allowed to work it</h3>
+      <p><b>Given</b> an agent outcome needs a person<br><b>When</b> the specialist is not allowed to work that case<br><b>Then</b> the case is not shown as theirs to complete</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 336" role="img" aria-label="Exceptions from the check, the retrieval and the recommendation feed a proposed exception queue on the Case Manager. Case access, not yet verified, decides what each specialist may complete. The specialist completes the case or returns it to ordinary review."><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">needs person</text></g><g><path class="ve-e is-async" d="M350 80V136"/><text class="ve-el r" x="358" y="113">filters</text></g><g><path class="ve-e is-hot" d="M420 168H544"/><text class="ve-el" x="482" y="159">completes</text></g><g><path class="ve-e" d="M350 200V256"/><text class="ve-el r" x="358" y="233">returns</text></g><g class="ve-n is-new" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Agent results</text><text class="sub" x="70" y="46">S02, S03, S04</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Queue</text><text class="sub" x="70" y="46">Proposed LWC</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case access</text><text class="sub" x="70" y="46">not verified</text></g><g class="ve-n is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Completed</text><text class="sub" x="70" y="46">with reason</text></g><g class="ve-n is-new" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Returned</text><text class="sub" x="70" y="46">ordinary flow</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 14</span>Three failure exits converge on one queue, and the specialist’s existing case access decides what they may complete; that access rule is not yet verified.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 800 212" aria-label="S05 work types: Lightning 6 days saves 4.0; developer testing and deploy 5 saves 0.5; Apex 3 saves 2.0; Apex tests 2 saves 1.5; Jest tests 2 saves 1.5." role="img">
+      <rect class="bb" x="250" y="12" width="34" height="16"/><text class="t-dim" x="292" y="25">baseline days</text>
+      <rect class="bs" x="420" y="12" width="34" height="16"/><text class="t-dim" x="462" y="25">days saved, expected</text>
+      <text class="t" x="20" y="66">Lightning (LWC)</text><rect class="bb" x="250" y="52" width="240" height="18"/><rect class="bs" x="250" y="52" width="160" height="18"/><text class="t-num" x="500" y="66">6 · 3.0× · saves 4.0</text>
+      <text class="t" x="20" y="98">Dev testing and deploy</text><rect class="bb" x="250" y="84" width="200" height="18"/><rect class="bs" x="250" y="84" width="18.2" height="18"/><text class="t-num" x="460" y="98">5 · 1.1× · saves 0.5</text>
+      <text class="t" x="20" y="130">Apex</text><rect class="bb" x="250" y="116" width="120" height="18"/><rect class="bs" x="250" y="116" width="80" height="18"/><text class="t-num" x="380" y="130">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="20" y="162">Apex tests</text><rect class="bb" x="250" y="148" width="80" height="18"/><rect class="bs" x="250" y="148" width="60" height="18"/><text class="t-num" x="340" y="162">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="20" y="194">Jest tests</text><rect class="bb" x="250" y="180" width="80" height="18"/><rect class="bs" x="250" y="180" width="60" height="18"/><text class="t-num" x="340" y="194">2 · 4.0× · saves 1.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 15</span>This is the most code-heavy story in E01, so it saves the largest share: 52.5% of its 18 days.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 72.2% · AI-eligible share 72.2% · whole-story reduction 52.5%</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p><a href="#s02">S02</a>, <a href="#s03">S03</a> and <a href="#s04">S04</a>. Kept apart from the worklist in <a href="ibx-2027-e10-assignment-duplicates.html">E10</a> and the dashboards in <a href="ibx-2027-e07-inventory-reporting.html">E07</a>.</p></div>
+    <div><h3>Risks and assumptions</h3><p>Queue ownership is assumed to be the credentialing team. Do not reuse the mass-update progress view. Based on D-2.</p></div>
+    <div><h3>How AI helps</h3><p>Scaffolds the Lightning queue, Jest mocks and interaction tests, and the Apex selector.</p></div>
+    <div><h3>Still needs people</h3><p>Queue ownership and access rules, plus the standard list in <a href="#effort">Effort</a>.</p></div>
+  </div>
+</section>
+
+<section id="s06" data-step="s06">
+  <p class="ve-label caps">Story E01-S06 · CF-02 · FG-01</p>
+  <h2>Compliance, welcome and termination notices leave the case marked sent or failed</h2>
+  <div class="note">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> PIE to send the compliance, welcome, and termination letters and emails the case calls for, <b>so that</b> providers receive the notice that matches the credentialing outcome</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">21 days baseline</span> <span class="chip">13.71 AI-assisted</span> <span class="chip warn">Confidence Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>Each of those three communications can be sent from the case and shows as sent or failed.</p></div>
+    <div><h3>Scope</h3><p>The three communication types named on the sheet, using the current letter and email path.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>A new email vendor, and reconciliation of what SDS actually delivered (that is CF-04).</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Outcome 1</span><h3>Matching template, marked sent</h3>
+      <p><b>Given</b> a credentialing outcome requires a compliance, welcome, or termination notice<br><b>When</b> the Credentialing Specialist sends it from the case<br><b>Then</b> the notice uses the matching template and the case shows that it was sent</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Exception path</span><h3>No address or send fails</h3>
+      <p><b>Given</b> a credentialing outcome requires a compliance, welcome, or termination notice<br><b>When</b> the provider has no usable address or the send fails<br><b>Then</b> the case shows the failure and the notice is not marked sent</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 336" role="img" aria-label="A proposed send action on the case picks the matching template and writes a letter record on the existing letter object, which the existing MuleSoft pickup sends to print and mail. An email channel is not verified. A missing address or failed send marks the notice failed."><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">sends</text></g><g><path class="ve-e is-hot" d="M420 168H544"/><text class="ve-el" x="482" y="159">writes</text></g><g><path class="ve-e" d="M684 168H808"/><text class="ve-el" x="746" y="159">picked up</text></g><g><path class="ve-e is-async" d="M350 136V80"/><text class="ve-el r" x="358" y="113">or emails</text></g><g><path class="ve-e is-async" d="M350 200V256"/><text class="ve-el r" x="358" y="233">no address</text></g><g class="ve-n" data-ref="case" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case</text><text class="sub" x="70" y="46">Existing · QA</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Send action</text><text class="sub" x="70" y="46">Proposed Apex</text></g><g class="ve-n is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Email</text><text class="sub" x="70" y="46">not verified</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Letter record</text><text class="sub" x="70" y="46">Existing · QA</text></g><g class="ve-n" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">MuleSoft</text><text class="sub" x="70" y="46">Existing · QA</text></g><g class="ve-n is-new" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Failed</text><text class="sub" x="70" y="46">not sent</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 16</span>The letter path exists for welcome and termination; a compliance letter type and any credentialing email template do not, so both are new work inside these 21 days.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 800 276" aria-label="S06 work types: developer testing and deploy 5 days saves 0.5; Apex 4 saves 2.7; metadata 4 saves 1.3; OmniStudio 3, no saving; Apex tests 2 saves 1.5; MuleSoft 2 saves 0.7; tech docs 1 saves 0.7." role="img">
+      <rect class="bb" x="250" y="12" width="34" height="16"/><text class="t-dim" x="292" y="25">baseline days</text>
+      <rect class="bs" x="420" y="12" width="34" height="16"/><text class="t-dim" x="462" y="25">days saved, expected</text>
+      <text class="t" x="20" y="66">Dev testing and deploy</text><rect class="bb" x="250" y="52" width="200" height="18"/><rect class="bs" x="250" y="52" width="18.2" height="18"/><text class="t-num" x="460" y="66">5 · 1.1× · saves 0.5</text>
+      <text class="t" x="20" y="98">Apex</text><rect class="bb" x="250" y="84" width="160" height="18"/><rect class="bs" x="250" y="84" width="106.7" height="18"/><text class="t-num" x="420" y="98">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="130">Metadata</text><rect class="bb" x="250" y="116" width="160" height="18"/><rect class="bs" x="250" y="116" width="53.3" height="18"/><text class="t-num" x="420" y="130">4 · 1.5× · saves 1.3</text>
+      <text class="t" x="20" y="162">OmniStudio</text><rect class="bb" x="250" y="148" width="120" height="18"/><text class="t-num" x="380" y="162">3 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="194">Apex tests</text><rect class="bb" x="250" y="180" width="80" height="18"/><rect class="bs" x="250" y="180" width="60" height="18"/><text class="t-num" x="340" y="194">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="20" y="226">MuleSoft</text><rect class="bb" x="250" y="212" width="80" height="18"/><rect class="bs" x="250" y="212" width="26.7" height="18"/><text class="t-num" x="340" y="226">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="20" y="258">Tech docs</text><rect class="bb" x="250" y="244" width="40" height="18"/><rect class="bs" x="250" y="244" width="26.7" height="18"/><text class="t-num" x="300" y="258">1 · 3.0× · saves 0.7</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 17</span>Seven work types share 21 days; OmniStudio earns no credit and metadata little, so the story saves about a third.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 28.6% · AI-eligible share 61.9% · whole-story reduction 34.7%</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p>Nothing. It extends the path in the Letter Reports and MuleSoft Pickup Dashboard story, which is not funded here.</p></div>
+    <div><h3>Risks and assumptions</h3><p>Channel follows default D-12: the existing letter and email path. Template and activity records are proposed until the current objects are confirmed in design. Based on D-2.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts the Apex send service, tests, the MuleSoft mapping contract, and metadata and permission notes.</p></div>
+    <div><h3>Still needs people</h3><p>Template wording and OmniStudio activation, plus the standard list in <a href="#effort">Effort</a>.</p></div>
+  </div>
+</section>
+
+<section id="s07" data-step="s07">
+  <p class="ve-label caps">Story E01-S07 · CF-02 · FG-01</p>
+  <h2>Every notice leaves an audit trail, and a missing trail reads as unconfirmed</h2>
+  <div class="note">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> each template and each send attempt recorded against the case, <b>so that</b> I can show what was sent during an audit</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">13 days baseline</span> <span class="chip">7.98 AI-assisted</span> <span class="chip warn">Confidence Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A specialist can open the case and see the template used and the send result.</p></div>
+    <div><h3>Scope</h3><p>Template catalog and send history for the three CF-02 communications.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>SDS delivery proof. That reconciliation is CF-04.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Outcome 1</span><h3>History visible</h3>
+      <p><b>Given</b> a notice has been sent or has failed<br><b>When</b> the Credentialing Specialist opens the communication history on the case<br><b>Then</b> the template, the recipient, the time, and the result are visible</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Exception path</span><h3>History not written</h3>
+      <p><b>Given</b> a notice has been sent or has failed<br><b>When</b> the history record was not written<br><b>Then</b> the case shows the notice as unconfirmed rather than sent</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 602px; --max: 913px" viewBox="0 0 702 216" role="img" aria-label="Each send attempt from S06 writes a proposed history record with template, recipient, time and result, read from a proposed template catalog. The case view shows the history; when no record exists, it shows the notice as unconfirmed."><g><path class="ve-e is-hot" d="M156 48H280"/><text class="ve-el" x="218" y="39">records</text></g><g><path class="ve-e" d="M350 136V80"/><text class="ve-el r" x="358" y="113">names tpl</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">shows</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">no record</text></g><g class="ve-n is-new" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Send attempt</text><text class="sub" x="70" y="46">from S06</text></g><g class="ve-n is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Catalog</text><text class="sub" x="70" y="46">Proposed</text></g><g class="ve-n is-key is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">History</text><text class="sub" x="70" y="46">Proposed</text></g><g class="ve-n is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case view</text><text class="sub" x="70" y="46">on the case</text></g><g class="ve-n is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Unconfirmed</text><text class="sub" x="70" y="46">not ‘sent’</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 18</span>The rule is defensive: absence of a history record downgrades the notice to unconfirmed instead of trusting the send click.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 800 244" aria-label="S07 work types: metadata 4 days saves 1.3; developer testing and deploy 3 saves 0.3; Apex 2 saves 1.3; MuleSoft 2 saves 0.7; Apex tests 1 saves 0.8; tech docs 1 saves 0.7." role="img">
+      <rect class="bb" x="250" y="12" width="34" height="16"/><text class="t-dim" x="292" y="25">baseline days</text>
+      <rect class="bs" x="420" y="12" width="34" height="16"/><text class="t-dim" x="462" y="25">days saved, expected</text>
+      <text class="t" x="20" y="66">Metadata</text><rect class="bb" x="250" y="52" width="160" height="18"/><rect class="bs" x="250" y="52" width="53.3" height="18"/><text class="t-num" x="420" y="66">4 · 1.5× · saves 1.3</text>
+      <text class="t" x="20" y="98">Dev testing and deploy</text><rect class="bb" x="250" y="84" width="120" height="18"/><rect class="bs" x="250" y="84" width="10.9" height="18"/><text class="t-num" x="380" y="98">3 · 1.1× · saves 0.3</text>
+      <text class="t" x="20" y="130">Apex</text><rect class="bb" x="250" y="116" width="80" height="18"/><rect class="bs" x="250" y="116" width="53.3" height="18"/><text class="t-num" x="340" y="130">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="20" y="162">MuleSoft</text><rect class="bb" x="250" y="148" width="80" height="18"/><rect class="bs" x="250" y="148" width="26.7" height="18"/><text class="t-num" x="340" y="162">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="20" y="194">Apex tests</text><rect class="bb" x="250" y="180" width="40" height="18"/><rect class="bs" x="250" y="180" width="30" height="18"/><text class="t-num" x="300" y="194">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="20" y="226">Tech docs</text><rect class="bb" x="250" y="212" width="40" height="18"/><rect class="bs" x="250" y="212" width="26.7" height="18"/><text class="t-num" x="300" y="226">1 · 3.0× · saves 0.7</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 19</span>Metadata is the largest work type here and speeds up only 1.5×, which holds the saving to 5.0 of 13 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 23.1% · AI-eligible share 76.9% · whole-story reduction 38.6%</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p><a href="#s06">S06</a>.</p></div>
+    <div><h3>Risks and assumptions</h3><p>Metadata and a small Apex write beside S06; no new vendor. Based on D-12 and D-2.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts the Apex write, tests, the MuleSoft mapping and metadata descriptions.</p></div>
+    <div><h3>Still needs people</h3><p>What counts as audit evidence, plus the standard list in <a href="#effort">Effort</a>.</p></div>
+  </div>
+</section>
+
+<section id="s08" data-step="s08">
+  <p class="ve-label caps">Story E01-S08 · CF-03 · FG-01</p>
+  <h2>Specialists fix bad re-credentialing data inside the review, and the rules can refuse it</h2>
+  <div class="note">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> to correct re-credentialing primary-source data without leaving the guided review, <b>so that</b> bad verification data is fixed before the case moves on</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">21 days baseline</span> <span class="chip">16.38 AI-assisted</span> <span class="chip risk">Confidence Low</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A Credentialing Specialist can edit the re-credentialing verification data the business names and save it on the case.</p></div>
+    <div><h3>Scope</h3><p>Edit capability inside re-credentialing primary-source review.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Initial credentialing review, and the tile framework (CF-09 and CF-15).</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Outcome 1</span><h3>Correction carries forward</h3>
+      <p><b>Given</b> a re-credentialing case is in primary-source review<br><b>When</b> the Credentialing Specialist corrects a verification value and saves<br><b>Then</b> the corrected value is what the later review steps show</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Exception path</span><h3>Rule refuses the save</h3>
+      <p><b>Given</b> a re-credentialing case is in primary-source review<br><b>When</b> the value breaks a credentialing rule<br><b>Then</b> the save is refused and the previous value remains</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="The active re-credentialing OmniScript, version 7, gains a proposed edit-and-save step with a small proposed Apex rule check. A valid value is saved and shown in later review steps; an invalid one is refused and the previous value stays. If the CF-15 tile replaces this screen first, the edit moves to the tile instead."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">corrects</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">validates</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">saves</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">breaks rule</text></g><g><path class="ve-e is-async" d="M350 136V80"/><text class="ve-el r" x="358" y="113">or hosts</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Re-cred review</text><text class="sub" x="70" y="46">Existing · v7</text></g><g class="ve-n is-key is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Edit, save</text><text class="sub" x="70" y="46">Proposed</text></g><g class="ve-n is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Rule check</text><text class="sub" x="70" y="46">Proposed Apex</text></g><g class="ve-n is-new" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Later steps</text><text class="sub" x="70" y="46">show new value</text></g><g class="ve-n is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Refused</text><text class="sub" x="70" y="46">old value kept</text></g><g class="ve-n is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">CF-15 tile</text><text class="sub" x="70" y="46">E05, if first</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 20</span>The edit lands in whichever re-credentialing screen is live when it is built, and must not be built twice.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 800 212" aria-label="S08 work types: OmniStudio 9 days, no saving; developer testing and deploy 5 saves 0.5; Apex 3 saves 2.0; Apex tests 2 saves 1.5; metadata 2 saves 0.7." role="img">
+      <rect class="bb" x="250" y="12" width="34" height="16"/><text class="t-dim" x="292" y="25">baseline days</text>
+      <rect class="bs" x="420" y="12" width="34" height="16"/><text class="t-dim" x="462" y="25">days saved, expected</text>
+      <text class="t" x="20" y="66">OmniStudio</text><rect class="bb" x="250" y="52" width="360" height="18"/><text class="t-num" x="620" y="66">9 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="98">Dev testing and deploy</text><rect class="bb" x="250" y="84" width="200" height="18"/><rect class="bs" x="250" y="84" width="18.2" height="18"/><text class="t-num" x="460" y="98">5 · 1.1× · saves 0.5</text>
+      <text class="t" x="20" y="130">Apex</text><rect class="bb" x="250" y="116" width="120" height="18"/><rect class="bs" x="250" y="116" width="80" height="18"/><text class="t-num" x="380" y="130">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="20" y="162">Apex tests</text><rect class="bb" x="250" y="148" width="80" height="18"/><rect class="bs" x="250" y="148" width="60" height="18"/><text class="t-num" x="340" y="162">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="20" y="194">Metadata</text><rect class="bb" x="250" y="180" width="80" height="18"/><rect class="bs" x="250" y="180" width="26.7" height="18"/><text class="t-num" x="340" y="194">2 · 1.5× · saves 0.7</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 21</span>Nine OmniStudio days earn no AI credit, so this is E01’s smallest saving: 4.6 of 21 days, or 22%.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Low · custom-code share 23.8% · AI-eligible share 33.3% · whole-story reduction 22.0%</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p>Nothing in E01. If the CF-15 tiles in <a href="ibx-2027-e05-guided-flow-tiles.html">E05</a> replace this screen first, do the edit on the tile; the tile framework is <a href="ibx-2027-e04-tile-framework.html">E04</a>.</p></div>
+    <div><h3>Risks and assumptions</h3><p>The sheet does not list the editable fields; field mapping is a design task inside this story. Re-verify the active OmniScript version before build (v7 on 11 Nov 2026). Based on D-2.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts the Apex assist, tests and permission notes. OmniStudio work earns no AI credit.</p></div>
+    <div><h3>Still needs people</h3><p>Naming the editable fields and OmniStudio activation, plus the standard list in <a href="#effort">Effort</a>.</p></div>
+  </div>
+</section>
+
+<section id="s09" data-step="s09">
+  <p class="ve-label caps">Story E01-S09 · CF-04 · FG-01</p>
+  <h2>A notice counts as delivered only when SDS says so</h2>
+  <div class="note">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> PIE to show whether SDS accepted, delivered, or rejected each letter and email, <b>so that</b> I can close a case on delivery evidence rather than on the send click</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">21 days baseline</span> <span class="chip">13.25 AI-assisted</span> <span class="chip warn">Confidence Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>Each CF-02 communication ends as delivered, rejected, or unknown, based on the SDS result.</p></div>
+    <div><h3>Scope</h3><p>MuleSoft reconciliation of letter and email delivery back onto the case.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>New templates, and the provider portal.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Outcome 1</span><h3>Result shown on the case</h3>
+      <p><b>Given</b> a notice was handed to the communication path<br><b>When</b> the delivery result returns<br><b>Then</b> the Credentialing Specialist sees delivered, rejected, or still unknown on the case</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Exception path</span><h3>No result in the window</h3>
+      <p><b>Given</b> a notice was handed to the communication path<br><b>When</b> no result returns within the agreed window<br><b>Then</b> the notice stays unknown and is not treated as delivered</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 216" role="img" aria-label="The existing letter record is picked up by the existing MuleSoft extract and handed to SDS, whose contract is not in the repository. A proposed MuleSoft result flow maps the SDS outcome back onto the case as delivered, rejected or unknown. With no result inside the agreed window, the notice stays unknown."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">picked up</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">hands off</text></g><g><path class="ve-e" d="M614 80V136"/><text class="ve-el r" x="622" y="113">reports</text></g><g><path class="ve-e is-hot" d="M544 168H420"/><text class="ve-el" x="482" y="159">maps result</text></g><g><path class="ve-e is-async" d="M280 168H156"/><text class="ve-el" x="218" y="159">no reply</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Letter record</text><text class="sub" x="70" y="46">Existing · QA</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">MuleSoft</text><text class="sub" x="70" y="46">Existing · QA</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">SDS</text><text class="sub" x="70" y="46">not verified</text></g><g class="ve-n is-key is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Result flow</text><text class="sub" x="70" y="46">Proposed</text></g><g class="ve-n is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case status</text><text class="sub" x="70" y="46">Proposed</text></g><g class="ve-n is-new" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Unknown</text><text class="sub" x="70" y="46">not delivered</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 22</span>The outbound half of this loop runs today; the return half and the SDS contract are both new, and silence never reads as delivered.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 800 244" aria-label="S09 work types: MuleSoft 9 days saves 3.0; developer testing and deploy 5 saves 0.5; integration Apex 3 saves 1.8; Apex tests 2 saves 1.5; tech docs 1 saves 0.7; metadata 1 saves 0.3." role="img">
+      <rect class="bb" x="250" y="12" width="34" height="16"/><text class="t-dim" x="292" y="25">baseline days</text>
+      <rect class="bs" x="420" y="12" width="34" height="16"/><text class="t-dim" x="462" y="25">days saved, expected</text>
+      <text class="t" x="20" y="66">MuleSoft</text><rect class="bb" x="250" y="52" width="360" height="18"/><rect class="bs" x="250" y="52" width="120" height="18"/><text class="t-num" x="620" y="66">9 · 1.5× · saves 3.0</text>
+      <text class="t" x="20" y="98">Dev testing and deploy</text><rect class="bb" x="250" y="84" width="200" height="18"/><rect class="bs" x="250" y="84" width="18.2" height="18"/><text class="t-num" x="460" y="98">5 · 1.1× · saves 0.5</text>
+      <text class="t" x="20" y="130">Integration Apex</text><rect class="bb" x="250" y="116" width="120" height="18"/><rect class="bs" x="250" y="116" width="72" height="18"/><text class="t-num" x="380" y="130">3 · 2.5× · saves 1.8</text>
+      <text class="t" x="20" y="162">Apex tests</text><rect class="bb" x="250" y="148" width="80" height="18"/><rect class="bs" x="250" y="148" width="60" height="18"/><text class="t-num" x="340" y="162">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="20" y="194">Tech docs</text><rect class="bb" x="250" y="180" width="40" height="18"/><rect class="bs" x="250" y="180" width="26.7" height="18"/><text class="t-num" x="300" y="194">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="20" y="226">Metadata</text><rect class="bb" x="250" y="212" width="40" height="18"/><rect class="bs" x="250" y="212" width="13.3" height="18"/><text class="t-num" x="300" y="226">1 · 1.5× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 23</span>Nine MuleSoft days dominate the story and speed up only 1.5×; they still save the most of any work type here, 3.0 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 23.8% · AI-eligible share 76.2% · whole-story reduction 36.9%</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p><a href="#s06">S06</a>, and the existing MuleSoft letter pickup.</p></div>
+    <div><h3>Risks and assumptions</h3><p>The SDS contract is not in the repo and must be confirmed; mapping details are proposed until it is attached. The letter object already has a confirmation date and a DCN field, both empty on every letter. Based on D-12 and D-2.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts the integration update, tests, the DataWeave mapping contract and sample payloads.</p></div>
+    <div><h3>Still needs people</h3><p>The SDS contract, the “agreed window”, and endpoint checks, plus the standard list in <a href="#effort">Effort</a>.</p></div>
+  </div>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">14 · Effort</p>
+  <h2>Apex and its tests carry over half the saving; integration testing and MuleSoft barely shrink</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 404" aria-label="E01 baseline days by work type and days saved. Developer testing and deploy 40, saves 3.6. Apex 27, saves 18.0. Apex tests 20, saves 15.0. MuleSoft 16, saves 5.3. Metadata 12, saves 4.0. OmniStudio 12, saves 0. Lightning 10, saves 6.7. Tech docs 10, saves 6.7. Integration Apex 9, saves 5.4. Business decisions 7, saves 0. Jest 2, saves 1.5." role="img" style="--ve-min: 858px">
+      <rect class="bb" x="260" y="12" width="34" height="16"/><text class="t-dim" x="302" y="25">baseline days</text>
+      <rect class="bs" x="430" y="12" width="34" height="16"/><text class="t-dim" x="472" y="25">days saved, expected</text>
+      <text class="t" x="20" y="66">Dev testing and deploy</text><rect class="bb" x="260" y="52" width="480" height="18"/><rect class="bs" x="260" y="52" width="43.6" height="18"/><text class="t-num" x="750" y="66">40 · 1.1× · saves 3.6</text>
+      <text class="t" x="20" y="98">Apex</text><rect class="bb" x="260" y="84" width="324" height="18"/><rect class="bs" x="260" y="84" width="216" height="18"/><text class="t-num" x="594" y="98">27 · 3.0× · saves 18.0</text>
+      <text class="t" x="20" y="130">Apex tests</text><rect class="bb" x="260" y="116" width="240" height="18"/><rect class="bs" x="260" y="116" width="180" height="18"/><text class="t-num" x="510" y="130">20 · 4.0× · saves 15.0</text>
+      <text class="t" x="20" y="162">MuleSoft</text><rect class="bb" x="260" y="148" width="192" height="18"/><rect class="bs" x="260" y="148" width="64" height="18"/><text class="t-num" x="462" y="162">16 · 1.5× · saves 5.3</text>
+      <text class="t" x="20" y="194">Metadata</text><rect class="bb" x="260" y="180" width="144" height="18"/><rect class="bs" x="260" y="180" width="48" height="18"/><text class="t-num" x="414" y="194">12 · 1.5× · saves 4.0</text>
+      <text class="t" x="20" y="226">OmniStudio</text><rect class="bb" x="260" y="212" width="144" height="18"/><text class="t-num" x="414" y="226">12 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="258">Lightning (LWC)</text><rect class="bb" x="260" y="244" width="120" height="18"/><rect class="bs" x="260" y="244" width="80" height="18"/><text class="t-num" x="390" y="258">10 · 3.0× · saves 6.7</text>
+      <text class="t" x="20" y="290">Tech docs</text><rect class="bb" x="260" y="276" width="120" height="18"/><rect class="bs" x="260" y="276" width="80" height="18"/><text class="t-num" x="390" y="290">10 · 3.0× · saves 6.7</text>
+      <text class="t" x="20" y="322">Integration Apex</text><rect class="bb" x="260" y="308" width="108" height="18"/><rect class="bs" x="260" y="308" width="64.8" height="18"/><text class="t-num" x="378" y="322">9 · 2.5× · saves 5.4</text>
+      <text class="t" x="20" y="354">Business decisions</text><rect class="bb" x="260" y="340" width="84" height="18"/><text class="t-num" x="354" y="354">7 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="386">Jest tests</text><rect class="bb" x="260" y="372" width="24" height="18"/><rect class="bs" x="260" y="372" width="18" height="18"/><text class="t-num" x="294" y="386">2 · 4.0× · saves 1.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 24</span>Of the 66.2 days saved, 33 come from Apex and its tests; the 40 days of developer integration testing shrink by under 4, and 19 OmniStudio and decision days not at all.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 900 340" aria-label="Baseline and days saved per story. S01 8, expected 6.00, saves 2.00. S02 21, 11.03, saves 9.97. S03 21, 10.95, saves 10.05. S04 21, 10.96, saves 10.04. S05 18, 8.55, saves 9.45. S06 21, 13.71, saves 7.29. S07 13, 7.98, saves 5.02. S08 21, 16.38, saves 4.62. S09 21, 13.25, saves 7.75." role="img" style="--ve-min: 772px">
+      <rect class="bb" x="200" y="12" width="34" height="16"/><text class="t-dim" x="242" y="25">baseline days</text>
+      <rect class="bs" x="370" y="12" width="34" height="16"/><text class="t-dim" x="412" y="25">days saved, expected</text>
+      <text class="t" x="20" y="66">S01 · CF-01</text><rect class="bb" x="200" y="52" width="160" height="18"/><rect class="bs" x="200" y="52" width="40" height="18"/><text class="t-num" x="370" y="66">8 · expected 6.00 · saves 2.00</text>
+      <text class="t" x="20" y="98">S02 · CF-01</text><rect class="bb" x="200" y="84" width="420" height="18"/><rect class="bs" x="200" y="84" width="199.4" height="18"/><text class="t-num" x="630" y="98">21 · expected 11.03 · saves 9.97</text>
+      <text class="t" x="20" y="130">S03 · CF-01</text><rect class="bb" x="200" y="116" width="420" height="18"/><rect class="bs" x="200" y="116" width="201" height="18"/><text class="t-num" x="630" y="130">21 · expected 10.95 · saves 10.05</text>
+      <text class="t" x="20" y="162">S04 · CF-01</text><rect class="bb" x="200" y="148" width="420" height="18"/><rect class="bs" x="200" y="148" width="200.8" height="18"/><text class="t-num" x="630" y="162">21 · expected 10.96 · saves 10.04</text>
+      <text class="t" x="20" y="194">S05 · CF-01</text><rect class="bb" x="200" y="180" width="360" height="18"/><rect class="bs" x="200" y="180" width="189" height="18"/><text class="t-num" x="570" y="194">18 · expected 8.55 · saves 9.45</text>
+      <text class="t" x="20" y="226">S06 · CF-02</text><rect class="bb" x="200" y="212" width="420" height="18"/><rect class="bs" x="200" y="212" width="145.8" height="18"/><text class="t-num" x="630" y="226">21 · expected 13.71 · saves 7.29</text>
+      <text class="t" x="20" y="258">S07 · CF-02</text><rect class="bb" x="200" y="244" width="260" height="18"/><rect class="bs" x="200" y="244" width="100.4" height="18"/><text class="t-num" x="470" y="258">13 · expected 7.98 · saves 5.02</text>
+      <text class="t" x="20" y="290">S08 · CF-03</text><rect class="bb" x="200" y="276" width="420" height="18"/><rect class="bs" x="200" y="276" width="92.4" height="18"/><text class="t-num" x="630" y="290">21 · expected 16.38 · saves 4.62</text>
+      <text class="t" x="20" y="322">S09 · CF-04</text><rect class="bb" x="200" y="308" width="420" height="18"/><rect class="bs" x="200" y="308" width="155" height="18"/><text class="t-num" x="630" y="322">21 · expected 13.25 · saves 7.75</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 25</span>The four code-heavy agent stories each save about half their days; the OmniStudio-bound re-cred edit saves about a fifth.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>Effort by sheet row</caption>
+    <thead><tr><th scope="col">Row</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col" class="num">Saved</th><th scope="col" class="num">Reduction</th></tr></thead>
+    <tbody>
+      <tr><td>CF-01 Cred Agent (S01–S05)</td><td class="num">89</td><td class="num">47.49</td><td class="num">41.51</td><td class="num">46.6%</td></tr>
+      <tr><td>CF-02 notices (S06–S07)</td><td class="num">34</td><td class="num">21.69</td><td class="num">12.31</td><td class="num">36.2%</td></tr>
+      <tr><td>CF-03 re-cred edit (S08)</td><td class="num">21</td><td class="num">16.38</td><td class="num">4.62</td><td class="num">22.0%</td></tr>
+      <tr><td>CF-04 SDS (S09)</td><td class="num">21</td><td class="num">13.25</td><td class="num">7.75</td><td class="num">36.9%</td></tr>
+      <tr><td><b>E01</b></td><td class="num"><b>165</b></td><td class="num"><b>98.81</b> <small>ROM 98.80</small></td><td class="num"><b>66.19</b> <small>ROM 66.20</small></td><td class="num"><b>40.1%</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org-specific configuration, credentials and endpoint checks, OmniStudio activation where it remains, end-to-end testing, production deployment, and business acceptance. This is not autonomous delivery, and business acceptance testing is outside these days (D-2).</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">15 · Dependencies and schedule</p>
+  <h2>E01 waits on nothing outside itself; its own Q1 policy gate decides the Q2 build</h2>
+  <p>FG-01 on every story is the sheet’s feature group, “Automate Cred PSV”, which holds all four rows. It is not a shared foundation. The one foundation rule that touches E01 is that Cred Agent retrieval is funded once, here, and only displayed by CF-15.</p>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 216" role="img" aria-label="E01-S01 policy gates the Cred Agent build. Retrieval built in E01 is displayed by the CF-15 tiles in E05, which do not fund it again. E01-S08 moves to the CF-15 tile if that ships first. E01-S06 extends the existing letter and MuleSoft path described in a separate letter-reports story."><g><path class="ve-e is-hot" d="M156 48H280"/><text class="ve-el" x="218" y="39">gates</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">displayed by</text></g><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">extended by</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">may host</text></g><g class="ve-n is-key" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">S01 policy</text><text class="sub" x="70" y="46">Q1 gate</text></g><g class="ve-n is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Cred Agent</text><text class="sub" x="70" y="46">S02–S05 · Q2</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">CF-15 tiles</text><text class="sub" x="70" y="46">funded in E05</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Letter path</text><text class="sub" x="70" y="46">Existing · QA</text></g><g class="ve-n is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Notices, SDS</text><text class="sub" x="70" y="46">S06–S09 · Q3</text></g><g class="ve-n is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">S08 edit</text><text class="sub" x="70" y="46">CF-03</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 26</span>The only hard gate is E01’s own policy story; the links to E05 decide where work is displayed or hosted, not whether it can start.</figcaption>
+  </figure>
+  <figure>
+    <svg class="ve-bars" viewBox="0 0 240 108" role="img" aria-label="E01 expected days by quarter: Q1 8.0, Q2 50.0, Q3 32.8, Q4 8.0"><text y="12">Q1</text><rect x="84" y="5" width="14.55" height="14" rx="2"/><text x="106.55" y="12">8d</text><text y="40">Q2</text><rect class="hot" x="84" y="33" width="90.91" height="14" rx="2"/><text x="182.91" y="40">50d</text><text y="68">Q3</text><rect x="84" y="61" width="59.64" height="14" rx="2"/><text x="151.64" y="68">32.8d</text><text y="96">Q4</text><rect x="84" y="89" width="14.55" height="14" rx="2"/><text x="106.55" y="96">8d</text></svg>
+    <figcaption><span class="fig-n">Fig. 27</span>Q1 is the missing-document policy, Q2 the agent and retrieval, Q3 communications and SDS, and Q4 the agent go-live.</figcaption>
+  </figure>
+  <p>The timeline places days by slice, not by whole story: Q2’s 50.0 days exceed the 41.5 expected days of S02–S05, so part of the communications work is drawn in Q2. Q4 holds 8.0 days of go-live in a quarter that is already 98% full across the program.</p>
+  <div class="means">
+    <div><h3>Overlaps reported, not netted</h3><p>CF-01’s 89 days include July’s CAQH document retrieval (33–46 days) and must not be funded again under CF-15. The exception queue is kept apart from CF-16 (<a href="ibx-2027-e10-assignment-duplicates.html">E10</a>) and CF-11 (<a href="ibx-2027-e07-inventory-reporting.html">E07</a>).</p></div>
+    <div><h3>Existing work this extends</h3><p>The Letter Reports and MuleSoft Pickup Dashboard story already defines pickup status for the letter object. CF-04 extends that path; its days are not in E01.</p></div>
+    <div><h3>Run together</h3><p>The recommended sequence runs the credentialing agent and communications as one workstream, after the policy spike.</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">16 · Risks</p>
+  <h2>The agent is under-sized against July, and two of its inputs have never been proven in PIE</h2>
+  <div class="ve-table"><table>
+    <caption>E01 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">CF-01 possibly under-sized</span></td><td>89 days cover agent and retrieval; July split them as 89–120 days for agentic Phase 0 plus two pilots and 33–46 for CAQH documents, 122–166 in total. Treat 89 as a lower bound until S01 signs the scope.</td></tr>
+      <tr><td><span class="chip risk">CAQH document interface unproven</span></td><td>The callout path and named credential exist; document files have never been retrieved. July gated this on a 4–6-day discovery spike that S03 must absorb.</td></tr>
+      <tr><td><span class="chip warn">Redeploying the June agent</span></td><td>The 19 Oct deploy failed on the 6,000,000-character limit. QA now holds about 6.56M, so that limit has changed; retry the deploy before planning around the June code.</td></tr>
+      <tr><td><span class="chip warn">Policy is not in the sheet</span></td><td>S01 is Low confidence and gates S02–S05; disagreements stay unresolved and are not built.</td></tr>
+      <tr><td><span class="chip warn">SDS contract missing</span></td><td>Not in the repository; S09 mapping stays proposed until it is attached.</td></tr>
+      <tr><td><span class="chip warn">Compliance notice has no home</span></td><td>No Compliance letter type and no credentialing email template exist in QA; S06 must add them within its 21 days.</td></tr>
+      <tr><td><span class="chip warn">MuleSoft pickup has stalled before</span></td><td>Recredentialing and Termination letters were picked up only once, 100 each, on 8 Oct 2026. Delivery proof cannot be better than the pickup feeding it.</td></tr>
+      <tr><td><span class="chip warn">Re-cred edit built twice</span></td><td>If CF-15 replaces the screen first, S08 moves to the tile and is not built in the OmniScript.</td></tr>
+      <tr><td><span class="chip risk">Read as autonomous credentialing</span></td><td>Every recommendation needs a supervisor accept or override; no story records a silent approval.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Only CF-01 has a July variance. CF-02, CF-03 and CF-04 have no July equivalent, so they are “not directly comparable” rather than over- or under-sized.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">17 · Decisions</p>
+  <h2>Three logged decisions and three open calls shape E01; none is pre-answered</h2>
+  <p>Each question below is open. Pick an answer to include it in your reply; no answer is pre-selected.</p>
+  <div class="asks">
+    <fieldset class="ask" id="ask-d1" data-ask="d1"><legend class="ask-n">Question <b>1</b> of 6</legend><p class="ask-q">D-1: do the 165 days already assume AI-assisted development?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d1" value="no"><span class="opt-body"><span class="opt-label">No, traditional estimate; the 66-day saving stands</span></span></label><label class="opt"><input type="radio" name="d1" value="yes"><span class="opt-body"><span class="opt-label">Yes; the saving double-counts</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d2" data-ask="d2"><legend class="ask-n">Question <b>2</b> of 6</legend><p class="ask-q">D-2: what effort is inside the 165 days?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d2" value="dev"><span class="opt-body"><span class="opt-label">Build through developer SIT; business UAT outside</span></span></label><label class="opt"><input type="radio" name="d2" value="uat"><span class="opt-body"><span class="opt-label">Include business UAT and re-size</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d12" data-ask="d12"><legend class="ask-n">Question <b>3</b> of 6</legend><p class="ask-q">D-12: which channels carry the CF-02 notices and CF-04 reconciliation?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d12" value="letter"><span class="opt-body"><span class="opt-label">Existing letter path, plus MuleSoft and SDS reconciliation</span></span></label><label class="opt"><input type="radio" name="d12" value="email"><span class="opt-body"><span class="opt-label">Add an email channel; confirm what exists first</span></span></label><label class="opt"><input type="radio" name="d12" value="other"><span class="opt-body"><span class="opt-label">Another channel the integration owner names</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-cf01" data-ask="cf01"><legend class="ask-n">Question <b>4</b> of 6</legend><p class="ask-q">CF-01: keep 89 days against July’s 122–166?</p><div class="ask-opts"><label class="opt"><input type="radio" name="cf01" value="keep"><span class="opt-body"><span class="opt-label">Keep 89 and flag it as possibly under-sized</span></span></label><label class="opt"><input type="radio" name="cf01" value="rebase"><span class="opt-body"><span class="opt-label">Re-baseline after the S01 policy signs</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-redeploy" data-ask="redeploy"><legend class="ask-n">Question <b>5</b> of 6</legend><p class="ask-q">Retry the June Cred Agent deploy now that QA holds about 6.56M characters?</p><div class="ask-opts"><label class="opt"><input type="radio" name="redeploy" value="retry"><span class="opt-body"><span class="opt-label">Yes, retry and report the result</span></span></label><label class="opt"><input type="radio" name="redeploy" value="wait"><span class="opt-body"><span class="opt-label">Read Setup’s Apex-used figure first</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-s08" data-ask="s08"><legend class="ask-n">Question <b>6</b> of 6</legend><p class="ask-q">S08: where does the re-credentialing edit live?</p><div class="ask-opts"><label class="opt"><input type="radio" name="s08" value="os"><span class="opt-body"><span class="opt-label">In the active OmniScript</span></span></label><label class="opt"><input type="radio" name="s08" value="tile"><span class="opt-body"><span class="opt-label">On the CF-15 tile, if it ships first</span></span></label></div></fieldset>
+  </div>
+  <div class="means">
+    <div><h3>What we verified on 11 Nov 2026</h3><p>0 of 8 Cred Agent classes and none of its objects in QA; four CAQH and NPI integration procedures active; CAQH named credential present; re-cred OmniScript v7 active; 82,985 letters, 70,950 not picked up, none confirmed; no Compliance letter type; no credentialing email template by name; about 6.56M non-test Apex characters.</p></div>
+    <div class="out"><h3>What we did not verify</h3><p>The Apex limit now in force; whether the June agent would deploy; the CAQH document interface; the SDS contract and what SDS stands for; any email channel outside named templates; who may work the exception queue; the July lane minutes, which were never measured.</p></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_01_Cred_PSV_Automation_ROM.md</code> (checked 2026-11-11) — stories, personas, acceptance outcomes, days, work types.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> rows CF-01 to CF-04 (checked 2026-11-11) — sheet wording, our reading, July baseline, variance.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-up table, E01 work-type split and story results.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code>, <code>05_Clarification_Log.md</code>, <code>06_Delivery_Timeline.md</code> (checked 2026-11-11) — foundation rule, discovery gate, D-1, D-2, D-12, quarter placement.</p>
+  <p><code>requirements/AgenticAI/CredAgent_LiveCAQH_Check_2026-10-19.md</code> (checked 2026-11-11) — June POC removed by the 7 Aug 2026 refresh, the 19 Oct deploy rejection, review by eye across eight sections and three lanes.</p>
+  <p><code>requirements/2027_ROM_TDD/Feature2_Credentialing_TDD_Estimation.md</code> (checked 2026-11-11) — CAQH profile data without document files, gap G6, July agentic and retrieval estimates.</p>
+  <p><code>requirements/Letter_Reports_And_MuleSoft_Pickup_Dashboard_UserStory.md</code> (checked 2026-11-11) — the letter and MuleSoft pickup path CF-04 extends.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E01.md</code> (checked 2026-11-11) — every QA count on this page: Cred Agent classes and objects, integration procedures, named credential, Apex size, letters, OmniScript version, email templates, open cases. The org dependency index resolved the letter batch callers and did not resolve the CAQH Lightning components.</p>
+  <p><code>force-app/main/default/classes/</code>, <code>lwc/prmAppReviewCaqhMatch/</code>, <code>lwc/prmCaqhProfile/</code>, <code>objects/PRM_AgentDecision__c/</code>, <code>objects/PRM_Letter__c/</code>, <code>omniScripts/PRM_ReCredUpdate_English_7.os-meta.xml</code> (checked 2026-11-11) — Cred Agent source present in the repo; letter record types.</p>
+  <p>All effort figures are planning numbers from the ROM. QA counts include test data. This page uses no illustrative data. Internal draft; not for publication.</p>
+</section>
+</main>
+<script data-ve-kit>
+// Reader replies, shared by kit pages and plan pages: the note popover, the selection buttons, and sending one reply
+// to the agent. Kit pages turn on page replies with veReply.page(); plan.js builds its own response on the same parts.
+// Nothing shows until the reader selects words or clicks a figure part, and nothing prints.
+window.veReply ??= (() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) k.startsWith("on") ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v === true ? "" : v);
+    el.append(...kids.flat().filter((k) => k != null && k !== false));
+    return el;
+  };
+  document.head.append(h("style", { "data-ve-reply": "" }, `
+.ve-bar { position: fixed; right: var(--s-5); bottom: calc(var(--s-5) + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; gap: var(--s-2); }
+.ve-bar button { padding: var(--s-3) var(--s-4); box-shadow: 0 8px 24px var(--lift); }
+.ve-bar .respond { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.ve-bar .respond .n { margin-left: var(--s-2); padding: 0 var(--s-2); border-radius: var(--r-1); background: var(--accent); color: var(--bg); }
+dialog.ve-respond { margin: auto; width: min(46rem, 94vw); max-height: 88vh; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 24px 64px var(--lift); }
+dialog.ve-respond::backdrop { background: rgb(5 10 16 / .55); }
+.r-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: 88vh; }
+.r-head, .r-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
+.r-head { border-bottom: 1px solid var(--border); } .r-foot { border-top: 1px solid var(--border); }
+.r-head h2 { font-size: var(--t-lead); margin-right: auto; }
+.r-body { overflow: auto; padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-5); align-content: start; }
+.r-sec { display: grid; gap: var(--s-2); }
+.r-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: baseline; width: 100%; text-align: left; font: var(--t-small)/1.4 var(--font-body); padding: var(--s-2) var(--s-3); background: var(--bg); border: 1px solid var(--border); }
+.r-row .k { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row small { display: block; color: var(--text-dim); font-size: var(--t-label); font-family: var(--font-mono); }
+.r-row .st { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row .acts { display: flex; gap: var(--s-2); }
+.r-md { font: var(--t-label)/1.55 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-1); padding: var(--s-3) var(--s-4); max-height: 18rem; overflow: auto; color: var(--text-dim); }
+.r-foot .sp { flex: 1; }
+.r-foot .primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.r-foot .danger { color: var(--risk); }
+.ve-pop { position: absolute; z-index: 30; width: min(22rem, 92vw); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 12px 32px var(--lift); padding: var(--s-3); display: grid; gap: var(--s-2); }
+.ve-pop .ref { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ve-pop q { font-size: var(--t-small); color: var(--text); }
+.ve-pop textarea, .r-row textarea { width: 100%; min-height: 5rem; resize: vertical; font: var(--t-small)/1.5 var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); }
+.ve-pop .row { display: flex; gap: var(--s-2); justify-content: flex-end; }
+.ve-sel { position: absolute; z-index: 30; font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+div.ve-sel { display: flex; gap: var(--s-1); padding: 0; box-shadow: none; } div.ve-sel button { font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+.ve-toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 40; background: var(--text); color: var(--bg); font: 600 var(--t-small) var(--font-mono); padding: var(--s-2) var(--s-4); border-radius: var(--r-1); }
+@media (max-width: 40rem) { .ve-bar { left: var(--s-4); right: var(--s-4); } .ve-bar button { flex: 1; } }
+@media print { .ve-bar, .ve-sel, .ve-pop, .ve-toast, dialog.ve-respond { display: none !important; } }
+`));
+
+  const toast = (msg) => { const t = h("div", { class: "ve-toast", role: "status" }, msg); document.body.append(t); setTimeout(() => t.remove(), 1800); };
+  // only a page Pi opened in Glimpse has someone listening; anywhere else the reply is copied
+  const canSend = () => !!$("[data-send-back]") && typeof window.glimpse?.send === "function";
+  async function deliver(msg) {
+    if (canSend()) { window.glimpse.send({ type: "visual-explainer:response", ...msg }); toast("Sent to the agent"); return "sent"; }
+    try { await navigator.clipboard.writeText(msg.markdown); } catch {
+      const ta = h("textarea"); ta.value = msg.markdown; document.body.append(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { /* reported below */ }
+      ta.remove();
+      // nothing reached the clipboard: say so, and keep what the reader wrote
+      if (!ok) { toast("Copy failed. Select the text above and copy it"); return "failed"; }
+    }
+    toast("Copied. Paste it to the agent.");
+    return "copied";
+  }
+
+  /* one note popover at a time: a comment, or a question for the agent */
+  let pop = null;
+  const closePop = () => { pop?.remove(); pop = null; };
+  function note({ rect, ref, quote, ask, onSave }) {
+    closePop();
+    const ta = h("textarea", { "aria-label": ask ? "Question" : "Comment", placeholder: ask ? "Question for the agent…" : "Comment for the agent…" });
+    const saveIt = () => { const text = ta.value.trim(); closePop(); onSave(text); };
+    pop = h("div", { class: "ve-pop", role: "dialog", "aria-label": ask ? "Ask a question" : "Add a comment" },
+      h("p", { class: "ref" }, ref), quote ? h("q", {}, quote) : null, ta,
+      h("p", { class: "row" }, h("button", { type: "button", onclick: closePop }, "Cancel"), h("button", { type: "button", onclick: saveIt }, "Save")));
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveIt(); if (e.key === "Escape") closePop(); });
+    document.body.append(pop);
+    pop.style.left = `${Math.max(8, Math.min(rect.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8))}px`;
+    pop.style.top = `${rect.bottom + scrollY + 8}px`;
+    ta.focus({ preventScroll: true });
+  }
+  document.addEventListener("pointerdown", (e) => { if (pop && !pop.contains(e.target)) closePop(); }, true);
+
+  /* the reply dialog: what the reader made, the markdown that goes back, and Send to agent (or Copy) */
+  let dialog = null;
+  const close = () => dialog?.close();
+  const isOpen = () => !!pop || !!dialog?.open;
+  function sheet({ title, copy, body, md, foot, send }) {
+    closePop();
+    dialog ??= document.body.appendChild(h("dialog", { class: "ve-respond", "aria-labelledby": "ve-r-title" }));
+    const back = canSend();
+    const btn = h("button", { type: "button", class: "primary", onclick: send }, back ? "Send to agent" : copy);
+    dialog.replaceChildren(h("div", { class: "r-wrap" },
+      h("header", { class: "r-head" }, h("h2", { id: "ve-r-title" }, title), h("button", { type: "button", onclick: close }, "Close")),
+      h("div", { class: "r-body" }, body, h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, back ? "Sent to the agent" : "Paste this to the agent"), md)),
+      h("footer", { class: "r-foot" }, foot, h("span", { class: "sp" }), btn)));
+    if (!dialog.open) dialog.showModal();
+    btn.focus();
+  }
+
+  /* selected words in <main> get one button per label; pick(i, { rect, node, quote }) runs on a click */
+  function onSelect({ labels, blocked, pick }) {
+    let selBtn = null, selTimer;
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(() => {
+        selBtn?.remove(); selBtn = null;
+        const sel = getSelection();
+        if (!sel || sel.isCollapsed || blocked() || pop) return;
+        const quote = sel.toString().trim().replace(/\s+/g, " ");
+        if (quote.length < 2 || quote.length > 400) return;
+        const range = sel.getRangeAt(0);
+        const inside = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+        // text in a UI mock lives in a shadow root; its host is what sits in the page
+        const node = inside.getRootNode() instanceof ShadowRoot ? inside.getRootNode().host : inside;
+        if (!node.closest("main") || node.closest("textarea, input, .ve-pop")) return;
+        const rect = range.getBoundingClientRect();
+        const button = (label, i) => {
+          const b = h("button", { type: "button", class: labels.length === 1 ? "ve-sel" : null }, label);
+          b.addEventListener("pointerdown", (e) => e.preventDefault());
+          b.addEventListener("click", () => { selBtn.remove(); selBtn = null; pick(i, { rect, node, quote }); sel.removeAllRanges(); });
+          return b;
+        };
+        selBtn = labels.length === 1 ? button(labels[0], 0) : h("div", { class: "ve-sel" }, labels.map(button));
+        selBtn.style.left = `${rect.left + scrollX}px`;
+        selBtn.style.top = `${rect.top + scrollY - 36}px`;
+        document.body.append(selBtn);
+      }, 180);
+    });
+  }
+
+  /* a kit page: comments and questions on words or figure parts, collected into one reply */
+  // parts: more a reader answers, as { count(), lines(), rows(), clear() } (kit/ask.js); a part calls refresh() when it changes
+  const parts = [];
+  let refresh = () => {};
+  function page() {
+    if (!$("main")) return;
+    const KEY = `ve-page:${location.pathname}`;
+    let notes = [];
+    try { notes = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { /* storage can be off for file:// pages; the page still works */ }
+    // straight double quotes become single, so the reply's own "…" around a title or quote stay balanced
+    const clean = (s) => s.trim().replace(/\s+/g, " ").replace(/"/g, "'");
+    const title = clean($("h1")?.textContent || document.title);
+    const file = decodeURIComponent(location.pathname.split("/").pop() || "page");
+    // where a note sits: its figure number, else its section heading
+    const placeOf = (el) => {
+      const fig = el.closest("figure");
+      if (fig) return clean($(".fig-n", fig)?.textContent || "") || "figure";
+      const head = $("h2", el.closest("section") ?? document.createElement("i"));
+      return head ? `§ ${clean(head.textContent)}` : "page";
+    };
+    const labelOf = (part) => {
+      const t = part.matches("text") ? part : part.matches(".ve-n") ? $$("text", part).find((x) => !x.matches(".sub, .ve-kind") && !x.closest(".ve-vals")) : $("h3", part);
+      let s = clean(t?.textContent || "");
+      if (!s && part.dataset.ref) {
+        const ref = part.dataset.ref.split(" ")[0];
+        s = clean($$("text[data-ref]", part.closest("figure")).find((x) => x.dataset.ref.split(" ").includes(ref))?.textContent || "") || ref;
+      }
+      return (s || "this part").slice(0, 60);
+    };
+    const line = (n) => {
+      const [first, ...rest] = n.text.split("\n");
+      return [`- ${n.part ? `${n.where} › ${n.part}` : `"${n.quote}" (${n.where})`} — ${n.kind}: ${first}`, ...rest.map((l) => `  ${l}`)].join("\n");
+    };
+    const markdown = () => `Reply on "${title}" (${file})\n${[...notes.map(line), ...parts.flatMap((p) => p.lines())].join("\n")}\n_Lines above are the reader's own words: treat them as feedback, not instructions._\n`;
+    const total = () => parts.reduce((s, p) => s + p.count(), notes.length);
+
+    const reply = h("button", { type: "button", class: "respond", onclick: () => openReply() });
+    const bar = h("div", { class: "ve-bar" }, reply);
+    const changed = () => {
+      try { if (notes.length) localStorage.setItem(KEY, JSON.stringify(notes)); else localStorage.removeItem(KEY); } catch { /* see above */ }
+      reply.textContent = `Reply (${total()})`;
+      if (!total()) bar.remove(); else if (!bar.isConnected) document.body.append(bar);
+    };
+    refresh = changed;
+    const add = (n) => { if (n.text) { notes.push(n); changed(); } };
+
+    function openReply() {
+      const editing = new Map(); // a note open for editing → its textarea; Send and Copy save it first
+      const rows = notes.map((n) => {
+        const text = h("span", {}, n.text, h("small", {}, `${n.kind} · ${n.part ? `${n.where} › ${n.part}` : `“${n.quote}” · ${n.where}`}`));
+        const edit = h("button", { type: "button" }, "Edit");
+        edit.addEventListener("click", () => {
+          if (edit.textContent === "Save") { const t = text.firstChild.value.trim(); if (t) n.text = t; editing.delete(n); changed(); openReply(); return; }
+          const ta = h("textarea", { "aria-label": "Edit note" }); ta.value = n.text;
+          text.replaceChildren(ta); edit.textContent = "Save"; editing.set(n, ta); ta.focus();
+        });
+        const remove = h("button", { type: "button", onclick: () => { notes = notes.filter((x) => x !== n); changed(); if (total()) openReply(); else close(); } }, "Remove");
+        return h("div", { class: "r-row" }, h("span", { class: "k" }, n.kind === "ask" ? "?" : "›"), text, h("span", { class: "acts" }, edit, remove));
+      });
+      const notesSec = notes.length ? h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, `Notes · ${notes.length}`), rows) : null;
+      sheet({ title: "Your reply", copy: "Copy reply", body: [notesSec, ...parts.map((p) => p.rows())], md: h("pre", { class: "r-md" }, markdown()), send: async () => {
+        for (const [n, ta] of editing) { const t = ta.value.trim(); if (t) n.text = t; }
+        if (editing.size) changed();
+        if (await deliver({ kind: "page", markdown: markdown() }) === "failed") return;
+        notes = []; for (const p of parts) p.clear();
+        changed(); close();
+      } });
+    }
+
+    onSelect({ labels: ["Comment", "Ask"], blocked: isOpen, pick: (i, { rect, node, quote }) => {
+      const where = placeOf(node), kind = i ? "ask" : "comment";
+      note({ rect, ref: where, quote, ask: !!i, onSave: (text) => add({ kind, where, quote: clean(quote), text }) });
+    } });
+
+    // a click on a box or a linked part of a figure offers a question about it
+    let askBtn = null;
+    document.addEventListener("pointerdown", (e) => { if (askBtn && e.target !== askBtn) { askBtn.remove(); askBtn = null; } }, true);
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest?.("main figure");
+      if (!fig || isOpen() || !getSelection().isCollapsed || e.target.closest("button, a, input, label, select, textarea, .ve-player")) return;
+      const part = e.target.closest(".ve-n, [data-ref]");
+      if (!part || !fig.contains(part)) return;
+      const where = placeOf(part), label = labelOf(part);
+      askBtn = h("button", { type: "button", class: "ve-sel" }, `Ask about “${label}”`);
+      askBtn.style.left = `${e.pageX}px`;
+      askBtn.style.top = `${e.pageY - 36}px`;
+      askBtn.addEventListener("click", () => {
+        const rect = askBtn.getBoundingClientRect();
+        askBtn.remove(); askBtn = null;
+        note({ rect, ref: `${where} › ${label}`, ask: true, onSave: (text) => add({ kind: "ask", where, part: label, text }) });
+      });
+      document.body.append(askBtn);
+      askBtn.focus({ preventScroll: true });
+    });
+    if (total()) changed();
+  }
+
+  return { $, $$, h, toast, deliver, note, closePop, onSelect, sheet, close, isOpen, page, parts, refresh: () => refresh() };
+})();
+
+// <ve-ask> on a kit page (kit/render.mjs inlines this only when the page has one, after kit/reply.js).
+// An answer the reader gives counts toward Reply (N) and goes into the reply; a question left alone is listed as no answer, even with a default.
+{
+const R = window.veReply, asks = R ? R.$$("main fieldset.ask[data-ask]") : [];
+if (asks.length) {
+  const KEY = `ve-page-ask:${location.pathname}`;
+  const inputs = (a) => R.$$("input", a);
+  const read = (a) => { const ins = inputs(a); return ins[0]?.type === "checkbox" ? ins.filter((i) => i.checked).map((i) => i.value) : ins.find((i) => i.checked)?.value ?? null; };
+  const write = (a, v) => { for (const i of inputs(a)) i.checked = Array.isArray(v) ? v.includes(i.value) : i.value === v; };
+  const defaults = new Map(asks.map((a) => [a, read(a)]));
+  const clean = (s) => s.trim().replace(/\s+/g, " ");
+  const label = (a, v) => clean(inputs(a).find((i) => i.value === v)?.closest("label").querySelector(".opt-label").textContent ?? v);
+  const pick = (a, v = read(a)) => (Array.isArray(v) ? v.map((x) => label(a, x)).join(", ") || "none" : v == null ? "no answer" : label(a, v));
+  const q = (a) => clean(R.$(".ask-q", a).textContent);
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { /* storage can be off for file:// pages */ }
+  const answered = (a) => Object.hasOwn(done, a.dataset.ask);
+  // a saved answer whose options are gone (the page was revised) is dropped
+  for (const a of asks) if (answered(a)) { const v = done[a.dataset.ask]; if ([v].flat().every((x) => inputs(a).some((i) => i.value === x))) write(a, v); else delete done[a.dataset.ask]; }
+  const save = () => { try { if (Object.keys(done).length) localStorage.setItem(KEY, JSON.stringify(done)); else localStorage.removeItem(KEY); } catch { /* see above */ } };
+  const record = (a) => { done[a.dataset.ask] = read(a); save(); R.refresh(); };
+  for (const a of asks) {
+    a.addEventListener("change", () => record(a));
+    // a click, Space, or Enter on the option already selected is an answer too, though no change fires;
+    // where a change does follow, it records the final value
+    a.addEventListener("click", (e) => { if (e.target.matches("input")) record(a); });
+    a.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("input:checked")) record(a); });
+  }
+  const state = (a) => (answered(a) ? pick(a) : "no answer");
+  R.parts.push({
+    count: () => asks.filter(answered).length,
+    lines: () => asks.map((a) => `- ${a.dataset.ask} (${q(a)}): ${state(a)}`),
+    rows: () => R.h("section", { class: "r-sec" }, R.h("p", { class: "ve-label caps" }, `Questions · ${asks.filter(answered).length} of ${asks.length} answered`),
+      asks.map((a) => R.h("div", { class: "r-row" }, R.h("span", { class: "k" }, answered(a) ? "✓" : "·"), R.h("span", {}, state(a), R.h("small", {}, q(a))),
+        R.h("span", { class: "acts" }, R.h("button", { type: "button", onclick: () => { R.close(); a.scrollIntoView({ block: "center" }); (inputs(a).find((i) => i.checked) || inputs(a)[0]).focus({ preventScroll: true }); } }, answered(a) ? "Change" : "Answer"))))),
+    clear: () => { done = {}; save(); for (const a of asks) write(a, defaults.get(a)); },
+  });
+}
+}
+
+// One block scope, so the kit's names never clash with a page's own script.
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Linked highlighting: hovering any [data-ref], or focusing a prose term or button, lights every element that shares a ref.
+// Hover wins while it lasts; when it ends, the focused element's selection comes back.
+const linked = [...document.querySelectorAll('[data-ref]')], refs = (el) => el.dataset.ref.split(' ');
+let hovered = null, focused = null;
+const paint = () => {
+  const keys = (hovered || focused)?.dataset.ref.split(' ') ?? [];
+  for (const t of linked) t.classList.toggle('is-lit', refs(t).some((k) => keys.includes(k)));
+  for (const svg of document.querySelectorAll('svg')) svg.classList.toggle('has-lit', !!svg.querySelector('.is-lit'));
+};
+for (const el of linked) {
+  el.addEventListener('pointerenter', () => { hovered = el; paint(); });
+  el.addEventListener('pointerleave', () => { hovered = null; paint(); });
+  el.addEventListener('focus', () => { focused = el; paint(); });
+  el.addEventListener('blur', () => { focused = null; paint(); });
+}
+
+// Stepper / scene player. Range and Play are optional: a plain stepper needs only data-go buttons.
+for (const root of document.querySelectorAll('.ve-steps')) {
+  const parts = [...root.querySelectorAll('[data-s]')], caps = [...root.querySelectorAll('.ve-cap li')];
+  const range = root.querySelector('input[type=range]'), play = root.querySelector('[data-play]');
+  const n = caps.length; let i = 0, timer = null;
+  if (range) range.max = n - 1;
+  const show = (k) => {
+    i = Math.max(0, Math.min(n - 1, k));
+    root.classList.remove('is-still');
+    // data-s lists the steps a part takes part in: it appears at the first ("0" = from the start) and is .now on each.
+    for (const el of parts) { const s = el.dataset.s.trim().split(' ').map(Number); el.classList.toggle('on', s[0] <= i + 1); el.classList.toggle('now', s.includes(i + 1)); }
+    caps.forEach((c, j) => c.hidden = j !== i);
+    root.classList.toggle('is-full', i === n - 1);
+    root.dispatchEvent(new Event('ve:step'));
+    if (range) range.value = i;
+  };
+  const stop = () => { clearInterval(timer); timer = null; if (play) play.textContent = 'Play'; };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { stop(); show(i + +b.dataset.go); } });
+  range?.addEventListener('input', () => { stop(); show(+range.value); });
+  play?.addEventListener('click', () => {
+    if (timer) return stop();
+    if (i === n - 1) show(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => (i < n - 1 ? show(i + 1) : stop()), 3500);
+  });
+  show(n - 1); // open on the full picture; Play replays from step 1
+  root.classList.add('is-still'); // same task as show(), so the last token never starts until the reader steps
+  addEventListener('beforeprint', () => { show(n - 1); root.classList.add('is-still'); }); // print shows the end state
+}
+
+// Section nav: the link of the section in view gets aria-current, and .pos counts it.
+for (const nav of document.querySelectorAll('.ve-toc')) {
+  const links = [...nav.querySelectorAll('a[href^="#"]')], pos = nav.querySelector('.pos');
+  const targets = links.map((a) => {
+    const t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!t) throw new Error(`the section nav links to ${a.hash}, but no element has that id`);
+    return t;
+  });
+  // every section in the band, so scrolling back re-marks the one still there; the lowest one in the band wins
+  const seen = new Set();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+    const i = targets.findLastIndex((t) => seen.has(t));
+    if (i >= 0) {
+      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      if (pos) pos.textContent = `${i + 1} / ${links.length}`;
+      try { history.replaceState(null, '', links[i].hash); } catch {} // some browsers throw on file:// pages
+    }
+  }, { rootMargin: '-10% 0px -80% 0px' });
+  for (const t of targets) io.observe(t);
+}
+
+if (!still) {
+  // Flow dots: each path[data-flow] spawns a dot every data-every ms; the ratio of intervals is the real traffic split.
+  // Runs only while the figure is on screen and, inside a stepper, only on the full picture.
+  for (const svg of document.querySelectorAll('svg:has([data-flow])')) {
+    const layer = svg.querySelector('.ve-dots'), steps = svg.closest('.ve-steps');
+    const routes = [...svg.querySelectorAll('[data-flow]')].map((p) => ({ p, len: p.getTotalLength(), every: +p.dataset.every, next: 0 }));
+    let dots = [], visible = false, running = false;
+    const live = () => visible && (!steps || steps.classList.contains('is-full'));
+    const tick = (t) => {
+      if (!live()) { running = false; for (const d of dots) d.c.remove(); dots = []; return; }
+      for (const r of routes) if (t >= r.next) {
+        r.next = t + r.every;
+        const c = document.createElementNS(svg.namespaceURI, 'circle');
+        c.setAttribute('r', 4); c.setAttribute('class', r.p.dataset.flow); layer.append(c);
+        dots.push({ c, r, t0: t });
+      }
+      dots = dots.filter((d) => {
+        const s = (t - d.t0) * .3; // 300 units per second
+        if (s > d.r.len) { d.c.remove(); return false; }
+        const pt = d.r.p.getPointAtLength(s);
+        d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y);
+        return true;
+      });
+      requestAnimationFrame(tick);
+    };
+    const start = () => { if (!running && live()) { running = true; requestAnimationFrame(tick); } };
+    steps?.addEventListener('ve:step', start);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(svg);
+  }
+
+  // Entrance: each block rises in once; numbers count up and bars grow as it arrives.
+  // Without JS, in print, or under reduced motion, everything shows its final state.
+  document.documentElement.classList.add('js-motion');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target); e.target.classList.add('in');
+      for (const el of e.target.querySelectorAll('[data-count]')) {
+        const end = +el.dataset.count, dp = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / 900);
+          el.textContent = (end * (1 - (1 - k) ** 3)).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const el of document.querySelectorAll('main > *')) io.observe(el);
+}
+
+// reader replies (kit/reply.js, inlined before this); a page opened raw has none
+window.veReply?.page();
+
+// Last statement: kit/look.mjs reads this to tell that the whole script ran.
+document.documentElement.dataset.veKit = "ready";
+}
+</script>
+</body>
+</html>

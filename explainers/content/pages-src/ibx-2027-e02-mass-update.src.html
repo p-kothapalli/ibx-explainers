@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>E02 Mass update continuation: a second format, fixable fallout and non-delegated groups on an upload that already runs</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-risk { fill: var(--risk); font-weight: 600; }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-num, .ve-mini .t-ok, .ve-mini .t-risk { font-size: 14px; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .box { fill: var(--bg); stroke: var(--border-bright); stroke-width: 1.5; }
+svg .box-off { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .ln { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+svg .ln-ok { fill: none; stroke: var(--ok); stroke-width: 1.75; }
+svg .ln-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 5 4; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.ve-n.dot .sh { stroke-dasharray: 2 4; }
+.meta, .sources p, section p, section li, td, dd { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3, .means h4 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.means ul { margin: 0; padding-left: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story p:last-child { margin: 0; }
+.gwt { margin: var(--s-2) 0 0; }
+.gwt span { display: block; }
+.facts { color: var(--text-dim); }
+.dr { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--s-2) var(--s-4); max-width: 80ch; margin: 0; }
+.dr dt { font-weight: 600; }
+.dr dd { margin: 0; }
+@media (max-width: 40rem) { .dr { grid-template-columns: 1fr; } .dr dd { margin-bottom: var(--s-3); } }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#s04">S04</a><a href="#s05">S05</a><a href="#s06">S06</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E02 · CF-05, CF-06, CF-08</p>
+  <h1><span class="num">Three</span> gaps remain in a mass upload that already runs: a named second format, fixable fallout, and non-delegated groups</h1>
+  <p class="lead">Phase 1 mass upload already takes CSV and Excel files in QA and feeds seven engine processes. <b>E02 adds what it still lacks: a second file format, a way to fix a failed row inside PIE, and the same path for non-delegated groups.</b> That is 89 baseline days, about 47.5 expected.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Upload paths checked in QA on 11 Nov 2026</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 420" aria-label="Existing in QA: the Mass Upload page, the Roster Upload page and the upload monitor. E02 proposes three additions: a second file format (CF-05, 34 days), a delegated workspace with fallout inside PIE (CF-06, 34 days) and non-delegated groups (CF-08, 21 days). All three submit to the existing HVP engine, which E02 does not rebuild. The shared grid and the 15 request types are E03, not E02.">
+    <rect class="ve-bnd" x="20" y="40" width="300" height="290" rx="8"/>
+    <text class="ve-bnd-t" x="32" y="58">existing · QA, 11 Nov 2026</text>
+    <rect class="ve-bnd" x="380" y="20" width="360" height="320" rx="8"/>
+    <text class="ve-bnd-t" x="392" y="38">proposed · E02 · 89 days</text>
+
+    <path class="ve-e" d="M300 96 H400"/>
+    <text class="ve-el" x="350" y="88">extends</text>
+    <path class="ve-e" d="M300 170 H400"/>
+    <path class="ve-e is-async" d="M300 272 H350 V190 H400"/>
+    <path class="ve-e is-hot" d="M720 80 H770 V170 H820"/>
+    <path class="ve-e is-hot" d="M720 182 H820"/>
+    <path class="ve-e is-hot" d="M720 260 H770 V194 H820"/>
+    <text class="ve-el r" x="776" y="124">submits to</text>
+
+    <g class="ve-n"><rect class="sh" x="40" y="64" width="260" height="64" rx="6"/><text x="170" y="88">Mass Upload page</text><text class="sub" x="170" y="110">csv, xlsx · 82 columns</text></g>
+    <g class="ve-n"><rect class="sh" x="40" y="152" width="260" height="64" rx="6"/><text x="170" y="176">Roster Upload page</text><text class="sub" x="170" y="198">2 templates · delegated</text></g>
+    <g class="ve-n"><rect class="sh" x="40" y="240" width="260" height="64" rx="6"/><text x="170" y="264">Upload monitor</text><text class="sub" x="170" y="286">retry not wired</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="50" width="320" height="60" rx="6"/><text x="560" y="74">CF-05 · second format</text><text class="sub" x="560" y="96">S01–S03 · 34 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="140" width="320" height="60" rx="6"/><text x="560" y="164">CF-06 · delegated in PIE</text><text class="sub" x="560" y="186">S04–S05 · 34 d · fallout</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="230" width="320" height="60" rx="6"/><text x="560" y="254">CF-08 · non-delegated</text><text class="sub" x="560" y="276">S06 · 21 d</text></g>
+    <g class="ve-n is-key" data-ref="engine"><rect class="sh" x="820" y="140" width="250" height="84" rx="6"/><text x="945" y="172">HVP engine</text><text class="sub" x="945" y="196">existing · not rebuilt</text></g>
+    <g class="ve-n dash"><rect class="sh" x="380" y="360" width="360" height="44" rx="6"/><text x="560" y="382">E03 · grid shell + 15 request types</text></g>
+    <text class="ve-tag" x="760" y="387">funded in CF-07, not here</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>E02 extends the two upload pages that already run and submits to the existing engine; the request types and the shared grid are E03’s budget, not E02’s.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="89">89</span><span class="unit">days</span></span><small>712 hours · CF-05 34 · CF-06 34 · CF-08 21</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="47">47</span><span class="unit">days</span></span><small>47.5 expected · 46.7% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="6">6</span><span class="unit">stories</span></span><small>all PDM Specialist</small></div>
+  <div class="kpi"><span class="ve-label">Row fixes inside PIE</span><span class="val"><span data-count="0">0</span><span class="unit">today</span></span><small>Retry button not wired, QA, 11 Nov 2026</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">The ask</p>
+  <h2>Three sheet rows ask to continue mass update; we read them as a format, a workspace and a second audience, not a new engine</h2>
+  <div class="means">
+    <div><h3>CF-05 · 1XL · 34 days</h3><p>Feature: “Continued work on Mass Update functionality.” Sub-feature: “Phase 2 - Different file format”. Detail: “—”.</p></div>
+    <div><h3>CF-06 · 1XL · 34 days</h3><p>Feature: “Continued work on Mass Update functionality.” Sub-feature: “delegating team to work inside PIE, Fall outs”. Detail: “—”.</p></div>
+    <div><h3>CF-08 · XL · 21 days</h3><p>Feature: “Continued work on Mass Update functionality.” Sub-feature: “Expand to non delegated mass updates”. Detail: “—”.</p></div>
+  </div>
+  <div class="means">
+    <div><h3>Our reading</h3><p>CF-05 adds a second mass-update file format; the format is a discovery item. CF-06 lets delegated roster teams work the mass update inside PIE, including fallout correction. CF-08 gives non-delegated groups the same capability, with their own rules.</p></div>
+    <div><h3>In scope</h3><p>CF-05, CF-06 and CF-08: 89 days over six stories, all for the PDM Specialist.</p></div>
+    <div class="out"><h3>Not included</h3><p>The 15 request types and the shared grid (CF-07, <a href="ibx-2027-e03-mass-grid.html">E03</a>), any rebuild of the async engine, moving whole flows off their volume limits (<a href="ibx-2027-e06-high-volume.html">E06</a>), and business UAT (D-2).</p></div>
+  </div>
+  <p><b>The boundary with E03.</b> E03 decides <i>what</i> a mass update can change: the 15 request types and the grid they share. E02 decides <i>how a file gets in</i> and <i>who may submit it</i>: the file format, the delegated workspace and its fallout, and non-delegated groups. When E02 needs a request type, it uses one that exists. Its delegated fallout reuses E03’s shared fallout pattern instead of building a second one.</p>
+  <p>All three rows reconcile with zero difference: 34, 34 and 21 sheet days, allocated in full. Each row is <b>not directly comparable</b> with July, which had no equivalent for a second format, a delegated workspace or non-delegated groups. So there is no July variance to explain.</p>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">Today</p>
+  <h2>Two upload pages already take CSV and Excel files, but a failed row can only be fixed by editing the file and uploading it again</h2>
+  <figure class="ve-steps">
+    <ve-flow label="On the Mass Upload page a specialist chooses a CSV or Excel file. The header row is checked against 82 active columns, every row is staged, and each row is validated. Valid rows become one engine job per request type. Failed rows stay behind and appear in the upload monitor, whose Retry button does nothing yet.">
+      <ve-node id="f" at="1 1" sub="csv or xlsx" data-s="1">File</ve-node>
+      <ve-node id="hd" at="2 1" sub="82 columns" data-s="2">Header check</ve-node>
+      <ve-node id="st" at="3 1" sub="one per row" data-s="3">Staged rows</ve-node>
+      <ve-node id="val" at="3 2" sub="per row" data-s="4">Row validation</ve-node>
+      <ve-node id="eng" at="4 1" sub="job per type" key data-s="5" data-ref="engine">HVP engine</ve-node>
+      <ve-node id="mon" at="3 3" sub="retry empty" data-s="6">Upload monitor</ve-node>
+      <ve-edge from="f" to="hd" label="checked" data-s="2"/>
+      <ve-edge from="hd" to="st" label="stages" data-s="3"/>
+      <ve-edge from="st" to="val" label="validates" data-s="4"/>
+      <ve-edge from="val" to="eng" label="valid rows" hot data-s="5"/>
+      <ve-edge from="val" to="mon" label="failed rows" async data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">A specialist chooses a .csv or .xlsx file; Excel is converted to CSV in the browser, up to 30 MB.</li>
+        <li data-n="2/6">The header row must match the 82 active columns of one shared column map.</li>
+        <li data-n="3/6">Each data row is saved as a staged row on the upload record.</li>
+        <li data-n="4/6">A background batch validates every staged row and records a reason on each failure.</li>
+        <li data-n="5/6">When validation ends, rows that passed become one engine job per request type.</li>
+        <li data-n="6/6">Failed rows stay behind. The monitor lists them, but its Retry button has no code behind it.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 2</span>Phase 1 already keeps valid rows moving when others fail; what it lacks is any step that lets a person fix a failed row inside PIE.</figcaption>
+  </figure>
+  <p>Every box in Fig. 2 exists in QA. The deployed component source shows the file types and the empty retry handler. The upload controller has nine server methods and none of them edits or discards a staged row. The processor creates jobs only from rows that passed validation.</p>
+  <div class="ve-table"><table>
+    <caption>The two upload pages in QA, 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Page</th><th scope="col">Accepts</th><th scope="col">Layout it expects</th><th scope="col">When a row fails</th><th scope="col">Audience</th></tr></thead>
+    <tbody>
+      <tr><td>Mass Upload <small>feeds 7 engine processes</small></td><td>.csv, .xlsx</td><td>One map: 82 active of 84 columns <small>no format or template field</small></td><td><span class="chip warn">Row stays behind</span> <small>reason recorded; no fix in PIE</small></td><td><span class="chip risk">No marker</span> <small>no delegated field on the upload or its rows</small></td></tr>
+      <tr><td>Roster Upload <small>Practitioner Creation only</small></td><td>.csv, .xlsx</td><td>Two templates, plus a saved column mapping</td><td><span class="chip risk">Whole file blocked</span> <small>“Correct the source file and re-upload.”</small></td><td><span class="chip warn">Delegated only</span> <small>button: “Start Delegated Practitioner Processing”</small></td></tr>
+    </tbody>
+  </table></div>
+  <div class="ve-table"><table>
+    <caption>Engine jobs started from a mass upload, by process, 5 Oct to 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Process</th><th scope="col" class="num">Jobs</th></tr></thead>
+    <tbody>
+      <tr><td>Practitioner Creation</td><td class="num">318</td></tr>
+      <tr><td>Update Practice Location Taxonomy</td><td class="num">45</td></tr>
+      <tr><td>Update Tax ID</td><td class="num">31</td></tr>
+      <tr><td>Update Demographic Information</td><td class="num">27</td></tr>
+      <tr><td>Terminate</td><td class="num">27</td></tr>
+      <tr><td>Update Practitioner Taxonomy</td><td class="num">12</td></tr>
+      <tr><td>Update Address</td><td class="num">9</td></tr>
+      <tr><td><b>Total, from 703 uploads</b></td><td class="num"><b>469</b></td></tr>
+    </tbody>
+  </table></div>
+  <p>The PDM Specialist does this work. In the ROM’s words, delegated roster work is done “in a side file”, a delegated file is “retyped into the first format”, and non-delegated changes are “retyped one location at a time”. The number that shows the gap is <b>0</b>: no screen in PIE can correct or discard a failed row. Not verified: how many rows fail today (the status field is hidden from our login), and why 703 uploads produced only 469 jobs. QA counts include test data.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">Target</p>
+  <h2>A delegated or non-delegated file of either format goes in, its failed rows are fixed in PIE, and the rest go on</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 300" aria-label="Today the PDM Specialist retypes a delegated file into the first format, uploads it, and cannot fix failed rows in PIE. After E02 the specialist uploads either format, fixes or discards failed rows in a proposed fallout screen, and submits delegated or non-delegated work through the existing upload to the existing engine.">
+      <text class="t" x="20" y="83">Today</text>
+      <path class="ve-e" d="M240 78 H290"/>
+      <path class="ve-e" d="M420 78 H470"/>
+      <path class="ln-risk" d="M600 78 H630"/>
+      <g class="ve-n"><rect class="sh" x="110" y="50" width="130" height="56" rx="6"/><text x="175" y="72">Specialist</text><text class="sub" x="175" y="94">PDM</text></g>
+      <g class="ve-n"><rect class="sh" x="290" y="50" width="130" height="56" rx="6"/><text x="355" y="72">Retype file</text><text class="sub" x="355" y="94">first format</text></g>
+      <g class="ve-n"><rect class="sh" x="470" y="50" width="130" height="56" rx="6"/><text x="535" y="72">Upload</text><text class="sub" x="535" y="94">existing</text></g>
+      <text class="t-risk" x="640" y="74">✕ failed row stuck</text>
+      <text class="t-dim" x="640" y="96">fix the file, upload again</text>
+
+      <text class="t" x="20" y="223">After E02</text>
+      <path class="ve-e" d="M240 218 H290"/>
+      <path class="ve-e is-hot" d="M420 218 H470"/>
+      <path class="ve-e is-hot" d="M600 218 H650"/>
+      <path class="ln-ok" d="M780 218 H802"/>
+      <g class="ve-n"><rect class="sh" x="110" y="190" width="130" height="56" rx="6"/><text x="175" y="212">Specialist</text><text class="sub" x="175" y="234">PDM</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="290" y="190" width="130" height="56" rx="6"/><text x="355" y="212">Either format</text><text class="sub" x="355" y="234">proposed</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="470" y="190" width="130" height="56" rx="6"/><text x="535" y="212">Fix in PIE</text><text class="sub" x="535" y="234">proposed</text></g>
+      <g class="ve-n is-key" data-ref="engine"><rect class="sh" x="650" y="190" width="130" height="56" rx="6"/><text x="715" y="212">HVP engine</text><text class="sub" x="715" y="234">existing</text></g>
+      <text class="t-ok" x="810" y="223">✓ rows go on</text>
+      <text class="ve-tag" x="355" y="280" text-anchor="middle">delegated or not</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 3</span>The specialist stops retyping files and stops re-uploading to fix one row; the engine underneath stays the same.</figcaption>
+  </figure>
+  <figure class="ve-steps">
+    <ve-flow label="A file in the first or the second format reaches the upload. A proposed reader handles the second format; a wrong or empty file is refused. Rows are validated by the existing check. A proposed fallout screen lets the specialist correct or discard failed rows. A proposed rule check decides whether a delegated or non-delegated submission may go ahead, and allowed work runs on the existing engine.">
+      <ve-node id="file" at="1 1" sub="either format" data-s="1">File</ve-node>
+      <ve-node id="rd" at="2 1" sub="proposed" new data-s="2">Format reader</ve-node>
+      <ve-node id="ref" at="2 2" sub="nothing sent" data-s="2">Refused</ve-node>
+      <ve-node id="val" at="3 1" sub="existing" data-s="3">Row validation</ve-node>
+      <ve-node id="fo" at="3 2" sub="proposed" new key data-s="4">Fallout screen</ve-node>
+      <ve-node id="rule" at="4 1" sub="proposed" new data-s="5">Group rules</ve-node>
+      <ve-node id="eng" at="5 1" sub="existing" data-s="6" data-ref="engine">HVP engine</ve-node>
+      <ve-edge from="file" to="rd" label="uploads" data-s="2"/>
+      <ve-edge from="rd" to="ref" label="wrong, empty" async data-s="2"/>
+      <ve-edge from="rd" to="val" label="maps rows" data-s="3"/>
+      <ve-edge from="val" to="fo" label="failed rows" async data-s="4"/>
+      <ve-edge from="val" to="rule" label="valid rows" hot data-s="5"/>
+      <ve-edge from="rule" to="eng" label="allowed" hot data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">The PDM Specialist uploads a file in either format, for a delegated or a non-delegated group.</li>
+        <li data-n="2/6">A proposed reader maps the second format onto the same rows; a wrong or empty file is refused before anything is submitted.</li>
+        <li data-n="3/6">The existing row validation checks every row, as it does today.</li>
+        <li data-n="4/6">Failed rows open in a proposed fallout screen, where each one is corrected or discarded.</li>
+        <li data-n="5/6">A proposed rule check confirms the group may run this mass update; delegated work stays inside the PIE workspace.</li>
+        <li data-n="6/6">Allowed work runs on the existing engine, so progress shows in the existing monitor.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>E02 adds three proposed steps around the existing validation, and nothing behind the engine changes.</figcaption>
+  </figure>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">Story map</p>
+  <h2>A format spike gates everything, the reader opens two branches, and both lean on work funded elsewhere</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 340" aria-label="E02-S01 names the format and feeds S02, which accepts it. S02 feeds S03 fallout for the second format and S04 the delegated workspace. S04 feeds S05 delegated fallout and S06 non-delegated groups. S05 reuses the E03 shared fallout pattern.">
+      <text class="t-dim" x="30" y="36">CF-05 · 34 d</text>
+      <text class="t-dim" x="30" y="190">CF-06 · 34 d</text>
+      <text class="t-dim" x="30" y="300">CF-08 · 21 d</text>
+      <path class="ve-e" d="M240 78 H270"/>
+      <path class="ve-e" d="M480 78 H510"/>
+      <path class="ve-e" d="M375 106 V184 H510"/>
+      <path class="ve-e" d="M720 184 H750"/>
+      <path class="ve-e" d="M615 212 V294 H750"/>
+      <path class="ve-e is-async" d="M855 106 V156"/>
+      <text class="ve-el r" x="862" y="136">reused</text>
+      <g class="ve-n is-key"><rect class="sh" x="30" y="50" width="210" height="56" rx="6"/><text x="135" y="72">S01 name format</text><text class="sub" x="135" y="94">8 d · Q1 gate</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="270" y="50" width="210" height="56" rx="6"/><text x="375" y="72">S02 accept it</text><text class="sub" x="375" y="94">16 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="510" y="50" width="210" height="56" rx="6"/><text x="615" y="72">S03 fix rows</text><text class="sub" x="615" y="94">10 d</text></g>
+      <g class="ve-n dash"><rect class="sh" x="750" y="50" width="220" height="56" rx="6"/><text x="860" y="72">E03 shared fallout</text><text class="sub" x="860" y="94">CF-07 · not E02</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="510" y="156" width="210" height="56" rx="6"/><text x="615" y="178">S04 workspace</text><text class="sub" x="615" y="200">18 d · delegated</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="750" y="156" width="220" height="56" rx="6"/><text x="860" y="178">S05 delegated fallout</text><text class="sub" x="860" y="200">16 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="750" y="266" width="220" height="56" rx="6"/><text x="860" y="288">S06 non-delegated</text><text class="sub" x="860" y="310">21 d · Low</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 5</span>Every build story waits on the S01 column map, and the two CF-06 and CF-08 stories wait on the S04 workspace.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E02 stories in ROM order, all under FG-02</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Row</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01 Name the second file format</a></td><td>CF-05</td><td>PDM Specialist</td><td class="num">8</td><td class="num">6.00</td><td><span class="chip risk">Low</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><a href="#s02">S02 Accept the second file format</a></td><td>CF-05</td><td>PDM Specialist</td><td class="num">16</td><td class="num">8.63</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s03">S03 Correct rows that fail the second format</a></td><td>CF-05</td><td>PDM Specialist</td><td class="num">10</td><td class="num">5.55</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s04">S04 Delegated mass update inside PIE</a></td><td>CF-06</td><td>PDM Specialist</td><td class="num">18</td><td class="num">8.55</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s05">S05 Delegated fallout inside PIE</a></td><td>CF-06</td><td>PDM Specialist</td><td class="num">16</td><td class="num">7.96</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s06">S06 Open mass update to non-delegated groups</a></td><td>CF-08</td><td>PDM Specialist</td><td class="num">21</td><td class="num">10.79</td><td><span class="chip risk">Low</span></td><td>AI-buildable</td></tr>
+      <tr><td><b>Total</b></td><td></td><td></td><td class="num"><b>89</b></td><td class="num"><b>47.48</b></td><td>Medium</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>The persona is PDM Specialist on every story. The ROM notes that the workspace has no separate delegated-team role, so the delegated team is not given a persona of its own. No persona is marked “proposed — confirm”.</p>
+</section>
+
+<!-- ============ S01 ============ -->
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E02-S01 · CF-05 · FG-02</p>
+  <h2>PDM signs a column map for the second format before anyone writes a reader</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the second file format described well enough to build a reader for it, <b>so that</b> Phase 2 does not guess column names</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">8 d baseline</span> <span class="chip">6.0 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>PDM has a signed column map for the second format before the reader is built.</p></div>
+    <div><h4>Scope</h4><p>Format discovery and a column map.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The reader, the grid, and the 15 request types.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Every column decided</h3>
+      <p class="gwt"><span><b>Given</b> a sample of the second format is available</span><span><b>When</b> the PDM Specialist reviews the proposed column map</span><span><b>Then</b> each column is accepted, renamed, or marked out of scope</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not started</span><h3>No sample, no reader</h3>
+      <p class="gwt"><span><b>Given</b> a sample of the second format is available</span><span><b>When</b> no sample file exists</span><span><b>Then</b> the reader is not started</span></p>
+      <p class="facts">The ROM’s Given and When contradict each other here; quoted as written.</p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="Inputs: a sample of the second format, the existing 82-column mass-upload map, and the existing roster column mapper. A proposed column review compares them. Each column is accepted or renamed into a signed map, or marked out of scope. With no sample, the reader is not started.">
+      <ve-node id="smp" at="1 1" sub="second format">Sample file</ve-node>
+      <ve-node id="map" at="1 2" sub="existing">82-column map</ve-node>
+      <ve-node id="cm" at="1 3" sub="existing">Column mapper</ve-node>
+      <ve-node id="rv" at="2 2" sub="S01 · proposed" new key>Column review</ve-node>
+      <ve-node id="ok" at="3 2" sub="accept, rename">Signed map</ve-node>
+      <ve-node id="out" at="3 1" sub="per column">Out of scope</ve-node>
+      <ve-node id="no" at="3 3" sub="no sample given">Not started</ve-node>
+      <ve-edge from="smp" to="rv"/>
+      <ve-edge from="map" to="rv" label="compared"/>
+      <ve-edge from="cm" to="rv"/>
+      <ve-edge from="rv" to="ok" label="signs" hot/>
+      <ve-edge from="rv" to="out"/>
+      <ve-edge from="rv" to="no" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 6</span>The spike is a decision: the column review compares the sample with both maps that exist, and ends in a signed map or no reader at all.</figcaption>
+  </figure>
+  <p>Part of the input is already known. Both upload pages accept .csv and .xlsx, so “different file format” cannot just mean Excel; it more likely means a different column layout. The roster path already remaps a hospital’s own columns onto a standard template. Whether the second format can reuse that remapping is for S01 to decide; we have not verified it.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 110" aria-label="E02-S01 baseline days by work type and days saved: tech docs 3 days at 3.0 times, saves 2.0; business decisions 5 days at 1.0 times, saves 0.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Tech docs</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Business decisions</text><rect class="bb" x="200" y="74" width="200" height="18"/><text class="t-num" x="410" y="88">5 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>Five of the eight days are PDM decisions, which AI does not shorten, so the spike saves only 2 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 0.0% · AI-eligible share 37.5% · whole-story reduction 25.0% (8 → 6.0 days, 64 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd>Nothing. It gates <a href="#s02">S02</a>, and through S02 every other story.</dd>
+    <dt>Risks, assumptions</dt><dd>The sheet says “different file format” and does not name it. Based on D-2 and D-8 (Phase 1 mass update already exists).</dd>
+    <dt>How AI helps</dt><dd>Producing technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Finding a real sample file, and PDM accepting, renaming or ruling out each column.</dd>
+  </dl>
+</section>
+
+<!-- ============ S02 ============ -->
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E02-S02 · CF-05 · FG-02</p>
+  <h2>A second-format file becomes a normal submission, and a wrong or empty file submits nothing</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> PIE to accept the second format and reject a file that does not match it, <b>so that</b> a delegated file is not retyped into the first format</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">16 d baseline</span> <span class="chip">8.6 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A valid second-format file becomes a mass-update submission. An invalid file is rejected with row-level reasons.</p></div>
+    <div><h4>Scope</h4><p>Parse and validate the format from E02-S01.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>New request types (CF-07) and the async engine.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Valid rows in, invalid listed</h3>
+      <p class="gwt"><span><b>Given</b> the column map is signed and a specialist has a file</span><span><b>When</b> the PDM Specialist uploads it</span><span><b>Then</b> valid rows are accepted into the mass update and invalid rows are listed</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Wrong file refused</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A file in the wrong format or an empty file is refused by the reader and nothing is submitted.">
+        <rect class="box" x="8" y="44" width="64" height="40" rx="4"/><text class="t" x="40" y="69" text-anchor="middle">file</text>
+        <path class="ln-risk" d="M72 64 H96"/><text class="t-risk" x="84" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="96" y="44" width="64" height="40" rx="4"/><text class="t-dim" x="128" y="69" text-anchor="middle">upload</text>
+        <text class="t-risk" x="170" y="69">refused</text>
+        <text class="t-dim" x="8" y="122">reason shown</text></svg>
+      <p class="gwt"><span><b>Given</b> the column map is signed and a specialist has a file</span><span><b>When</b> the file is the wrong format or empty</span><span><b>Then</b> nothing is submitted and the reason is shown</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A second-format file reaches a proposed format reader. A wrong or empty file is refused and nothing is sent. Otherwise the reader maps rows onto the existing row validation; valid rows go on to the existing staged rows and engine, and invalid rows are listed.">
+      <ve-node id="f" at="1 1" sub="upload">2nd-format file</ve-node>
+      <ve-node id="rd" at="2 1" sub="proposed" new key>Format reader</ve-node>
+      <ve-node id="chk" at="3 1" sub="existing">Row validation</ve-node>
+      <ve-node id="eng" at="4 1" sub="existing" data-ref="engine">HVP engine</ve-node>
+      <ve-node id="ref" at="2 2" sub="nothing sent">Refused</ve-node>
+      <ve-node id="bad" at="3 2" sub="with reasons">Invalid rows</ve-node>
+      <ve-edge from="f" to="rd" label="uploads"/>
+      <ve-edge from="rd" to="ref" label="wrong, empty" async/>
+      <ve-edge from="rd" to="chk" label="maps rows" hot/>
+      <ve-edge from="chk" to="eng" label="valid rows"/>
+      <ve-edge from="chk" to="bad" label="lists" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 8</span>Only the reader is new; validation and the engine already exist, which is why the story adds a format and not an engine.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E02-S02 baseline days by work type and days saved: Apex 5 saves 3.3; Apex tests 3 saves 2.3; tech docs 1 saves 0.7; metadata 2 saves 0.7; developer testing and deploy 5 saves 0.5.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="200" height="18"/><rect class="bs" x="200" y="44" width="133.3" height="18"/><text class="t-num" x="410" y="58">5 · 3.0× · saves 3.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="120" height="18"/><rect class="bs" x="200" y="74" width="90" height="18"/><text class="t-num" x="330" y="88">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="250" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="200" height="18"/><rect class="bs" x="200" y="164" width="18.2" height="18"/><text class="t-num" x="410" y="178">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>The reader’s Apex and tests give 5.6 of the 7.4 days saved; the 5 days of integration testing barely shrink.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 50.0% · AI-eligible share 68.8% · whole-story reduction 46.1% (16 → 8.6 days, 128 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Feeds <a href="#s03">S03</a> and <a href="#s04">S04</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Based on D-8: Phase 1 upload already exists, so this story adds a format, not the engine. Extend the existing high-volume CSV parsing only if design confirms it is the mass-update reader; otherwise a proposed parser sits beside the current upload. Do not fund the engine here. D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors; generating test-data builders and bulk, negative and failure tests; producing technical notes and a deployment checklist; drafting metadata descriptions and permission notes for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Choosing which reader to extend, data-mapping approval, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S03 ============ -->
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E02-S03 · CF-05 · FG-02</p>
+  <h2>One bad row no longer means a new file: the specialist fixes it, or discards the whole upload</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> row-level fallout I can correct or discard before submit, <b>so that</b> one bad row does not throw away the file</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">10 d baseline</span> <span class="chip">5.6 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>The specialist can fix or remove failed rows and resubmit the rest.</p></div>
+    <div><h4>Scope</h4><p>Fallout review for the second format.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Delegated-team workspace (CF-06) and request-type rules (CF-07).</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Fixed row accepted</h3>
+      <p class="gwt"><span><b>Given</b> an upload has invalid rows</span><span><b>When</b> the PDM Specialist corrects a row and resubmits</span><span><b>Then</b> the corrected row is accepted and the remaining failures stay listed</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · discarded</span><h3>Nothing created</h3>
+      <p class="gwt"><span><b>Given</b> an upload has invalid rows</span><span><b>When</b> the specialist discards the file</span><span><b>Then</b> no mass update is created</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="Invalid rows from the S02 reader open in a proposed fallout grid. A corrected row is resubmitted and accepted; the other failures stay listed. Discarding the file creates no mass update. Today the existing monitor shows failed counts but its Retry button does nothing.">
+      <ve-node id="bad" at="1 1" sub="from S02">Invalid rows</ve-node>
+      <ve-node id="grid" at="2 1" sub="proposed" new key>Fallout grid</ve-node>
+      <ve-node id="ok" at="3 1" sub="resubmitted">Row accepted</ve-node>
+      <ve-node id="left" at="3 2" sub="stay listed">Other failures</ve-node>
+      <ve-node id="none" at="2 2" sub="file discarded">No mass update</ve-node>
+      <ve-node id="mon" at="1 2" sub="existing">Upload monitor</ve-node>
+      <ve-edge from="bad" to="grid" label="opens"/>
+      <ve-edge from="grid" to="ok" label="corrects" hot/>
+      <ve-edge from="grid" to="left"/>
+      <ve-edge from="grid" to="none" label="discards" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 10</span>The fallout grid is the missing step: today the monitor can count failed rows but cannot change one.</figcaption>
+  </figure>
+  <p>Today a failed row is left behind on the Mass Upload page, and on the Roster Upload page a single error blocks the whole file. Neither page lets the specialist edit a row inside PIE.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 166" aria-label="E02-S03 baseline days by work type and days saved: Apex 2 saves 1.3; Apex tests 1 saves 0.8; LWC 3 saves 2.0; developer testing and deploy 4 saves 0.4.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="53.3" height="18"/><text class="t-num" x="290" y="58">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="120" height="18"/><rect class="bs" x="200" y="104" width="80" height="18"/><text class="t-num" x="330" y="118">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="148">Dev SIT and deploy</text><rect class="bb" x="200" y="134" width="160" height="18"/><rect class="bs" x="200" y="134" width="14.5" height="18"/><text class="t-num" x="370" y="148">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>The fallout grid is mostly Lightning work, which gives 2.0 of the 4.5 days saved.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level Medium · custom-code share 60.0% · AI-eligible share 60.0% · whole-story reduction 44.5% (10 → 5.6 days, 80 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s02">S02</a>. <a href="#s05">S05</a> calls the same correction pattern for delegated fallout.</dd>
+    <dt>Risks, assumptions</dt><dd>A proposed fallout grid for this format only. It should not become a second copy of the shared fallout funded in <a href="ibx-2027-e03-mass-grid.html#a-s02">E03</a>. D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors; generating test-data builders and bulk, negative and failure tests; scaffolding Lightning web components and shared layout.</dd>
+    <dt>Still needs people</dt><dd>Deciding which fields a specialist may correct, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S04 ============ -->
+<section id="s04" data-step="s04">
+  <p class="ve-label caps">Story E02-S04 · CF-06 · FG-02</p>
+  <h2>Delegated roster work moves from a side file into PIE, where the delegated team and PDM see one submission</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> delegated roster work to be done inside PIE rather than in a side file, <b>so that</b> the delegated team and PDM see the same submission</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">18 d baseline</span> <span class="chip">8.6 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A PDM Specialist working a delegated roster can start, review, and submit a mass update inside PIE.</p></div>
+    <div><h4>Scope</h4><p>In-PIE workspace for delegated mass update.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Non-delegated expansion (CF-08) and the 15 request types, except where they share the grid.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Start to submit in PIE</h3>
+      <p class="gwt"><span><b>Given</b> the specialist is working a delegated roster</span><span><b>When</b> they open mass update inside PIE</span><span><b>Then</b> they can identify the group, review rows, and submit without leaving PIE</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Not delegated, no submit</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A roster that is not marked delegated opens the workspace, but the submit is not offered.">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">roster</text>
+        <path class="ln" d="M80 64 H104"/><rect class="box" x="104" y="44" width="84" height="40" rx="4"/><text class="t" x="146" y="69" text-anchor="middle">workspace</text>
+        <text class="t-risk" x="8" y="108">✕ submit not offered</text></svg>
+      <p class="gwt"><span><b>Given</b> the specialist is working a delegated roster</span><span><b>When</b> the roster is not marked delegated</span><span><b>Then</b> the delegated workspace does not offer the submit</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A delegated roster opens a proposed PIE workspace, where the specialist identifies the group and reviews rows, then submits to the existing engine. A roster that is not marked delegated can open the workspace but is not offered the submit. A proposed delegated marker decides which case applies.">
+      <ve-node id="ros" at="1 1" sub="delegated">Roster</ve-node>
+      <ve-node id="flag" at="2 2" sub="proposed" new>Delegated mark</ve-node>
+      <ve-node id="ws" at="2 1" sub="proposed" new key>PIE workspace</ve-node>
+      <ve-node id="rv" at="3 1" sub="group, rows">Review</ve-node>
+      <ve-node id="eng" at="4 1" sub="existing" data-ref="engine">HVP engine</ve-node>
+      <ve-node id="ns" at="3 2" sub="not delegated">No submit</ve-node>
+      <ve-edge from="ros" to="ws" label="opens"/>
+      <ve-edge from="flag" to="ws" label="decides"/>
+      <ve-edge from="ws" to="rv" label="identifies"/>
+      <ve-edge from="rv" to="eng" label="submits" hot/>
+      <ve-edge from="flag" to="ns" label="not marked" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 12</span>The workspace needs to know which rosters are delegated, and nothing on the upload or its rows records that today.</figcaption>
+  </figure>
+  <p>The ROM points to the mass-update hub sketched in <code>docs/implementation-plan/prmMassUpdateHub_Mockup.html</code>. That file is a design: no hub component exists in the org (E03 Query 5). The only delegated wording in QA today is the Roster Upload launch button, “Start Delegated Practitioner Processing”, which covers Practitioner Creation only.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E02-S04 baseline days by work type and days saved: Apex 3 saves 2.0; Apex tests 2 saves 1.5; LWC 6 saves 4.0; Jest 2 saves 1.5; developer testing and deploy 5 saves 0.5.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="60" height="18"/><text class="t-num" x="290" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="240" height="18"/><rect class="bs" x="200" y="104" width="160" height="18"/><text class="t-num" x="450" y="118">6 · 3.0× · saves 4.0</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="60" height="18"/><text class="t-num" x="290" y="148">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="200" height="18"/><rect class="bs" x="200" y="164" width="18.2" height="18"/><text class="t-num" x="410" y="178">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>The workspace is the epic’s largest Lightning build, 6 days, and has the highest share saved of any story: 9.5 of 18 days, 52.5%.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 72.2% · AI-eligible share 72.2% · whole-story reduction 52.5% (18 → 8.6 days, 144 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s02">S02</a>. Feeds <a href="#s05">S05</a> and <a href="#s06">S06</a>. Shares the grid with <a href="ibx-2027-e03-mass-grid.html">E03</a> only where the request types need it.</dd>
+    <dt>Risks, assumptions</dt><dd>Persona is PDM Specialist because the workspace has no separate delegated-team role. How a roster is “marked delegated” is not stated; no such field exists today. Based on D-2 and D-8.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors; generating test-data builders and bulk, negative and failure tests; scaffolding Lightning web components and shared layout; generating Jest mocks and interaction tests.</dd>
+    <dt>Still needs people</dt><dd>Defining what makes a roster delegated, approving the workspace design, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S05 ============ -->
+<section id="s05" data-step="s05">
+  <p class="ve-label caps">Story E02-S05 · CF-06 · FG-02</p>
+  <h2>Delegated fallout goes back to the team that submitted it, and a row nobody can fix is never applied</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> fallout from a delegated mass update assigned back to the team that submitted it, <b>so that</b> failed rows are corrected where the work was done</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">16 d baseline</span> <span class="chip">8.0 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Delegated fallout is visible, correctable, and either resubmitted or closed with a reason.</p></div>
+    <div><h4>Scope</h4><p>Fallout handling for delegated submissions.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The shared fallout framework for all 15 request types (that shared piece is CF-07-S).</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Reason shown, fix or close</h3>
+      <p class="gwt"><span><b>Given</b> a delegated submission has failed rows</span><span><b>When</b> the PDM Specialist opens fallout</span><span><b>Then</b> each failed row shows the reason and can be corrected or closed</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · failure</span><h3>Stays failed</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A failed row that cannot be corrected stays failed and is not applied.">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">bad row</text>
+        <path class="ln-risk" d="M80 64 H104"/><rect class="box-off" x="104" y="44" width="64" height="40" rx="4"/><text class="t-dim" x="136" y="69" text-anchor="middle">apply</text>
+        <text class="t-risk" x="8" y="108">✕ not applied</text></svg>
+      <p class="gwt"><span><b>Given</b> a delegated submission has failed rows</span><span><b>When</b> the specialist cannot correct the row</span><span><b>Then</b> the row stays failed and is not applied</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A delegated job's failed rows are kept on the existing staged rows with their reasons. Proposed fallout actions, built on the shared fallout pattern funded in E03, let the specialist correct and resubmit a row or close it with a reason. A row that cannot be corrected stays failed and is not applied.">
+      <ve-node id="job" at="1 1" sub="from S04">Delegated job</ve-node>
+      <ve-node id="fr" at="2 1" sub="existing">Failed rows</ve-node>
+      <ve-node id="fa" at="3 1" sub="proposed" new key>Fallout actions</ve-node>
+      <ve-node id="sh" at="2 2" sub="E03 · reused">Shared fallout</ve-node>
+      <ve-node id="rs" at="4 1" sub="corrected">Resubmitted</ve-node>
+      <ve-node id="st" at="3 2" sub="not applied">Stays failed</ve-node>
+      <ve-edge from="job" to="fr" label="row fails"/>
+      <ve-edge from="fr" to="fa" label="opens"/>
+      <ve-edge from="sh" to="fa"/>
+      <ve-edge from="fa" to="rs" label="corrects" hot/>
+      <ve-edge from="fa" to="st" label="cannot fix" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 14</span>The failed rows and their reasons already exist; E02 adds the actions, and E03 supplies the shared pattern they use.</figcaption>
+  </figure>
+  <p>Each staged row already has fields for its validation status, an error flag and an error message of up to 32,768 characters. The ROM does not say how fallout is “assigned back” to the submitting team (a queue, an owner or a notice), so that mechanism is not verified.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E02-S05 baseline days by work type and days saved: Apex 5 saves 3.3; Apex tests 2 saves 1.5; LWC 3 saves 2.0; Jest 1 saves 0.8; developer testing and deploy 5 saves 0.5.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="200" height="18"/><rect class="bs" x="200" y="44" width="133.3" height="18"/><text class="t-num" x="410" y="58">5 · 3.0× · saves 3.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="60" height="18"/><text class="t-num" x="290" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="120" height="18"/><rect class="bs" x="200" y="104" width="80" height="18"/><text class="t-num" x="330" y="118">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="30" height="18"/><text class="t-num" x="250" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="200" height="18"/><rect class="bs" x="200" y="164" width="18.2" height="18"/><text class="t-num" x="410" y="178">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 15</span>Routing fallout back to the team is Apex-heavy, so Apex gives 3.3 of the 8.0 days saved.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 68.8% · AI-eligible share 68.8% · whole-story reduction 50.2% (16 → 8.0 days, 128 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s04">S04</a>. Uses the correction pattern from <a href="#s03">S03</a> and the shared fallout from <a href="ibx-2027-e03-mass-grid.html#a-s02">E03</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Shared fallout behavior funded in CF-07 must be reused, not rebuilt. If E03’s shared fallout is late, this story waits or duplicates it. D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors; generating test-data builders and bulk, negative and failure tests; scaffolding Lightning web components and shared layout; generating Jest mocks and interaction tests.</dd>
+    <dt>Still needs people</dt><dd>Choosing how fallout reaches the delegated team, the list of close reasons, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S06 ============ -->
+<section id="s06" data-step="s06">
+  <p class="ve-label caps">Story E02-S06 · CF-08 · FG-02</p>
+  <h2>Non-delegated groups get the same mass update, and a request they may not make is refused before any record changes</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the same mass update for non-delegated groups, with their own rules, <b>so that</b> non-delegated changes stop being retyped one location at a time</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">21 d baseline</span> <span class="chip">10.8 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A PDM Specialist can run an allowed mass update for a non-delegated group, and a disallowed one is refused.</p></div>
+    <div><h4>Scope</h4><p>Non-delegated entry, rule differences, and a smoke path through an existing request type.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The 15 new request types and the grid shell.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Accepted, tagged</h3>
+      <p class="gwt"><span><b>Given</b> the specialist selects a non-delegated group</span><span><b>When</b> they submit an allowed mass update</span><span><b>Then</b> the submission is accepted and identified as non-delegated</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Refused first</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A request that is not allowed for a non-delegated group is refused by the rule check before any records change.">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">request</text>
+        <path class="ln-risk" d="M80 64 H104"/><text class="t-risk" x="92" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="104" y="44" width="64" height="40" rx="4"/><text class="t-dim" x="136" y="69" text-anchor="middle">records</text>
+        <text class="t-dim" x="8" y="122">nothing changes</text></svg>
+      <p class="gwt"><span><b>Given</b> the specialist selects a non-delegated group</span><span><b>When</b> the request is not allowed for non-delegated groups</span><span><b>Then</b> PIE refuses it before any records change</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="The specialist selects a non-delegated group. A proposed rule check reads a proposed list of allowed request types. An allowed request goes through the existing mass-update submit to the existing engine and is tagged non-delegated. A disallowed one is refused and no records change.">
+      <ve-node id="grp" at="1 1" sub="group chosen">Non-delegated</ve-node>
+      <ve-node id="rule" at="2 1" sub="proposed" new key>Rule check</ve-node>
+      <ve-node id="cfg" at="1 2" sub="proposed" new>Allowed types</ve-node>
+      <ve-node id="sub" at="3 1" sub="existing">Mass submit</ve-node>
+      <ve-node id="eng" at="4 1" sub="existing" data-ref="engine">HVP engine</ve-node>
+      <ve-node id="ref" at="2 2" sub="no changes">Refused</ve-node>
+      <ve-edge from="grp" to="rule" label="submits"/>
+      <ve-edge from="cfg" to="rule" label="lists"/>
+      <ve-edge from="rule" to="sub" label="allowed" hot/>
+      <ve-edge from="sub" to="eng" label="tagged"/>
+      <ve-edge from="rule" to="ref" label="not allowed" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 16</span>The story adds a check in front of the existing submit, not a second grid, and the check is only as good as the allowed-types list nobody has written yet.</figcaption>
+  </figure>
+  <p>The smoke path can use a request type that already runs: the Mass Upload page feeds five update types today (124 jobs in QA). Which request types are legal for non-delegated groups is not in the sheet.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E02-S06 baseline days by work type and days saved: Apex 6 saves 4.0; Apex tests 3 saves 2.3; LWC 3 saves 2.0; Jest 1 saves 0.8; metadata 2 saves 0.7; developer testing and deploy 6 saves 0.5.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="240" height="18"/><rect class="bs" x="200" y="44" width="160" height="18"/><text class="t-num" x="450" y="58">6 · 3.0× · saves 4.0</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="120" height="18"/><rect class="bs" x="200" y="74" width="90" height="18"/><text class="t-num" x="330" y="88">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="120" height="18"/><rect class="bs" x="200" y="104" width="80" height="18"/><text class="t-num" x="330" y="118">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="30" height="18"/><text class="t-num" x="250" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="178">Metadata</text><rect class="bb" x="200" y="164" width="80" height="18"/><rect class="bs" x="200" y="164" width="26.7" height="18"/><text class="t-num" x="290" y="178">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="240" height="18"/><rect class="bs" x="200" y="194" width="21.8" height="18"/><text class="t-num" x="450" y="208">6 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 17</span>S06 is the largest story, 21 days, and its 6 days of integration testing are the line AI shortens least.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 61.9% · AI-eligible share 71.4% · whole-story reduction 48.6% (21 → 10.8 days, 168 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s04">S04</a>, whose workspace it reuses; CF-08 does not rebuild the grid (<a href="ibx-2027-e03-mass-grid.html">E03</a>).</dd>
+    <dt>Risks, assumptions</dt><dd>Which request types are legal for non-delegated groups is not in the sheet. Configuration plus a proposed rule check on the existing submit; do not clone the grid. Confidence is Low. Based on D-2 and D-8.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors; generating test-data builders and bulk, negative and failure tests; scaffolding Lightning web components and shared layout; generating Jest mocks and interaction tests; drafting metadata descriptions and permission notes for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Writing the allowed-types list with a rule owner, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">Effort roll-up</p>
+  <h2>Code and its tests give 35.3 of the 41.5 days saved; 25 days of integration testing barely move</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 320" aria-label="E02 baseline days by work type and days saved. Developer testing and deploy 25, saves 2.3. Apex 21, saves 14.0. LWC 15, saves 10.0. Apex tests 11, saves 8.3. Business decisions 5, saves 0. Jest 4, saves 3.0. Tech docs 4, saves 2.7. Metadata 4, saves 1.3.">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="430" y="16" width="34" height="16"/><text class="t-dim" x="472" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Dev testing and deploy</text><rect class="bb" x="260" y="60" width="400" height="18"/><rect class="bs" x="260" y="60" width="36.4" height="18"/><text class="t-num" x="670" y="74">25 · 1.1× · saves 2.3</text>
+      <text class="t" x="20" y="106">Apex</text><rect class="bb" x="260" y="92" width="336" height="18"/><rect class="bs" x="260" y="92" width="224" height="18"/><text class="t-num" x="606" y="106">21 · 3.0× · saves 14.0</text>
+      <text class="t" x="20" y="138">Lightning (LWC)</text><rect class="bb" x="260" y="124" width="240" height="18"/><rect class="bs" x="260" y="124" width="160" height="18"/><text class="t-num" x="510" y="138">15 · 3.0× · saves 10.0</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="260" y="156" width="176" height="18"/><rect class="bs" x="260" y="156" width="132" height="18"/><text class="t-num" x="446" y="170">11 · 4.0× · saves 8.3</text>
+      <text class="t" x="20" y="202">Business decisions</text><rect class="bb" x="260" y="188" width="80" height="18"/><text class="t-num" x="350" y="202">5 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="234">Jest tests</text><rect class="bb" x="260" y="220" width="64" height="18"/><rect class="bs" x="260" y="220" width="48" height="18"/><text class="t-num" x="334" y="234">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="20" y="266">Tech docs</text><rect class="bb" x="260" y="252" width="64" height="18"/><rect class="bs" x="260" y="252" width="42.7" height="18"/><text class="t-num" x="334" y="266">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="298">Metadata</text><rect class="bb" x="260" y="284" width="64" height="18"/><rect class="bs" x="260" y="284" width="21.3" height="18"/><text class="t-num" x="334" y="298">4 · 1.5× · saves 1.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 18</span>Developer integration testing is the largest line, 25 of 89 days, and saves 2.3; Apex, Lightning, Apex tests and Jest save 35.3.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 900 230" aria-label="Per-story baseline and days saved: S01 8 days to 6.00, saves 2.00; S02 16 to 8.63, saves 7.37; S03 10 to 5.55, saves 4.45; S04 18 to 8.55, saves 9.45; S05 16 to 7.96, saves 8.04; S06 21 to 10.79, saves 10.21.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">S01 format spike</text><rect class="bb" x="200" y="44" width="128" height="18"/><rect class="bs" x="200" y="44" width="32" height="18"/><text class="t-num" x="338" y="58">8 → 6.00 · saves 2.00</text>
+      <text class="t" x="10" y="88">S02 reader</text><rect class="bb" x="200" y="74" width="256" height="18"/><rect class="bs" x="200" y="74" width="117.9" height="18"/><text class="t-num" x="466" y="88">16 → 8.63 · saves 7.37</text>
+      <text class="t" x="10" y="118">S03 fix rows</text><rect class="bb" x="200" y="104" width="160" height="18"/><rect class="bs" x="200" y="104" width="71.2" height="18"/><text class="t-num" x="370" y="118">10 → 5.55 · saves 4.45</text>
+      <text class="t" x="10" y="148">S04 workspace</text><rect class="bb" x="200" y="134" width="288" height="18"/><rect class="bs" x="200" y="134" width="151.2" height="18"/><text class="t-num" x="498" y="148">18 → 8.55 · saves 9.45</text>
+      <text class="t" x="10" y="178">S05 deleg. fallout</text><rect class="bb" x="200" y="164" width="256" height="18"/><rect class="bs" x="200" y="164" width="128.6" height="18"/><text class="t-num" x="466" y="178">16 → 7.96 · saves 8.04</text>
+      <text class="t" x="10" y="208">S06 non-delegated</text><rect class="bb" x="200" y="194" width="336" height="18"/><rect class="bs" x="200" y="194" width="163.4" height="18"/><text class="t-num" x="546" y="208">21 → 10.79 · saves 10.21</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 19</span>The five build stories each save about half their days; the format spike saves a quarter because it is mostly decisions.</figcaption>
+  </figure>
+  <p>The epic goes from <b>89 to 47.48 days</b>, saving 41.52 (46.7%). By row: CF-05 34 → 20.18, CF-06 34 → 16.51, CF-08 21 → 10.79. The model nets no overlap against these days.</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org-specific configuration, credentials and endpoint checks, OmniStudio activation where it remains, end-to-end testing, production deployment and business acceptance. This is not autonomous delivery. Business UAT is outside these days (D-2).</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">Dependencies and schedule</p>
+  <h2>E02 runs in the first half of the year beside the E03 grid, sharing its fallout pattern and the existing engine</h2>
+  <figure>
+    <ve-flow label="The E02-S01 format spike gates the E02 build stories. The E03A shared fallout pattern is reused by E02 delegated fallout. E02, the E03 request types and the E06 adapters all run on the existing HVP engine, each on its own budget.">
+      <ve-node id="gate" at="1 1" sub="Q1 · 8 d">S01 spike</ve-node>
+      <ve-node id="e02" at="2 1" sub="Q2 · S02–S06" key new>E02 build</ve-node>
+      <ve-node id="e03a" at="2 2" sub="CF-07-S">E03A fallout</ve-node>
+      <ve-node id="eng" at="3 1" sub="existing" data-ref="engine">HVP engine</ve-node>
+      <ve-node id="e03" at="3 2" sub="own budget">E03 types</ve-node>
+      <ve-node id="e06" at="4 1" sub="own budget">E06 adapters</ve-node>
+      <ve-edge from="gate" to="e02" label="gates" hot/>
+      <ve-edge from="e03a" to="e02" label="reused by"/>
+      <ve-edge from="e02" to="eng" label="runs on"/>
+      <ve-edge from="e03" to="eng" label="runs on"/>
+      <ve-edge from="e06" to="eng" label="runs on"/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 20</span>Only E02’s own spike must finish first; E03 supplies a pattern, and the engine is shared but not funded here.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars unit="d" max="45" label="E02 expected days by quarter: Q1 8.00, Q2 39.48, Q3 none, Q4 none"><ve-bar value="8">Q1</ve-bar><ve-bar value="39.48" hot>Q2</ve-bar><ve-bar value="0">Q3</ve-bar><ve-bar value="0">Q4</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 21</span>The timeline puts the format spike in Q1 and all five build stories in Q2, so E02 is finished before mid-year.</figcaption>
+  </figure>
+  <p>The timeline’s Mass Update row reads “E02 format spike” in Q1 and “E02 delegated expansion” in Q2. Its Q1 cell is 8.00 days, but S01’s expected AI-assisted figure is 6.00. Its Q2 cell is 39.48, while S02–S06 add up to 41.48. The two cells still sum to 47.48, so the epic total holds, but 2 days sit in Q1 that the stories put in Q2.</p>
+  <div class="means">
+    <div><h4>Foundation</h4><p>FG-02 is the sheet’s “Continued work on Mass Update functionality” group, shared with CF-07. The HVP engine underneath is outside the 1,728 days and funded once (D-7).</p></div>
+    <div><h4>Overlap, not netted</h4><p>Delegated fallout (<a href="#s05">S05</a>) must reuse CF-07-S, the shared fallout in <a href="ibx-2027-e03-mass-grid.html">E03</a>. CF-07 and CF-10 avoid 58–78 July engine days; E02 carries none of them.</p></div>
+    <div><h4>Kept apart</h4><p>What a request type changes is E03. Moving whole flows such as PDM Manual Update onto the engine is <a href="ibx-2027-e06-high-volume.html">E06</a>.</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">Risks</p>
+  <h2>The real risks are an unnamed format, an undefined “delegated”, and a fallout pattern that could be built twice</h2>
+  <div class="ve-table"><table>
+    <caption>E02 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">The second format has no name</span></td><td><a href="#s01">S01</a> needs a real sample and a signed column map; with no sample, the reader is not started. Both pages already take .csv and .xlsx, so the gap is probably a column layout, not a file type.</td></tr>
+      <tr><td><span class="chip risk">Nothing marks an upload as delegated</span></td><td>No delegated field exists on the upload or its staged rows. <a href="#s04">S04</a> and <a href="#s06">S06</a> both depend on a definition that the ROM does not give.</td></tr>
+      <tr><td><span class="chip risk">Fallout built twice</span></td><td><a href="#s03">S03</a> and <a href="#s05">S05</a> must use the CF-07-S shared fallout from E03. If E03A is late, S05 waits rather than building its own.</td></tr>
+      <tr><td><span class="chip warn">Non-delegated rules are not written</span></td><td><a href="#s06">S06</a> is rated Low because the legal request types are not in the sheet. A rule owner must supply the list.</td></tr>
+      <tr><td><span class="chip warn">Two readers could drift</span></td><td>The Mass Upload page and the Roster Upload page parse files separately. S02 must pick which one the second format extends.</td></tr>
+      <tr><td><span class="chip warn">The hub is a mockup</span></td><td>The ROM’s workspace design is a design file; no hub component is deployed. S04 is sized for a new Lightning workspace.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance.</b> None of the three rows has a July equivalent, so each is marked “not directly comparable” and there is no variance to explain. <b>Lower bound:</b> no E02 row is flagged as a lower bound; S01 and S06 are rated Low confidence.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">Decisions</p>
+  <h2>Two logged decisions shape E02, and three scope questions decide what S01, S04 and S06 build</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. No logged decision names CF-05, CF-06 or CF-08 directly. Every E02 story cites D-2, and the build stories cite D-8.</p>
+  <div class="asks">
+    <ve-ask id="d8" q="D-8 (product owner): Phase 1 mass update exists, so E02 only adds to it. Accept?">
+      <ve-opt value="yes">Yes: E02 builds on the deployed upload and engine</ve-opt>
+      <ve-opt value="no">No: part of Phase 1 is missing and must be sized</ve-opt>
+    </ve-ask>
+    <ve-ask id="d2" q="D-2 (delivery lead): is business UAT outside the 89 days?">
+      <ve-opt value="out">Yes, UAT is outside and follows the Q2 build</ve-opt>
+      <ve-opt value="in">No, UAT must be added to E02</ve-opt>
+    </ve-ask>
+    <ve-ask id="fmt" q="Scope question, not in the log: what is the second format?">
+      <ve-opt value="layout">A different column layout from a named sender</ve-opt>
+      <ve-opt value="type">A different file type than CSV or Excel</ve-opt>
+      <ve-opt value="unknown">Unknown; hold S02 until a sample exists</ve-opt>
+    </ve-ask>
+    <ve-ask id="deleg" q="Scope question, not in the log: what marks a roster or group as delegated?">
+      <ve-opt value="field">A field on the group or provider record</ve-opt>
+      <ve-opt value="upload">A choice made on each upload</ve-opt>
+      <ve-opt value="owner">Needs a rule owner first</ve-opt>
+    </ve-ask>
+    <ve-ask id="nondel" q="Scope question, not in the log: which request types may non-delegated groups run?">
+      <ve-opt value="all">All existing update types</ve-opt>
+      <ve-opt value="list">A named subset from the rule owner</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="means">
+    <div><h3>What we verified, 11 Nov 2026</h3><ul>
+      <li>Two upload pages in QA, Mass Upload and Roster Upload; both accept .csv and .xlsx.</li>
+      <li>Mass Upload matches one column map, 82 active of 84 columns, with no format field.</li>
+      <li>469 engine jobs from 703 mass uploads, over seven processes.</li>
+      <li>Rows that fail validation stay behind; jobs are made only from rows that passed.</li>
+      <li>The monitor’s Retry button has an empty handler; no server method edits or discards a staged row.</li>
+      <li>Roster Upload blocks the whole file on any row error and launches as “delegated”.</li>
+      <li>No delegated field on the upload or its staged rows; no hub component in the org.</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>What the second format is.</li>
+      <li>How many staged rows fail today (status hidden from our login).</li>
+      <li>Why 703 uploads produced 469 jobs.</li>
+      <li>Whether the roster column mapping could serve as the second-format reader.</li>
+      <li>How delegated fallout would be assigned back to a team.</li>
+      <li>Production volumes; QA counts include test data.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_02_Mass_Update_Continuation_ROM.md</code> (checked 2026-11-11) — stories, persona, acceptance outcomes, work types, days.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> rows CF-05, CF-06, CF-08 and <code>_rom_lib.py</code> (checked 2026-11-11) — sheet wording, sizes 1XL, 1XL and XL, FG-02, no July equivalent.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-ups, work-type split and expected days per story.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code> (checked 2026-11-11) — S01 discovery gate, shared fallout CF-07-S, engine overlap, workstream pairing with E03.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md</code> (checked 2026-11-11) — D-2, D-7, D-8.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md</code> (checked 2026-11-11) — Mass Update row cells and E02 days per quarter.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E02.md</code> Queries 1–9 (checked 2026-11-11) — job counts, mass uploads, upload and staged-row fields, column map size, HVP components and pages, deployed component and controller source. Reruns Query 2 of <code>requirements/SOQL/2026-11-11_2027FeaturesExplainerGrounding.md</code> and Queries 2, 3 and 5 of <code>requirements/SOQL/2026-11-11_2027Explainer_E03.md</code> (both checked 2026-11-11).</p>
+  <p><code>scripts/dependency-graph/sf_deps.py</code> <code>survey --prefix HVP_Mass</code>, <code>callers</code> and <code>callees HVP_MassUploadController</code>, <code>callees hvpCsvJobUpload</code> (checked 2026-11-11) — the upload controller, parser, row mapper and import batch, and which pages host each upload component.</p>
+  <p><code>force-app/main/default/lwc/hvpCsvJobUpload/</code> and <code>force-app/main/default/classes/HVP_CSVJobUploadController.cls</code>, <code>HVP_CSVStandardTemplate.cls</code>, <code>HVP_CSVRowRemapper.cls</code> (checked 2026-11-11) — roster templates, column remapping, block-all validation. The Mass Upload bundle and its controller are not in local source and were read from the org.</p>
+  <p><code>docs/implementation-plan/prmMassUpdateHub_Mockup.html</code> (checked 2026-11-11) — the workspace design the ROM cites; a mockup, not a deployed screen.</p>
+  <p>All effort figures are planning numbers. Job and upload counts come from the QA org and include test data. This page uses no invented data. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

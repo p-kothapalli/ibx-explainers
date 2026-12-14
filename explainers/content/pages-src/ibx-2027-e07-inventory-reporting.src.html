@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>E07 Inventory reporting: a sub-status and one dashboard so supervisors stop exporting lists</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-risk { fill: var(--risk); font-weight: 600; }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-num, .ve-mini .t-ok, .ve-mini .t-risk { font-size: 14px; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .box { fill: var(--bg); stroke: var(--border-bright); stroke-width: 1.5; }
+svg .box-off { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .ln { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+svg .ln-dim { fill: none; stroke: var(--text-dim); stroke-width: 1; stroke-dasharray: 3 4; }
+svg .ln-ok { fill: none; stroke: var(--ok); stroke-width: 1.75; }
+svg .ln-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 5 4; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.ve-n.dot .sh { stroke-dasharray: 2 4; }
+.meta, .sources p, section p, section li, td, dd { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3, .means h4 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.means ul { margin: 0; padding-left: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story p:last-child { margin: 0; }
+.gwt { margin: var(--s-2) 0 0; }
+.gwt span { display: block; }
+.facts { color: var(--text-dim); }
+.dr { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--s-2) var(--s-4); max-width: 80ch; margin: 0; }
+.dr dt { font-weight: 600; }
+.dr dd { margin: 0; }
+@media (max-width: 40rem) { .dr { grid-template-columns: 1fr; } .dr dd { margin-bottom: var(--s-3); } }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#s04">S04</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E07 · CF-11</p>
+  <h1><span class="num">63%</span> of open credentialing cases just say “New”; E07 adds a sub-status and one dashboard to sort them</h1>
+  <p class="lead">Credentialing Supervisors see in-progress and failed work only through one-off inventory reports, and the case status cannot say “failed”. <b>E07 adds a case sub-status, an operational dashboard, a PNC termination report and the report types they need:</b> 55 baseline days, about 36.5 expected, flagged possibly over-sized against July’s 19–31.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Reporting checked in QA on 11 Nov 2026</span> <span class="chip risk">Possibly over-sized</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 440" aria-label="Existing in QA: the case status picklist on 22,069 open credentialing cases, the Case Manager record, seven one-off inventory reports, and 36 custom report types. E07 proposes four stories: S01 case sub-status 13 days on the Case Manager, S04 report types 13 days extending the existing ones, S02 dashboard 16 days for the Credentialing Supervisor, and S03 PNC report 13 days for the PDM Specialist. The dashboard shares about 5 days of chrome with E10.">
+    <rect class="ve-bnd" x="20" y="30" width="300" height="360" rx="8"/>
+    <text class="ve-bnd-t" x="32" y="50">existing · QA, 11 Nov 2026</text>
+    <rect class="ve-bnd" x="420" y="20" width="400" height="400" rx="8"/>
+    <text class="ve-bnd-t" x="432" y="40">proposed · E07 · 55 days</text>
+
+    <path class="ve-e" d="M305 170 H385 V78 H450"/>
+    <text class="ve-el r" x="392" y="128">hosts</text>
+    <path class="ve-e" d="M305 330 H400 V158 H450"/>
+    <text class="ve-el l" x="394" y="290">extends</text>
+    <path class="ve-e is-hot" d="M790 238 H835 V212 H880"/>
+    <text class="ve-el r" x="842" y="200">sees</text>
+    <path class="ve-e" d="M790 358 H880"/>
+    <text class="ve-el r" x="800" y="350">runs</text>
+
+    <g class="ve-n"><rect class="sh" x="35" y="60" width="270" height="60" rx="6"/><text x="170" y="84">Case status</text><text class="sub" x="170" y="106">22,069 open · no “failed”</text></g>
+    <g class="ve-n"><rect class="sh" x="35" y="140" width="270" height="60" rx="6"/><text x="170" y="164">Case Manager</text><text class="sub" x="170" y="186">no sub-status field</text></g>
+    <g class="ve-n dot"><rect class="sh" x="35" y="220" width="270" height="60" rx="6"/><text x="170" y="244">7 inventory reports</text><text class="sub" x="170" y="266">one-off · 234 in org</text></g>
+    <g class="ve-n"><rect class="sh" x="35" y="300" width="270" height="60" rx="6"/><text x="170" y="324">Custom report types</text><text class="sub" x="170" y="346">36 · 3 join cases</text></g>
+
+    <g class="ve-n is-key is-new"><rect class="sh" x="450" y="50" width="340" height="56" rx="6"/><text x="620" y="72">S01 case sub-status · 13 d</text><text class="sub" x="620" y="94">Credentialing Supervisor</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="450" y="130" width="340" height="56" rx="6"/><text x="620" y="152">S04 report types · 13 d</text><text class="sub" x="620" y="174">only the missing joins</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="450" y="210" width="340" height="56" rx="6"/><text x="620" y="232">S02 dashboard · 16 d</text><text class="sub" x="620" y="254">in progress and failed</text></g>
+    <text class="ve-tag" x="620" y="296" text-anchor="middle">shares about 5 d of chrome with E10</text>
+    <g class="ve-n is-new"><rect class="sh" x="450" y="330" width="340" height="56" rx="6"/><text x="620" y="352">S03 PNC report · 13 d</text><text class="sub" x="620" y="374">terminated items</text></g>
+
+    <g class="ve-n"><rect class="sh" x="880" y="180" width="200" height="64" rx="6"/><text x="980" y="204">Credentialing</text><text class="sub" x="980" y="226">Supervisor</text></g>
+    <g class="ve-n"><rect class="sh" x="880" y="326" width="200" height="64" rx="6"/><text x="980" y="350">PDM Specialist</text><text class="sub" x="980" y="372">network staff</text></g>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>Three of E07’s four stories serve the Credentialing Supervisor; the sub-status is the piece everything else reads, and none of it exists in QA today.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="55">55</span><span class="unit">days</span></span><small>440 hours · CF-11 · 2XL</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="37">37</span><span class="unit">days</span></span><small>36.5 expected · 33.6% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="4">4</span><span class="unit">stories</span></span><small>3 Credentialing Supervisor · 1 PDM Specialist</small></div>
+  <div class="kpi"><span class="ve-label">Open cases in “New”</span><span class="val"><span data-count="63">63</span><span class="unit">%</span></span><small>13,830 of 22,069 · QA, 11 Nov 2026</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">The ask</p>
+  <h2>The sheet asks for a case sub-status plus reports; we read it as four bounded pieces, not a reporting warehouse</h2>
+  <div class="means">
+    <div><h3>Sheet wording · CF-11 · 2XL</h3><p>Feature: “Inventory Reporting and Dashboards.” Sub-feature: “Add Case Sub Status along with building reports and dashboards.” Detail: “reports and dashboard, custom reports; Dashboard with reports (in progress, failures); PNC (terminated, case related items).”</p></div>
+    <div><h3>Our reading</h3><p>Case sub-status, operational dashboards for in-progress and failed work, PNC terminated and case-related reports, and custom report types. Custom report types are added only where a standard report cannot make the join.</p></div>
+    <div class="out"><h3>Not included</h3><p>July integrity feeds, a general reporting warehouse, audit history (<a href="ibx-2027-e13-audit-visibility.html">E13</a>, CF-21), and the duplicate-case dashboard (<a href="ibx-2027-e10-assignment-duplicates.html">E10</a>) except a reported overlap in chrome. Business UAT (D-2).</p></div>
+  </div>
+  <p>The sheet sizes the row at <b>55 days</b>, and the ROM allocates all 55 to four stories, so the row reconciles with zero difference. Three stories serve the <b>Credentialing Supervisor</b>; the PNC report serves the <b>PDM Specialist</b>. Neither persona is marked “proposed — confirm”.</p>
+  <div class="note"><p><span class="chip risk">July 19–31 days · possibly over-sized</span> July sized standard reports at 11–19 days and inventory views at 8–12. CF-11 is 55 because it also adds a case sub-status (<a href="#s01">S01</a>, 13 days) and custom report types (<a href="#s04">S04</a>, 13 days). The ROM says those two explain part of the gap, not all of it. <a href="#risks">Risks</a> shows the arithmetic.</p></div>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">Today</p>
+  <h2>Open cases carry one coarse status, and supervisors count them with one-off inventory reports</h2>
+  <figure>
+    <ve-bars unit="k" max="14" label="Open credentialing cases in QA by status, 11 Nov 2026: New 13.8 thousand, In Progress 3.2, NPDB Action Required 1.4, On Hold 1.2, Pending NPDB 1.1, Pending Application 0.9, Returned 0.4, other 0.1. No status says failed."><ve-bar value="13.8" hot>New</ve-bar><ve-bar value="3.2">In prog.</ve-bar><ve-bar value="1.4">NPDB act.</ve-bar><ve-bar value="1.2">On hold</ve-bar><ve-bar value="1.1">Pend NPDB</ve-bar><ve-bar value="0.9">Pend app.</ve-bar><ve-bar value="0.4">Returned</ve-bar><ve-bar value="0.1">Other</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 2</span>Of 22,069 open credentialing cases, 13,830 say “New” and none can say “failed”, so a supervisor cannot separate stuck work from untouched work.</figcaption>
+  </figure>
+  <p>The five credentialing case types are Application Review, PSV, QC Review, QM Review and Prof Staff Verification. Their status is a single picklist. “Other” is 52 open Application Review cases whose status reads “Complete”, plus five in two rare statuses. “Complete”, “NPDB Action Required” and “Pending Provider Outreach” are not among the 18 active status values, yet 1,411 open cases carry one of them. That is exactly the “looks finished” problem <a href="#s01">S01</a> names.</p>
+  <div class="ve-table"><table>
+    <caption>What E07 can build on, QA org, 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Asset</th><th scope="col">In QA today</th><th scope="col">Meaning for E07</th></tr></thead>
+    <tbody>
+      <tr><td>Sub-status field on the case or Case Manager</td><td><span class="chip risk">None</span> <small>Case has 73 fields, Case Manager 180</small></td><td>S01 is new work.</td></tr>
+      <tr><td>Case Manager processing flag</td><td><span class="chip warn">Exists</span> Success, In Progress, Failed <small>41 failed and 9 in progress, all PDM Manual Change</small></td><td>A system flag for background processing, shown by a banner on the Case Manager page. Not a work sub-status a supervisor sets.</td></tr>
+      <tr><td>“Failed” as a Case Manager status</td><td><span class="chip warn">Mass upload only</span> <small>7,586 failed and 4,263 partly completed mass uploads; 11 PDM “Processing Failed”</small></td><td>No credentialing record type uses it.</td></tr>
+      <tr><td>Inventory reports</td><td><span class="chip warn">7 one-off</span> <small>5 public, 2 in a personal folder, of 234 reports</small></td><td>The extracts the ROM wants a dashboard to replace.</td></tr>
+      <tr><td>Dashboards</td><td><span class="chip warn">14</span> <small>2 PIE-specific; 12 Salesforce samples</small></td><td>No in-progress or failed dashboard.</td></tr>
+      <tr><td>Custom report types</td><td><span class="chip ok">36</span> <small>3 join Case Managers to cases, 1 to accounts</small></td><td>S04 may need fewer new types than it sizes.</td></tr>
+      <tr><td>PNC reports</td><td><span class="chip risk">None by name</span> <small>a drafted PNC reporting story covers stage, denials and aging</small></td><td>S03 checks that story first; it does not cover terminations.</td></tr>
+      <tr><td>PNC terminations in the data</td><td><span class="chip warn">Unclear</span> <small>1,898 PNC Case Managers, none in a termination status; 5 of 148 PNC locations have a termination reason</small></td><td>“Terminated PNC item” needs a definition before S03 builds.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The number that shows the pain is <b>63%</b>: most open work sits in one bucket. Who does the work today: a supervisor runs or copies an inventory report and filters by hand; seven such reports exist, two of them personal copies. Counts are QA data and include test records; PSV is inflated by test data. The open-case count re-runs the E10 page’s query, which saw 22,068 earlier the same day.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">Target</p>
+  <h2>The supervisor opens one dashboard whose counts match the case list, with blanks shown as “not classified”</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="Today a Credentialing Supervisor goes from the case list to a one-off inventory report, and failed work hides inside New. After E07, the supervisor sets a proposed sub-status on the case, and a proposed dashboard counts in-progress, failed and not classified work that matches the case list.">
+      <text class="t" x="20" y="83">Today</text>
+      <path class="ve-e" d="M260 78 H300"/>
+      <path class="ve-e" d="M450 78 H490"/>
+      <path class="ln-risk" d="M640 78 H670"/>
+      <g class="ve-n"><rect class="sh" x="110" y="50" width="150" height="56" rx="6"/><text x="185" y="72">Supervisor</text><text class="sub" x="185" y="94">credentialing</text></g>
+      <g class="ve-n"><rect class="sh" x="300" y="50" width="150" height="56" rx="6"/><text x="375" y="72">Case list</text><text class="sub" x="375" y="94">existing</text></g>
+      <g class="ve-n dot"><rect class="sh" x="490" y="50" width="150" height="56" rx="6"/><text x="565" y="72">Inventory report</text><text class="sub" x="565" y="94">one-off copy</text></g>
+      <text class="t-risk" x="680" y="74">✕ failed hides in “New”</text>
+      <text class="t-dim" x="680" y="96">counted by hand</text>
+
+      <text class="t" x="20" y="223">After E07</text>
+      <path class="ve-e" d="M260 218 H300"/>
+      <path class="ve-e is-hot" d="M450 218 H490"/>
+      <path class="ln-ok" d="M640 208 H670"/>
+      <path class="ln-dim" d="M640 230 H670"/>
+      <g class="ve-n"><rect class="sh" x="110" y="190" width="150" height="56" rx="6"/><text x="185" y="212">Supervisor</text><text class="sub" x="185" y="234">credentialing</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="300" y="190" width="150" height="56" rx="6"/><text x="375" y="212">Sub-status</text><text class="sub" x="375" y="234">S01 · proposed</text></g>
+      <g class="ve-n is-new is-key"><rect class="sh" x="490" y="190" width="150" height="56" rx="6"/><text x="565" y="212">Dashboard</text><text class="sub" x="565" y="234">S02 · proposed</text></g>
+      <text class="t-ok" x="680" y="213">✓ in progress · failed</text>
+      <text class="t-dim" x="680" y="235">blank = not classified</text>
+      <text class="ve-tag" x="565" y="276" text-anchor="middle">joins from S04 report types, only where missing</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 3</span>The supervisor’s case list stays; what changes is a value that names stuck work and a dashboard that counts it without an export.</figcaption>
+  </figure>
+  <figure class="ve-steps">
+    <ve-flow label="A Credentialing Supervisor picks a sub-status. A proposed agreed-value list accepts it, or refuses it and the case keeps its old value. The existing Case Manager holds the value. Proposed report types join it to the case and provider. A proposed dashboard counts in-progress and failed work, and counts a blank sub-status as not classified.">
+      <ve-node id="sup" at="1 1" sub="credentialing" data-s="1">Supervisor</ve-node>
+      <ve-node id="val" at="2 1" sub="S01 · proposed" new data-s="2">Agreed values</ve-node>
+      <ve-node id="cm" at="3 1" sub="existing" data-s="3">Case Manager</ve-node>
+      <ve-node id="rej" at="2 2" sub="old value kept" data-s="2">Refused</ve-node>
+      <ve-node id="rt" at="3 2" sub="S04 · proposed" new data-s="4">Report types</ve-node>
+      <ve-node id="db" at="4 2" sub="S02 · proposed" new key data-s="5">Dashboard</ve-node>
+      <ve-node id="nc" at="4 3" sub="not failed" data-s="6">Not classified</ve-node>
+      <ve-edge from="sup" to="val" label="picks a value" data-s="2"/>
+      <ve-edge from="val" to="rej" label="not agreed" async data-s="2"/>
+      <ve-edge from="val" to="cm" label="saves" hot data-s="3"/>
+      <ve-edge from="cm" to="rt" label="joined by" data-s="4"/>
+      <ve-edge from="rt" to="db" label="feeds" hot data-s="5"/>
+      <ve-edge from="db" to="nc" label="blank value" async data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">A Credentialing Supervisor opens a credentialing case and picks a sub-status.</li>
+        <li data-n="2/6">Only agreed values are accepted; a value that is not agreed is refused and the case keeps its previous sub-status.</li>
+        <li data-n="3/6">The value is saved on the Case Manager, the record that already sits above the credentialing cases.</li>
+        <li data-n="4/6">Report types join the value to the case and the provider; new types are added only where the 36 existing ones cannot join.</li>
+        <li data-n="5/6">The dashboard counts in-progress and failed work, and the counts match the case list.</li>
+        <li data-n="6/6">A case with no sub-status is counted as not classified, never as failed.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>Every value the dashboard counts comes from one agreed list, so “failed” on the dashboard means the same thing as “failed” on the case.</figcaption>
+  </figure>
+  <p>The PNC termination report (<a href="#s03">S03</a>) runs beside this path for the PDM Specialist and does not read the sub-status.</p>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">Story map</p>
+  <h2>The sub-status comes first; the dashboard and report types read it, and the PNC report stands alone</h2>
+  <figure>
+    <ve-flow label="S01 sub-status, 13 days, comes before S02 dashboard, 16 days, and S04 report types, 13 days. S04 serves the dashboard's joins. S02 shares about 5 days of dashboard chrome with E10-S04. S03 PNC report, 13 days, depends on nothing and reuses the drafted PNC reporting story if its columns fit.">
+      <ve-node id="s01" at="1 1" sub="13 d · Q2" key>S01 sub-status</ve-node>
+      <ve-node id="s02" at="2 1" sub="16 d · Q3">S02 dashboard</ve-node>
+      <ve-node id="e10" at="3 1" sub="about 5 d">E10-S04</ve-node>
+      <ve-node id="s04" at="1 2" sub="13 d">S04 types</ve-node>
+      <ve-node id="s03" at="1 3" sub="13 d · PDM">S03 PNC report</ve-node>
+      <ve-node id="pnc" at="2 3" sub="drafted story">PNC reports</ve-node>
+      <ve-edge from="s01" to="s02" label="values for" hot/>
+      <ve-edge from="s01" to="s04" label="values for"/>
+      <ve-edge from="s04" to="s02" label="joins for"/>
+      <ve-edge from="s02" to="e10" label="shares chrome" async/>
+      <ve-edge from="s03" to="pnc" label="reuse if fit" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 5</span>Two stories wait on the sub-status; the PNC report can start any time, once someone defines a terminated PNC item.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E07 stories in ROM order, all under CF-11 · FG-05</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01 Add a case sub-status specialists can filter on</a></td><td>Credentialing Supervisor</td><td class="num">13</td><td class="num">6.89</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#s02">S02 Show in-progress and failed work on one dashboard</a></td><td>Credentialing Supervisor</td><td class="num">16</td><td class="num">11.98</td><td><span class="chip warn">Medium</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><a href="#s03">S03 Report terminated and case-related PNC items</a></td><td>PDM Specialist</td><td class="num">13</td><td class="num">10.23</td><td><span class="chip warn">Medium</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><a href="#s04">S04 Add the custom report types the standard joins cannot cover</a></td><td>Credentialing Supervisor</td><td class="num">13</td><td class="num">7.40</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>55</b></td><td class="num"><b>36.50</b></td><td>Medium</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>The ROM lists S01 as the only predecessor, for S02 and S04. The S04 → S02 arrow is our reading of S04’s scope (“only the custom report types required by the other CF-11 stories”), not a listed dependency. “Non-code / OmniStudio-dominant” here means report building, which earns little AI credit; E07 has no OmniStudio days.</p>
+</section>
+
+<!-- ============ S01 ============ -->
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E07-S01 · CF-11 · FG-05</p>
+  <h2>A supervisor can mark a case in progress or failed, and a missing mark stays blank instead of looking finished</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> a case sub-status that shows whether work is in progress, failed, or in another agreed state, <b>so that</b> supervisors can separate a pile of open cases</p>
+    <p><span class="chip">Credentialing Supervisor</span> <span class="chip">13 d baseline</span> <span class="chip">6.9 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Credentialing Supervisors can set and filter a sub-status, and a missing sub-status stays blank rather than looking finished.</p></div>
+    <div><h4>Scope</h4><p>The sub-status values and how they are set on the credentialing case.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The dashboards that read it, and PNC reports.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Set and filter</h3>
+      <p class="gwt"><span><b>Given</b> the sub-status values have been agreed</span><span><b>When</b> a Credentialing Supervisor sets a sub-status on a case</span><span><b>Then</b> the case shows that sub-status and it can be used as a filter</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Unagreed value refused</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Sub-status: a value that is not agreed is refused and the case keeps its previous sub-status.">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">value</text>
+        <path class="ln-risk" d="M80 64 H104"/><text class="t-risk" x="92" y="40" text-anchor="middle">✕</text>
+        <rect class="box" x="104" y="44" width="72" height="40" rx="4"/><text class="t" x="140" y="69" text-anchor="middle">case</text>
+        <text class="t-dim" x="184" y="69">as was</text>
+        <text class="t-dim" x="8" y="122">previous value kept</text></svg>
+      <p class="gwt"><span><b>Given</b> the sub-status values have been agreed</span><span><b>When</b> someone picks a value that is not agreed</span><span><b>Then</b> the case keeps its previous sub-status</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A Credentialing Supervisor sets a value in a proposed sub-status field on the existing Case Manager. A proposed agreed-value list restricts it; a value outside the list is refused. The value can then filter a proposed case list view. The existing processing flag sits on the same record but is a separate system field.">
+      <ve-node id="sup" at="1 1" sub="sets value">Supervisor</ve-node>
+      <ve-node id="fld" at="2 1" sub="S01 · proposed" new key>Sub-status</ve-node>
+      <ve-node id="cm" at="3 1" sub="existing">Case Manager</ve-node>
+      <ve-node id="lv" at="4 1" sub="proposed" new>Filtered list</ve-node>
+      <ve-node id="ag" at="2 2" sub="proposed" new>Agreed values</ve-node>
+      <ve-node id="ref" at="1 2" sub="old value kept">Refused</ve-node>
+      <ve-node id="pf" at="3 2" sub="separate">Processing flag</ve-node>
+      <ve-edge from="sup" to="fld" label="picks"/>
+      <ve-edge from="ag" to="fld" label="restricts"/>
+      <ve-edge from="ag" to="ref" label="not agreed" async/>
+      <ve-edge from="fld" to="cm" label="saved on" hot/>
+      <ve-edge from="cm" to="lv" label="filters"/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 6</span>The sub-status is a restricted value on the Case Manager; the processing flag on the same record already says “Failed”, but for background jobs, not for a supervisor’s judgement.</figcaption>
+  </figure>
+  <p>The ROM proposes “a picklist and a small update path on the Case Manager (Individual Application)” and says the field name is proposed until design. No such field exists in QA. Whether to reuse the processing flag instead is an open design question, listed under <a href="#decisions">Decisions</a>.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E07-S01 baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; tech docs 1 saves 0.7; metadata 3 saves 1.0; developer testing and deploy 3 saves 0.3.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="160" height="18"/><rect class="bs" x="200" y="44" width="106.7" height="18"/><text class="t-num" x="370" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="60" height="18"/><text class="t-num" x="290" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="250" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="120" height="18"/><rect class="bs" x="200" y="134" width="40" height="18"/><text class="t-num" x="330" y="148">3 · 1.5× · saves 1.0</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="120" height="18"/><rect class="bs" x="200" y="164" width="10.9" height="18"/><text class="t-num" x="330" y="178">3 · 1.1× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>The update path is code, so S01 saves the most of any E07 story: 6.1 of 13 days, 4.2 of them from Apex and its tests.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level High · custom-code share 46.2% · AI-eligible share 76.9% · whole-story reduction 47.0% (13 → 6.9 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd>Nothing. It feeds <a href="#s02">S02</a> and <a href="#s04">S04</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>The value list is not on the sheet. D-2. This story is one of the two reasons CF-11 sits above July’s 19–31. The story title says “specialists can filter on” while the persona and AC name the supervisor.</dd>
+    <dt>How AI helps</dt><dd>Drafts bulk-safe Apex services and selectors, test-data builders and bulk, negative and failure tests, technical notes and a deployment checklist, and metadata descriptions and permission notes for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Agreeing the value list and who may set it, the field design, org configuration, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S02 ============ -->
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E07-S02 · CF-11 · FG-05</p>
+  <h2>One dashboard shows in-progress and failed counts that match the case list, without an export</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> one dashboard of in-progress and failed credentialing work, <b>so that</b> I can see trouble without exporting a list</p>
+    <p><span class="chip">Credentialing Supervisor</span> <span class="chip">16 d baseline</span> <span class="chip">12.0 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A Credentialing Supervisor opens one dashboard and sees in-progress and failed counts that match the case list.</p></div>
+    <div><h4>Scope</h4><p>Operational dashboard for in-progress and failed work, using the sub-status.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>PNC reports and custom report-type plumbing.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Counts match</h3>
+      <p class="gwt"><span><b>Given</b> cases have sub-status values</span><span><b>When</b> the Credentialing Supervisor opens the dashboard</span><span><b>Then</b> in-progress and failed counts match the underlying cases</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · blank value</span><h3>Blank is not failed</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Dashboard: a case with no sub-status is counted as not classified, not as failed.">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">blank</text>
+        <path class="ln" d="M80 56 H100 V34 H116"/><text class="t-dim" x="120" y="39">not classified</text>
+        <path class="ln-risk" d="M80 72 H100 V94 H116"/><text class="t-risk" x="120" y="99">✕ failed</text>
+        <text class="t-dim" x="8" y="122">never counted as failed</text></svg>
+      <p class="gwt"><span><b>Given</b> cases have sub-status values</span><span><b>When</b> a case has no sub-status</span><span><b>Then</b> it appears as not classified, not as failed</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="The S01 sub-status and the existing open credentialing cases feed proposed standard reports, joined through S04 report types only if needed. The reports feed a proposed dashboard the Credentialing Supervisor reads. Blank values go to a not-classified bucket.">
+      <ve-node id="ss" at="1 1" sub="S01">Sub-status</ve-node>
+      <ve-node id="cs" at="1 2" sub="22,069 open">Open cases</ve-node>
+      <ve-node id="rp" at="2 1" sub="proposed" new>Reports</ve-node>
+      <ve-node id="db" at="3 1" sub="proposed" new key>Dashboard</ve-node>
+      <ve-node id="sup" at="4 1" sub="credentialing">Supervisor</ve-node>
+      <ve-node id="nc" at="3 2" sub="blank bucket">Not classified</ve-node>
+      <ve-edge from="ss" to="rp" label="grouped by"/>
+      <ve-edge from="cs" to="rp" label="same filter"/>
+      <ve-edge from="rp" to="db" label="feed" hot/>
+      <ve-edge from="db" to="sup" label="read by" hot/>
+      <ve-edge from="db" to="nc" label="blank value" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 8</span>The dashboard is standard reports over the same filter as the case list, which is how its counts can match; custom extract code is added only if a join is missing.</figcaption>
+  </figure>
+  <p>Today QA has 14 dashboards and none shows in-progress or failed credentialing work; one PIE dashboard is titled “Case Manager Status”, and its components were not checked.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E07-S02 baseline days by work type and days saved: Apex 1 saves 0.7; Apex tests 1 saves 0.8; metadata 3 saves 1.0; reports 8 saves 1.3; developer testing and deploy 3 saves 0.3.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="40" height="18"/><rect class="bs" x="200" y="44" width="26.7" height="18"/><text class="t-num" x="250" y="58">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Metadata</text><rect class="bb" x="200" y="104" width="120" height="18"/><rect class="bs" x="200" y="104" width="40" height="18"/><text class="t-num" x="330" y="118">3 · 1.5× · saves 1.0</text>
+      <text class="t" x="10" y="148">Reports</text><rect class="bb" x="200" y="134" width="320" height="18"/><rect class="bs" x="200" y="134" width="53.3" height="18"/><text class="t-num" x="530" y="148">8 · 1.2× · saves 1.3</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="120" height="18"/><rect class="bs" x="200" y="164" width="10.9" height="18"/><text class="t-num" x="330" y="178">3 · 1.1× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>Half of S02 is report building at 1.2×, so the largest E07 story saves only 4.0 of its 16 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 12.5% · AI-eligible share 31.2% · whole-story reduction 25.1% (16 → 12.0 days, 128 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Uses joins from <a href="#s04">S04</a> where needed. Overlaps the monitoring dashboard in CF-17 (<a href="ibx-2027-e10-assignment-duplicates.html">E10-S04</a>); about 5 days of shared chrome are reported, not netted.</dd>
+    <dt>Risks, assumptions</dt><dd>D-2. Reports earn little AI credit. “Failed” needs a definition that matches the S01 value list.</dd>
+    <dt>How AI helps</dt><dd>Drafts bulk-safe Apex services and selectors for any extract, test-data builders and bulk, negative and failure tests, and metadata descriptions and permission notes for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Building and tuning the reports and dashboard, choosing the running user and folder sharing, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S03 ============ -->
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E07-S03 · CF-11 · FG-05</p>
+  <h2>Network staff list terminated PNC items with their cases, and items with no case still appear</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> a report of terminated PNC items and the case-related items the sheet names, <b>so that</b> network staff can see terminations without a one-off extract</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">10.2 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A PDM Specialist can run the PNC termination report and drill to the related case.</p></div>
+    <div><h4>Scope</h4><p>PNC terminated items and case-related PNC reporting.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The operational failure dashboard, and audit history (CF-21).</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Listed with cases</h3>
+      <p class="gwt"><span><b>Given</b> terminated PNC items exist</span><span><b>When</b> the PDM Specialist runs the report</span><span><b>Then</b> terminated items and their related cases are listed</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · no case</span><h3>No case, still listed</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="PNC report: a terminated item with no case still appears, marked as having no case.">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">item</text>
+        <path class="ln" d="M80 64 H104"/>
+        <rect class="box-off" x="104" y="44" width="72" height="40" rx="4"/><text class="t-dim" x="140" y="69" text-anchor="middle">no case</text>
+        <text class="t-ok" x="184" y="69">✓ listed</text>
+        <text class="t-dim" x="8" y="122">marked, not dropped</text></svg>
+      <p class="gwt"><span><b>Given</b> terminated PNC items exist</span><span><b>When</b> a terminated item has no case</span><span><b>Then</b> the item still appears, marked as having no case</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="Candidate sources for a terminated PNC item exist in QA: PNC flags on 20.8 thousand accounts, and 148 PNC practice locations of which 5 carry a termination reason. Existing report types join Case Managers to cases, the case if any, so items without a case stay listed. A proposed PNC termination report is read by the PDM Specialist.">
+      <ve-node id="acc" at="2 1" sub="20.8k accounts">PNC flag</ve-node>
+      <ve-node id="loc" at="1 2" sub="148 · 5 termed">PNC locations</ve-node>
+      <ve-node id="rt" at="2 3" sub="existing">Case Mgr types</ve-node>
+      <ve-node id="rep" at="2 2" sub="proposed" new key>PNC report</ve-node>
+      <ve-node id="pdm" at="3 2" sub="network staff">PDM Specialist</ve-node>
+      <ve-edge from="acc" to="rep" label="which item?" async/>
+      <ve-edge from="loc" to="rep" label="terminated"/>
+      <ve-edge from="rt" to="rep" label="case, if any"/>
+      <ve-edge from="rep" to="pdm" label="run by" hot/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 10</span>The report itself is standard; the open question is which record is a “terminated PNC item”, because no PNC Case Manager is in a termination status today.</figcaption>
+  </figure>
+  <p>The ROM says to reuse the existing PNC report story if the columns match. That story (US-RPT1, about 6.5 points, drafted, not built) covers PNC cases by stage, opened, closed and denied, denials and aging. It does not cover terminations, so it is related prior art rather than the same scope. QA has no report named PNC.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 166" aria-label="E07-S03 baseline days by work type and days saved: tech docs 1 saves 0.7; metadata 2 saves 0.7; reports 7 saves 1.2; developer testing and deploy 3 saves 0.3.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Tech docs</text><rect class="bb" x="200" y="44" width="40" height="18"/><rect class="bs" x="200" y="44" width="26.7" height="18"/><text class="t-num" x="250" y="58">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="88">Metadata</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="26.7" height="18"/><text class="t-num" x="290" y="88">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="118">Reports</text><rect class="bb" x="200" y="104" width="280" height="18"/><rect class="bs" x="200" y="104" width="46.7" height="18"/><text class="t-num" x="490" y="118">7 · 1.2× · saves 1.2</text>
+      <text class="t" x="10" y="148">Dev SIT and deploy</text><rect class="bb" x="200" y="134" width="120" height="18"/><rect class="bs" x="200" y="134" width="10.9" height="18"/><text class="t-num" x="330" y="148">3 · 1.1× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>S03 has no code at all, so it saves the least: 2.8 of 13 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Low · custom-code share 0.0% · AI-eligible share 23.1% · whole-story reduction 21.3% (13 → 10.2 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd>Nothing. Not part of the <a href="#s01">S01</a> chain. History of a record is <a href="ibx-2027-e13-audit-visibility.html">E13</a>, not this report.</dd>
+    <dt>Risks, assumptions</dt><dd>D-2. Check scope against <code>requirements/PNC_Reports_Dashboard_UserStory.md</code> before build. Do not invent a second PNC object.</dd>
+    <dt>How AI helps</dt><dd>Produces technical notes and a deployment checklist, and drafts metadata descriptions and permission notes for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Defining a terminated PNC item and the “case-related items”, building the report, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S04 ============ -->
+<section id="s04" data-step="s04">
+  <p class="ve-label caps">Story E07-S04 · CF-11 · FG-05</p>
+  <h2>The dashboard gets every join it needs, and specialists without reporting access cannot run them</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> custom report types where a standard report cannot join the case, the provider, and the outcome, <b>so that</b> the dashboard is not blocked by a missing join</p>
+    <p><span class="chip">Credentialing Supervisor</span> <span class="chip">13 d baseline</span> <span class="chip">7.4 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>The joins the dashboard needs exist, and a specialist without access cannot run them.</p></div>
+    <div><h4>Scope</h4><p>Only the custom report types required by the other CF-11 stories.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>A general reporting warehouse, and integrity feeds from the July estimate.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Rows match</h3>
+      <p class="gwt"><span><b>Given</b> a required join is missing</span><span><b>When</b> the report type is added and a supervisor runs it</span><span><b>Then</b> the rows match the source cases</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>No access, no report</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Report types: a specialist without reporting access cannot run the report.">
+        <rect class="box" x="8" y="44" width="80" height="40" rx="4"/><text class="t" x="48" y="69" text-anchor="middle">specialist</text>
+        <path class="ln-risk" d="M88 64 H112"/><text class="t-risk" x="100" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="112" y="44" width="72" height="40" rx="4"/><text class="t-dim" x="148" y="69" text-anchor="middle">report</text>
+        <text class="t-dim" x="8" y="122">not available</text></svg>
+      <p class="gwt"><span><b>Given</b> a required join is missing</span><span><b>When</b> a specialist has no reporting access</span><span><b>Then</b> the report is not available to them</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 300" aria-label="Inputs: the dashboard's needed joins and the 36 existing custom report types. Decision: does an existing type make the join? Yes: reuse it, for example the existing Case Manager with Cases types. No: add a proposed report type, with Apex only for a join reports cannot express. Either way the report sits in a proposed folder whose permissions hide it from specialists without access.">
+      <path class="ve-e" d="M240 70 H285 V125 H330"/>
+      <path class="ve-e" d="M240 190 H285 V145 H330"/>
+      <text class="ve-el l" x="280" y="108">feed</text>
+      <path class="ve-e" d="M550 120 H600 V62 H640"/>
+      <text class="ve-el r" x="566" y="104">yes</text>
+      <path class="ve-e is-hot" d="M550 150 H600 V172 H640"/>
+      <text class="ve-el r" x="566" y="168">no</text>
+      <path class="ve-e is-async" d="M790 200 V240 H640"/>
+      <text class="ve-el r" x="800" y="228">rare</text>
+      <g class="ve-n"><rect class="sh" x="20" y="40" width="220" height="60" rx="6"/><text x="130" y="64">Needed joins</text><text class="sub" x="130" y="86">case, provider, outcome</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="160" width="220" height="60" rx="6"/><text x="130" y="184">Report types</text><text class="sub" x="130" y="206">existing · 36</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="330" y="95" width="220" height="80" rx="6"/><text x="440" y="127">Join exists?</text><text class="sub" x="440" y="151">per dashboard need</text></g>
+      <g class="ve-n"><rect class="sh" x="640" y="34" width="300" height="56" rx="6"/><text x="790" y="56">Reuse</text><text class="sub" x="790" y="78">existing · Case Manager + cases</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="640" y="144" width="300" height="56" rx="6"/><text x="790" y="166">New report type</text><text class="sub" x="790" y="188">S04 · proposed</text></g>
+      <g class="ve-n is-new dash"><rect class="sh" x="400" y="216" width="240" height="50" rx="6"/><text x="520" y="246">Apex join · if needed</text></g>
+      <text class="ve-tag" x="20" y="286">Folder permissions decide who can run it · proposed</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 12</span>S04 is a reuse-first decision: three existing report types already join Case Managers to cases, so new types are added only for a join they cannot make.</figcaption>
+  </figure>
+  <p>QA lists 36 custom report types. Three join Case Managers to cases, one joins Case Managers to accounts, and the main Case Manager report type already exposes stage, status, denial reason and age. Whether the dashboard’s case–provider–outcome join is truly missing was not verified; it depends on the S01 field and the S02 design.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E07-S04 baseline days by work type and days saved: Apex 2 saves 1.3; Apex tests 1 saves 0.8; tech docs 2 saves 1.3; metadata 6 saves 2.0; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="53.3" height="18"/><text class="t-num" x="290" y="58">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="53.3" height="18"/><text class="t-num" x="290" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="240" height="18"/><rect class="bs" x="200" y="134" width="80" height="18"/><text class="t-num" x="450" y="148">6 · 1.5× · saves 2.0</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="80" height="18"/><rect class="bs" x="200" y="164" width="7.3" height="18"/><text class="t-num" x="290" y="178">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>Report-type metadata is the largest line, 6 of 13 days, and it is AI-eligible at 1.5×, so S04 saves 5.6 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 23.1% · AI-eligible share 84.6% · whole-story reduction 43.1% (13 → 7.4 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Serves <a href="#s02">S02</a> and, if needed, <a href="#s03">S03</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-2. Custom reports are the other reason CF-11 is above July’s 19–31. Integrity feeds stay out. If existing types cover the joins, part of these 13 days is not needed.</dd>
+    <dt>How AI helps</dt><dd>Drafts bulk-safe Apex for a join reports cannot express, its tests, technical notes and a deployment checklist, and metadata descriptions and permission notes for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Deciding which joins are missing, folder sharing and access rules, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">Effort roll-up</p>
+  <h2>Report building is the biggest line and saves the least; the sub-status code and report-type metadata carry the savings</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 230" aria-label="E07 baseline days by work type and days saved: reports 15, saves 2.5; metadata 14, saves 4.7; developer testing and deploy 11, saves 1.0; Apex 7, saves 4.7; Apex tests 4, saves 3.0; tech docs 4, saves 2.7.">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="430" y="16" width="34" height="16"/><text class="t-dim" x="472" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Reports</text><rect class="bb" x="260" y="60" width="375" height="18"/><rect class="bs" x="260" y="60" width="62.5" height="18"/><text class="t-num" x="645" y="74">15 · 1.2× · saves 2.5</text>
+      <text class="t" x="20" y="106">Metadata</text><rect class="bb" x="260" y="92" width="350" height="18"/><rect class="bs" x="260" y="92" width="116.7" height="18"/><text class="t-num" x="620" y="106">14 · 1.5× · saves 4.7</text>
+      <text class="t" x="20" y="138">Dev testing and deploy</text><rect class="bb" x="260" y="124" width="275" height="18"/><rect class="bs" x="260" y="124" width="25" height="18"/><text class="t-num" x="545" y="138">11 · 1.1× · saves 1.0</text>
+      <text class="t" x="20" y="170">Apex</text><rect class="bb" x="260" y="156" width="175" height="18"/><rect class="bs" x="260" y="156" width="116.7" height="18"/><text class="t-num" x="445" y="170">7 · 3.0× · saves 4.7</text>
+      <text class="t" x="20" y="202">Apex tests</text><rect class="bb" x="260" y="188" width="100" height="18"/><rect class="bs" x="260" y="188" width="75" height="18"/><text class="t-num" x="370" y="202">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="560" y="202">Tech docs</text><rect class="bb" x="660" y="188" width="100" height="18"/><rect class="bs" x="660" y="188" width="66.7" height="18"/><text class="t-num" x="770" y="202">4 · 3.0× · saves 2.7</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 14</span>Fifteen report days save only 2.5; eleven code days (Apex and tests) save 7.7, so where the code sits decides most of the saving.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 900 150" aria-label="Per-story baseline and days saved: S01 13 days, saves 6.1; S02 16, saves 4.0; S03 13, saves 2.8; S04 13, saves 5.6.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">S01 sub-status</text><rect class="bb" x="200" y="44" width="325" height="18"/><rect class="bs" x="200" y="44" width="152.8" height="18"/><text class="t-num" x="535" y="58">13 → 6.9 · saves 6.1</text>
+      <text class="t" x="10" y="88">S02 dashboard</text><rect class="bb" x="200" y="74" width="400" height="18"/><rect class="bs" x="200" y="74" width="100.5" height="18"/><text class="t-num" x="610" y="88">16 → 12.0 · saves 4.0</text>
+      <text class="t" x="10" y="118">S03 PNC report</text><rect class="bb" x="200" y="104" width="325" height="18"/><rect class="bs" x="200" y="104" width="69.3" height="18"/><text class="t-num" x="535" y="118">13 → 10.2 · saves 2.8</text>
+      <text class="t" x="10" y="148">S04 report types</text><rect class="bb" x="200" y="134" width="325" height="18"/><rect class="bs" x="200" y="134" width="140" height="18"/><text class="t-num" x="535" y="148">13 → 7.4 · saves 5.6</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 15</span>The two stories that make CF-11 bigger than July, S01 and S04, are also the two that AI shortens most.</figcaption>
+  </figure>
+  <p>The epic goes from <b>55 to 36.50 days</b>, saving 18.50 (33.6%). That is below most epics because 15 of the 55 days are report building at 1.2×. The model does not net the E10 overlap against these days.</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org-specific configuration, credentials and endpoint checks, OmniStudio activation where it remains, end-to-end testing, production deployment and business acceptance. This is not autonomous delivery. Business UAT is outside these days (D-2).</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">Dependencies and schedule</p>
+  <h2>E07 needs no other epic first; it runs in Q2 and Q3 beside E10’s dashboard</h2>
+  <figure>
+    <ve-flow label="FG-05 is CF-11's feature group. The sub-status in Q2 feeds the dashboards in Q3. The dashboard shares about 5 days of chrome with the E10 monitoring dashboard, reported and not netted. E13 audit history is kept apart.">
+      <ve-node id="fg" at="1 1" sub="CF-11 group">FG-05</ve-node>
+      <ve-node id="q2" at="2 1" sub="Q2 · 16.0 d" key>Sub-status</ve-node>
+      <ve-node id="q3" at="3 1" sub="Q3 · 20.5 d">Dashboards</ve-node>
+      <ve-node id="e10" at="3 2" sub="Q1 · about 5 d">E10-S04</ve-node>
+      <ve-node id="e13" at="2 2" sub="Q3 · own budget">E13 history</ve-node>
+      <ve-edge from="fg" to="q2" label="starts with"/>
+      <ve-edge from="q2" to="q3" label="feeds" hot/>
+      <ve-edge from="e10" to="q3" label="shares chrome" async/>
+      <ve-edge from="q2" to="e13" label="kept apart" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 16</span>No other epic gates E07; E10 builds its dashboard in Q1, so E07’s Q3 dashboards could reuse that chrome if the teams agree.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars unit="d" max="25" label="E07 expected days by quarter: Q2 16.0, Q3 20.5"><ve-bar value="16">Q2</ve-bar><ve-bar value="20.5" hot>Q3</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 17</span>The timeline puts the case sub-status in Q2 and the dashboards in Q3, in the Case and Report workstream.</figcaption>
+  </figure>
+  <p>The quarter totals sum to 36.50. They do not split cleanly by story: no combination of story days gives 16.00 for Q2 (S01 alone is 6.89; S01 with S04 is 14.29). The timeline does not place S03 or S04 by name, so the split is a planning allocation, not a story plan.</p>
+  <div class="means">
+    <div><h4>Foundation</h4><p>FG-05 is CF-11’s feature group. E07 consumes no shared foundation from the foundations table; the ROM lists it with reporting, assignment, audit views and PEAR status as work that can run together.</p></div>
+    <div><h4>Overlap, not netted</h4><p>CF-11 dashboard and CF-17 dashboard: about 5 days of chrome. Each row keeps its days. See <a href="ibx-2027-e10-assignment-duplicates.html">E10</a>.</p></div>
+    <div><h4>Kept apart</h4><p>Audit history is <a href="ibx-2027-e13-audit-visibility.html">E13</a> (CF-21). July integrity feeds are in no 2027 row.</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">Risks</p>
+  <h2>Without the sub-status and report types, CF-11 would sit inside July’s range; with them it is 55, and the low end leaves 10 days unexplained</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 260" aria-label="July's like-for-like baseline is 19 to 31 days. CF-11 is 55 days: S02 and S03, the dashboard and the PNC report, are 29 days, inside July's range. S01 sub-status and S04 report types add 13 days each. At July's top end the two stories explain the whole gap; at its low end about 10 days remain unexplained.">
+      <path class="ln-dim" d="M410 52 V194"/>
+      <path class="ln-dim" d="M530 52 V194"/>
+      <text class="t" x="10" y="89">July baseline</text>
+      <rect class="bb" x="220" y="70" width="190" height="28"/>
+      <rect class="box-off" x="410" y="70" width="120" height="28"/>
+      <text class="t-num" x="545" y="89">19–31 d · reports 11–19 + views 8–12</text>
+      <text class="t" x="10" y="169">CF-11 sheet</text>
+      <rect class="bb" x="220" y="150" width="290" height="28"/>
+      <text class="t" x="232" y="169">S02 + S03 · 29 d</text>
+      <rect class="bs" x="510" y="150" width="130" height="28"/>
+      <text class="t" x="545" y="169">S01 · 13 d</text>
+      <rect class="bs" x="640" y="150" width="130" height="28"/>
+      <text class="t" x="660" y="169">S04 · 13 d</text>
+      <text class="t-num" x="782" y="169">55 d</text>
+      <text class="ve-tag" x="220" y="222">29 d sits inside July’s range; S01 and S04 are the 26 d above it</text>
+      <text class="ve-tag" x="220" y="246">gap is 24–36 d, so at July’s low end about 10 d stay unexplained</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 18</span>The sub-status and report types buy the variance: drop them and the remaining 29 days match July; keep them and only the bottom of July’s range leaves a residue.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E07 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">Possibly over-sized</span></td><td>55 against July 19–31. S01 and S04 explain 26 of the 24–36-day gap. Existing report types may shrink S04 further; that is not netted.</td></tr>
+      <tr><td><span class="chip risk">“Terminated PNC item” is undefined</span></td><td>No PNC Case Manager is in a termination status in QA; 5 PNC locations carry a termination reason. <a href="#s03">S03</a> needs a definition before build.</td></tr>
+      <tr><td><span class="chip warn">The sub-status value list is not on the sheet</span></td><td><a href="#s01">S01</a> AC 1 starts “Given the sub-status values have been agreed”; nothing builds until they are.</td></tr>
+      <tr><td><span class="chip warn">“Failed” already means something else</span></td><td>The Case Manager processing flag and mass-upload statuses say “Failed” for background jobs. The sub-status must not be confused with them.</td></tr>
+      <tr><td><span class="chip warn">Status drift</span></td><td>1,411 open cases carry statuses that are no longer active, including 52 that read “Complete”. A dashboard on status alone would mislead; S02 counts the sub-status and shows blanks as not classified.</td></tr>
+      <tr><td><span class="chip warn">Dashboard chrome built twice</span></td><td>About 5 days shared with <a href="ibx-2027-e10-assignment-duplicates.html">E10</a>, reported and not netted.</td></tr>
+      <tr><td><span class="chip warn">Reports earn little AI credit</span></td><td>15 report days save 2.5. The AI-assisted figure depends on people building reports at near-baseline speed.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance.</b> July Feature 6 sized standard reports at 11–19 days and inventory views at 8–12; its integrity feeds (36–70) are excluded from the comparison and from this scope. <b>Lower bound:</b> CF-11 is not flagged as a lower bound.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">Decisions</p>
+  <h2>Only the all-row defaults name CF-11; the decisions that move its days are scope questions not yet in the log</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. The clarification log has no row that names CF-11 or E07. D-1 and D-2 apply to all rows, and every E07 story cites D-2. The last three questions are not in the log.</p>
+  <div class="asks">
+    <ve-ask id="d2" q="D-2 (delivery lead): is business UAT outside the 55 days?">
+      <ve-opt value="out">Yes, UAT is outside and follows the Q3 dashboards</ve-opt>
+      <ve-opt value="in">No, UAT must be added to E07</ve-opt>
+    </ve-ask>
+    <ve-ask id="d1" q="D-1 (delivery lead): is the 55 a traditional estimate, so AI savings apply?">
+      <ve-opt value="trad">Yes, traditional; 36.5 expected days stands</ve-opt>
+      <ve-opt value="ai">No, it already assumes AI; plan on 55</ve-opt>
+    </ve-ask>
+    <ve-ask id="subst" q="Not in the log: where does the sub-status live?">
+      <ve-opt value="new">A new restricted field on the Case Manager, as the ROM proposes</ve-opt>
+      <ve-opt value="reuse">Extend the existing processing flag</ve-opt>
+      <ve-opt value="case">A field on each credentialing case instead</ve-opt>
+    </ve-ask>
+    <ve-ask id="pnc" q="Not in the log: what is a terminated PNC item?">
+      <ve-opt value="loc">A PNC practice location with a termination reason</ve-opt>
+      <ve-opt value="acct">A PNC practitioner account that was terminated</ve-opt>
+      <ve-opt value="cm">A PNC Case Manager closed by termination</ve-opt>
+    </ve-ask>
+    <ve-ask id="chrome" q="Not in the log: build the dashboard chrome once with E10?">
+      <ve-opt value="once">Yes, build once and net about 5 days</ve-opt>
+      <ve-opt value="twice">No, keep both rows whole as the ROM does</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="means">
+    <div><h3>What we verified, 11 Nov 2026</h3><ul>
+      <li>22,069 open credentialing cases by status; 13,830 “New”; no “failed” status.</li>
+      <li>No sub-status field on Case or Case Manager.</li>
+      <li>The Case Manager processing flag, its values and use (PDM Manual Change only), and its banner on the Case Manager page.</li>
+      <li>234 reports, 7 named inventory; 14 dashboards, 2 PIE-specific.</li>
+      <li>36 custom report types; 3 join Case Managers to cases.</li>
+      <li>1,898 PNC Case Managers, none in a termination status; 5 of 148 PNC locations with a termination reason.</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>What the “Case Manager Status” dashboard shows.</li>
+      <li>Whether the dashboard’s case–provider–outcome join is missing from existing report types.</li>
+      <li>Which record the business means by a terminated PNC item.</li>
+      <li>Production volumes; QA counts include test data.</li>
+      <li>The E10 dashboard design the chrome overlap assumes.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_07_Inventory_Reporting_ROM.md</code> (checked 2026-11-11) — stories, personas, acceptance outcomes, work types, days.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> row CF-11 and <code>_rom_lib.py</code> CF-11 entry (checked 2026-11-11) — sheet wording, 2XL size, July 19–31 and variance.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-ups, work-type split and expected days per story.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code> (checked 2026-11-11) — the CF-11 and CF-17 chrome overlap, and the parallel workstream.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md</code> (checked 2026-11-11) — D-1, D-2; no row names CF-11.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md</code> (checked 2026-11-11) — Q2 16.00 and Q3 20.50 for E07.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E07.md</code> Queries 1–8 (checked 2026-11-11) — open cases by status, status fields, processing flag, failed statuses, reports and dashboards, PNC Case Managers, PNC flags and locations, custom report types. Query 1 re-runs the scope of <code>requirements/SOQL/2026-11-11_2027Explainer_E10.md</code> Query 6 (checked 2026-11-11).</p>
+  <p><code>force-app/main/default/objects/IndividualApplication/fields/PRM_ProcessingStatus__c.field-meta.xml</code> and <code>force-app/main/default/lwc/prmProcessingStatusBanner/</code> (checked 2026-11-11) — processing-flag purpose and banner; <code>scripts/dependency-graph/sf_deps.py callers prmProcessingStatusBanner</code> places it on the Case Manager record page.</p>
+  <p><code>force-app/main/default/reportTypes/</code> (checked 2026-11-11) — eight Case Manager–based report types in source, including the Case Manager with Cases types.</p>
+  <p><code>requirements/PNC_Reports_Dashboard_UserStory.md</code> (checked 2026-11-11) — the drafted PNC reporting story (about 6.5 points) that S03 must check.</p>
+  <p>All effort figures are planning numbers. Counts come from the QA org and include test data. This page uses no invented data. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

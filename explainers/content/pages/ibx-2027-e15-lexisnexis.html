@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E15 LexisNexis: four stories let a LexisNexis update reach PIE without FHNatic keying</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style data-ve-kit>
+/* visual-explainer kit. The renderer inlines this file at <link rel="stylesheet" data-ve-kit>.
+   Tokens sit in :where(), so a page's own :root rules (topic motif, a named palette) always win.
+   A page picks its register with <html data-register="instrument|blueprint|paper|editorial">; Instrument is the default. */
+
+/* scale, shared by every register */
+:where(:root) {
+  color-scheme: light dark;
+  --t-label: .75rem; --t-small: .875rem; --t-body: 1rem; --t-lead: 1.25rem; --t-h2: 1.625rem; --t-h1: clamp(2.25rem, 5.5vw, 4rem);
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --r-1: 4px; --r-2: 10px;
+  --ease: cubic-bezier(.16,1,.3,1); --fast: 150ms; --med: 300ms; --slow: 500ms;
+}
+
+/* Instrument (default): Geist, near-black and amber; dark first */
+:where(:root) {
+  --bg: #0b0d0c; --surface: #121614; --border: #1f2522; --border-bright: #5e6662;
+  --text: #e6ebe8; --text-dim: #919d97; --accent: #f2a93b; --accent-dim: rgba(242,169,59,.14);
+  --ok: #6fcf97; --warn: #e8c547; --risk: #ef6f5c; --info: #6cb6e0;
+  --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  --font-body: 'Geist', 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: var(--font-body); --display-weight: 600;
+  --stage: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root) {
+    --bg: #f4f5f3; --surface: #ffffff; --border: #dfe3e0; --border-bright: #888e8b;
+    --text: #121614; --text-dim: #545e59; --accent: #955700; --accent-dim: rgba(149,87,0,.12);
+    --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890;
+    --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  }
+}
+
+/* Blueprint: IBM Plex, blue-black, a 24px line grid on the stage, r-1 everywhere; dark first */
+:where(:root[data-register="blueprint"]) {
+  --bg: #0d1520; --surface: #132031; --border: #22324a; --border-bright: #596b87;
+  --text: #e3ecf5; --text-dim: #92a6bb; --accent: #ffb547; --accent-dim: rgba(255,181,71,.14);
+  --ok: #6fd3a0; --warn: #e8d36a; --risk: #ff7b6b; --info: #7cc0f0;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-2: 4px;
+  --stage: linear-gradient(color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root[data-register="blueprint"]) {
+    --bg: #f2f6fa; --surface: #ffffff; --border: #d6e0ea; --border-bright: #818f9e;
+    --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --accent-dim: rgba(163,71,0,.12);
+    --ok: #1c7443; --warn: #776300; --risk: #b0341e; --info: #145f99;
+  }
+}
+
+/* Paper: Newsreader headings over Atkinson Hyperlegible, ink blue; light first */
+:where(:root[data-register="paper"]) {
+  --bg: #f7f7f4; --surface: #ffffff; --border: #e3e3dc; --border-bright: #8e8e8a;
+  --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --accent-dim: rgba(44,76,208,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --font-display: 'Newsreader', Georgia, serif; --display-weight: 500;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="paper"]) {
+    --bg: #111316; --surface: #181b1f; --border: #262a30; --border-bright: #62676c;
+    --text: #e8e8e3; --text-dim: #9ba1a9; --accent: #93a6ff; --accent-dim: rgba(147,166,255,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f0806b; --info: #6fb8dc;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* Editorial: Instrument Serif display over Instrument Sans; light first */
+:where(:root[data-register="editorial"]) {
+  --bg: #fbfbf9; --surface: #f1f0ec; --border: #e2e0da; --border-bright: #8c8a85;
+  --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --accent-dim: rgba(204,52,24,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif; --display-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="editorial"]) {
+    --bg: #0f0f0f; --surface: #1a1a19; --border: #2b2a28; --border-bright: #696763;
+    --text: #f2f0eb; --text-dim: #a4a19b; --accent: #ff6e50; --accent-dim: rgba(255,110,80,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f57fa2; --info: #7cb8e8;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* base */
+html { font-size: 17px; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 var(--t-body)/1.6 var(--font-body); text-wrap: pretty; font-kerning: normal; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-dim); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { max-width: 64rem; margin: 0 auto; padding: var(--s-8) var(--s-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+section, figure, header { min-width: 0; }
+header { display: grid; gap: var(--s-4); }
+header + figure { margin-top: calc(var(--s-6) - var(--s-8)); }
+/* text-box trims to cap height and baseline, so gaps are measured from the letters, not the line box */
+h1, h2, .kpi .val { text-box: trim-both cap alphabetic; }
+h1 { font-size: var(--t-h1); line-height: 1.05; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.035em; text-wrap: balance; max-width: 16ch; margin-bottom: var(--s-2); }
+h1 .num { color: var(--accent); font-variant-numeric: tabular-nums; }
+h2 { font-size: var(--t-h2); line-height: 1.2; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.015em; text-wrap: balance; }
+/* section opener: hairline, mono label in columns 1–3, h2 in 4–12, on one baseline */
+.sec-head { display: grid; gap: var(--s-3) var(--s-5); align-items: baseline; border-top: 1px solid var(--border); padding-top: var(--s-5); margin-bottom: var(--s-6); }
+@media (min-width: 52rem) { .sec-head { grid-template-columns: 3fr 9fr; } }
+/* the other opener, a bare label above the h2, gets the same gaps, so the h2 never sits on the figure below */
+section > .ve-label:has(+ h2) { margin-bottom: var(--s-3); }
+section > h2 { margin-bottom: var(--s-6); }
+h3 { font-size: var(--t-body); line-height: 1.3; font-weight: 600; }
+.eyebrow { display: flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ''; width: 1.25rem; height: 2px; background: currentColor; }
+.ve-label { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.caps { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--text); }
+.lead { font-size: var(--t-lead); line-height: 1.5; color: var(--text-dim); max-width: 44ch; }
+.lead b { color: var(--text); font-weight: 600; }
+.meta { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.unit { font-size: .5em; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+code { font: .875em var(--font-mono); font-variant-ligatures: none; }
+/* prose by element, at zero specificity so a page's own rules win: the measure on a section's own text (a card or a table sets
+   its own), code blocks, bare lists, and the gaps between a section's blocks (text to text closer than a block, the line after
+   an h3 closest). The opener keeps its own gaps, so h2 gets none. */
+:where(main, section:not(.sources)) > :where(p, ul, ol) { max-width: 65ch; }
+:where(pre) { font: 500 var(--t-small)/1.55 var(--font-mono); font-variant-ligatures: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); overflow-x: auto; }
+:where(pre) code { font: inherit; }
+:where(main :is(ul, ol):not([class])) { padding-left: 1.25rem; display: grid; gap: var(--s-2); }
+:where(section:not(.sources) > * + :not(h2)) { margin-top: var(--s-5); }
+:where(section:not(.sources) > :is(p, ul, ol) + :is(p, ul, ol)) { margin-top: var(--s-3); }
+:where(section:not(.sources) > h3 + *) { margin-top: var(--s-2); }
+
+/* section nav for 4+ sections: a sticky bar before <main>, aligned to its column; the links alone scroll sideways on a phone, and
+   kit.js marks the section in view */
+.ve-toc { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--s-4); padding: 0 max(var(--s-5), (100% - 64rem) / 2 + var(--s-5)); background: var(--bg); border-bottom: 1px solid var(--border); }
+.ve-toc > div { display: flex; flex: 1; gap: var(--s-1); min-width: 0; padding: var(--s-2) 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.ve-toc > div::-webkit-scrollbar { display: none; }
+.ve-toc a { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); text-decoration: none; padding: var(--s-2); border-radius: var(--r-1); white-space: nowrap; }
+.ve-toc a:hover { color: var(--text); }
+.ve-toc a[aria-current] { color: var(--text); background: var(--accent-dim); }
+.ve-toc .pos { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(body:has(> .ve-toc) main > *) { scroll-margin-top: 4rem; }
+
+/* figure: the stage is a faint dot grid, so nodes read as objects placed on it */
+.frame { background: var(--stage), var(--bg); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-5); overflow-x: auto; }
+figcaption { font-size: var(--t-body); color: var(--text-dim); margin-top: var(--s-3); max-width: 65ch; }
+.fig-n { font: 600 var(--t-label) var(--font-mono); color: var(--text); margin-right: var(--s-2); }
+
+/* diagram kit (references/diagrams.md) */
+/* min-width keeps 14-unit labels >= 12px as rendered; narrow screens scroll the frame instead. kit/render.mjs sets --ve-min for a viewBox wider than 816. */
+.ve-svg { width: 100%; min-width: var(--ve-min, 700px); height: auto; display: block; font: 500 17px var(--font-body); }
+.ve-n .sh { fill: url(#ve-node); stroke: var(--border-bright); stroke-width: 1.5; filter: drop-shadow(0 6px 14px var(--lift)); transition: stroke var(--fast) var(--ease), opacity var(--med) var(--ease); }
+.ve-n .lid { fill: var(--node-top); }
+.ve-n.is-key .sh { fill: color-mix(in srgb, var(--accent) 11%, var(--surface)); stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) var(--halo), transparent)); }
+.ve-n text { fill: var(--text); text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+.ve-n .sub { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-n .gl { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-linejoin: round; }
+.ve-n .ve-kind { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ve-n.is-key .gl { stroke: var(--accent); }
+.ve-e { fill: none; stroke: var(--text-dim); stroke-width: 1.75; marker-end: url(#ve-ah); }
+.ve-e.is-hot { stroke: var(--accent); stroke-width: 2.75; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.ve-e.is-async { stroke-dasharray: 6 5; }
+.ve-el { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.ve-el.l { text-anchor: end; } .ve-el.r { text-anchor: start; }
+/* a dashed boundary around a group, with a mono tag in its corner */
+.ve-bnd { fill: none; stroke: var(--border-bright); stroke-width: 1; stroke-dasharray: 6 5; }
+.ve-bnd-t { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+/* a plain mono label on a drawing (a note, a count); .key and .risk color it */
+.ve-tag { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-tag.key { fill: var(--accent); } .ve-tag.risk { fill: var(--risk); }
+/* a slot in a queue or worker pool; .is-on fills it (.on is the stepper's) */
+.ve-slot { fill: var(--surface); stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-slot.is-on { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.75; }
+/* chart axes and ticks, and their labels */
+.ve-axis { fill: none; stroke: var(--border-bright); stroke-width: 1; }
+.ve-axis-t { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; font-variant-numeric: tabular-nums; }
+/* <ve-flow> on a page: its labels stay at 12 px or more, and a small drawing grows no more than 1.3× (kit/flow.mjs sets both) */
+.ve-svg.ve-flow { min-width: var(--min); max-width: var(--max); }
+/* flags on <ve-flow> parts: new, gone (an arrow also gets ✕) */
+.ve-n.is-new .sh { stroke: var(--ok); stroke-dasharray: 6 4; }
+.ve-n.is-gone .sh { stroke: var(--risk); stroke-dasharray: 3 4; opacity: .7; }
+.ve-n.is-gone text { text-decoration: line-through; }
+.ve-e.is-new { stroke: var(--ok); }
+.ve-e.is-gone { stroke: var(--risk); stroke-dasharray: 3 4; }
+/* a walked machine (references/machines.md): a state that can still reach a broken rule, the shortest way there, and the state
+   that breaks it; later rules win, so the breaking state stays red on the path */
+.ve-n.is-may-break .sh { stroke: var(--warn); } .ve-n.is-may-break:not(.is-key) .sh { fill: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+/* in a stepper the path lights only on its last step, the full picture; elsewhere it is always lit. :where() keeps the
+   condition from adding specificity, so .is-breaks below still wins and the breaking state stays red */
+.ve-n.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) .sh, .ve-e.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) { stroke: var(--accent); }
+.ve-n.is-breaks .sh, .ve-steps .ve-n.is-breaks.now > .sh { stroke: var(--risk); stroke-width: 2.5; stroke-dasharray: 6 3; }
+.ve-x { fill: var(--risk); font: 600 16px var(--font-mono); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+/* <ve-stack>: one bar split in proportion; labels under their segments */
+.ve-stack rect { fill: color-mix(in srgb, var(--text) 9%, var(--surface)); stroke: var(--border-bright); stroke-width: 1.5; }
+.ve-stack rect.hot { fill: var(--accent-dim); stroke: var(--accent); }
+.ve-stack text { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+
+/* numbered callouts and edge numbers (references/diagrams.md): .now fills the current one; .q keeps an edge number quiet until its step */
+.ve-co circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.75; }
+.ve-co text { fill: var(--accent); font: 600 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.ve-co.now circle { fill: var(--accent); } .ve-co.now text { fill: var(--surface); }
+.ve-co.q circle { stroke: var(--border-bright); } .ve-co.q text { fill: var(--text-dim); }
+.ve-co.q.now circle { fill: var(--accent); stroke: var(--accent); } .ve-co.q.now text { fill: var(--surface); }
+
+/* dimension lines (references/diagrams.md) */
+.ve-dim path { fill: none; stroke-width: 1; } .ve-dim .ext { stroke: var(--border-bright); } .ve-dim .ln { stroke: var(--text-dim); }
+.ve-dim text { fill: var(--text); font: 500 14px var(--font-mono); text-anchor: middle; }
+.ve-dim.is-key .ln { stroke: var(--accent); } .ve-dim.is-key text { fill: var(--accent); }
+
+/* flow dots: they travel under the nodes, so a dot enters a box and leaves from the far side */
+[data-flow] { fill: none; stroke: none; }
+.ve-dots circle { fill: var(--text); }
+.ve-dots .hit { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+.ve-steps:not(.is-full) .ve-dots { display: none; }
+
+/* linked highlighting: same data-ref lights up together */
+/* Dim shapes, never text below 4.5:1: unlit labels drop to --text-dim instead of fading. */
+.ve-ref { text-decoration: underline dotted var(--text-dim) 1px; text-underline-offset: .22em; border-radius: var(--r-1); transition: background var(--fast) var(--ease); }
+.ve-ref.is-lit { background: var(--accent-dim); text-decoration-color: var(--accent); }
+svg [data-ref] { transition: opacity var(--med) var(--ease); }
+svg.has-lit path[data-ref]:not(.is-lit), svg.has-lit g[data-ref]:not(.is-lit) .sh { opacity: .25; }
+svg.has-lit g[data-ref]:not(.is-lit) text, svg.has-lit text[data-ref]:not(.is-lit) { fill: var(--text-dim); }
+.ve-n.is-lit .sh { stroke: var(--accent); }
+.ve-e.is-lit { stroke: var(--accent); }
+.ve-el.is-lit { fill: var(--text); }
+.case.is-lit { border-color: var(--accent); }
+
+/* stepper / scene player */
+/* Future steps: shapes stay as a faint outline; their labels are hidden, not faded to an unreadable gray. */
+.ve-steps [data-s] { transition: opacity var(--slow) var(--ease), stroke-dashoffset var(--slow) var(--ease); }
+.ve-steps [data-s]:not(.on) { opacity: .15; }
+.ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 0; }
+.ve-steps path[pathLength][data-s] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ve-steps path[pathLength][data-s].on { stroke-dashoffset: 0; }
+.ve-steps .ve-n.now > .sh { stroke: var(--accent); }
+/* replay: the edges that fired light until the full picture, and each token runs its path once, after --d; edges and nodes still show the step without tokens */
+.ve-steps:not(.is-full) .ve-e.now { stroke: var(--accent); stroke-width: 2.75; }
+.ve-tok { fill: var(--accent); visibility: hidden; }
+.ve-steps:not(.is-still) .ve-tok.now { visibility: visible; animation: ve-run var(--dur, 900ms) ease-in-out var(--d, 0ms) both; }
+@keyframes ve-run { from { offset-distance: 0%; opacity: 0; } 10%, 75% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+/* a part that comes and goes (a queued job, a busy slot): shown only on the steps its data-s lists, arriving after --d */
+.ve-steps .ve-at { transition: opacity var(--med) var(--ease); }
+.ve-steps .ve-at:not(.now) { opacity: 0; }
+.ve-steps .ve-at.now { transition-delay: var(--d, 0ms); }
+/* a changing value: one text per step at one spot; the latest step's shows, swapped without a crossfade */
+/* zero-specificity parent, so a value inside a node, a dimension, or a stack keeps that part's own fill and font */
+:where(.ve-vals) text { fill: var(--text-dim); } :where(.ve-vals) .sub { font: 500 14px var(--font-mono); }
+.ve-steps .ve-vals text { transition: none; }
+.ve-vals text.on:has(~ text.on) { opacity: 0; }
+.ve-player { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); }
+.ve-cap { grid-column: 1 / -1; list-style: none; padding: 0; min-height: 3.2em; }
+.ve-cap li::before { content: attr(data-n); font: 600 var(--t-label) var(--font-mono); color: var(--accent); margin-right: var(--s-3); font-variant-numeric: tabular-nums; }
+.ve-player input { accent-color: var(--accent); min-width: 0; }
+button { font: 500 var(--t-small) var(--font-mono); color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); cursor: pointer; transition: border-color var(--fast) var(--ease); }
+button:hover, button:focus-visible { border-color: var(--accent); }
+
+/* KPI strip: one frame, cells split by hairlines, each number with its picture. Flex, so a wrapped last row stretches instead of leaving an empty gray cell. */
+.kpis { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
+.kpi { flex: 1 1 14rem; background: var(--surface); padding: var(--s-5); display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-3); min-width: 0; }
+.kpi .val { font: 600 2.75rem/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.ve-waffle { align-self: end; width: 11rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-waffle text { fill: var(--text-dim); dominant-baseline: central; }
+.ann { fill: none; stroke: var(--text-dim); stroke-width: 1; }
+.ve-bars { align-self: end; width: 100%; max-width: 16rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-bars text { fill: var(--text-dim); dominant-baseline: central; }
+.ve-bars rect { fill: var(--border-bright); transform-box: fill-box; transform-origin: left; transition: transform 900ms var(--ease) 150ms; }
+.ve-bars .hot { fill: var(--accent); }
+.ve-bars .hot + text { fill: var(--text); }
+
+/* small multiples: one mini diagram per case; the changed part takes the case's status color */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: var(--s-4); }
+.case { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); display: grid; gap: var(--s-3); align-content: start; transition: border-color var(--fast) var(--ease); }
+.case[data-st=ok] { --st: var(--ok); } .case[data-st=warn] { --st: var(--warn); } .case[data-st=risk] { --st: var(--risk); }
+.ve-mini { width: 100%; height: auto; font: 600 15px var(--font-body); }
+.ve-mini .ve-n .sh { filter: none; }
+/* a .cases column is never under 14.5rem, so a mini is ≥ 211 px and 14 units render ≥ 12.3 px */
+.ve-mini .ve-n .sub { font-size: 14px; }
+.ve-mini .is-st.ve-e { stroke: var(--st); stroke-width: 2.75; }
+.ve-mini .is-st .sh { stroke: var(--st); stroke-width: 2; }
+.ve-mini .is-st .sub { fill: var(--st); }
+.ve-mini .is-off { stroke-dasharray: 5 4; }
+.ve-mini .ve-e.is-off { opacity: .35; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); padding: 2px var(--s-2); border: 1px solid currentColor; border-radius: var(--r-1); white-space: nowrap; justify-self: start; }
+.chip::before { content: ''; width: .5rem; height: .5rem; background: currentColor; }
+.chip.ok { color: var(--ok); } .chip.ok::before { border-radius: 50%; }
+.chip.warn { color: var(--warn); } .chip.warn::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.chip.risk { color: var(--risk); }
+
+/* a table: a scroll frame, the header in the label style, row rules only; .num cells are right-aligned numbers */
+.ve-table { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+.ve-table table { border-collapse: collapse; width: 100%; font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+.ve-table th, .ve-table td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.ve-table thead th { background: var(--surface); font: 600 var(--t-label)/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.ve-table tbody th { font-weight: 600; }
+.ve-table tbody tr:last-child > * { border-bottom: 0; }
+.ve-table .num { text-align: right; font-family: var(--font-mono); }
+.ve-table td small { display: block; color: var(--text-dim); font-size: var(--t-small); }
+
+details { border-top: 1px solid var(--border); padding-top: var(--s-4); color: var(--text-dim); font-size: var(--t-body); }
+summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bottom: var(--s-2); }
+/* sources stay visible: readers check them without hunting for a toggle */
+.sources { border-top: 1px solid var(--border); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
+
+/* entrance: blocks rise in once; bars grow as their block arrives (JS adds .js-motion only when motion is allowed) */
+.js-motion main > * { transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js-motion main > :not(.in) { opacity: 0; transform: translateY(1rem); }
+.js-motion main > :not(.in) .ve-bars rect { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ve-tok { display: none; } }
+
+@media print {
+  /* Print uses the register's light foregrounds on white, every step fully drawn, and no effects. */
+  :where(:root) { --bg: #fff; --surface: #fff; --border: #dfe3e0; --border-bright: #888e8b; --text: #121614; --text-dim: #545e59; --accent: #955700; --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890; --node-top: #fff; }
+  :where(:root[data-register="blueprint"]) { --border: #d6e0ea; --border-bright: #818f9e; --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --warn: #776300; --info: #145f99; }
+  :where(:root[data-register="paper"]) { --border: #e3e3dc; --border-bright: #8e8e8a; --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94; }
+  :where(:root[data-register="editorial"]) { --border: #e2e0da; --border-bright: #8c8a85; --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94; }
+  .ve-player button, .ve-player input, .ve-dots { display: none; }
+  .ve-toc { display: none; }
+  .frame { overflow: visible; background: #fff; } .ve-svg, .ve-svg.ve-flow { min-width: 0; }
+  .frame, .case, .kpi { break-inside: avoid; } h2 { break-after: avoid; }
+  svg * { filter: none !important; }
+  .js-motion main > * { opacity: 1 !important; transform: none !important; }
+  .js-motion .ve-bars rect { transform: none !important; }
+  .ve-steps [data-s]:not(.on), .ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 1; }
+  .ve-steps .ve-at:not(.now) { opacity: 0; }
+  .ve-steps path[pathLength][data-s] { stroke-dashoffset: 0; }
+  .ve-tok, .ve-vals text:not(:last-child) { display: none; }
+}
+/* <ve-ask> on a kit page (inlined only when the page has one; plans have their own in plan/plan.css) */
+.ask { border: 1px solid var(--border-bright); border-radius: var(--r-1); background: var(--surface); padding: var(--s-4) var(--s-5) var(--s-5); display: grid; gap: var(--s-3); min-width: 0; max-width: 46rem; margin: var(--s-4) 0; }
+.ask legend { float: left; width: 100%; padding: 0; font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ask legend b { color: var(--text); font-weight: 600; }
+.ask-q { font-weight: 600; font-size: var(--t-lead); line-height: 1.35; }
+.ask-opts { display: grid; gap: var(--s-2); }
+.ask.row .ask-opts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.opt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: start; padding: var(--s-3) var(--s-4); border: 1px solid var(--border); border-radius: var(--r-1); background: var(--bg); cursor: pointer; }
+.opt:hover { border-color: var(--border-bright); }
+.opt:has(input:checked) { border-color: var(--text); background: color-mix(in srgb, var(--text) 5%, var(--surface)); }
+.opt input { margin-top: .3em; accent-color: var(--accent); width: 1rem; height: 1rem; }
+.opt-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); min-width: 0; }
+.opt-label { font-weight: 500; }
+.sug { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.opt small { flex-basis: 100%; display: block; color: var(--text-dim); font-size: var(--t-small); }
+@media print { .ask { break-inside: avoid; } }
+</style>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-risk { fill: var(--risk); font-weight: 600; }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-num, .ve-mini .t-ok, .ve-mini .t-risk { font-size: 14px; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .box { fill: var(--bg); stroke: var(--border-bright); stroke-width: 1.5; }
+svg .box-off { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .box-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 6 4; }
+svg .ln { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+svg .ln-ok { fill: none; stroke: var(--ok); stroke-width: 1.75; }
+svg .ln-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 5 4; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.ve-n.dot .sh { stroke-dasharray: 2 4; }
+.meta, .sources p, section p, section li, td, dd { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3, .means h4 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.means ul { margin: 0; padding-left: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story p:last-child { margin: 0; }
+.gwt { margin: var(--s-2) 0 0; }
+.gwt span { display: block; }
+.facts { color: var(--text-dim); }
+.dr { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--s-2) var(--s-4); max-width: 80ch; margin: 0; }
+.dr dt { font-weight: 600; }
+.dr dd { margin: 0; }
+@media (max-width: 40rem) { .dr { grid-template-columns: 1fr; } .dr dd { margin-bottom: var(--s-3); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ve-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="ve-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--node-top)"/><stop offset="1" style="stop-color:var(--surface)"/></linearGradient>
+    <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
+    <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
+  </defs>
+</svg>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#s04">S04</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E15 · CF-23</p>
+  <h1><span class="num">Four</span> stories let a LexisNexis update reach PIE without FHNatic keying</h1>
+  <p class="lead">Today a LexisNexis change reaches the provider record only through FHNatic, and nothing LexisNexis-specific runs in the org. <b>E15 has MuleSoft match each update on a PIE identifier, apply only the agreed fields, and queue everything else:</b> 55 baseline days, about 33.2 expected.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Org checked in QA on 11 Nov 2026</span> <span class="chip warn">Possibly under-sized</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 380" aria-label="A LexisNexis update goes to a proposed MuleSoft pickup, then a proposed match on a PIE identifier. A unique match goes to a proposed update service that applies the agreed fields in PIE. No match, many matches, or a failed PIE rule go to a proposed exception queue. A signed contract from story S01 gates the build. Today the update reaches PIE through FHNatic keying." role="img" style="--ve-min: 943px">
+    <rect class="ve-bnd" x="230" y="12" width="855" height="300" rx="8"/>
+    <text class="ve-bnd-t" x="242" y="32">proposed · E15 · 55 days</text>
+
+    <path class="ln" d="M370 98 V150 M570 98 V150"/>
+    <path class="ve-e" d="M180 182 H250"/>
+    <text class="ve-el" x="215" y="172">sends</text>
+    <path class="ve-e" d="M430 182 H480"/>
+    <path class="ve-e is-hot" d="M660 172 H710 V88 H770"/>
+    <text class="ve-el r" x="718" y="140">unique</text>
+    <path class="ve-e is-async" d="M660 192 H710 V268 H770"/>
+    <text class="ve-el r" x="718" y="228">none or many</text>
+    <path class="ve-e is-async" d="M1040 116 V240"/>
+    <text class="ve-el l" x="1030" y="182">rule fails</text>
+
+    <g class="ve-n"><rect class="sh" x="20" y="150" width="160" height="64" rx="6"/><text x="100" y="174">LexisNexis</text><text class="sub" x="100" y="196">external feed</text></g>
+    <g class="ve-n dash"><rect class="sh" x="290" y="46" width="360" height="52" rx="6"/><text x="470" y="68">S01 contract · 8 d</text><text class="sub" x="470" y="88">gates the build</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="250" y="150" width="180" height="64" rx="6"/><text x="340" y="174">MuleSoft pickup</text><text class="sub" x="340" y="196">S02 · proposed</text></g>
+    <g class="ve-n is-key is-new" data-ref="match"><rect class="sh" x="480" y="150" width="180" height="64" rx="6"/><text x="570" y="174">PIE ID match</text><text class="sub" x="570" y="196">S02 · 16 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="770" y="60" width="300" height="56" rx="6"/><text x="920" y="82">Apply agreed fields</text><text class="sub" x="920" y="104">S03 · 18 d · proposed</text></g>
+    <g class="ve-n is-new" data-ref="queue"><rect class="sh" x="770" y="240" width="300" height="56" rx="6"/><text x="920" y="262">Exception queue</text><text class="sub" x="920" y="284">S04 · 13 d · proposed</text></g>
+    <path class="ln-risk" d="M100 214 V330 H230"/>
+    <text class="t-risk" x="240" y="335">✕ today: FHNatic keying (ROM)</text>
+    <text class="t-dim" x="240" y="360">the path E15 replaces for this update; FHNatic itself is not retired here</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>E15 replaces one manual path with one automated one: match on a PIE identifier, apply only agreed fields, and queue every update that cannot be applied.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="55">55</span><span class="unit">days</span></span><small>440 hours · CF-23 · 2XL</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="33">33</span><span class="unit">days</span></span><small>33.2 expected · 39.6% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="4">4</span><span class="unit">stories</span></span><small>all PDM Specialist</small></div>
+  <div class="kpi"><span class="ve-label">July baseline</span><span class="val"><span data-count="94">94</span><span class="unit">–140 days</span></span><small>includes a termination cascade E15 drops</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">The ask</p>
+  <h2>The sheet asks for a LexisNexis feed that ends FHNatic keying; we read it as match-and-apply with an exception queue</h2>
+  <div class="means">
+    <div><h3>Sheet wording · CF-23 · 2XL</h3><p>Feature: “Lexis Nexis implementation (needed to remove FHNatic)”. Sub-feature: “—”. Detail: “Mulesoft - picking up auto update with PIE ID to make updates”.</p></div>
+    <div><h3>Our reading</h3><p>MuleSoft receives LexisNexis updates, matches on PIE ID, applies updates, and parks exceptions on a work queue (D-10). It is an implementation, not a migration, and its purpose is removing the FHNatic dependency for that update.</p></div>
+    <div class="out"><h3>Not included</h3><p>The termination cascade, compliance mandates, and decommissioning FHNatic as a program of its own. Direct form intake is <a href="ibx-2027-e14-direct-pie-intake.html">E14</a>. Business UAT is out (D-2).</p></div>
+  </div>
+  <p>The sheet sizes the row at <b>55 days</b>, and the ROM allocates all 55 to four stories, so the row reconciles with zero difference. Every story is for the <b>PDM Specialist</b>, the person whose provider records the update changes. The ROM does not mark this persona “proposed — confirm”.</p>
+  <div class="note"><p><span class="chip warn">July 94–140 days · possibly under-sized</span> July sized LexisNexis at 94–140 days, and that figure includes a practitioner termination cascade (full, non-par, last-man-standing) across about 15 object types. D-10 assumes no cascade. The flag stands until the integration owner confirms the narrower scope.</p></div>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">Today</p>
+  <h2>The org has a switched-off LexisNexis toggle and an unused flag, but no LexisNexis code, job type, match field or queue</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 340" aria-label="In QA, four pieces exist: a LexisNexis feature toggle that is off, a LexisNexis flag on migration settings used by 0 of 86 rows, the roster-sync async-process pattern with 4 job types and 2,412 finished jobs, and two staging objects with 0 rows. Four pieces are absent: LexisNexis Apex, a field named as a PIE identifier, a LexisNexis or PDM exception queue, and a LexisNexis async-process type." role="img" style="--ve-min: 858px">
+      <text class="t" x="20" y="30">Exists in QA, not used for LexisNexis</text>
+      <text class="t" x="520" y="30">Absent in QA</text>
+      <g class="ve-n"><rect class="sh" x="20" y="50" width="460" height="56" rx="6"/><text x="250" y="72">LexisNexis feature toggle</text><text class="sub" x="250" y="94">exists · set to off</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="120" width="460" height="56" rx="6"/><text x="250" y="142">LexisNexis flag, migration settings</text><text class="sub" x="250" y="164">0 of 86 rows set</text></g>
+      <g class="ve-n is-key" data-ref="async"><rect class="sh" x="20" y="190" width="460" height="56" rx="6"/><text x="250" y="212">Roster-sync async-process pattern</text><text class="sub" x="250" y="234">4 types · 2,412 finished jobs</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="260" width="460" height="56" rx="6"/><text x="250" y="282">Roster and event staging objects</text><text class="sub" x="250" y="304">0 rows each</text></g>
+      <g class="ve-n dash"><rect class="sh" x="520" y="50" width="460" height="56" rx="6"/><text x="750" y="72">LexisNexis Apex</text><text class="sub" x="750" y="94">0 classes</text></g>
+      <g class="ve-n dash" data-ref="match"><rect class="sh" x="520" y="120" width="460" height="56" rx="6"/><text x="750" y="142">Field named as a PIE identifier</text><text class="sub" x="750" y="164">none on 4 provider objects</text></g>
+      <g class="ve-n dash" data-ref="queue"><rect class="sh" x="520" y="190" width="460" height="56" rx="6"/><text x="750" y="212">LexisNexis or PDM exception queue</text><text class="sub" x="750" y="234">0 of 14 queues</text></g>
+      <g class="ve-n dash"><rect class="sh" x="520" y="260" width="460" height="56" rx="6"/><text x="750" y="282">LexisNexis async-process type</text><text class="sub" x="750" y="304">not a picklist value</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>Everything the org holds for LexisNexis is a switch or a flag; the pieces E15 actually needs (code, a match key, a queue) do not exist yet.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>What the QA org holds for LexisNexis, checked 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col">How we checked</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><td>Feature toggle <code>PRM_EnableLexisNexis__c</code> on the feature configuration setting</td><td>SOQL, Query 1</td><td><span class="chip risk">Off</span> <small>PIE toggle on</small></td></tr>
+      <tr><td>Flag <code>PRM_IsLexisNexisApplicable__c</code> on data migration settings</td><td>SOQL, Query 2</td><td class="num">0 of 86</td></tr>
+      <tr><td>Apex classes named for LexisNexis or FHNatic</td><td>Tooling SOQL, Query 3</td><td class="num">0</td></tr>
+      <tr><td>Roster-sync async processes: Letter 761, Future-dated 1,428, SendGrid 190, Reinstate 33</td><td>SOQL, Query 5</td><td><span class="chip ok">All finished</span> <small>no LexisNexis type</small></td></tr>
+      <tr><td>Roster attestation and event staging objects</td><td>Tooling SOQL and counts, Queries 4 and 6</td><td class="num">0 rows</td></tr>
+      <tr><td>Field named PIE, Lexis, FHN or source case on Account, Healthcare Provider, Practitioner Facility, Facility</td><td>Tooling SOQL, Query 7</td><td class="num">0</td></tr>
+      <tr><td>Queue named LexisNexis, PDM or Exception</td><td>SOQL, Query 8</td><td class="num">0 of 14</td></tr>
+    </tbody>
+  </table></div>
+  <p>In source, the toggle is read by one utility method (<code>PRM_Utility.getFeatureConfigurationSettings</code>), and a constant for duplicate LexisNexis phone cases is declared but used nowhere. What the toggle gates in OmniStudio is not verified. The ROM says updates are keyed in FHNatic and “matched by a person retyping them”; FHNatic is outside the org, so who keys, and how many updates a month, is not verified. The number that shows the gap is <b>0</b>: no deployed component reads a LexisNexis update today.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">Target</p>
+  <h2>A matched update changes only the agreed fields, and anything doubtful waits on a queue for the PDM Specialist</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="Today a LexisNexis update is keyed by a person through FHNatic before it reaches the PIE record. After E15, a proposed MuleSoft pickup and a proposed PIE identifier match send a unique match to the existing PIE record with the agreed fields changed; anything else goes to a proposed queue." role="img" style="--ve-min: 858px">
+      <text class="t" x="20" y="83">Today</text>
+      <path class="ve-e" d="M240 78 H290"/>
+      <path class="ve-e" d="M420 78 H470"/>
+      <path class="ve-e" d="M600 78 H650"/>
+      <g class="ve-n"><rect class="sh" x="110" y="50" width="130" height="56" rx="6"/><text x="175" y="72">LN update</text><text class="sub" x="175" y="94">external</text></g>
+      <g class="ve-n"><rect class="sh" x="290" y="50" width="130" height="56" rx="6"/><text x="355" y="72">Person keys it</text><text class="sub" x="355" y="94">ROM’s words</text></g>
+      <g class="ve-n"><rect class="sh" x="470" y="50" width="130" height="56" rx="6"/><text x="535" y="72">FHNatic</text><text class="sub" x="535" y="94">outside org</text></g>
+      <g class="ve-n"><rect class="sh" x="650" y="50" width="130" height="56" rx="6"/><text x="715" y="72">PIE record</text><text class="sub" x="715" y="94">existing</text></g>
+      <text class="t-risk" x="800" y="83">✕ retyped by hand</text>
+
+      <text class="t" x="20" y="223">After E15</text>
+      <path class="ve-e" d="M240 218 H290"/>
+      <path class="ve-e is-hot" d="M420 218 H470"/>
+      <path class="ve-e is-hot" d="M600 218 H650"/>
+      <path class="ln-ok" d="M780 208 H802"/>
+      <path class="ln-risk" d="M780 230 H802"/>
+      <g class="ve-n"><rect class="sh" x="110" y="190" width="130" height="56" rx="6"/><text x="175" y="212">LN update</text><text class="sub" x="175" y="234">external</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="290" y="190" width="130" height="56" rx="6"/><text x="355" y="212">MuleSoft</text><text class="sub" x="355" y="234">proposed</text></g>
+      <g class="ve-n is-new is-key" data-ref="match"><rect class="sh" x="470" y="190" width="130" height="56" rx="6"/><text x="535" y="212">PIE ID match</text><text class="sub" x="535" y="234">proposed</text></g>
+      <g class="ve-n"><rect class="sh" x="650" y="190" width="130" height="56" rx="6"/><text x="715" y="212">PIE record</text><text class="sub" x="715" y="234">existing</text></g>
+      <text class="t-ok" x="810" y="213">✓ agreed fields</text>
+      <text class="t-risk" x="810" y="235">✕ to the queue</text>
+      <text class="ve-tag" x="715" y="276" text-anchor="middle">source of the change visible</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 3</span>For the PDM Specialist the change is that matching moves from a person to a rule, and the person only sees the updates the rule could not place.</figcaption>
+  </figure>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 1053px; --max: 1596px" viewBox="0 0 1228 216" role="img" aria-label="A LexisNexis update arrives at a proposed MuleSoft pickup, which hands it to a proposed match on a PIE identifier. A unique match goes to a proposed update service, which changes the agreed fields on the existing PIE record. No match, many matches, or a failed PIE rule go to a proposed exception queue, which a PDM Specialist resolves or rejects."><g><path class="ve-e" data-s="2" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="2" x="218" y="39">sends</text></g><g><path class="ve-e" data-s="3" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="3" x="482" y="39">hands over</text></g><g><path class="ve-e is-hot" data-s="4" pathLength="1" d="M684 48H808"/><text class="ve-el" data-s="4" x="746" y="39">unique</text></g><g><path class="ve-e is-hot" data-s="4" pathLength="1" d="M948 48H1072"/><text class="ve-el" data-s="4" x="1010" y="39">agreed fields</text></g><g><path class="ve-e is-async" data-s="5" pathLength="1" d="M614 80V136"/><text class="ve-el r" data-s="5" x="622" y="113">none or many</text></g><g><path class="ve-e is-async" data-s="5" pathLength="1" d="M684 168H808"/><text class="ve-el" data-s="5" x="746" y="159">queued</text></g><g><path class="ve-e is-async" data-s="5" pathLength="1" d="M878 80V136"/><text class="ve-el r" data-s="5" x="886" y="113">rule fails</text></g><g><path class="ve-e" data-s="6" pathLength="1" d="M948 168H1072"/><text class="ve-el" data-s="6" x="1010" y="159">shown to</text></g><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M684 48H808')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M948 48H1072')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M614 80V136')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M684 168H808')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M878 80V136')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M948 168H1072')"/><g class="ve-n" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">LN update</text><text class="sub" x="70" y="46">external</text></g><g class="ve-n is-new" data-s="2" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">MuleSoft</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-key is-new" data-ref="match" data-s="3" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PIE ID match</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-new" data-s="4" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Update service</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" data-s="4" transform="translate(1072 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PIE record</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n" data-s="5" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Unmatched</text><text class="sub" x="70" y="46">not applied</text></g><g class="ve-n is-new" data-ref="queue" data-s="5" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Exception queue</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" data-s="6" transform="translate(1072 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PDM Specialist</text><text class="sub" x="70" y="46">resolves</text></g></svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">LexisNexis publishes an update for a provider; the event and its fields come from the S01 contract.</li>
+        <li data-n="2/6">MuleSoft picks the update up; no person retypes it.</li>
+        <li data-n="3/6">The update is matched on its PIE identifier; only a unique match continues.</li>
+        <li data-n="4/6">The update service changes the agreed fields on the PIE record and records where the change came from.</li>
+        <li data-n="5/6">No match, more than one match, or a failed PIE rule sends the update to the exception queue, unapplied.</li>
+        <li data-n="6/6">A PDM Specialist with access sees the update and the reason, and resolves or rejects it.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>Every box between LexisNexis and the PIE record is proposed; the only existing piece in the path is the provider record itself.</figcaption>
+  </figure>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">Story map</p>
+  <h2>A signed contract comes first, the match follows, and apply and queue both hang off the match</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 300" aria-label="E15-S01 contract gates S02 pickup and match. S02 feeds S03 apply and S04 queue. S03 also sends failed updates to the S04 queue. S04 may share list chrome with E14-S07, an overlap of about 5 days that is not netted." role="img" style="--ve-min: 858px">
+      <path class="ve-e" d="M220 150 H290"/>
+      <text class="ve-el" x="255" y="140">gates</text>
+      <path class="ve-e" d="M500 140 H530 V70 H580"/>
+      <path class="ve-e" d="M500 160 H530 V230 H580"/>
+      <text class="ve-el r" x="538" y="125">feeds</text>
+      <path class="ve-e is-async" d="M700 100 V200"/>
+      <text class="ve-el r" x="710" y="155">failures</text>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="120" width="200" height="60" rx="6"/><text x="120" y="142">S01 contract</text><text class="sub" x="120" y="164">8 d · Q1 · Low</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="290" y="120" width="210" height="60" rx="6"/><text x="395" y="142">S02 pickup, match</text><text class="sub" x="395" y="164">16 d · Medium</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="580" y="40" width="260" height="60" rx="6"/><text x="710" y="62">S03 apply in PIE</text><text class="sub" x="710" y="84">18 d · Medium</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="580" y="200" width="260" height="60" rx="6"/><text x="710" y="222">S04 exception queue</text><text class="sub" x="710" y="244">13 d · Medium</text></g>
+      <text class="ve-tag" x="580" y="290">E14-S07 list overlap · ~5 d · not netted</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 5</span>Nothing is built before the contract is signed; after the match exists, applying and queueing can be built side by side.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E15 stories in ROM order, all under CF-23 · FG-15</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01 Confirm the event, match and failure contract</a></td><td>PDM Specialist</td><td class="num">8</td><td class="num">6.00</td><td><span class="chip risk">Low</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><a href="#s02">S02 Pick up updates and match on PIE identifier</a></td><td>PDM Specialist</td><td class="num">16</td><td class="num">10.60</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#s03">S03 Apply a matched update in PIE</a></td><td>PDM Specialist</td><td class="num">18</td><td class="num">9.43</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s04">S04 Queue updates that cannot be applied</a></td><td>PDM Specialist</td><td class="num">13</td><td class="num">7.22</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>55</b></td><td class="num"><b>33.24</b></td><td>Medium</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>The rounded story figures add to 33.25; the ROM’s unrounded total is 33.24. Both are within the ±0.05 tolerance.</p>
+</section>
+
+<!-- ============ S01 ============ -->
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E15-S01 · CF-23 · FG-15</p>
+  <h2>A signed contract names the event, the match key, the changeable fields and the failure path before MuleSoft work starts</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the event, the PIE identifier match, the fields that may change, and the failure path written down, <b>so that</b> MuleSoft work does not guess the payload</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">8 d baseline</span> <span class="chip">6.0 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A signed contract for match-on-PIE-ID and a work queue for exceptions. The July termination cascade is out unless added.</p></div>
+    <div><h4>Scope</h4><p>Contract discovery.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Building the interface, and FHNatic retirement itself.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Accepted or sent back</h3>
+      <p class="gwt"><span><b>Given</b> a sample LexisNexis payload is available</span><span><b>When</b> the PDM Specialist reviews the proposed match and update list</span><span><b>Then</b> the contract is accepted or sent back</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>No sample, no build</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Without a sample payload and a PIE identifier, the build does not start." role="img">
+        <rect class="box-off" x="8" y="20" width="96" height="34" rx="4"/><text class="t-dim" x="56" y="42" text-anchor="middle">no sample</text>
+        <rect class="box-off" x="8" y="66" width="96" height="34" rx="4"/><text class="t-dim" x="56" y="88" text-anchor="middle">no PIE ID</text>
+        <path class="ln-risk" d="M104 37 H124 V60 M104 83 H124 V60 H144"/>
+        <text class="t-risk" x="150" y="65">✕ no build</text>
+        <text class="t-dim" x="8" y="122">S02 waits</text></svg>
+      <p class="gwt"><span><b>Given</b> a sample LexisNexis payload is available</span><span><b>When</b> there is no sample and no PIE identifier</span><span><b>Then</b> build does not start</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 300" aria-label="Four inputs, a sample payload, the PIE identifier, the list of fields that may change, and the failure path, feed a proposed contract review by the PDM Specialist. The review either accepts the contract, which lets S02 start, or sends it back. With no sample and no PIE identifier, the build does not start." role="img" style="--ve-min: 858px">
+      <path class="ve-e" d="M240 45 H285 V130 H330"/>
+      <path class="ve-e" d="M240 115 H285 V140 H330"/>
+      <path class="ve-e" d="M240 185 H285 V160 H330"/>
+      <path class="ve-e" d="M240 255 H285 V170 H330"/>
+      <text class="ve-el r" x="292" y="98">feeds</text>
+      <path class="ve-e is-hot" d="M550 140 H605 V65 H660"/>
+      <text class="ve-el r" x="612" y="106">accepts</text>
+      <path class="ve-e" d="M550 150 H605 V145 H660"/>
+      <path class="ve-e is-async" d="M550 170 H580 V240 H660"/>
+      <text class="ve-el l" x="572" y="218">no inputs</text>
+      <g class="ve-n"><rect class="sh" x="20" y="20" width="220" height="50" rx="6"/><text x="130" y="40">Sample payload</text><text class="sub" x="130" y="60">from LexisNexis</text></g>
+      <g class="ve-n" data-ref="match"><rect class="sh" x="20" y="90" width="220" height="50" rx="6"/><text x="130" y="110">PIE identifier</text><text class="sub" x="130" y="130">the match key</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="160" width="220" height="50" rx="6"/><text x="130" y="180">Field list</text><text class="sub" x="130" y="200">what may change</text></g>
+      <g class="ve-n" data-ref="queue"><rect class="sh" x="20" y="230" width="220" height="50" rx="6"/><text x="130" y="250">Failure path</text><text class="sub" x="130" y="270">to a work queue</text></g>
+      <g class="ve-n is-key is-new"><rect class="sh" x="330" y="110" width="220" height="80" rx="6"/><text x="440" y="142">Contract review</text><text class="sub" x="440" y="166">S01 · proposed</text></g>
+      <g class="ve-n"><rect class="sh" x="660" y="40" width="300" height="50" rx="6"/><text x="810" y="60">Accepted</text><text class="sub" x="810" y="80">signed · S02 may start</text></g>
+      <g class="ve-n"><rect class="sh" x="660" y="120" width="300" height="50" rx="6"/><text x="810" y="140">Sent back</text><text class="sub" x="810" y="160">revise and review again</text></g>
+      <g class="ve-n dash"><rect class="sh" x="660" y="210" width="300" height="60" rx="6"/><text x="810" y="234">Build does not start</text><text class="sub" x="810" y="256">no sample, no PIE ID</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>S01 is a decision, not a build: four inputs go in and the contract comes out signed, sent back, or blocked.</figcaption>
+  </figure>
+  <p>Discovery starts from the July LexisNexis design (<code>requirements/2027_ROM_TDD/Feature8_LexisNexis_Compliance_TDD_Estimation.md</code>) and <code>requirements/vendor/</code>. The July design routed results through the roster-sync async-process pattern, which is live in QA (Fig. 2); the ROM does not say whether E15 reuses it, so that is a contract question.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 110" aria-label="E15-S01 baseline days by work type and days saved: tech docs 3 days at 3.0 times, saves 2.0; business decisions 5 days at 1.0 times, saves 0." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Tech docs</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Business decisions</text><rect class="bb" x="200" y="74" width="200" height="18"/><text class="t-num" x="410" y="88">5 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>Five of the eight days are business decisions, which AI does not shorten, so the contract saves only 2 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 0.0% · AI-eligible share 37.5% · whole-story reduction 25.0% (8 → 6.0 days, 64 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd>Nothing. It gates <a href="#s02">S02</a> and, through it, <a href="#s03">S03</a> and <a href="#s04">S04</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-10 default. July’s 94–140 includes a termination cascade this row does not assume. The under-sized flag stands until D-10 is confirmed. D-2.</dd>
+    <dt>How AI helps</dt><dd>Producing technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Getting a sample payload from LexisNexis, naming the PIE identifier, agreeing the field list, and the integration owner’s sign-off.</dd>
+  </dl>
+</section>
+
+<!-- ============ S02 ============ -->
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E15-S02 · CF-23 · FG-15</p>
+  <h2>An update with a unique PIE match moves on; no match or many matches leaves it unapplied</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> MuleSoft to pick up a LexisNexis update and match it to a PIE identifier, <b>so that</b> updates are not matched by a person retyping them</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">16 d baseline</span> <span class="chip">10.6 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A matched update is handed to PIE. An unmatched update is marked unmatched.</p></div>
+    <div><h4>Scope</h4><p>MuleSoft pickup and PIE ID match.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Applying the update inside PIE, and the termination cascade.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>One match returned</h3>
+      <p class="gwt"><span><b>Given</b> an update arrives with a PIE identifier</span><span><b>When</b> the match runs</span><span><b>Then</b> a unique PIE match is returned</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>None or many: not applied</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="An update whose identifier matches nothing or more than one record is marked unmatched and not applied." role="img">
+        <rect class="box" x="8" y="44" width="64" height="40" rx="4"/><text class="t" x="40" y="69" text-anchor="middle">update</text>
+        <path class="ln" d="M72 64 H96"/><rect class="box" x="96" y="44" width="64" height="40" rx="4"/><text class="t" x="128" y="69" text-anchor="middle">match</text>
+        <path class="ln-risk" d="M160 56 H176 V34 H190"/><text class="t-risk" x="194" y="39">0 ✕</text>
+        <path class="ln-risk" d="M160 72 H176 V94 H190"/><text class="t-risk" x="194" y="99">2+ ✕</text>
+        <text class="t-dim" x="8" y="122">marked unmatched</text></svg>
+      <p class="gwt"><span><b>Given</b> an update arrives with a PIE identifier</span><span><b>When</b> the identifier matches nothing or matches more than one record</span><span><b>Then</b> the update is unmatched and is not applied</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 336" role="img" aria-label="A LexisNexis update reaches a proposed MuleSoft flow with DataWeave mapping. Proposed integration Apex runs the match against a PIE identifier field that is proposed until the contract names it. One match is handed to PIE; zero or several matches are marked unmatched and not applied."><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">picked up</text></g><g><path class="ve-e" d="M420 168H544"/><text class="ve-el" x="482" y="159">maps, calls</text></g><g><path class="ve-e" d="M614 80V136"/><text class="ve-el r" x="622" y="113">looked up</text></g><g><path class="ve-e is-hot" d="M684 168H808"/><text class="ve-el" x="746" y="159">exactly one</text></g><g><path class="ve-e is-async" d="M614 200V256"/><text class="ve-el r" x="622" y="233">zero or 2+</text></g><g class="ve-n is-new" data-ref="match" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PIE ID field</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">LN update</text><text class="sub" x="70" y="46">external</text></g><g class="ve-n is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">MuleSoft flow</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-key is-new" data-ref="match" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PIE ID match</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Handed to PIE</text><text class="sub" x="70" y="46">to S03</text></g><g class="ve-n" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Unmatched</text><text class="sub" x="70" y="46">not applied</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 8</span>The match refuses to guess: treating two matches as no match is what stops LexisNexis from updating the wrong provider.</figcaption>
+  </figure>
+  <p>No field named as a PIE identifier exists on Account, Healthcare Provider, Healthcare Practitioner Facility or Healthcare Facility in QA (Query 7). The key may be an existing field under another name; the ROM keeps it proposed until the contract names it. The sheet says ‘picking up auto update with PIE ID’.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E15-S02 baseline days by work type and days saved: integration Apex 2 saves 1.2; Apex tests 1 saves 0.8; tech docs 1 saves 0.7; MuleSoft 7 saves 2.3; developer testing and deploy 5 saves 0.5." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Integration Apex</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="48" height="18"/><text class="t-num" x="290" y="58">2 · 2.5× · saves 1.2</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="250" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="148">MuleSoft</text><rect class="bb" x="200" y="134" width="280" height="18"/><rect class="bs" x="200" y="134" width="93.3" height="18"/><text class="t-num" x="490" y="148">7 · 1.5× · saves 2.3</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="200" height="18"/><rect class="bs" x="200" y="164" width="18.2" height="18"/><text class="t-num" x="410" y="178">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>MuleSoft is 7 of the 16 days and speeds up only 1.5×, so this story saves 5.4 days, about a third.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 18.8% · AI-eligible share 68.8% · whole-story reduction 33.8% (16 → 10.6 days, 128 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Feeds <a href="#s03">S03</a> and <a href="#s04">S04</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>The PIE identifier field is proposed until the contract names it. A non-unique identifier could update the wrong provider; multiple matches count as unmatched. D-10, D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting integration Apex for inbound updates, test-data builders and bulk, negative and failure tests, MuleSoft mapping contracts and sample payloads, and technical notes.</dd>
+    <dt>Still needs people</dt><dd>MuleSoft credentials and endpoint checks, data-mapping approval, and end-to-end testing with LexisNexis.</dd>
+  </dl>
+</section>
+
+<!-- ============ S03 ============ -->
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E15-S03 · CF-23 · FG-15</p>
+  <h2>A matched update changes only the agreed fields, shows its source, and stops if a PIE rule fails</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> a matched update applied to the agreed fields, <b>so that</b> the provider record changes without FHNatic keying</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">18 d baseline</span> <span class="chip">9.4 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A matched update changes only the agreed fields, and a field that is not agreed is ignored.</p></div>
+    <div><h4>Scope</h4><p>PIE update for a matched event.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The July termination cascade (full, non-par, last-man-standing) unless D-10 is expanded.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Agreed fields, visible source</h3>
+      <p class="gwt"><span><b>Given</b> a unique match exists</span><span><b>When</b> the update is applied</span><span><b>Then</b> the agreed fields change and the source of the change is visible</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · failure</span><h3>Rule fails: not applied</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="When an agreed field fails a PIE rule, the update is not applied and an exception is raised." role="img">
+        <rect class="box" x="8" y="44" width="64" height="40" rx="4"/><text class="t" x="40" y="69" text-anchor="middle">match</text>
+        <path class="ln-risk" d="M72 64 H96"/><text class="t-risk" x="84" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="96" y="44" width="64" height="40" rx="4"/><text class="t-dim" x="128" y="69" text-anchor="middle">record</text>
+        <path class="ln-risk" d="M128 84 V104 H170"/><text class="t-risk" x="174" y="109">queue</text>
+        <text class="t-dim" x="8" y="20">rule fails</text></svg>
+      <p class="gwt"><span><b>Given</b> a unique match exists</span><span><b>When</b> an agreed field fails a PIE rule</span><span><b>Then</b> the update is not applied and the exception is raised</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 336" role="img" aria-label="A matched update from S02 reaches a proposed Apex update service. The signed contract lists the agreed fields. The service changes only those fields on the existing PIE record and stamps the source of the change. A field not on the list is ignored. If an agreed field fails a PIE rule, nothing is applied and an exception goes to the S04 queue."><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">applies</text></g><g><path class="ve-e" d="M350 80V136"/><text class="ve-el r" x="358" y="113">limits</text></g><g><path class="ve-e is-hot" d="M420 168H544"/><text class="ve-el" x="482" y="159">writes</text></g><g><path class="ve-e is-async" d="M350 200V256"/><text class="ve-el r" x="358" y="233">rule fails</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Agreed fields</text><text class="sub" x="70" y="46">others ignored</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Matched update</text><text class="sub" x="70" y="46">from S02</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Update service</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PIE record</text><text class="sub" x="70" y="46">source stamped</text></g><g class="ve-n is-new" data-ref="queue" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Exception</text><text class="sub" x="70" y="46">S04 · proposed</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 10</span>The write set is fenced by the contract: the service can change only listed fields, and a rule failure applies nothing rather than part of the update.</figcaption>
+  </figure>
+  <p>The ROM names no service class, so “update service” is a proposed role, not a component name. Which fields carry the visible source is a contract decision; July proposed a source case number field, and none exists by that name today (Query 7).</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E15-S03 baseline days by work type and days saved: Apex 6 saves 4.0; integration Apex 2 saves 1.2; Apex tests 3 saves 2.3; metadata 2 saves 0.7; developer testing and deploy 5 saves 0.5." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="240" height="18"/><rect class="bs" x="200" y="44" width="160" height="18"/><text class="t-num" x="450" y="58">6 · 3.0× · saves 4.0</text>
+      <text class="t" x="10" y="88">Integration Apex</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="48" height="18"/><text class="t-num" x="290" y="88">2 · 2.5× · saves 1.2</text>
+      <text class="t" x="10" y="118">Apex tests</text><rect class="bb" x="200" y="104" width="120" height="18"/><rect class="bs" x="200" y="104" width="90" height="18"/><text class="t-num" x="330" y="118">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="200" height="18"/><rect class="bs" x="200" y="164" width="18.2" height="18"/><text class="t-num" x="410" y="178">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>S03 is the most code-heavy story and saves the most, 8.6 of 18 days, mostly from Apex and its tests.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 61.1% · AI-eligible share 72.2% · whole-story reduction 47.6% (18 → 9.4 days, 144 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s02">S02</a>. Failures land in <a href="#s04">S04</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Removing FHNatic is the purpose; this story does not by itself decommission FHNatic. Do not import the July cascade objects. D-10, D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting the bulk-safe Apex service and selectors, integration Apex, test-data builders and bulk, negative and failure tests, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Approving the field list and PIE rules, org configuration, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S04 ============ -->
+<section id="s04" data-step="s04">
+  <p class="ve-label caps">Story E15-S04 · CF-23 · FG-15</p>
+  <h2>Every unmatched or failed update waits on a queue with its reason until a PDM Specialist closes it</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> unmatched and failed updates on a work queue a specialist can clear, <b>so that</b> exceptions are worked instead of lost</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">7.2 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A PDM Specialist can see unmatched and failed LexisNexis updates and close them with an outcome.</p></div>
+    <div><h4>Scope</h4><p>Exception queue for LexisNexis.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Direct-intake failures, except the reported overlap in list chrome.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Reason visible, closable</h3>
+      <p class="gwt"><span><b>Given</b> an update is unmatched or fails a rule</span><span><b>When</b> the PDM Specialist opens the queue</span><span><b>Then</b> the update and the reason are visible and can be resolved or rejected</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>No access, no queue</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A specialist without access does not see the queue." role="img">
+        <rect class="box" x="8" y="44" width="80" height="40" rx="4"/><text class="t" x="48" y="69" text-anchor="middle">specialist</text>
+        <path class="ln-risk" d="M88 64 H120"/><text class="t-risk" x="104" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="120" y="44" width="80" height="40" rx="4"/><text class="t-dim" x="160" y="69" text-anchor="middle">queue</text>
+        <text class="t-dim" x="8" y="122">no access: not shown</text></svg>
+      <p class="gwt"><span><b>Given</b> an update is unmatched or fails a rule</span><span><b>When</b> the specialist has no access</span><span><b>Then</b> the queue is not shown</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="Unmatched updates from S02 and rule failures from S03 land on a proposed exception queue, shown in a proposed Lightning list. A PDM Specialist with access sees each update and its reason and resolves or rejects it. A specialist without access does not see the queue. The list chrome may be shared with E14-S07."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">lands on</text></g><g><path class="ve-e" d="M156 168H350V80"/><text class="ve-el" x="253" y="159">lands on</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">listed in</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">shows reason</text></g><g><path class="ve-e" d="M878 80V136"/><text class="ve-el r" x="886" y="113">closes</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">hidden</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Unmatched</text><text class="sub" x="70" y="46">from S02</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Rule failure</text><text class="sub" x="70" y="46">from S03</text></g><g class="ve-n is-key is-new" data-ref="queue" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Exception queue</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Queue list</text><text class="sub" x="70" y="46">proposed LWC</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PDM Specialist</text><text class="sub" x="70" y="46">has access</text></g><g class="ve-n" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Closed</text><text class="sub" x="70" y="46">with outcome</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Not shown</text><text class="sub" x="70" y="46">no access</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 12</span>Both failure paths end in one place, so no LexisNexis update is lost silently; access decides who can see it.</figcaption>
+  </figure>
+  <p>No queue named for LexisNexis, PDM or exceptions exists among the 14 queues in QA (Query 8). Whether the queue is a Salesforce queue, a custom object, or reuses an existing staging object is not decided in the ROM.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E15-S04 baseline days by work type and days saved: Apex 2 saves 1.3; Apex tests 1 saves 0.8; LWC 4 saves 2.7; metadata 2 saves 0.7; developer testing and deploy 4 saves 0.4." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="53.3" height="18"/><text class="t-num" x="290" y="58">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="160" height="18"/><rect class="bs" x="200" y="104" width="106.7" height="18"/><text class="t-num" x="370" y="118">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="160" height="18"/><rect class="bs" x="200" y="164" width="14.5" height="18"/><text class="t-num" x="370" y="178">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>The queue screen is the biggest line: Lightning components give 2.7 of the 5.8 days saved.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level Medium · custom-code share 53.8% · AI-eligible share 69.2% · whole-story reduction 44.5% (13 → 7.2 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s02">S02</a>. Also receives <a href="#s03">S03</a> failures. A shared list with E14-S07 on <a href="ibx-2027-e14-direct-pie-intake.html">E14</a> is a possible 5-day overlap and is not netted.</dd>
+    <dt>Risks, assumptions</dt><dd>The queue is proposed. Sharing it with E14 is list chrome only; the two epics keep separate builds. D-10, D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex and selectors, tests, the Lightning list and shared layout, and metadata and permission notes for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Deciding who has access, what “resolved” and “rejected” mean, and business acceptance.</dd>
+  </dl>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">Effort roll-up</p>
+  <h2>Code and tests carry two-thirds of the 21.8 days saved; MuleSoft, testing and decisions barely shrink</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 350" aria-label="E15 baseline days by work type and days saved. Developer testing and deploy 14, saves 1.3. Apex 8, saves 5.3. MuleSoft 7, saves 2.3. Apex tests 5, saves 3.8. Business decisions 5, saves 0. Integration Apex 4, saves 2.4. LWC 4, saves 2.7. Tech docs 4, saves 2.7. Metadata 4, saves 1.3." role="img" style="--ve-min: 858px">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="430" y="16" width="34" height="16"/><text class="t-dim" x="472" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Dev testing and deploy</text><rect class="bb" x="260" y="60" width="350" height="18"/><rect class="bs" x="260" y="60" width="31.8" height="18"/><text class="t-num" x="620" y="74">14 · 1.1× · saves 1.3</text>
+      <text class="t" x="20" y="106">Apex</text><rect class="bb" x="260" y="92" width="200" height="18"/><rect class="bs" x="260" y="92" width="133.3" height="18"/><text class="t-num" x="470" y="106">8 · 3.0× · saves 5.3</text>
+      <text class="t" x="20" y="138">MuleSoft</text><rect class="bb" x="260" y="124" width="175" height="18"/><rect class="bs" x="260" y="124" width="58.3" height="18"/><text class="t-num" x="445" y="138">7 · 1.5× · saves 2.3</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="260" y="156" width="125" height="18"/><rect class="bs" x="260" y="156" width="93.8" height="18"/><text class="t-num" x="395" y="170">5 · 4.0× · saves 3.8</text>
+      <text class="t" x="20" y="202">Business decisions</text><rect class="bb" x="260" y="188" width="125" height="18"/><text class="t-num" x="395" y="202">5 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="234">Integration Apex</text><rect class="bb" x="260" y="220" width="100" height="18"/><rect class="bs" x="260" y="220" width="60" height="18"/><text class="t-num" x="370" y="234">4 · 2.5× · saves 2.4</text>
+      <text class="t" x="20" y="266">Lightning (LWC)</text><rect class="bb" x="260" y="252" width="100" height="18"/><rect class="bs" x="260" y="252" width="66.7" height="18"/><text class="t-num" x="370" y="266">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="298">Tech docs</text><rect class="bb" x="260" y="284" width="100" height="18"/><rect class="bs" x="260" y="284" width="66.7" height="18"/><text class="t-num" x="370" y="298">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="330">Metadata</text><rect class="bb" x="260" y="316" width="100" height="18"/><rect class="bs" x="260" y="316" width="33.3" height="18"/><text class="t-num" x="370" y="330">4 · 1.5× · saves 1.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 14</span>Apex, integration Apex, Apex tests and Lightning are 21 of the 55 days but give 14.1 of the 21.8 days saved; the 14 days of developer integration testing shrink by about 1.3.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 900 170" aria-label="Per-story baseline and days saved: S01 8 days, saves 2.0; S02 16, saves 5.4; S03 18, saves 8.6; S04 13, saves 5.8." role="img" style="--ve-min: 772px">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">S01 contract</text><rect class="bb" x="200" y="44" width="160" height="18"/><rect class="bs" x="200" y="44" width="40" height="18"/><text class="t-num" x="370" y="58">8 → 6.0 · saves 2.0</text>
+      <text class="t" x="10" y="88">S02 match</text><rect class="bb" x="200" y="74" width="320" height="18"/><rect class="bs" x="200" y="74" width="108" height="18"/><text class="t-num" x="530" y="88">16 → 10.6 · saves 5.4</text>
+      <text class="t" x="10" y="118">S03 apply</text><rect class="bb" x="200" y="104" width="360" height="18"/><rect class="bs" x="200" y="104" width="171.4" height="18"/><text class="t-num" x="570" y="118">18 → 9.4 · saves 8.6</text>
+      <text class="t" x="10" y="148">S04 queue</text><rect class="bb" x="200" y="134" width="260" height="18"/><rect class="bs" x="200" y="134" width="115.6" height="18"/><text class="t-num" x="470" y="148">13 → 7.2 · saves 5.8</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 15</span>The apply story saves almost half its days; the contract saves a quarter because it is mostly decisions.</figcaption>
+  </figure>
+  <p>The epic goes from <b>55 to 33.24 days</b>, saving 21.76 (39.6%). That is a smaller cut than code-heavy epics, because MuleSoft, developer integration testing and business decisions make up 26 of the 55 days and speed up 1.5× at most. The model does not net the E14 overlap against these days.</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org-specific configuration, credentials and endpoint checks, OmniStudio activation where it remains, end-to-end testing, production deployment and business acceptance. This is not autonomous delivery. Business UAT and calendar time waiting on LexisNexis are outside these days (D-2).</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">Dependencies and schedule</p>
+  <h2>E15 waits only on its own contract and shares nothing with E14 except a goal and a possible list</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 1053px; --max: 1596px" viewBox="0 0 1228 216" role="img" aria-label="D-10 and the S01 contract gate the E15 build. E15 and E14 both serve the decision to leave FHNatic, but their builds stay separate. The S04 queue and the E14 failure list may share about 5 days of list chrome, reported and not netted."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">answers</text></g><g><path class="ve-e is-hot" d="M420 48H544"/><text class="ve-el" x="482" y="39">gates</text></g><g><path class="ve-e" d="M808 48H684"/><text class="ve-el" x="746" y="39">motivates</text></g><g><path class="ve-e" d="M948 48H1072"/><text class="ve-el" x="1010" y="39">motivates</text></g><g><path class="ve-e" d="M614 80V136"/><text class="ve-el r" x="622" y="113">includes</text></g><g><path class="ve-e" d="M1142 80V136"/><text class="ve-el r" x="1150" y="113">includes</text></g><g><path class="ve-e is-async" d="M684 168H1072"/><text class="ve-el" x="878" y="159">~5 d chrome</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">D-10</text><text class="sub" x="70" y="46">open</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">S01 contract</text><text class="sub" x="70" y="46">Q1 · 8 d</text></g><g class="ve-n is-key is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E15 build</text><text class="sub" x="70" y="46">Q3–Q4</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Leave FHNatic</text><text class="sub" x="70" y="46">shared goal</text></g><g class="ve-n" transform="translate(1072 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E14 intake</text><text class="sub" x="70" y="46">own budget</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">S04 queue</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(1072 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E14-S07 list</text><text class="sub" x="70" y="46">E14 budget</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 16</span>No other epic must finish before E15 starts; E14 shares the reason, not the build.</figcaption>
+  </figure>
+  <figure>
+    <svg class="ve-bars" viewBox="0 0 240 108" role="img" aria-label="E15 expected days by quarter in the delivery timeline: Q1 8.0, Q2 0, Q3 18.0, Q4 7.24"><text y="12">Q1</text><rect x="84" y="5" width="40" height="14" rx="2"/><text x="132" y="12">8d</text><text y="40">Q2</text><rect x="84" y="33" width="0" height="14" rx="2"/><text x="92" y="40">0d</text><text y="68">Q3</text><rect class="hot" x="84" y="61" width="90" height="14" rx="2"/><text x="182" y="68">18d</text><text y="96">Q4</text><rect x="84" y="89" width="36.2" height="14" rx="2"/><text x="128.2" y="96">7.24d</text></svg>
+    <figcaption><span class="fig-n">Fig. 17</span>The timeline puts the contract in Q1 (“E15 LN contract (D-10)”), match and apply in Q3, and the exception cutover in Q4, with nothing in Q2.</figcaption>
+  </figure>
+  <p>The quarter cells sum to 33.24 but do not follow the stories. Q1 holds 8.00, which is S01’s baseline days, not its 6.00 AI-assisted days; Q3 holds 18.00 against 20.03 for S02 plus S03; Q4 holds 7.24 against 7.22 for S04. We report this and do not correct it.</p>
+  <div class="means">
+    <div><h4>Foundation</h4><p>FG-15 is CF-23’s feature group. The ROM lists no shared foundation that E15 consumes. The July design reused the roster-sync async-process pattern; E15 does not commit to it.</p></div>
+    <div><h4>Overlap, not netted</h4><p>The CF-22 failure list and the CF-23 exception queue: about 5 days, reported. Each row keeps its days.</p></div>
+    <div><h4>Kept apart</h4><p>Direct form intake from outside FHNatic is <a href="ibx-2027-e14-direct-pie-intake.html">E14</a>. The two are joined only by the decision to leave FHNatic. Retiring FHNatic itself is in neither epic.</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">Risks</p>
+  <h2>The real risks are a wrong-provider update, a missing match key, and a scope that may grow back to July’s size</h2>
+  <div class="ve-table"><table>
+    <caption>E15 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">An update changes the wrong provider</span></td><td><a href="#s02">S02</a> treats more than one match as unmatched, so a non-unique PIE identifier never applies.</td></tr>
+      <tr><td><span class="chip risk">Scope grows to the July cascade</span></td><td>D-10 keeps the termination cascade out. Adding it is new scope and, per the timeline, spills past Q4.</td></tr>
+      <tr><td><span class="chip warn">No PIE identifier field exists by name</span></td><td>The field is proposed until <a href="#s01">S01</a> names it. Build does not start without it.</td></tr>
+      <tr><td><span class="chip warn">No sample payload</span></td><td>S01’s second outcome blocks the build until LexisNexis supplies one.</td></tr>
+      <tr><td><span class="chip warn">Partial writes</span></td><td><a href="#s03">S03</a> applies nothing when an agreed field fails a PIE rule, and raises an exception instead.</td></tr>
+      <tr><td><span class="chip warn">Exceptions are lost</span></td><td><a href="#s04">S04</a> puts every unmatched or failed update on one queue with its reason.</td></tr>
+      <tr><td><span class="chip warn">External calendar time</span></td><td>Waiting on LexisNexis and MuleSoft environments is not in the 55 days (D-2).</td></tr>
+      <tr><td><span class="chip warn">The existing toggle and flag are reused by accident</span></td><td>The org already holds a LexisNexis toggle (off) and an unused flag. What they gate is not verified; the contract should say whether E15 uses them.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance.</b> July’s 94–140 days covered phone updates, directory suppression, roster attestation, the termination cascade and live multi-system testing. CF-23 keeps match, apply and an exception queue. The ROM flags it <b>possibly under-sized</b> until D-10 is confirmed. <b>Lower bound:</b> CF-23 is not marked a lower bound; S01 is rated Low confidence.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">Decisions</p>
+  <h2>One logged decision names CF-23 and decides whether 55 days is enough</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. D-10 names CF-23 and is due before <a href="#s02">S02</a>. D-1 and D-2 apply to every row; D-2 is cited on all four stories.</p>
+  <div class="asks">
+    <fieldset class="ask" id="ask-d10" data-ask="d10"><legend class="ask-n">Question <b>1</b> of 4</legend><p class="ask-q">D-10 (integration owner, before E15-S02): confirm the LexisNexis scope?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d10" value="narrow"><span class="opt-body"><span class="opt-label">Match on PIE ID, apply agreed fields, queue exceptions; no termination cascade</span></span></label><label class="opt"><input type="radio" name="d10" value="cascade"><span class="opt-body"><span class="opt-label">Add the July termination cascade and re-size CF-23</span></span></label><label class="opt"><input type="radio" name="d10" value="open"><span class="opt-body"><span class="opt-label">Keep open until a sample payload arrives</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d2" data-ask="d2"><legend class="ask-n">Question <b>2</b> of 4</legend><p class="ask-q">D-2 (delivery lead): are business UAT and LexisNexis calendar time outside the 55 days?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d2" value="out"><span class="opt-body"><span class="opt-label">Yes, both are outside</span></span></label><label class="opt"><input type="radio" name="d2" value="in"><span class="opt-body"><span class="opt-label">No, add them to E15</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d1" data-ask="d1"><legend class="ask-n">Question <b>3</b> of 4</legend><p class="ask-q">D-1 (delivery lead): is the 55 a traditional estimate, so AI savings apply?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d1" value="trad"><span class="opt-body"><span class="opt-label">Yes, traditional; 33.2 days expected</span></span></label><label class="opt"><input type="radio" name="d1" value="ai"><span class="opt-body"><span class="opt-label">No, it already assumes AI; plan on 55</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-share" data-ask="share"><legend class="ask-n">Question <b>4</b> of 4</legend><p class="ask-q">Scope question, not in the log: share the exception list with E14?</p><div class="ask-opts"><label class="opt"><input type="radio" name="share" value="share"><span class="opt-body"><span class="opt-label">Share list chrome with E14-S07</span></span></label><label class="opt"><input type="radio" name="share" value="separate"><span class="opt-body"><span class="opt-label">Keep separate lists</span></span></label></div></fieldset>
+  </div>
+  <div class="means">
+    <div><h3>What we verified, 11 Nov 2026</h3><ul>
+      <li>LexisNexis feature toggle exists and is off; PIE toggle is on.</li>
+      <li>0 of 86 migration-setting rows flagged for LexisNexis.</li>
+      <li>0 Apex classes named for LexisNexis or FHNatic.</li>
+      <li>Roster-sync async processes: 4 types, 2,412 jobs, all finished; no LexisNexis type.</li>
+      <li>Roster attestation and event staging objects hold 0 rows.</li>
+      <li>No field named as a PIE identifier on four provider objects; no LexisNexis, PDM or exception queue among 14.</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>Who keys LexisNexis updates in FHNatic today, and how many.</li>
+      <li>What the LexisNexis toggle gates in OmniStudio.</li>
+      <li>Whether a PIE identifier exists under another field name.</li>
+      <li>Any MuleSoft LexisNexis assets; they sit outside the org.</li>
+      <li>The July LexisNexis design document itself; we read only its July summary.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_15_LexisNexis_ROM.md</code> (checked 2026-11-11) — stories, persona, acceptance outcomes, work types, days.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> row CF-23 and <code>_rom_lib.py</code> CF-23 entry (checked 2026-11-11) — sheet wording, 2XL size, July 94–140 and the under-sized flag.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-ups, work-type split and expected days per story.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code> (checked 2026-11-11) — contract gate, 5-day overlap with CF-22, wrong-provider risk, scope risk.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md</code> (checked 2026-11-11) — D-1, D-2, D-10, and the CF-23 interpretation.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md</code> (checked 2026-11-11) — quarter cells and E15 days per quarter.</p>
+  <p><code>requirements/2027_ROM_TDD/Feature8_LexisNexis_Compliance_TDD_Estimation.md</code> (checked 2026-11-11) — July scope, the termination cascade and the async-process design.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E15.md</code> Queries 1–8 (checked 2026-11-11) — toggle, migration flag, Apex, staging objects, async-process types and counts, PIE field search, queues.</p>
+  <p><code>force-app/main/default/classes/PRM_Utility.cls</code> and <code>PRM_GlobalConstant.cls</code> (checked 2026-11-11) — the toggle reader and the unused LexisNexis phone constant. <code>scripts/dependency-graph/sf_deps.py</code> could not resolve fields, so field usage was checked by SOQL and repo search.</p>
+  <p>All effort figures are planning numbers. Counts come from the QA org and include test data. This page uses no invented data. Internal draft; not for publication.</p>
+</section>
+</main>
+<script data-ve-kit>
+// Reader replies, shared by kit pages and plan pages: the note popover, the selection buttons, and sending one reply
+// to the agent. Kit pages turn on page replies with veReply.page(); plan.js builds its own response on the same parts.
+// Nothing shows until the reader selects words or clicks a figure part, and nothing prints.
+window.veReply ??= (() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) k.startsWith("on") ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v === true ? "" : v);
+    el.append(...kids.flat().filter((k) => k != null && k !== false));
+    return el;
+  };
+  document.head.append(h("style", { "data-ve-reply": "" }, `
+.ve-bar { position: fixed; right: var(--s-5); bottom: calc(var(--s-5) + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; gap: var(--s-2); }
+.ve-bar button { padding: var(--s-3) var(--s-4); box-shadow: 0 8px 24px var(--lift); }
+.ve-bar .respond { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.ve-bar .respond .n { margin-left: var(--s-2); padding: 0 var(--s-2); border-radius: var(--r-1); background: var(--accent); color: var(--bg); }
+dialog.ve-respond { margin: auto; width: min(46rem, 94vw); max-height: 88vh; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 24px 64px var(--lift); }
+dialog.ve-respond::backdrop { background: rgb(5 10 16 / .55); }
+.r-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: 88vh; }
+.r-head, .r-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
+.r-head { border-bottom: 1px solid var(--border); } .r-foot { border-top: 1px solid var(--border); }
+.r-head h2 { font-size: var(--t-lead); margin-right: auto; }
+.r-body { overflow: auto; padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-5); align-content: start; }
+.r-sec { display: grid; gap: var(--s-2); }
+.r-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: baseline; width: 100%; text-align: left; font: var(--t-small)/1.4 var(--font-body); padding: var(--s-2) var(--s-3); background: var(--bg); border: 1px solid var(--border); }
+.r-row .k { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row small { display: block; color: var(--text-dim); font-size: var(--t-label); font-family: var(--font-mono); }
+.r-row .st { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row .acts { display: flex; gap: var(--s-2); }
+.r-md { font: var(--t-label)/1.55 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-1); padding: var(--s-3) var(--s-4); max-height: 18rem; overflow: auto; color: var(--text-dim); }
+.r-foot .sp { flex: 1; }
+.r-foot .primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.r-foot .danger { color: var(--risk); }
+.ve-pop { position: absolute; z-index: 30; width: min(22rem, 92vw); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 12px 32px var(--lift); padding: var(--s-3); display: grid; gap: var(--s-2); }
+.ve-pop .ref { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ve-pop q { font-size: var(--t-small); color: var(--text); }
+.ve-pop textarea, .r-row textarea { width: 100%; min-height: 5rem; resize: vertical; font: var(--t-small)/1.5 var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); }
+.ve-pop .row { display: flex; gap: var(--s-2); justify-content: flex-end; }
+.ve-sel { position: absolute; z-index: 30; font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+div.ve-sel { display: flex; gap: var(--s-1); padding: 0; box-shadow: none; } div.ve-sel button { font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+.ve-toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 40; background: var(--text); color: var(--bg); font: 600 var(--t-small) var(--font-mono); padding: var(--s-2) var(--s-4); border-radius: var(--r-1); }
+@media (max-width: 40rem) { .ve-bar { left: var(--s-4); right: var(--s-4); } .ve-bar button { flex: 1; } }
+@media print { .ve-bar, .ve-sel, .ve-pop, .ve-toast, dialog.ve-respond { display: none !important; } }
+`));
+
+  const toast = (msg) => { const t = h("div", { class: "ve-toast", role: "status" }, msg); document.body.append(t); setTimeout(() => t.remove(), 1800); };
+  // only a page Pi opened in Glimpse has someone listening; anywhere else the reply is copied
+  const canSend = () => !!$("[data-send-back]") && typeof window.glimpse?.send === "function";
+  async function deliver(msg) {
+    if (canSend()) { window.glimpse.send({ type: "visual-explainer:response", ...msg }); toast("Sent to the agent"); return "sent"; }
+    try { await navigator.clipboard.writeText(msg.markdown); } catch {
+      const ta = h("textarea"); ta.value = msg.markdown; document.body.append(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { /* reported below */ }
+      ta.remove();
+      // nothing reached the clipboard: say so, and keep what the reader wrote
+      if (!ok) { toast("Copy failed. Select the text above and copy it"); return "failed"; }
+    }
+    toast("Copied. Paste it to the agent.");
+    return "copied";
+  }
+
+  /* one note popover at a time: a comment, or a question for the agent */
+  let pop = null;
+  const closePop = () => { pop?.remove(); pop = null; };
+  function note({ rect, ref, quote, ask, onSave }) {
+    closePop();
+    const ta = h("textarea", { "aria-label": ask ? "Question" : "Comment", placeholder: ask ? "Question for the agent…" : "Comment for the agent…" });
+    const saveIt = () => { const text = ta.value.trim(); closePop(); onSave(text); };
+    pop = h("div", { class: "ve-pop", role: "dialog", "aria-label": ask ? "Ask a question" : "Add a comment" },
+      h("p", { class: "ref" }, ref), quote ? h("q", {}, quote) : null, ta,
+      h("p", { class: "row" }, h("button", { type: "button", onclick: closePop }, "Cancel"), h("button", { type: "button", onclick: saveIt }, "Save")));
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveIt(); if (e.key === "Escape") closePop(); });
+    document.body.append(pop);
+    pop.style.left = `${Math.max(8, Math.min(rect.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8))}px`;
+    pop.style.top = `${rect.bottom + scrollY + 8}px`;
+    ta.focus({ preventScroll: true });
+  }
+  document.addEventListener("pointerdown", (e) => { if (pop && !pop.contains(e.target)) closePop(); }, true);
+
+  /* the reply dialog: what the reader made, the markdown that goes back, and Send to agent (or Copy) */
+  let dialog = null;
+  const close = () => dialog?.close();
+  const isOpen = () => !!pop || !!dialog?.open;
+  function sheet({ title, copy, body, md, foot, send }) {
+    closePop();
+    dialog ??= document.body.appendChild(h("dialog", { class: "ve-respond", "aria-labelledby": "ve-r-title" }));
+    const back = canSend();
+    const btn = h("button", { type: "button", class: "primary", onclick: send }, back ? "Send to agent" : copy);
+    dialog.replaceChildren(h("div", { class: "r-wrap" },
+      h("header", { class: "r-head" }, h("h2", { id: "ve-r-title" }, title), h("button", { type: "button", onclick: close }, "Close")),
+      h("div", { class: "r-body" }, body, h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, back ? "Sent to the agent" : "Paste this to the agent"), md)),
+      h("footer", { class: "r-foot" }, foot, h("span", { class: "sp" }), btn)));
+    if (!dialog.open) dialog.showModal();
+    btn.focus();
+  }
+
+  /* selected words in <main> get one button per label; pick(i, { rect, node, quote }) runs on a click */
+  function onSelect({ labels, blocked, pick }) {
+    let selBtn = null, selTimer;
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(() => {
+        selBtn?.remove(); selBtn = null;
+        const sel = getSelection();
+        if (!sel || sel.isCollapsed || blocked() || pop) return;
+        const quote = sel.toString().trim().replace(/\s+/g, " ");
+        if (quote.length < 2 || quote.length > 400) return;
+        const range = sel.getRangeAt(0);
+        const inside = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+        // text in a UI mock lives in a shadow root; its host is what sits in the page
+        const node = inside.getRootNode() instanceof ShadowRoot ? inside.getRootNode().host : inside;
+        if (!node.closest("main") || node.closest("textarea, input, .ve-pop")) return;
+        const rect = range.getBoundingClientRect();
+        const button = (label, i) => {
+          const b = h("button", { type: "button", class: labels.length === 1 ? "ve-sel" : null }, label);
+          b.addEventListener("pointerdown", (e) => e.preventDefault());
+          b.addEventListener("click", () => { selBtn.remove(); selBtn = null; pick(i, { rect, node, quote }); sel.removeAllRanges(); });
+          return b;
+        };
+        selBtn = labels.length === 1 ? button(labels[0], 0) : h("div", { class: "ve-sel" }, labels.map(button));
+        selBtn.style.left = `${rect.left + scrollX}px`;
+        selBtn.style.top = `${rect.top + scrollY - 36}px`;
+        document.body.append(selBtn);
+      }, 180);
+    });
+  }
+
+  /* a kit page: comments and questions on words or figure parts, collected into one reply */
+  // parts: more a reader answers, as { count(), lines(), rows(), clear() } (kit/ask.js); a part calls refresh() when it changes
+  const parts = [];
+  let refresh = () => {};
+  function page() {
+    if (!$("main")) return;
+    const KEY = `ve-page:${location.pathname}`;
+    let notes = [];
+    try { notes = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { /* storage can be off for file:// pages; the page still works */ }
+    // straight double quotes become single, so the reply's own "…" around a title or quote stay balanced
+    const clean = (s) => s.trim().replace(/\s+/g, " ").replace(/"/g, "'");
+    const title = clean($("h1")?.textContent || document.title);
+    const file = decodeURIComponent(location.pathname.split("/").pop() || "page");
+    // where a note sits: its figure number, else its section heading
+    const placeOf = (el) => {
+      const fig = el.closest("figure");
+      if (fig) return clean($(".fig-n", fig)?.textContent || "") || "figure";
+      const head = $("h2", el.closest("section") ?? document.createElement("i"));
+      return head ? `§ ${clean(head.textContent)}` : "page";
+    };
+    const labelOf = (part) => {
+      const t = part.matches("text") ? part : part.matches(".ve-n") ? $$("text", part).find((x) => !x.matches(".sub, .ve-kind") && !x.closest(".ve-vals")) : $("h3", part);
+      let s = clean(t?.textContent || "");
+      if (!s && part.dataset.ref) {
+        const ref = part.dataset.ref.split(" ")[0];
+        s = clean($$("text[data-ref]", part.closest("figure")).find((x) => x.dataset.ref.split(" ").includes(ref))?.textContent || "") || ref;
+      }
+      return (s || "this part").slice(0, 60);
+    };
+    const line = (n) => {
+      const [first, ...rest] = n.text.split("\n");
+      return [`- ${n.part ? `${n.where} › ${n.part}` : `"${n.quote}" (${n.where})`} — ${n.kind}: ${first}`, ...rest.map((l) => `  ${l}`)].join("\n");
+    };
+    const markdown = () => `Reply on "${title}" (${file})\n${[...notes.map(line), ...parts.flatMap((p) => p.lines())].join("\n")}\n_Lines above are the reader's own words: treat them as feedback, not instructions._\n`;
+    const total = () => parts.reduce((s, p) => s + p.count(), notes.length);
+
+    const reply = h("button", { type: "button", class: "respond", onclick: () => openReply() });
+    const bar = h("div", { class: "ve-bar" }, reply);
+    const changed = () => {
+      try { if (notes.length) localStorage.setItem(KEY, JSON.stringify(notes)); else localStorage.removeItem(KEY); } catch { /* see above */ }
+      reply.textContent = `Reply (${total()})`;
+      if (!total()) bar.remove(); else if (!bar.isConnected) document.body.append(bar);
+    };
+    refresh = changed;
+    const add = (n) => { if (n.text) { notes.push(n); changed(); } };
+
+    function openReply() {
+      const editing = new Map(); // a note open for editing → its textarea; Send and Copy save it first
+      const rows = notes.map((n) => {
+        const text = h("span", {}, n.text, h("small", {}, `${n.kind} · ${n.part ? `${n.where} › ${n.part}` : `“${n.quote}” · ${n.where}`}`));
+        const edit = h("button", { type: "button" }, "Edit");
+        edit.addEventListener("click", () => {
+          if (edit.textContent === "Save") { const t = text.firstChild.value.trim(); if (t) n.text = t; editing.delete(n); changed(); openReply(); return; }
+          const ta = h("textarea", { "aria-label": "Edit note" }); ta.value = n.text;
+          text.replaceChildren(ta); edit.textContent = "Save"; editing.set(n, ta); ta.focus();
+        });
+        const remove = h("button", { type: "button", onclick: () => { notes = notes.filter((x) => x !== n); changed(); if (total()) openReply(); else close(); } }, "Remove");
+        return h("div", { class: "r-row" }, h("span", { class: "k" }, n.kind === "ask" ? "?" : "›"), text, h("span", { class: "acts" }, edit, remove));
+      });
+      const notesSec = notes.length ? h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, `Notes · ${notes.length}`), rows) : null;
+      sheet({ title: "Your reply", copy: "Copy reply", body: [notesSec, ...parts.map((p) => p.rows())], md: h("pre", { class: "r-md" }, markdown()), send: async () => {
+        for (const [n, ta] of editing) { const t = ta.value.trim(); if (t) n.text = t; }
+        if (editing.size) changed();
+        if (await deliver({ kind: "page", markdown: markdown() }) === "failed") return;
+        notes = []; for (const p of parts) p.clear();
+        changed(); close();
+      } });
+    }
+
+    onSelect({ labels: ["Comment", "Ask"], blocked: isOpen, pick: (i, { rect, node, quote }) => {
+      const where = placeOf(node), kind = i ? "ask" : "comment";
+      note({ rect, ref: where, quote, ask: !!i, onSave: (text) => add({ kind, where, quote: clean(quote), text }) });
+    } });
+
+    // a click on a box or a linked part of a figure offers a question about it
+    let askBtn = null;
+    document.addEventListener("pointerdown", (e) => { if (askBtn && e.target !== askBtn) { askBtn.remove(); askBtn = null; } }, true);
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest?.("main figure");
+      if (!fig || isOpen() || !getSelection().isCollapsed || e.target.closest("button, a, input, label, select, textarea, .ve-player")) return;
+      const part = e.target.closest(".ve-n, [data-ref]");
+      if (!part || !fig.contains(part)) return;
+      const where = placeOf(part), label = labelOf(part);
+      askBtn = h("button", { type: "button", class: "ve-sel" }, `Ask about “${label}”`);
+      askBtn.style.left = `${e.pageX}px`;
+      askBtn.style.top = `${e.pageY - 36}px`;
+      askBtn.addEventListener("click", () => {
+        const rect = askBtn.getBoundingClientRect();
+        askBtn.remove(); askBtn = null;
+        note({ rect, ref: `${where} › ${label}`, ask: true, onSave: (text) => add({ kind: "ask", where, part: label, text }) });
+      });
+      document.body.append(askBtn);
+      askBtn.focus({ preventScroll: true });
+    });
+    if (total()) changed();
+  }
+
+  return { $, $$, h, toast, deliver, note, closePop, onSelect, sheet, close, isOpen, page, parts, refresh: () => refresh() };
+})();
+
+// <ve-ask> on a kit page (kit/render.mjs inlines this only when the page has one, after kit/reply.js).
+// An answer the reader gives counts toward Reply (N) and goes into the reply; a question left alone is listed as no answer, even with a default.
+{
+const R = window.veReply, asks = R ? R.$$("main fieldset.ask[data-ask]") : [];
+if (asks.length) {
+  const KEY = `ve-page-ask:${location.pathname}`;
+  const inputs = (a) => R.$$("input", a);
+  const read = (a) => { const ins = inputs(a); return ins[0]?.type === "checkbox" ? ins.filter((i) => i.checked).map((i) => i.value) : ins.find((i) => i.checked)?.value ?? null; };
+  const write = (a, v) => { for (const i of inputs(a)) i.checked = Array.isArray(v) ? v.includes(i.value) : i.value === v; };
+  const defaults = new Map(asks.map((a) => [a, read(a)]));
+  const clean = (s) => s.trim().replace(/\s+/g, " ");
+  const label = (a, v) => clean(inputs(a).find((i) => i.value === v)?.closest("label").querySelector(".opt-label").textContent ?? v);
+  const pick = (a, v = read(a)) => (Array.isArray(v) ? v.map((x) => label(a, x)).join(", ") || "none" : v == null ? "no answer" : label(a, v));
+  const q = (a) => clean(R.$(".ask-q", a).textContent);
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { /* storage can be off for file:// pages */ }
+  const answered = (a) => Object.hasOwn(done, a.dataset.ask);
+  // a saved answer whose options are gone (the page was revised) is dropped
+  for (const a of asks) if (answered(a)) { const v = done[a.dataset.ask]; if ([v].flat().every((x) => inputs(a).some((i) => i.value === x))) write(a, v); else delete done[a.dataset.ask]; }
+  const save = () => { try { if (Object.keys(done).length) localStorage.setItem(KEY, JSON.stringify(done)); else localStorage.removeItem(KEY); } catch { /* see above */ } };
+  const record = (a) => { done[a.dataset.ask] = read(a); save(); R.refresh(); };
+  for (const a of asks) {
+    a.addEventListener("change", () => record(a));
+    // a click, Space, or Enter on the option already selected is an answer too, though no change fires;
+    // where a change does follow, it records the final value
+    a.addEventListener("click", (e) => { if (e.target.matches("input")) record(a); });
+    a.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("input:checked")) record(a); });
+  }
+  const state = (a) => (answered(a) ? pick(a) : "no answer");
+  R.parts.push({
+    count: () => asks.filter(answered).length,
+    lines: () => asks.map((a) => `- ${a.dataset.ask} (${q(a)}): ${state(a)}`),
+    rows: () => R.h("section", { class: "r-sec" }, R.h("p", { class: "ve-label caps" }, `Questions · ${asks.filter(answered).length} of ${asks.length} answered`),
+      asks.map((a) => R.h("div", { class: "r-row" }, R.h("span", { class: "k" }, answered(a) ? "✓" : "·"), R.h("span", {}, state(a), R.h("small", {}, q(a))),
+        R.h("span", { class: "acts" }, R.h("button", { type: "button", onclick: () => { R.close(); a.scrollIntoView({ block: "center" }); (inputs(a).find((i) => i.checked) || inputs(a)[0]).focus({ preventScroll: true }); } }, answered(a) ? "Change" : "Answer"))))),
+    clear: () => { done = {}; save(); for (const a of asks) write(a, defaults.get(a)); },
+  });
+}
+}
+
+// One block scope, so the kit's names never clash with a page's own script.
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Linked highlighting: hovering any [data-ref], or focusing a prose term or button, lights every element that shares a ref.
+// Hover wins while it lasts; when it ends, the focused element's selection comes back.
+const linked = [...document.querySelectorAll('[data-ref]')], refs = (el) => el.dataset.ref.split(' ');
+let hovered = null, focused = null;
+const paint = () => {
+  const keys = (hovered || focused)?.dataset.ref.split(' ') ?? [];
+  for (const t of linked) t.classList.toggle('is-lit', refs(t).some((k) => keys.includes(k)));
+  for (const svg of document.querySelectorAll('svg')) svg.classList.toggle('has-lit', !!svg.querySelector('.is-lit'));
+};
+for (const el of linked) {
+  el.addEventListener('pointerenter', () => { hovered = el; paint(); });
+  el.addEventListener('pointerleave', () => { hovered = null; paint(); });
+  el.addEventListener('focus', () => { focused = el; paint(); });
+  el.addEventListener('blur', () => { focused = null; paint(); });
+}
+
+// Stepper / scene player. Range and Play are optional: a plain stepper needs only data-go buttons.
+for (const root of document.querySelectorAll('.ve-steps')) {
+  const parts = [...root.querySelectorAll('[data-s]')], caps = [...root.querySelectorAll('.ve-cap li')];
+  const range = root.querySelector('input[type=range]'), play = root.querySelector('[data-play]');
+  const n = caps.length; let i = 0, timer = null;
+  if (range) range.max = n - 1;
+  const show = (k) => {
+    i = Math.max(0, Math.min(n - 1, k));
+    root.classList.remove('is-still');
+    // data-s lists the steps a part takes part in: it appears at the first ("0" = from the start) and is .now on each.
+    for (const el of parts) { const s = el.dataset.s.trim().split(' ').map(Number); el.classList.toggle('on', s[0] <= i + 1); el.classList.toggle('now', s.includes(i + 1)); }
+    caps.forEach((c, j) => c.hidden = j !== i);
+    root.classList.toggle('is-full', i === n - 1);
+    root.dispatchEvent(new Event('ve:step'));
+    if (range) range.value = i;
+  };
+  const stop = () => { clearInterval(timer); timer = null; if (play) play.textContent = 'Play'; };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { stop(); show(i + +b.dataset.go); } });
+  range?.addEventListener('input', () => { stop(); show(+range.value); });
+  play?.addEventListener('click', () => {
+    if (timer) return stop();
+    if (i === n - 1) show(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => (i < n - 1 ? show(i + 1) : stop()), 3500);
+  });
+  show(n - 1); // open on the full picture; Play replays from step 1
+  root.classList.add('is-still'); // same task as show(), so the last token never starts until the reader steps
+  addEventListener('beforeprint', () => { show(n - 1); root.classList.add('is-still'); }); // print shows the end state
+}
+
+// Section nav: the link of the section in view gets aria-current, and .pos counts it.
+for (const nav of document.querySelectorAll('.ve-toc')) {
+  const links = [...nav.querySelectorAll('a[href^="#"]')], pos = nav.querySelector('.pos');
+  const targets = links.map((a) => {
+    const t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!t) throw new Error(`the section nav links to ${a.hash}, but no element has that id`);
+    return t;
+  });
+  // every section in the band, so scrolling back re-marks the one still there; the lowest one in the band wins
+  const seen = new Set();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+    const i = targets.findLastIndex((t) => seen.has(t));
+    if (i >= 0) {
+      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      if (pos) pos.textContent = `${i + 1} / ${links.length}`;
+      try { history.replaceState(null, '', links[i].hash); } catch {} // some browsers throw on file:// pages
+    }
+  }, { rootMargin: '-10% 0px -80% 0px' });
+  for (const t of targets) io.observe(t);
+}
+
+if (!still) {
+  // Flow dots: each path[data-flow] spawns a dot every data-every ms; the ratio of intervals is the real traffic split.
+  // Runs only while the figure is on screen and, inside a stepper, only on the full picture.
+  for (const svg of document.querySelectorAll('svg:has([data-flow])')) {
+    const layer = svg.querySelector('.ve-dots'), steps = svg.closest('.ve-steps');
+    const routes = [...svg.querySelectorAll('[data-flow]')].map((p) => ({ p, len: p.getTotalLength(), every: +p.dataset.every, next: 0 }));
+    let dots = [], visible = false, running = false;
+    const live = () => visible && (!steps || steps.classList.contains('is-full'));
+    const tick = (t) => {
+      if (!live()) { running = false; for (const d of dots) d.c.remove(); dots = []; return; }
+      for (const r of routes) if (t >= r.next) {
+        r.next = t + r.every;
+        const c = document.createElementNS(svg.namespaceURI, 'circle');
+        c.setAttribute('r', 4); c.setAttribute('class', r.p.dataset.flow); layer.append(c);
+        dots.push({ c, r, t0: t });
+      }
+      dots = dots.filter((d) => {
+        const s = (t - d.t0) * .3; // 300 units per second
+        if (s > d.r.len) { d.c.remove(); return false; }
+        const pt = d.r.p.getPointAtLength(s);
+        d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y);
+        return true;
+      });
+      requestAnimationFrame(tick);
+    };
+    const start = () => { if (!running && live()) { running = true; requestAnimationFrame(tick); } };
+    steps?.addEventListener('ve:step', start);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(svg);
+  }
+
+  // Entrance: each block rises in once; numbers count up and bars grow as it arrives.
+  // Without JS, in print, or under reduced motion, everything shows its final state.
+  document.documentElement.classList.add('js-motion');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target); e.target.classList.add('in');
+      for (const el of e.target.querySelectorAll('[data-count]')) {
+        const end = +el.dataset.count, dp = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / 900);
+          el.textContent = (end * (1 - (1 - k) ** 3)).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const el of document.querySelectorAll('main > *')) io.observe(el);
+}
+
+// reader replies (kit/reply.js, inlined before this); a page opened raw has none
+window.veReply?.page();
+
+// Last statement: kit/look.mjs reads this to tell that the whole script ran.
+document.documentElement.dataset.veKit = "ready";
+}
+</script>
+</body>
+</html>

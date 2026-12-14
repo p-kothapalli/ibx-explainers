@@ -1,0 +1,30 @@
+{
+  "title": "E06 High-volume limits",
+  "slug": "ibx-2027-e06-high-volume",
+  "file": "ibx-2027-e06-high-volume.html",
+  "summary": "In-depth explainer for epic E06 (CF-10): PAR, Off-Cycle, Provider Change and PDM Manual Update move onto the deployed HVP high-volume engine through thin adapters, story by story across seven stories. 144 baseline days, 72.7 expected AI-assisted days, grounded in a live QA check showing 9 processes and 0 of the 4 target flows configured.",
+  "eyebrow": "2027 confirmed features · E06 · CF-10",
+  "group": "2027 confirmed features",
+  "level": 201,
+  "order": 160,
+  "updated": "2026-11-11",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "engine": "visual-explainer",
+  "illustrative": false,
+  "steps": ["ask", "today", "target", "map", "s01", "s02", "s03", "s04", "s05", "s06", "s07", "effort", "depends", "risks", "decisions"],
+  "sources": [
+    { "label": "E06 epic ROM", "path": "requirements/2027_Confirmed_Features_ROM/Epic_06_High_Volume_Limits_ROM.md", "checked": "2026-11-11" },
+    { "label": "Confirmed feature reconciliation", "path": "requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md", "checked": "2026-11-11" },
+    { "label": "ROM sheet rows", "path": "requirements/2027_Confirmed_Features_ROM/_rom_lib.py", "checked": "2026-11-11" },
+    { "label": "Effort analysis", "path": "requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md", "checked": "2026-11-11" },
+    { "label": "Dependencies and risks", "path": "requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md", "checked": "2026-11-11" },
+    { "label": "Clarification log", "path": "requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md", "checked": "2026-11-11" },
+    { "label": "2027 delivery timeline", "path": "requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md", "checked": "2026-11-11" },
+    { "label": "HVP orchestrator source", "path": "force-app/main/default/classes/HVP_AsyncOrchestrator.cls", "checked": "2026-11-11" },
+    { "label": "E06 live QA queries", "path": "requirements/SOQL/2026-11-11_2027Explainer_E06.md", "checked": "2026-11-11" },
+    { "label": "Shared explainer grounding queries", "path": "requirements/SOQL/2026-11-11_2027FeaturesExplainerGrounding.md", "checked": "2026-11-11" },
+    { "label": "Org dependency index", "path": "scripts/dependency-graph/sf_deps.py", "checked": "2026-11-11" }
+  ]
+}

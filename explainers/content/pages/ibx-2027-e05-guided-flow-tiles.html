@@ -1,0 +1,1507 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E05 Guided flow tiles: 20 tiles let specialists work a case in any ready order</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style data-ve-kit>
+/* visual-explainer kit. The renderer inlines this file at <link rel="stylesheet" data-ve-kit>.
+   Tokens sit in :where(), so a page's own :root rules (topic motif, a named palette) always win.
+   A page picks its register with <html data-register="instrument|blueprint|paper|editorial">; Instrument is the default. */
+
+/* scale, shared by every register */
+:where(:root) {
+  color-scheme: light dark;
+  --t-label: .75rem; --t-small: .875rem; --t-body: 1rem; --t-lead: 1.25rem; --t-h2: 1.625rem; --t-h1: clamp(2.25rem, 5.5vw, 4rem);
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --r-1: 4px; --r-2: 10px;
+  --ease: cubic-bezier(.16,1,.3,1); --fast: 150ms; --med: 300ms; --slow: 500ms;
+}
+
+/* Instrument (default): Geist, near-black and amber; dark first */
+:where(:root) {
+  --bg: #0b0d0c; --surface: #121614; --border: #1f2522; --border-bright: #5e6662;
+  --text: #e6ebe8; --text-dim: #919d97; --accent: #f2a93b; --accent-dim: rgba(242,169,59,.14);
+  --ok: #6fcf97; --warn: #e8c547; --risk: #ef6f5c; --info: #6cb6e0;
+  --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  --font-body: 'Geist', 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: var(--font-body); --display-weight: 600;
+  --stage: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root) {
+    --bg: #f4f5f3; --surface: #ffffff; --border: #dfe3e0; --border-bright: #888e8b;
+    --text: #121614; --text-dim: #545e59; --accent: #955700; --accent-dim: rgba(149,87,0,.12);
+    --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890;
+    --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  }
+}
+
+/* Blueprint: IBM Plex, blue-black, a 24px line grid on the stage, r-1 everywhere; dark first */
+:where(:root[data-register="blueprint"]) {
+  --bg: #0d1520; --surface: #132031; --border: #22324a; --border-bright: #596b87;
+  --text: #e3ecf5; --text-dim: #92a6bb; --accent: #ffb547; --accent-dim: rgba(255,181,71,.14);
+  --ok: #6fd3a0; --warn: #e8d36a; --risk: #ff7b6b; --info: #7cc0f0;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-2: 4px;
+  --stage: linear-gradient(color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root[data-register="blueprint"]) {
+    --bg: #f2f6fa; --surface: #ffffff; --border: #d6e0ea; --border-bright: #818f9e;
+    --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --accent-dim: rgba(163,71,0,.12);
+    --ok: #1c7443; --warn: #776300; --risk: #b0341e; --info: #145f99;
+  }
+}
+
+/* Paper: Newsreader headings over Atkinson Hyperlegible, ink blue; light first */
+:where(:root[data-register="paper"]) {
+  --bg: #f7f7f4; --surface: #ffffff; --border: #e3e3dc; --border-bright: #8e8e8a;
+  --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --accent-dim: rgba(44,76,208,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --font-display: 'Newsreader', Georgia, serif; --display-weight: 500;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="paper"]) {
+    --bg: #111316; --surface: #181b1f; --border: #262a30; --border-bright: #62676c;
+    --text: #e8e8e3; --text-dim: #9ba1a9; --accent: #93a6ff; --accent-dim: rgba(147,166,255,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f0806b; --info: #6fb8dc;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* Editorial: Instrument Serif display over Instrument Sans; light first */
+:where(:root[data-register="editorial"]) {
+  --bg: #fbfbf9; --surface: #f1f0ec; --border: #e2e0da; --border-bright: #8c8a85;
+  --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --accent-dim: rgba(204,52,24,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif; --display-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="editorial"]) {
+    --bg: #0f0f0f; --surface: #1a1a19; --border: #2b2a28; --border-bright: #696763;
+    --text: #f2f0eb; --text-dim: #a4a19b; --accent: #ff6e50; --accent-dim: rgba(255,110,80,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f57fa2; --info: #7cb8e8;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* base */
+html { font-size: 17px; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 var(--t-body)/1.6 var(--font-body); text-wrap: pretty; font-kerning: normal; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-dim); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { max-width: 64rem; margin: 0 auto; padding: var(--s-8) var(--s-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+section, figure, header { min-width: 0; }
+header { display: grid; gap: var(--s-4); }
+header + figure { margin-top: calc(var(--s-6) - var(--s-8)); }
+/* text-box trims to cap height and baseline, so gaps are measured from the letters, not the line box */
+h1, h2, .kpi .val { text-box: trim-both cap alphabetic; }
+h1 { font-size: var(--t-h1); line-height: 1.05; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.035em; text-wrap: balance; max-width: 16ch; margin-bottom: var(--s-2); }
+h1 .num { color: var(--accent); font-variant-numeric: tabular-nums; }
+h2 { font-size: var(--t-h2); line-height: 1.2; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.015em; text-wrap: balance; }
+/* section opener: hairline, mono label in columns 1–3, h2 in 4–12, on one baseline */
+.sec-head { display: grid; gap: var(--s-3) var(--s-5); align-items: baseline; border-top: 1px solid var(--border); padding-top: var(--s-5); margin-bottom: var(--s-6); }
+@media (min-width: 52rem) { .sec-head { grid-template-columns: 3fr 9fr; } }
+/* the other opener, a bare label above the h2, gets the same gaps, so the h2 never sits on the figure below */
+section > .ve-label:has(+ h2) { margin-bottom: var(--s-3); }
+section > h2 { margin-bottom: var(--s-6); }
+h3 { font-size: var(--t-body); line-height: 1.3; font-weight: 600; }
+.eyebrow { display: flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ''; width: 1.25rem; height: 2px; background: currentColor; }
+.ve-label { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.caps { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--text); }
+.lead { font-size: var(--t-lead); line-height: 1.5; color: var(--text-dim); max-width: 44ch; }
+.lead b { color: var(--text); font-weight: 600; }
+.meta { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.unit { font-size: .5em; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+code { font: .875em var(--font-mono); font-variant-ligatures: none; }
+/* prose by element, at zero specificity so a page's own rules win: the measure on a section's own text (a card or a table sets
+   its own), code blocks, bare lists, and the gaps between a section's blocks (text to text closer than a block, the line after
+   an h3 closest). The opener keeps its own gaps, so h2 gets none. */
+:where(main, section:not(.sources)) > :where(p, ul, ol) { max-width: 65ch; }
+:where(pre) { font: 500 var(--t-small)/1.55 var(--font-mono); font-variant-ligatures: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); overflow-x: auto; }
+:where(pre) code { font: inherit; }
+:where(main :is(ul, ol):not([class])) { padding-left: 1.25rem; display: grid; gap: var(--s-2); }
+:where(section:not(.sources) > * + :not(h2)) { margin-top: var(--s-5); }
+:where(section:not(.sources) > :is(p, ul, ol) + :is(p, ul, ol)) { margin-top: var(--s-3); }
+:where(section:not(.sources) > h3 + *) { margin-top: var(--s-2); }
+
+/* section nav for 4+ sections: a sticky bar before <main>, aligned to its column; the links alone scroll sideways on a phone, and
+   kit.js marks the section in view */
+.ve-toc { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--s-4); padding: 0 max(var(--s-5), (100% - 64rem) / 2 + var(--s-5)); background: var(--bg); border-bottom: 1px solid var(--border); }
+.ve-toc > div { display: flex; flex: 1; gap: var(--s-1); min-width: 0; padding: var(--s-2) 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.ve-toc > div::-webkit-scrollbar { display: none; }
+.ve-toc a { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); text-decoration: none; padding: var(--s-2); border-radius: var(--r-1); white-space: nowrap; }
+.ve-toc a:hover { color: var(--text); }
+.ve-toc a[aria-current] { color: var(--text); background: var(--accent-dim); }
+.ve-toc .pos { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(body:has(> .ve-toc) main > *) { scroll-margin-top: 4rem; }
+
+/* figure: the stage is a faint dot grid, so nodes read as objects placed on it */
+.frame { background: var(--stage), var(--bg); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-5); overflow-x: auto; }
+figcaption { font-size: var(--t-body); color: var(--text-dim); margin-top: var(--s-3); max-width: 65ch; }
+.fig-n { font: 600 var(--t-label) var(--font-mono); color: var(--text); margin-right: var(--s-2); }
+
+/* diagram kit (references/diagrams.md) */
+/* min-width keeps 14-unit labels >= 12px as rendered; narrow screens scroll the frame instead. kit/render.mjs sets --ve-min for a viewBox wider than 816. */
+.ve-svg { width: 100%; min-width: var(--ve-min, 700px); height: auto; display: block; font: 500 17px var(--font-body); }
+.ve-n .sh { fill: url(#ve-node); stroke: var(--border-bright); stroke-width: 1.5; filter: drop-shadow(0 6px 14px var(--lift)); transition: stroke var(--fast) var(--ease), opacity var(--med) var(--ease); }
+.ve-n .lid { fill: var(--node-top); }
+.ve-n.is-key .sh { fill: color-mix(in srgb, var(--accent) 11%, var(--surface)); stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) var(--halo), transparent)); }
+.ve-n text { fill: var(--text); text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+.ve-n .sub { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-n .gl { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-linejoin: round; }
+.ve-n .ve-kind { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ve-n.is-key .gl { stroke: var(--accent); }
+.ve-e { fill: none; stroke: var(--text-dim); stroke-width: 1.75; marker-end: url(#ve-ah); }
+.ve-e.is-hot { stroke: var(--accent); stroke-width: 2.75; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.ve-e.is-async { stroke-dasharray: 6 5; }
+.ve-el { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.ve-el.l { text-anchor: end; } .ve-el.r { text-anchor: start; }
+/* a dashed boundary around a group, with a mono tag in its corner */
+.ve-bnd { fill: none; stroke: var(--border-bright); stroke-width: 1; stroke-dasharray: 6 5; }
+.ve-bnd-t { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+/* a plain mono label on a drawing (a note, a count); .key and .risk color it */
+.ve-tag { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-tag.key { fill: var(--accent); } .ve-tag.risk { fill: var(--risk); }
+/* a slot in a queue or worker pool; .is-on fills it (.on is the stepper's) */
+.ve-slot { fill: var(--surface); stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-slot.is-on { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.75; }
+/* chart axes and ticks, and their labels */
+.ve-axis { fill: none; stroke: var(--border-bright); stroke-width: 1; }
+.ve-axis-t { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; font-variant-numeric: tabular-nums; }
+/* <ve-flow> on a page: its labels stay at 12 px or more, and a small drawing grows no more than 1.3× (kit/flow.mjs sets both) */
+.ve-svg.ve-flow { min-width: var(--min); max-width: var(--max); }
+/* flags on <ve-flow> parts: new, gone (an arrow also gets ✕) */
+.ve-n.is-new .sh { stroke: var(--ok); stroke-dasharray: 6 4; }
+.ve-n.is-gone .sh { stroke: var(--risk); stroke-dasharray: 3 4; opacity: .7; }
+.ve-n.is-gone text { text-decoration: line-through; }
+.ve-e.is-new { stroke: var(--ok); }
+.ve-e.is-gone { stroke: var(--risk); stroke-dasharray: 3 4; }
+/* a walked machine (references/machines.md): a state that can still reach a broken rule, the shortest way there, and the state
+   that breaks it; later rules win, so the breaking state stays red on the path */
+.ve-n.is-may-break .sh { stroke: var(--warn); } .ve-n.is-may-break:not(.is-key) .sh { fill: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+/* in a stepper the path lights only on its last step, the full picture; elsewhere it is always lit. :where() keeps the
+   condition from adding specificity, so .is-breaks below still wins and the breaking state stays red */
+.ve-n.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) .sh, .ve-e.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) { stroke: var(--accent); }
+.ve-n.is-breaks .sh, .ve-steps .ve-n.is-breaks.now > .sh { stroke: var(--risk); stroke-width: 2.5; stroke-dasharray: 6 3; }
+.ve-x { fill: var(--risk); font: 600 16px var(--font-mono); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+/* <ve-stack>: one bar split in proportion; labels under their segments */
+.ve-stack rect { fill: color-mix(in srgb, var(--text) 9%, var(--surface)); stroke: var(--border-bright); stroke-width: 1.5; }
+.ve-stack rect.hot { fill: var(--accent-dim); stroke: var(--accent); }
+.ve-stack text { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+
+/* numbered callouts and edge numbers (references/diagrams.md): .now fills the current one; .q keeps an edge number quiet until its step */
+.ve-co circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.75; }
+.ve-co text { fill: var(--accent); font: 600 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.ve-co.now circle { fill: var(--accent); } .ve-co.now text { fill: var(--surface); }
+.ve-co.q circle { stroke: var(--border-bright); } .ve-co.q text { fill: var(--text-dim); }
+.ve-co.q.now circle { fill: var(--accent); stroke: var(--accent); } .ve-co.q.now text { fill: var(--surface); }
+
+/* dimension lines (references/diagrams.md) */
+.ve-dim path { fill: none; stroke-width: 1; } .ve-dim .ext { stroke: var(--border-bright); } .ve-dim .ln { stroke: var(--text-dim); }
+.ve-dim text { fill: var(--text); font: 500 14px var(--font-mono); text-anchor: middle; }
+.ve-dim.is-key .ln { stroke: var(--accent); } .ve-dim.is-key text { fill: var(--accent); }
+
+/* flow dots: they travel under the nodes, so a dot enters a box and leaves from the far side */
+[data-flow] { fill: none; stroke: none; }
+.ve-dots circle { fill: var(--text); }
+.ve-dots .hit { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+.ve-steps:not(.is-full) .ve-dots { display: none; }
+
+/* linked highlighting: same data-ref lights up together */
+/* Dim shapes, never text below 4.5:1: unlit labels drop to --text-dim instead of fading. */
+.ve-ref { text-decoration: underline dotted var(--text-dim) 1px; text-underline-offset: .22em; border-radius: var(--r-1); transition: background var(--fast) var(--ease); }
+.ve-ref.is-lit { background: var(--accent-dim); text-decoration-color: var(--accent); }
+svg [data-ref] { transition: opacity var(--med) var(--ease); }
+svg.has-lit path[data-ref]:not(.is-lit), svg.has-lit g[data-ref]:not(.is-lit) .sh { opacity: .25; }
+svg.has-lit g[data-ref]:not(.is-lit) text, svg.has-lit text[data-ref]:not(.is-lit) { fill: var(--text-dim); }
+.ve-n.is-lit .sh { stroke: var(--accent); }
+.ve-e.is-lit { stroke: var(--accent); }
+.ve-el.is-lit { fill: var(--text); }
+.case.is-lit { border-color: var(--accent); }
+
+/* stepper / scene player */
+/* Future steps: shapes stay as a faint outline; their labels are hidden, not faded to an unreadable gray. */
+.ve-steps [data-s] { transition: opacity var(--slow) var(--ease), stroke-dashoffset var(--slow) var(--ease); }
+.ve-steps [data-s]:not(.on) { opacity: .15; }
+.ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 0; }
+.ve-steps path[pathLength][data-s] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ve-steps path[pathLength][data-s].on { stroke-dashoffset: 0; }
+.ve-steps .ve-n.now > .sh { stroke: var(--accent); }
+/* replay: the edges that fired light until the full picture, and each token runs its path once, after --d; edges and nodes still show the step without tokens */
+.ve-steps:not(.is-full) .ve-e.now { stroke: var(--accent); stroke-width: 2.75; }
+.ve-tok { fill: var(--accent); visibility: hidden; }
+.ve-steps:not(.is-still) .ve-tok.now { visibility: visible; animation: ve-run var(--dur, 900ms) ease-in-out var(--d, 0ms) both; }
+@keyframes ve-run { from { offset-distance: 0%; opacity: 0; } 10%, 75% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+/* a part that comes and goes (a queued job, a busy slot): shown only on the steps its data-s lists, arriving after --d */
+.ve-steps .ve-at { transition: opacity var(--med) var(--ease); }
+.ve-steps .ve-at:not(.now) { opacity: 0; }
+.ve-steps .ve-at.now { transition-delay: var(--d, 0ms); }
+/* a changing value: one text per step at one spot; the latest step's shows, swapped without a crossfade */
+/* zero-specificity parent, so a value inside a node, a dimension, or a stack keeps that part's own fill and font */
+:where(.ve-vals) text { fill: var(--text-dim); } :where(.ve-vals) .sub { font: 500 14px var(--font-mono); }
+.ve-steps .ve-vals text { transition: none; }
+.ve-vals text.on:has(~ text.on) { opacity: 0; }
+.ve-player { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); }
+.ve-cap { grid-column: 1 / -1; list-style: none; padding: 0; min-height: 3.2em; }
+.ve-cap li::before { content: attr(data-n); font: 600 var(--t-label) var(--font-mono); color: var(--accent); margin-right: var(--s-3); font-variant-numeric: tabular-nums; }
+.ve-player input { accent-color: var(--accent); min-width: 0; }
+button { font: 500 var(--t-small) var(--font-mono); color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); cursor: pointer; transition: border-color var(--fast) var(--ease); }
+button:hover, button:focus-visible { border-color: var(--accent); }
+
+/* KPI strip: one frame, cells split by hairlines, each number with its picture. Flex, so a wrapped last row stretches instead of leaving an empty gray cell. */
+.kpis { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
+.kpi { flex: 1 1 14rem; background: var(--surface); padding: var(--s-5); display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-3); min-width: 0; }
+.kpi .val { font: 600 2.75rem/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.ve-waffle { align-self: end; width: 11rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-waffle text { fill: var(--text-dim); dominant-baseline: central; }
+.ann { fill: none; stroke: var(--text-dim); stroke-width: 1; }
+.ve-bars { align-self: end; width: 100%; max-width: 16rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-bars text { fill: var(--text-dim); dominant-baseline: central; }
+.ve-bars rect { fill: var(--border-bright); transform-box: fill-box; transform-origin: left; transition: transform 900ms var(--ease) 150ms; }
+.ve-bars .hot { fill: var(--accent); }
+.ve-bars .hot + text { fill: var(--text); }
+
+/* small multiples: one mini diagram per case; the changed part takes the case's status color */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: var(--s-4); }
+.case { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); display: grid; gap: var(--s-3); align-content: start; transition: border-color var(--fast) var(--ease); }
+.case[data-st=ok] { --st: var(--ok); } .case[data-st=warn] { --st: var(--warn); } .case[data-st=risk] { --st: var(--risk); }
+.ve-mini { width: 100%; height: auto; font: 600 15px var(--font-body); }
+.ve-mini .ve-n .sh { filter: none; }
+/* a .cases column is never under 14.5rem, so a mini is ≥ 211 px and 14 units render ≥ 12.3 px */
+.ve-mini .ve-n .sub { font-size: 14px; }
+.ve-mini .is-st.ve-e { stroke: var(--st); stroke-width: 2.75; }
+.ve-mini .is-st .sh { stroke: var(--st); stroke-width: 2; }
+.ve-mini .is-st .sub { fill: var(--st); }
+.ve-mini .is-off { stroke-dasharray: 5 4; }
+.ve-mini .ve-e.is-off { opacity: .35; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); padding: 2px var(--s-2); border: 1px solid currentColor; border-radius: var(--r-1); white-space: nowrap; justify-self: start; }
+.chip::before { content: ''; width: .5rem; height: .5rem; background: currentColor; }
+.chip.ok { color: var(--ok); } .chip.ok::before { border-radius: 50%; }
+.chip.warn { color: var(--warn); } .chip.warn::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.chip.risk { color: var(--risk); }
+
+/* a table: a scroll frame, the header in the label style, row rules only; .num cells are right-aligned numbers */
+.ve-table { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+.ve-table table { border-collapse: collapse; width: 100%; font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+.ve-table th, .ve-table td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.ve-table thead th { background: var(--surface); font: 600 var(--t-label)/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.ve-table tbody th { font-weight: 600; }
+.ve-table tbody tr:last-child > * { border-bottom: 0; }
+.ve-table .num { text-align: right; font-family: var(--font-mono); }
+.ve-table td small { display: block; color: var(--text-dim); font-size: var(--t-small); }
+
+details { border-top: 1px solid var(--border); padding-top: var(--s-4); color: var(--text-dim); font-size: var(--t-body); }
+summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bottom: var(--s-2); }
+/* sources stay visible: readers check them without hunting for a toggle */
+.sources { border-top: 1px solid var(--border); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
+
+/* entrance: blocks rise in once; bars grow as their block arrives (JS adds .js-motion only when motion is allowed) */
+.js-motion main > * { transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js-motion main > :not(.in) { opacity: 0; transform: translateY(1rem); }
+.js-motion main > :not(.in) .ve-bars rect { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ve-tok { display: none; } }
+
+@media print {
+  /* Print uses the register's light foregrounds on white, every step fully drawn, and no effects. */
+  :where(:root) { --bg: #fff; --surface: #fff; --border: #dfe3e0; --border-bright: #888e8b; --text: #121614; --text-dim: #545e59; --accent: #955700; --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890; --node-top: #fff; }
+  :where(:root[data-register="blueprint"]) { --border: #d6e0ea; --border-bright: #818f9e; --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --warn: #776300; --info: #145f99; }
+  :where(:root[data-register="paper"]) { --border: #e3e3dc; --border-bright: #8e8e8a; --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94; }
+  :where(:root[data-register="editorial"]) { --border: #e2e0da; --border-bright: #8c8a85; --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94; }
+  .ve-player button, .ve-player input, .ve-dots { display: none; }
+  .ve-toc { display: none; }
+  .frame { overflow: visible; background: #fff; } .ve-svg, .ve-svg.ve-flow { min-width: 0; }
+  .frame, .case, .kpi { break-inside: avoid; } h2 { break-after: avoid; }
+  svg * { filter: none !important; }
+  .js-motion main > * { opacity: 1 !important; transform: none !important; }
+  .js-motion .ve-bars rect { transform: none !important; }
+  .ve-steps [data-s]:not(.on), .ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 1; }
+  .ve-steps .ve-at:not(.now) { opacity: 0; }
+  .ve-steps path[pathLength][data-s] { stroke-dashoffset: 0; }
+  .ve-tok, .ve-vals text:not(:last-child) { display: none; }
+}
+/* <ve-ask> on a kit page (inlined only when the page has one; plans have their own in plan/plan.css) */
+.ask { border: 1px solid var(--border-bright); border-radius: var(--r-1); background: var(--surface); padding: var(--s-4) var(--s-5) var(--s-5); display: grid; gap: var(--s-3); min-width: 0; max-width: 46rem; margin: var(--s-4) 0; }
+.ask legend { float: left; width: 100%; padding: 0; font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ask legend b { color: var(--text); font-weight: 600; }
+.ask-q { font-weight: 600; font-size: var(--t-lead); line-height: 1.35; }
+.ask-opts { display: grid; gap: var(--s-2); }
+.ask.row .ask-opts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.opt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: start; padding: var(--s-3) var(--s-4); border: 1px solid var(--border); border-radius: var(--r-1); background: var(--bg); cursor: pointer; }
+.opt:hover { border-color: var(--border-bright); }
+.opt:has(input:checked) { border-color: var(--text); background: color-mix(in srgb, var(--text) 5%, var(--surface)); }
+.opt input { margin-top: .3em; accent-color: var(--accent); width: 1rem; height: 1rem; }
+.opt-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); min-width: 0; }
+.opt-label { font-weight: 500; }
+.sug { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.opt small { flex-basis: 100%; display: block; color: var(--text-dim); font-size: var(--t-small); }
+@media print { .ask { break-inside: avoid; } }
+</style>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-warn { fill: var(--warn); font-weight: 600; }
+svg .t-risk { fill: var(--risk); font-weight: 600; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .bz { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .seg { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .box { fill: var(--bg); stroke: var(--border-bright); stroke-width: 1.5; }
+svg .box-off { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .box-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 6 4; }
+svg .box-warn { fill: none; stroke: var(--warn); stroke-width: 2.5; stroke-dasharray: 6 4; }
+svg .box-ok { fill: none; stroke: var(--ok); stroke-width: 2.5; }
+svg .ln { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.meta, .sources p, section p, section li, td, dd { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3, .means h4 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.means ul { margin: 0; padding-left: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story p:last-child { margin: 0; }
+.gwt { margin: var(--s-2) 0 0; }
+.gwt span { display: block; }
+.facts { color: var(--text-dim); }
+.dr { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--s-2) var(--s-4); max-width: 80ch; margin: 0; }
+.dr dt { font-weight: 600; }
+.dr dd { margin: 0; }
+@media (max-width: 40rem) { .dr { grid-template-columns: 1fr; } .dr dd { margin-bottom: var(--s-3); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ve-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="ve-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--node-top)"/><stop offset="1" style="stop-color:var(--surface)"/></linearGradient>
+    <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
+    <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
+  </defs>
+</svg>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#s04">S04</a><a href="#s05">S05</a><a href="#s06">S06</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a> · <a href="ibx-2027-e04-tile-framework.html">E04 tile framework</a></p>
+  <p class="eyebrow">2027 confirmed features · E05 · CF-15</p>
+  <h1><span class="num">20 tiles</span> let specialists work a credentialing case in any ready order</h1>
+  <p class="lead">Credentialing review and QC run today as guided flows that must be walked in one order. <b>E05 builds 20 tiles on the E04 shell, so a specialist can finish what is ready and come back to what is not:</b> 89 baseline days, about 46.5 expected.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Flows checked in QA on 11 Nov 2026</span> <span class="chip warn">Pair possibly under-sized</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 420" aria-label="E05 is 89 days for 20 tiles. A tile-list story, S01, gates the build. Inside E05 sit the merged Application Review and verification tiles (S02, 21 days), CAQH document tiles (S03, 13 days), credentialing QC tiles (S04, 16 days), PDM QC tiles (S05, 16 days) and resume across all tiles (S06, 15 days). Underneath is the tile shell from E04-S01, 21 days, funded in CF-09. CAQH retrieval from E01 feeds the document tiles and is not funded here." role="img" style="--ve-min: 943px">
+    <rect class="ve-bnd" x="240" y="30" width="600" height="300" rx="8"/>
+    <text class="ve-bnd-t" x="252" y="50">proposed · E05 · CF-15 · 89 days · 20 tiles (D-6)</text>
+
+    <path class="ve-e" d="M190 185 H240"/>
+    <text class="ve-el" x="215" y="176">gates</text>
+    <path class="ve-e" d="M540 360 V332"/>
+    <text class="ve-el r" x="550" y="350">hosts the tiles</text>
+    <path class="ve-e" d="M880 100 H820"/>
+    <text class="ve-el" x="850" y="92">file</text>
+
+    <g class="ve-n is-key"><rect class="sh" x="20" y="150" width="170" height="70" rx="6"/><text x="105" y="177">S01 tile list</text><text class="sub" x="105" y="201">8 d · Q1 gate</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="260" y="70" width="270" height="60" rx="6"/><text x="395" y="92">Merged review</text><text class="sub" x="395" y="114">S02 · App Review + PSV · 21 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="550" y="70" width="270" height="60" rx="6"/><text x="685" y="92">CAQH document tiles</text><text class="sub" x="685" y="114">S03 · 13 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="260" y="150" width="270" height="60" rx="6"/><text x="395" y="172">Credentialing QC tiles</text><text class="sub" x="395" y="194">S04 · 16 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="550" y="150" width="270" height="60" rx="6"/><text x="685" y="172">PDM QC tiles</text><text class="sub" x="685" y="194">S05 · 16 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="260" y="230" width="560" height="60" rx="6"/><text x="540" y="252">Resume any ready tile</text><text class="sub" x="540" y="274">S06 · 15 d · across all 20</text></g>
+    <g class="ve-n dash"><rect class="sh" x="240" y="360" width="600" height="50" rx="6"/><text x="540" y="378">Tile shell · E04-S01 · 21 d</text><text class="sub" x="540" y="398">funded in CF-09, not here</text></g>
+    <g class="ve-n dash"><rect class="sh" x="880" y="70" width="200" height="60" rx="6"/><text x="980" y="92">CAQH retrieval</text><text class="sub" x="980" y="114">E01 · not here</text></g>
+    <text class="ve-tag" x="880" y="200">July design: about</text>
+    <text class="ve-tag" x="880" y="222">55 tiles in 5 flows</text>
+    <text class="ve-tag key" x="880" y="256">2027 plan: 20 tiles</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>E05 pays only for tile content and order-free working; the shell and the CAQH retrieval it stands on are funded in other epics.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="89">89</span><span class="unit">days</span></span><small>712 hours · CF-15 · 3XL</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="47">47</span><span class="unit">days</span></span><small>46.5 expected · 47.7% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="6">6</span><span class="unit">stories</span></span><small>3 Credentialing · 2 NM QC · 1 PDM</small></div>
+  <div class="kpi"><span class="ve-label">Tiles sized</span><span class="val"><span data-count="20">20</span><span class="unit">tiles</span></span><small>July sized about 55 · D-6 open</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">The ask</p>
+  <h2>The sheet asks for tiles instead of a fixed order, and quotes two tile counts</h2>
+  <div class="means">
+    <div><h3>Sheet wording · CF-15 · 3XL</h3><p>Feature: “Increase flexibility of guided flows so items do not have to be worked in specific orders (tile based approach).” Sub-feature: “Includes QC flows – need to revisit process (Cred and PDM).” Detail: “Tile Design, Merge app Review and PSV, CAQH documents, (60+8), Total Tiles = 20 tiles.”</p></div>
+    <div><h3>Our reading</h3><p>Twenty tiles on the E04 shell: a merged Application Review and primary-source verification (PSV) review, CAQH document tiles, credentialing QC, PDM QC, and order-free resume. Default D-6 sizes the row to 20 tiles. The “(60+8)” note is not resolved.</p></div>
+    <div class="out"><h3>Not included</h3><p>The tile shell (CF-09, <a href="ibx-2027-e04-tile-framework.html">E04</a>), CAQH document retrieval (CF-01, <a href="ibx-2027-e01-cred-agent.html">E01</a>), the Credentialing-to-PDM handoff (CF-18), and business UAT (D-2).</p></div>
+  </div>
+  <p>The sheet sizes the row at <b>89 days</b> and the ROM allocates all 89 to six stories, so the row reconciles with zero difference. Three personas feel the fixed order: the <b>Credentialing Specialist</b> in the review, the <b>Network Management QC Specialist</b> in credentialing QC, and the <b>PDM Specialist</b> in PDM QC. None is marked “proposed — confirm” in the ROM.</p>
+  <div class="note"><p><span class="chip warn">July 200–255 days, for the pair</span> July sized a full tile redesign at 200–255 days for about 55 tiles. That covers the shell and the tiles, so it compares with CF-09 plus CF-15 together: 55 + 89 = 144 days. The ROM marks the pair <b>possibly under-sized</b>. The flag sits on the pair, not on E05 alone, and eases if the real scope is 20 tiles. <a href="#risks">Risks</a> shows the gap.</p></div>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">Today</p>
+  <h2>Review and QC are guided flows walked in one order, and no tile part exists in the org</h2>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="A Credentialing Specialist opens the Case Manager record, launches Application Review, then primary-source verification, then the case goes to QC, where Network Management QC works the PDA QC flow. PDM work has its own QC flows."><g><path class="ve-e" data-s="2" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="2" x="218" y="39">launches</text></g><g><path class="ve-e is-hot" data-s="3" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="3" x="482" y="39">then</text></g><g><path class="ve-e is-hot" data-s="4" pathLength="1" d="M684 48H808"/><text class="ve-el" data-s="4" x="746" y="39">then QC</text></g><g><path class="ve-e" data-s="5" pathLength="1" d="M156 168H280"/><text class="ve-el" data-s="5" x="218" y="159">then QC</text></g><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M684 48H808')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M156 168H280')"/><g class="ve-n" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case Manager</text><text class="sub" x="70" y="46">record page</text></g><g class="ve-n" data-s="2" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">App Review</text><text class="sub" x="70" y="46">v29 · 1 step</text></g><g class="ve-n" data-s="3" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PSV review</text><text class="sub" x="70" y="46">v51 · 6 steps</text></g><g class="ve-n is-key" data-s="4" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PDA QC</text><text class="sub" x="70" y="46">v16 · 9 steps</text></g><g class="ve-n" data-s="5" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PDM work</text><text class="sub" x="70" y="46">PDM case</text></g><g class="ve-n" data-s="5" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Updates QC</text><text class="sub" x="70" y="46">v20 · 6 steps</text></g></svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/5">The Credentialing Specialist opens the Case Manager record; a button launcher on that page opens the guided flows.</li>
+        <li data-n="2/5">Application Review runs first: one step that hosts five embedded sub-flows.</li>
+        <li data-n="3/5">Primary-source verification follows as a second flow of six steps in sequence.</li>
+        <li data-n="4/5">The case then goes to QC; Network Management QC works the PDA QC flow, nine steps in order.</li>
+        <li data-n="5/5">PDM work has separate QC flows; Manual Updates QC alone has six steps.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 2</span>Every box here is an active guided flow in QA; each one is a sequence, and the credentialing review is two sittings before QC starts.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 236" aria-label="Top-level steps in the active version of each flow: Re-cred QC 28, PDA QC 9, PSV review 6 plus 5 sub-flows, Manual Updates QC 6, Re-cred QC update 4, Application Review 1 plus 5 sub-flows." role="img" style="--ve-min: 858px">
+      <text class="t" x="20" y="44">Re-cred QC · v13</text><rect class="bs" x="300" y="30" width="560" height="18"/><text class="t-num" x="870" y="44">28 steps</text>
+      <text class="t" x="20" y="80">PDA QC · v16</text><rect class="bs" x="300" y="66" width="180" height="18"/><text class="t-num" x="490" y="80">9 steps</text>
+      <text class="t" x="20" y="116">PSV review · v51</text><rect class="bs" x="300" y="102" width="120" height="18"/><text class="t-num" x="430" y="116">6 steps + 5 sub-flows</text>
+      <text class="t" x="20" y="152">Manual Updates QC · v20</text><rect class="bs" x="300" y="138" width="120" height="18"/><text class="t-num" x="430" y="152">6 steps</text>
+      <text class="t" x="20" y="188">Re-cred QC update · v3</text><rect class="bs" x="300" y="174" width="80" height="18"/><text class="t-num" x="390" y="188">4 steps</text>
+      <text class="t" x="20" y="224">App Review · v29</text><rect class="bs" x="300" y="210" width="20" height="18"/><text class="t-num" x="330" y="224">1 step + 5 sub-flows</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 3</span>Re-credentialing QC is the longest fixed sequence, 28 steps; App Review’s single step hides five sub-flows run in order.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>What exists in QA for tiles today, checked 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Part</th><th scope="col" class="num">In QA</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><td>Active review and QC guided flows <small>App Review, PSV, PDA QC, re-cred QC, PDM-side QC and Ancillary variants</small></td><td class="num">24</td><td><span class="chip ok">Existing</span></td></tr>
+      <tr><td>Tile board, tile card or progress components</td><td class="num">0</td><td><span class="chip risk">None</span> <small>the June 2026 tile POC is not in the org</small></td></tr>
+      <tr><td>Per-tile status or session objects</td><td class="num">0</td><td><span class="chip risk">None</span> <small>July proposed two; neither exists</small></td></tr>
+      <tr><td>Editors a tile could open <small>credentials, contact, provider and address action centers</small></td><td class="num">4</td><td><span class="chip ok">Existing</span></td></tr>
+      <tr><td>Button launcher on the Case Manager record page</td><td class="num">1</td><td><span class="chip ok">Existing</span> <small>org index: used by the Case Manager record page</small></td></tr>
+      <tr><td>File viewers <small>content document and SDS file view</small></td><td class="num">2</td><td><span class="chip ok">Existing</span></td></tr>
+      <tr><td>CAQH compare component</td><td class="num">0</td><td><span class="chip warn">Source only</span> <small>in local source, not deployed</small></td></tr>
+    </tbody>
+  </table></div>
+  <p>The number that shows the pain is <b>28 steps</b> in a fixed order for re-credentialing QC. The July design (1 July 2026) names the other pains: Application Review and PSV are two sittings although the business does them together, and “Save for Later” stores the whole flow as one block, which fails on large cases. We did not reproduce the save failure in QA, so that is not verified. Which PDM-side QC flows count as “PDM QC” is also not verified; QA has six candidates.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">Target</p>
+  <h2>A blocked item stops one tile, not the whole review</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="Illustrative. Today five steps run in a chain; when step 3 is blocked, steps 4 and 5 are locked and all later work waits. With tiles, the same five items are independent; tile 3 waits, tiles 1, 2 and 4 are saved and tile 5 is ready." role="img" style="--ve-min: 858px">
+      <text class="t" x="20" y="88">Today</text>
+      <path class="ve-e" d="M250 83 H280"/><path class="ve-e" d="M400 83 H430"/><path class="ve-e" d="M550 83 H580"/><path class="ve-e" d="M700 83 H730"/>
+      <rect class="box" x="130" y="55" width="120" height="56" rx="6"/><text class="t" x="190" y="79" text-anchor="middle">Step 1</text><text class="t-ok" x="190" y="100" text-anchor="middle">✓ done</text>
+      <rect class="box" x="280" y="55" width="120" height="56" rx="6"/><text class="t" x="340" y="79" text-anchor="middle">Step 2</text><text class="t-ok" x="340" y="100" text-anchor="middle">✓ done</text>
+      <rect class="box-risk" x="430" y="55" width="120" height="56" rx="6"/><text class="t" x="490" y="79" text-anchor="middle">Step 3</text><text class="t-risk" x="490" y="100" text-anchor="middle">✕ blocked</text>
+      <rect class="box-off" x="580" y="55" width="120" height="56" rx="6"/><text class="t-dim" x="640" y="79" text-anchor="middle">Step 4</text><text class="t-dim" x="640" y="100" text-anchor="middle">locked</text>
+      <rect class="box-off" x="730" y="55" width="120" height="56" rx="6"/><text class="t-dim" x="790" y="79" text-anchor="middle">Step 5</text><text class="t-dim" x="790" y="100" text-anchor="middle">locked</text>
+      <text class="t-risk" x="870" y="79">all later</text><text class="t-risk" x="870" y="100">steps wait</text>
+
+      <text class="t" x="20" y="228">With tiles</text>
+      <rect class="box" x="130" y="195" width="120" height="56" rx="6"/><text class="t" x="190" y="219" text-anchor="middle">Tile 1</text><text class="t-ok" x="190" y="240" text-anchor="middle">✓ saved</text>
+      <rect class="box" x="280" y="195" width="120" height="56" rx="6"/><text class="t" x="340" y="219" text-anchor="middle">Tile 2</text><text class="t-ok" x="340" y="240" text-anchor="middle">✓ saved</text>
+      <rect class="box-warn" x="430" y="195" width="120" height="56" rx="6"/><text class="t" x="490" y="219" text-anchor="middle">Tile 3</text><text class="t-warn" x="490" y="240" text-anchor="middle">waits</text>
+      <rect class="box" x="580" y="195" width="120" height="56" rx="6"/><text class="t" x="640" y="219" text-anchor="middle">Tile 4</text><text class="t-ok" x="640" y="240" text-anchor="middle">✓ saved</text>
+      <rect class="box" x="730" y="195" width="120" height="56" rx="6"/><text class="t" x="790" y="219" text-anchor="middle">Tile 5</text><text class="t-dim" x="790" y="240" text-anchor="middle">ready</text>
+      <text class="t-ok" x="870" y="219">only that</text><text class="t-ok" x="870" y="240">tile waits</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 4</span>For the specialist the change is one rule: missing information pauses its own tile, and every other ready tile stays open to work.</figcaption>
+  </figure>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 250" aria-label="Illustrative replay of six tiles on the proposed tile shell. Malpractice is done first. License waits for missing information while CAQH documents and Work history are done. The specialist leaves and returns; saved tiles stay saved and Education and Taxonomy are done. Finish is refused while License is open. When License is done, finish is allowed." role="img" style="--ve-min: 858px">
+      <rect class="ve-bnd" x="10" y="20" width="980" height="150" rx="8"/>
+      <text class="ve-bnd-t" x="22" y="40">E04 tile shell · proposed · tile names are illustrative</text>
+      <rect class="box" x="25" y="55" width="145" height="90" rx="6"/><text class="t" x="97.5" y="92" text-anchor="middle">Education</text>
+      <rect class="box" x="185" y="55" width="145" height="90" rx="6"/><text class="t" x="257.5" y="92" text-anchor="middle">License</text>
+      <rect class="box" x="345" y="55" width="145" height="90" rx="6"/><text class="t" x="417.5" y="92" text-anchor="middle">Malpractice</text>
+      <rect class="box" x="505" y="55" width="145" height="90" rx="6"/><text class="t" x="577.5" y="92" text-anchor="middle">CAQH docs</text>
+      <rect class="box" x="665" y="55" width="145" height="90" rx="6"/><text class="t" x="737.5" y="92" text-anchor="middle">Work history</text>
+      <rect class="box" x="825" y="55" width="145" height="90" rx="6"/><text class="t" x="897.5" y="92" text-anchor="middle">Taxonomy</text>
+
+      <g class="ve-at" data-s="1 2 3"><text class="t-dim" x="97.5" y="124" text-anchor="middle">ready</text></g>
+      <g class="ve-at" data-s="4 5 6"><rect class="box-ok" x="25" y="55" width="145" height="90" rx="6"/><text class="t-ok" x="97.5" y="124" text-anchor="middle">✓ saved</text></g>
+      <g class="ve-at" data-s="1 2"><text class="t-dim" x="257.5" y="124" text-anchor="middle">ready</text></g>
+      <g class="ve-at" data-s="3 4 5"><rect class="box-warn" x="185" y="55" width="145" height="90" rx="6"/><text class="t-warn" x="257.5" y="124" text-anchor="middle">waiting</text></g>
+      <g class="ve-at" data-s="6"><rect class="box-ok" x="185" y="55" width="145" height="90" rx="6"/><text class="t-ok" x="257.5" y="124" text-anchor="middle">✓ saved</text></g>
+      <g class="ve-at" data-s="1"><text class="t-dim" x="417.5" y="124" text-anchor="middle">ready</text></g>
+      <g class="ve-at" data-s="2 3 4 5 6"><rect class="box-ok" x="345" y="55" width="145" height="90" rx="6"/><text class="t-ok" x="417.5" y="124" text-anchor="middle">✓ saved</text></g>
+      <g class="ve-at" data-s="1 2"><text class="t-dim" x="577.5" y="124" text-anchor="middle">ready</text></g>
+      <g class="ve-at" data-s="3 4 5 6"><rect class="box-ok" x="505" y="55" width="145" height="90" rx="6"/><text class="t-ok" x="577.5" y="124" text-anchor="middle">✓ saved</text></g>
+      <g class="ve-at" data-s="1 2"><text class="t-dim" x="737.5" y="124" text-anchor="middle">ready</text></g>
+      <g class="ve-at" data-s="3 4 5 6"><rect class="box-ok" x="665" y="55" width="145" height="90" rx="6"/><text class="t-ok" x="737.5" y="124" text-anchor="middle">✓ saved</text></g>
+      <g class="ve-at" data-s="1 2 3"><text class="t-dim" x="897.5" y="124" text-anchor="middle">ready</text></g>
+      <g class="ve-at" data-s="4 5 6"><rect class="box-ok" x="825" y="55" width="145" height="90" rx="6"/><text class="t-ok" x="897.5" y="124" text-anchor="middle">✓ saved</text></g>
+
+      <g class="ve-vals">
+        <text class="t" data-s="1" x="20" y="212">Board opens · 0 of 6 saved</text>
+        <text class="t" data-s="2" x="20" y="212">Malpractice done first · 1 of 6 saved</text>
+        <text class="t" data-s="3" x="20" y="212">License waits for missing information · two other tiles done</text>
+        <text class="t" data-s="4" x="20" y="212">Specialist leaves and returns · saved tiles kept · 5 of 6 saved</text>
+        <text class="t-risk" data-s="5" x="20" y="212">✕ Finish refused · License is still open</text>
+        <text class="t-ok" data-s="6" x="20" y="212">✓ Finish allowed · 6 of 6 saved</text>
+      </g>
+    </svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">The review opens as a board of tiles; every tile with its information present is ready.</li>
+        <li data-n="2/6">The specialist starts with Malpractice, not the first tile, and it saves on its own.</li>
+        <li data-n="3/6">License is missing information, so it waits; CAQH documents and Work history are still worked and saved.</li>
+        <li data-n="4/6">The specialist leaves the case and comes back later; saved tiles stay saved, and two more are done.</li>
+        <li data-n="5/6">Finish is refused because a required tile is open, and the page names it: License.</li>
+        <li data-n="6/6">Once License is done, finish is allowed and the review is complete.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 5</span>The six rules in this replay come from the acceptance outcomes of S02 and S06; the tile names are illustrative, taken from the July design, and the real list is S01’s output.</figcaption>
+  </figure>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">Story map</p>
+  <h2>A signed 20-tile list and the E04 shell come first; four tile stories and resume follow</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 340" aria-label="E04-S01 shell and E05-S01 tile list both gate S02 merged review, S04 credentialing QC and S05 PDM QC. S02 leads to S06 resume and S03 CAQH documents. The shell also feeds S06. E01-S03 retrieval feeds S03." role="img" style="--ve-min: 858px">
+      <path class="ln" d="M220 80 H300"/>
+      <path class="ln" d="M220 270 H300"/>
+      <path class="ln" d="M300 68 V288"/>
+      <path class="ve-e" d="M300 68 H360"/>
+      <path class="ve-e" d="M300 178 H360"/>
+      <path class="ve-e" d="M300 288 H360"/>
+      <text class="t-dim" x="120" y="175" text-anchor="middle">both gate S02, S04, S05</text>
+      <path class="ve-e" d="M120 50 V20 H840 V40"/>
+      <text class="ve-el" x="480" y="14">shell</text>
+      <path class="ve-e" d="M580 62 H720"/>
+      <text class="ve-el" x="650" y="54">then</text>
+      <path class="ve-e" d="M580 78 H650 V178 H720"/>
+      <text class="ve-el r" x="656" y="140">then</text>
+      <path class="ve-e" d="M840 260 V206"/>
+      <text class="ve-el r" x="848" y="238">file</text>
+
+      <g class="ve-n dash"><rect class="sh" x="20" y="50" width="200" height="60" rx="6"/><text x="120" y="72">E04-S01 shell</text><text class="sub" x="120" y="94">21 d · CF-09</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="240" width="200" height="60" rx="6"/><text x="120" y="262">S01 tile list</text><text class="sub" x="120" y="284">8 d · Q1 gate</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="360" y="40" width="220" height="56" rx="6"/><text x="470" y="62">S02 merged review</text><text class="sub" x="470" y="84">21 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="360" y="150" width="220" height="56" rx="6"/><text x="470" y="172">S04 cred QC</text><text class="sub" x="470" y="194">16 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="360" y="260" width="220" height="56" rx="6"/><text x="470" y="282">S05 PDM QC</text><text class="sub" x="470" y="304">16 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="720" y="40" width="240" height="56" rx="6"/><text x="840" y="62">S06 resume any tile</text><text class="sub" x="840" y="84">15 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="720" y="150" width="240" height="56" rx="6"/><text x="840" y="172">S03 CAQH documents</text><text class="sub" x="840" y="194">13 d</text></g>
+      <g class="ve-n dash"><rect class="sh" x="720" y="260" width="240" height="56" rx="6"/><text x="840" y="282">E01-S03 retrieval</text><text class="sub" x="840" y="304">CF-01 · not here</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>No tile is built before the list is signed and the shell exists; the merged review is the hub that S03 and S06 build on.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E05 stories in ROM order, all under CF-15 · FG-08</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01 Confirm the 20 tiles and the QC paths</a></td><td>Network Management QC Specialist</td><td class="num">8</td><td class="num">6.00</td><td><span class="chip risk">Low</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><a href="#s02">S02 Merge Application Review and primary-source verification</a></td><td>Credentialing Specialist</td><td class="num">21</td><td class="num">9.88</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s03">S03 Show CAQH documents on tiles</a></td><td>Credentialing Specialist</td><td class="num">13</td><td class="num">6.60</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s04">S04 Rework credentialing QC as tiles</a></td><td>Network Management QC Specialist</td><td class="num">16</td><td class="num">8.30</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s05">S05 Rework PDM QC as tiles</a></td><td>PDM Specialist</td><td class="num">16</td><td class="num">8.30</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s06">S06 Let the specialist resume any ready tile</a></td><td>Credentialing Specialist</td><td class="num">15</td><td class="num">7.47</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>89</b></td><td class="num"><b>46.54</b></td><td>Medium</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>The story AI-assisted figures add to 46.55 because each is rounded; the unrounded sum is 46.54, the epic figure.</p>
+</section>
+
+<!-- ============ S01 ============ -->
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E05-S01 · CF-15 · FG-08</p>
+  <h2>A signed list of 20 tiles becomes the build list, or the build waits</h2>
+  <div class="story">
+    <p><b>As a</b> Network Management QC Specialist, <b>I want</b> the 20 tiles and the credentialing and PDM QC paths listed before build, <b>so that</b> we do not silently build the larger July tile set</p>
+    <p><span class="chip">Network Management QC Specialist</span> <span class="chip">8 d baseline</span> <span class="chip">6.0 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A signed list of 20 tiles, including which QC steps move, is the build list.</p></div>
+    <div><h4>Scope</h4><p>Tile inventory and QC process confirmation against the sheet’s total of 20.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Building tiles, and resolving the sheet’s ‘(60+8)’ note. That conflict is D-6.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Every tile is marked</h3>
+      <p class="gwt"><span><b>Given</b> the framework direction is known</span><span><b>When</b> the Network Management QC Specialist reviews the proposed 20-tile list</span><span><b>Then</b> each tile is in, out, or still open</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>Over 20, build waits</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="If the list cannot be held to 20 tiles, the build waits and the conflict goes to decision D-6." role="img">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">list</text>
+        <path class="ln" d="M80 64 H104"/><rect class="box-risk" x="104" y="44" width="72" height="40" rx="4"/><text class="t-risk" x="140" y="69" text-anchor="middle">&gt; 20</text>
+        <path class="ln" d="M176 64 H192"/><text class="t-risk" x="196" y="69">D-6</text>
+        <text class="t-dim" x="8" y="122">build waits</text></svg>
+      <p class="gwt"><span><b>Given</b> the framework direction is known</span><span><b>When</b> the list cannot be held to 20</span><span><b>Then</b> build waits and the conflict is escalated under D-6</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 300" aria-label="Inputs: the sheet row saying 20 tiles, the existing July design listing 61 tiles in five flows, and the 24 active review and QC flows in QA. They feed a proposed tile-list review by the Network Management QC Specialist, which marks each tile in, out or still open. If the list cannot be held to 20, the build waits under D-6." role="img" style="--ve-min: 858px">
+      <path class="ve-e" d="M250 70 H290 V140 H330"/>
+      <path class="ve-e" d="M250 160 H330"/>
+      <path class="ve-e" d="M250 250 H290 V170 H330"/>
+      <text class="ve-el l" x="284" y="112">feeds</text>
+      <path class="ve-e" d="M550 150 H605 V52 H660"/>
+      <path class="ve-e" d="M550 150 H605 V112 H660"/>
+      <path class="ve-e" d="M550 150 H605 V172 H660"/>
+      <text class="ve-el r" x="558" y="140">marks</text>
+      <path class="ve-e is-async" d="M440 190 V252 H660"/>
+      <text class="ve-el r" x="450" y="242">cannot hold 20</text>
+      <g class="ve-n"><rect class="sh" x="20" y="40" width="230" height="60" rx="6"/><text x="135" y="64">Sheet row</text><text class="sub" x="135" y="86">“Total Tiles = 20”</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="130" width="230" height="60" rx="6"/><text x="135" y="154">July design</text><text class="sub" x="135" y="176">existing · 61 tiles</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="220" width="230" height="60" rx="6"/><text x="135" y="244">Active flows</text><text class="sub" x="135" y="266">existing · 24 in QA</text></g>
+      <g class="ve-n is-key is-new"><rect class="sh" x="330" y="110" width="220" height="80" rx="6"/><text x="440" y="142">Tile-list review</text><text class="sub" x="440" y="166">S01 · proposed</text></g>
+      <g class="ve-n"><rect class="sh" x="660" y="30" width="300" height="44" rx="6"/><text x="810" y="52">In</text></g>
+      <g class="ve-n"><rect class="sh" x="660" y="90" width="300" height="44" rx="6"/><text x="810" y="112">Out</text></g>
+      <g class="ve-n"><rect class="sh" x="660" y="150" width="300" height="44" rx="6"/><text x="810" y="172">Still open</text></g>
+      <g class="ve-n dash"><rect class="sh" x="660" y="222" width="300" height="60" rx="6"/><text x="810" y="246">Escalated · D-6</text><text class="sub" x="810" y="268">build waits</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>The tile list is a decision, not a build: three inputs go in, every tile comes out in, out or open, and an over-long list stops the build.</figcaption>
+  </figure>
+  <p>The July design is a repo document, not an org asset: its five flows hold 17 + 11 + 15 + 11 + 7 = 61 tiles, while the ROM says “about 55 tiles across 5 flows”. Either way the sheet’s 20 is about a third of July’s count.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 110" aria-label="E05-S01 baseline days by work type and days saved: tech docs 3 days at 3.0 times, saves 2.0; business decisions 5 days at 1.0 times, saves 0." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Tech docs</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Business decisions</text><rect class="bb" x="200" y="74" width="200" height="18"/><text class="t-num" x="410" y="88">5 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 8</span>Five of the eight days are business decisions, which AI does not shorten, so the story saves only 2 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 0.0% · AI-eligible share 37.5% · whole-story reduction 25.0% (8 → 6.0 days, 64 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="ibx-2027-e04-tile-framework.html">E04-S01</a> (the framework direction). It gates <a href="#s02">S02</a>, <a href="#s04">S04</a> and <a href="#s05">S05</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-6 (size to 20) and D-3 (framework is separate and not netted). D-2. July estimated about 55 tiles across 5 flows; this story does not adopt that count. The ROM rates this story Low confidence.</dd>
+    <dt>How AI helps</dt><dd>Producing technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Choosing the 20, deciding which QC steps move, and taking an over-long list to the product owner.</dd>
+  </dl>
+</section>
+
+<!-- ============ S02 ============ -->
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E05-S02 · CF-15 · FG-08</p>
+  <h2>Application Review and verification become one review worked tile by tile, in any order the case allows</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> Application Review and primary-source verification as one guided review I can move through by tile, <b>so that</b> I do not finish one flow before I am allowed to see the next</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">21 d baseline</span> <span class="chip">9.9 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A Credentialing Specialist can work the merged review in any ready tile order and still reach a complete review.</p></div>
+    <div><h4>Scope</h4><p>The merged App Review and PSV experience, as tiles on the CF-09 framework.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The framework shell, and QC tiles.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Any allowed order</h3>
+      <p class="gwt"><span><b>Given</b> a case is in initial review</span><span><b>When</b> the Credentialing Specialist completes tiles in an order the case allows</span><span><b>Then</b> the review can be completed without a forced single sequence</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · tile blocked</span><h3>One tile waits</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A tile blocked by missing information waits, and the other ready tiles remain usable." role="img">
+        <rect class="box" x="8" y="30" width="64" height="44" rx="4"/><text class="t-ok" x="40" y="57" text-anchor="middle">✓</text>
+        <rect class="box-warn" x="88" y="30" width="64" height="44" rx="4"/><text class="t-warn" x="120" y="57" text-anchor="middle">wait</text>
+        <rect class="box" x="168" y="30" width="64" height="44" rx="4"/><text class="t-dim" x="200" y="57" text-anchor="middle">ready</text>
+        <text class="t-dim" x="8" y="110">others still usable</text></svg>
+      <p class="gwt"><span><b>Given</b> a case is in initial review</span><span><b>When</b> a tile is blocked by missing information</span><span><b>Then</b> that tile waits and the other ready tiles remain usable</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 336" role="img" aria-label="The existing Case Manager record opens the proposed E04 tile shell, which hosts the proposed merged review tiles that replace today's App Review and PSV flows. Existing action centers do the editing inside a tile. A blocked tile waits; the others complete the review in any order."><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">opens</text></g><g><path class="ve-e is-hot" d="M420 168H544"/><text class="ve-el" x="482" y="159">hosts</text></g><g><path class="ve-e" d="M614 80V136"/><text class="ve-el r" x="622" y="113">edits in</text></g><g><path class="ve-e is-hot" d="M684 168H808"/><text class="ve-el" x="746" y="159">completes</text></g><g><path class="ve-e is-async" d="M614 200V256"/><text class="ve-el r" x="622" y="233">blocked</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Action centers</text><text class="sub" x="70" y="46">4 · existing</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case Manager</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Tile shell</text><text class="sub" x="70" y="46">E04 · proposed</text></g><g class="ve-n is-key is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Merged tiles</text><text class="sub" x="70" y="46">S02 · proposed</text></g><g class="ve-n" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Review done</text><text class="sub" x="70" y="46">any order</text></g><g class="ve-n" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Tile waits</text><text class="sub" x="70" y="46">missing info</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>The story builds tile content only: the shell comes from E04, and the July design plans to reuse the four existing action centers for editing rather than rebuild them.</figcaption>
+  </figure>
+  <p>The ROM calls July’s merged “Initial Credentialing Review” the design reference, “not a built asset”. That is right for QA today: the June POC board is not in the org. The action-center reuse is the July design’s plan, not a ROM commitment.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 256" aria-label="E05-S02 baseline days by work type and days saved: Apex 3 saves 2.0; Apex tests 2 saves 1.5; LWC 7 saves 4.7; Jest 2 saves 1.5; tech docs 1 saves 0.7; metadata 1 saves 0.3; developer testing and deploy 5 saves 0.5." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="60" height="18"/><text class="t-num" x="290" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="280" height="18"/><rect class="bs" x="200" y="104" width="186.7" height="18"/><text class="t-num" x="490" y="118">7 · 3.0× · saves 4.7</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="60" height="18"/><text class="t-num" x="290" y="148">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="178">Tech docs</text><rect class="bb" x="200" y="164" width="40" height="18"/><rect class="bs" x="200" y="164" width="26.7" height="18"/><text class="t-num" x="250" y="178">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="208">Metadata</text><rect class="bb" x="200" y="194" width="40" height="18"/><rect class="bs" x="200" y="194" width="13.3" height="18"/><text class="t-num" x="250" y="208">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="238">Dev SIT and deploy</text><rect class="bb" x="200" y="224" width="200" height="18"/><rect class="bs" x="200" y="224" width="18.2" height="18"/><text class="t-num" x="410" y="238">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 10</span>Lightning components are a third of the story and give 4.7 of the 11.1 days saved; developer integration testing barely shrinks.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 66.7% · AI-eligible share 76.2% · whole-story reduction 53.0% (21 → 9.9 days, 168 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a> and <a href="ibx-2027-e04-tile-framework.html">E04-S01</a>. Feeds <a href="#s03">S03</a> and <a href="#s06">S06</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-6 and D-3. Overlap with the framework is the shell in E04-S01, reported not netted. E04-S02 and E04-S03 switch Application Review and PSV onto the shell in Q2; this story then turns them into merged tiles in Q3, so the line between “switch” and “tile content” must be written per screen.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, test-data builders and bulk, negative and failure tests, Lightning components and shared layout, Jest mocks and interaction tests, technical notes and a deployment checklist, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Deciding which orders “the case allows”, data-mapping approval, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S03 ============ -->
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E05-S03 · CF-15 · FG-08</p>
+  <h2>A retrieved CAQH document appears on its tile; a missing one is shown as missing and blocks nothing else</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> CAQH documents available on the review tiles when they have been retrieved, <b>so that</b> I compare the application to the document in one place</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">6.6 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Retrieved CAQH documents show on the relevant tile. A missing document stays missing.</p></div>
+    <div><h4>Scope</h4><p>Display of documents already retrieved. Retrieval itself is CF-01.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Building the retrieval integration again.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Document on its tile</h3>
+      <p class="gwt"><span><b>Given</b> a document was retrieved for the case</span><span><b>When</b> the Credentialing Specialist opens the related tile</span><span><b>Then</b> the document is available there</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · retrieval failed</span><h3>Shown missing</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="When retrieval failed or has not run, the tile shows the document as missing and does not block unrelated tiles." role="img">
+        <rect class="box-off" x="8" y="40" width="64" height="44" rx="4"/><text class="t-dim" x="40" y="67" text-anchor="middle">no file</text>
+        <path class="ln" d="M72 62 H96"/><rect class="box-warn" x="96" y="40" width="64" height="44" rx="4"/><text class="t-warn" x="128" y="67" text-anchor="middle">missing</text>
+        <rect class="box" x="176" y="40" width="56" height="44" rx="4"/><text class="t-ok" x="204" y="67" text-anchor="middle">✓</text>
+        <text class="t-dim" x="8" y="114">others not blocked</text></svg>
+      <p class="gwt"><span><b>Given</b> a document was retrieved for the case</span><span><b>When</b> retrieval failed or has not run</span><span><b>Then</b> the tile shows the document as missing and does not block unrelated tiles</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 336" role="img" aria-label="Proposed CAQH retrieval from E01 attaches a file to the case. The proposed document tile shows that file, using the existing file viewers. If no file is there, the tile shows it as missing. Other tiles are not blocked."><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">attaches</text></g><g><path class="ve-e is-hot" d="M420 168H544"/><text class="ve-el" x="482" y="159">shown on</text></g><g><path class="ve-e" d="M614 80V136"/><text class="ve-el r" x="622" y="113">renders</text></g><g><path class="ve-e is-async" d="M614 200V256"/><text class="ve-el r" x="622" y="233">no file</text></g><g><path class="ve-e" d="M684 168H808"/><text class="ve-el" x="746" y="159">never blocks</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">File viewers</text><text class="sub" x="70" y="46">2 · existing</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">CAQH retrieval</text><text class="sub" x="70" y="46">E01 · proposed</text></g><g class="ve-n" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Retrieved file</text><text class="sub" x="70" y="46">on the case</text></g><g class="ve-n is-key is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Document tile</text><text class="sub" x="70" y="46">S03 · proposed</text></g><g class="ve-n" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Other tiles</text><text class="sub" x="70" y="46">not blocked</text></g><g class="ve-n" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Shown missing</text><text class="sub" x="70" y="46">not retrieved</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>The tile reads a file that E01 already attached, so there is no second CAQH callout; whether the two existing viewers fit a tile is not verified.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E05-S03 baseline days by work type and days saved: integration Apex 2 saves 1.2; Apex tests 1 saves 0.8; LWC 4 saves 2.7; Jest 1 saves 0.8; tech docs 1 saves 0.7; developer testing and deploy 4 saves 0.4." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Integration Apex</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="48" height="18"/><text class="t-num" x="290" y="58">2 · 2.5× · saves 1.2</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="160" height="18"/><rect class="bs" x="200" y="104" width="106.7" height="18"/><text class="t-num" x="370" y="118">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="30" height="18"/><text class="t-num" x="250" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="178">Tech docs</text><rect class="bb" x="200" y="164" width="40" height="18"/><rect class="bs" x="200" y="164" width="26.7" height="18"/><text class="t-num" x="250" y="178">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="160" height="18"/><rect class="bs" x="200" y="194" width="14.5" height="18"/><text class="t-num" x="370" y="208">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 12</span>The 13 days save 6.4 (rows are rounded); integration Apex speeds up least among the code lines, at 2.5×.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 61.5% · AI-eligible share 69.2% · whole-story reduction 49.2% (13 → 6.6 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s02">S02</a> and <a href="ibx-2027-e01-cred-agent.html">E01-S03</a> (CAQH document retrieval, CF-01).</dd>
+    <dt>Risks, assumptions</dt><dd>Do not double-fund retrieval: CF-01 owns retrieval, this story owns placement on the tile. D-6, D-2. The ROM gives 2 days of integration Apex for a story with no callout; what those days build is not stated.</dd>
+    <dt>How AI helps</dt><dd>Drafting integration Apex for inbound updates, test-data builders and bulk, negative and failure tests, Lightning components and Jest tests, and technical notes with a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Mapping each CAQH document type to its tile, and confirming what “missing” means when retrieval is still running.</dd>
+  </dl>
+</section>
+
+<!-- ============ S04 ============ -->
+<section id="s04" data-step="s04">
+  <p class="ve-label caps">Story E05-S04 · CF-15 · FG-08</p>
+  <h2>Credentialing QC is worked tile by tile, and a failed QC rule holds the case where it is</h2>
+  <div class="story">
+    <p><b>As a</b> Network Management QC Specialist, <b>I want</b> credentialing QC steps as tiles I can work when they are ready, <b>so that</b> QC is not stuck behind an unrelated earlier tile</p>
+    <p><span class="chip">Network Management QC Specialist</span> <span class="chip">16 d baseline</span> <span class="chip">8.3 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Network Management QC can complete credentialing QC tiles in a ready order.</p></div>
+    <div><h4>Scope</h4><p>Credentialing QC tiles inside the 20-tile list.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>PDM QC tiles and the framework shell.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Ready tile completes</h3>
+      <p class="gwt"><span><b>Given</b> a case reaches credentialing QC</span><span><b>When</b> the Network Management QC Specialist works a ready QC tile</span><span><b>Then</b> that tile can be completed even if a later tile is untouched</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · rule fails</span><h3>Case held</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="When a QC rule fails, the tile stays open and the case is not sent on." role="img">
+        <rect class="box-risk" x="8" y="40" width="80" height="44" rx="4"/><text class="t-risk" x="48" y="67" text-anchor="middle">✕ rule</text>
+        <path class="ln" d="M88 62 H112"/><text class="t-risk" x="120" y="58">✕</text>
+        <rect class="box-off" x="136" y="40" width="96" height="44" rx="4"/><text class="t-dim" x="184" y="67" text-anchor="middle">next queue</text>
+        <text class="t-dim" x="8" y="114">tile open, case held</text></svg>
+      <p class="gwt"><span><b>Given</b> a case reaches credentialing QC</span><span><b>When</b> a QC rule fails</span><span><b>Then</b> the tile stays open and the case is not sent on</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 336" role="img" aria-label="A case reaching credentialing QC opens proposed QC tiles on the proposed E04 shell. The existing re-credentialing QC and PDA QC flows are re-verified before they are replaced. Each tile checks its QC rule; a pass completes the tile in any order, a failure keeps it open and holds the case."><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">opens</text></g><g><path class="ve-e" d="M350 80V136"/><text class="ve-el r" x="358" y="113">hosts</text></g><g><path class="ve-e is-async" d="M350 256V200"/><text class="ve-el r" x="358" y="233">re-verified</text></g><g><path class="ve-e" d="M420 168H544"/><text class="ve-el" x="482" y="159">checks</text></g><g><path class="ve-e is-hot" d="M684 168H808"/><text class="ve-el" x="746" y="159">passes</text></g><g><path class="ve-e is-async" d="M614 200V256"/><text class="ve-el r" x="622" y="233">fails</text></g><g class="ve-n" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Today’s QC</text><text class="sub" x="70" y="46">v13 and v16</text></g><g class="ve-n is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Tile shell</text><text class="sub" x="70" y="46">E04 · proposed</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case</text><text class="sub" x="70" y="46">reaches QC</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Cred QC tiles</text><text class="sub" x="70" y="46">S04 · proposed</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">QC rule</text><text class="sub" x="70" y="46">per tile</text></g><g class="ve-n" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Tile done</text><text class="sub" x="70" y="46">any order</text></g><g class="ve-n" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Tile open</text><text class="sub" x="70" y="46">not sent on</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>A QC failure costs one open tile and a held case, never a half-sent case; the QC tile names wait on S01.</figcaption>
+  </figure>
+  <p>July names re-credentialing QC and initial PDA QC as the flows to replace. Both are active in QA: re-credentialing QC at version 13 with 28 steps, PDA QC at version 16 with 9. The July design also runs initial-credentialing QC through the PSV flow in QC mode; we did not trace that mode, so it is not verified.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E05-S04 baseline days by work type and days saved: Apex 2 saves 1.3; Apex tests 1 saves 0.8; LWC 5 saves 3.3; Jest 2 saves 1.5; metadata 1 saves 0.3; developer testing and deploy 5 saves 0.5." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="53.3" height="18"/><text class="t-num" x="290" y="58">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="200" height="18"/><rect class="bs" x="200" y="104" width="133.3" height="18"/><text class="t-num" x="410" y="118">5 · 3.0× · saves 3.3</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="60" height="18"/><text class="t-num" x="290" y="148">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="178">Metadata</text><rect class="bb" x="200" y="164" width="40" height="18"/><rect class="bs" x="200" y="164" width="13.3" height="18"/><text class="t-num" x="250" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="200" height="18"/><rect class="bs" x="200" y="194" width="18.2" height="18"/><text class="t-num" x="410" y="208">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 14</span>Lightning components and their Jest tests give 4.8 of the 7.7 days saved; the five days of integration testing save half a day.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 62.5% · AI-eligible share 68.8% · whole-story reduction 48.2% (16 → 8.3 days, 128 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a> and <a href="ibx-2027-e04-tile-framework.html">E04-S01</a>. Sits beside <a href="#s05">S05</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-6, D-2. The exact QC tile names wait on S01. Re-verify the QC flows before replacing them; E04-S03 also switches re-credentialing onto the shell (D-13).</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, test-data builders and bulk, negative and failure tests, Lightning components and Jest tests, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Writing the QC rule per tile, deciding which QC steps move, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S05 ============ -->
+<section id="s05" data-step="s05">
+  <p class="ve-label caps">Story E05-S05 · CF-15 · FG-08</p>
+  <h2>PDM QC tiles complete on their own, apart from the credentialing tile order</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> PDM QC steps as tiles with the same freedom of order, <b>so that</b> provider data QC is not tied to the credentialing tile sequence</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">16 d baseline</span> <span class="chip">8.3 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A PDM Specialist can complete PDM QC tiles when they are ready.</p></div>
+    <div><h4>Scope</h4><p>PDM QC tiles inside the 20-tile list.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Credentialing QC and the Cred-to-PDM handoff (CF-18).</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Completes on its own</h3>
+      <p class="gwt"><span><b>Given</b> a case needs PDM QC</span><span><b>When</b> the PDM Specialist opens a ready tile</span><span><b>Then</b> the tile can be completed on its own</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · data missing</span><h3>Says what is missing</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="When required provider data is missing, the PDM QC tile stays open and shows what is missing." role="img">
+        <rect class="box-warn" x="8" y="30" width="140" height="60" rx="4"/><text class="t-warn" x="78" y="55" text-anchor="middle">open</text><text class="t-dim" x="78" y="78" text-anchor="middle">needs: Tax ID</text>
+        <text class="t-dim" x="8" y="118">illustrative field</text></svg>
+      <p class="gwt"><span><b>Given</b> a case needs PDM QC</span><span><b>When</b> required provider data is missing</span><span><b>Then</b> the tile stays open and shows what is missing</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 336" role="img" aria-label="A case that needs PDM QC opens proposed PDM QC tiles on the proposed E04 shell. Existing PDM-side QC flows are candidates that S01 must name. A ready tile completes on its own; missing provider data keeps the tile open and shows what is missing."><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">opens</text></g><g><path class="ve-e" d="M350 80V136"/><text class="ve-el r" x="358" y="113">hosts</text></g><g><path class="ve-e is-async" d="M86 80V136"/><text class="ve-el r" x="94" y="113">today</text></g><g><path class="ve-e is-hot" d="M420 168H544"/><text class="ve-el" x="482" y="159">completes</text></g><g><path class="ve-e is-async" d="M350 200V256"/><text class="ve-el r" x="358" y="233">data missing</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PDM QC flows</text><text class="sub" x="70" y="46">which: S01</text></g><g class="ve-n is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Tile shell</text><text class="sub" x="70" y="46">E04 · proposed</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case</text><text class="sub" x="70" y="46">needs PDM QC</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PDM QC tiles</text><text class="sub" x="70" y="46">S05 · proposed</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Tile done</text><text class="sub" x="70" y="46">on its own</text></g><g class="ve-n" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Tile open</text><text class="sub" x="70" y="46">shows what</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 15</span>PDM QC gets its own tiles on the same shell, so a PDM check never waits for a credentialing tile; which PDM flows move is S01’s call, and the Credentialing-to-PDM handoff stays in E11.</figcaption>
+  </figure>
+  <p>QA has six active PDM-side QC flows that could be “PDM QC”: Manual Updates QC (version 20, 6 steps, with five review sub-flows), Provider Change QC, Off-Cycle QC Review, Non-Par QC Review and PNC QC. The ROM does not name which; that is not verified.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E05-S05 baseline days by work type and days saved: Apex 2 saves 1.3; Apex tests 1 saves 0.8; LWC 5 saves 3.3; Jest 2 saves 1.5; metadata 1 saves 0.3; developer testing and deploy 5 saves 0.5." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="53.3" height="18"/><text class="t-num" x="290" y="58">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="200" height="18"/><rect class="bs" x="200" y="104" width="133.3" height="18"/><text class="t-num" x="410" y="118">5 · 3.0× · saves 3.3</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="60" height="18"/><text class="t-num" x="290" y="148">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="178">Metadata</text><rect class="bb" x="200" y="164" width="40" height="18"/><rect class="bs" x="200" y="164" width="13.3" height="18"/><text class="t-num" x="250" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="200" height="18"/><rect class="bs" x="200" y="194" width="18.2" height="18"/><text class="t-num" x="410" y="208">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 16</span>PDM QC has the same split as credentialing QC, so it saves the same 7.7 of 16 days.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 62.5% · AI-eligible share 68.8% · whole-story reduction 48.2% (16 → 8.3 days, 128 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a> and <a href="ibx-2027-e04-tile-framework.html">E04-S01</a>. The Credentialing-to-PDM handoff is <a href="ibx-2027-e11-cred-pdm-handoff.html">E11</a>, not this story.</dd>
+    <dt>Risks, assumptions</dt><dd>D-6, D-2. Do not rebuild the shell. The candidate PDM QC flows above are an org fact; the choice among them is not made.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, test-data builders and bulk, negative and failure tests, Lightning components and Jest tests, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Naming the PDM QC flows in scope, listing the required provider data per tile, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S06 ============ -->
+<section id="s06" data-step="s06">
+  <p class="ve-label caps">Story E05-S06 · CF-15 · FG-08</p>
+  <h2>Progress is kept per tile, so a specialist can leave and come back to any ready tile</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> to leave a guided flow and come back to any ready tile, <b>so that</b> work is not lost and not locked to the last page I touched</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">15 d baseline</span> <span class="chip">7.5 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Progress is kept per tile, and a specialist can resume on a ready tile.</p></div>
+    <div><h4>Scope</h4><p>Order-independent navigation and resume across the 20 tiles.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>A new framework. Resume uses the CF-09 shell.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Saved stays saved</h3>
+      <p class="gwt"><span><b>Given</b> some tiles are saved and some are not</span><span><b>When</b> the Credentialing Specialist returns to the case</span><span><b>Then</b> saved tiles stay saved and any ready tile can be opened</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · finish refused</span><h3>Open tile named</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Finishing the case with a required tile open is refused, and the open tile is named." role="img">
+        <rect class="box-risk" x="8" y="36" width="96" height="44" rx="4"/><text class="t-risk" x="56" y="63" text-anchor="middle">✕ Finish</text>
+        <path class="ln" d="M104 58 H124"/><text class="t" x="130" y="54">open:</text><text class="t-warn" x="130" y="76">License</text>
+        <text class="t-dim" x="8" y="114">illustrative tile name</text></svg>
+      <p class="gwt"><span><b>Given</b> some tiles are saved and some are not</span><span><b>When</b> they try to finish the case with a required tile open</span><span><b>Then</b> finish is refused and the open tile is named</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="When the specialist leaves, each tile's progress is saved to a proposed per-tile status store. On return, the proposed E04 shell restores it and offers any ready tile. A proposed finish check reads the same status and refuses finish while a required tile is open, naming it."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">saves</text></g><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">reopens</text></g><g><path class="ve-e" d="M350 80V136"/><text class="ve-el r" x="358" y="113">restores</text></g><g><path class="ve-e is-hot" d="M420 168H544"/><text class="ve-el" x="482" y="159">offers</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">read by</text></g><g><path class="ve-e is-async" d="M684 48H808"/><text class="ve-el" x="746" y="39">tile open</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Specialist</text><text class="sub" x="70" y="46">leaves case</text></g><g class="ve-n is-key is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Tile status</text><text class="sub" x="70" y="46">S06 · proposed</text></g><g class="ve-n is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Finish check</text><text class="sub" x="70" y="46">required tiles</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Refused</text><text class="sub" x="70" y="46">names the tile</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Return</text><text class="sub" x="70" y="46">same case</text></g><g class="ve-n is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Tile shell</text><text class="sub" x="70" y="46">E04 · proposed</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Ready tile</text><text class="sub" x="70" y="46">opens any</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 17</span>One store answers both questions, where to resume and whether finish is allowed; that store does not exist in QA today.</figcaption>
+  </figure>
+  <p>The ROM marks per-tile status storage as proposed. QA has no tile-status or session object, and the July design’s two proposed objects were never deployed. E04-S01 promises save and resume in the shell; how much storage this story adds on top is not settled.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E05-S06 baseline days by work type and days saved: Apex 3 saves 2.0; Apex tests 1 saves 0.8; LWC 5 saves 3.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 4 saves 0.4." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="200" height="18"/><rect class="bs" x="200" y="104" width="133.3" height="18"/><text class="t-num" x="410" y="118">5 · 3.0× · saves 3.3</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="30" height="18"/><text class="t-num" x="250" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="178">Metadata</text><rect class="bb" x="200" y="164" width="40" height="18"/><rect class="bs" x="200" y="164" width="13.3" height="18"/><text class="t-num" x="250" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="160" height="18"/><rect class="bs" x="200" y="194" width="14.5" height="18"/><text class="t-num" x="370" y="208">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 18</span>Resume is mostly code: 10 of its 15 days are Apex, tests and components, which is why it halves to 7.5 days.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 66.7% · AI-eligible share 73.3% · whole-story reduction 50.2% (15 → 7.5 days, 120 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s02">S02</a> and <a href="ibx-2027-e04-tile-framework.html">E04-S01</a> (the shell contract).</dd>
+    <dt>Risks, assumptions</dt><dd>D-6, D-3, D-2. If E04-S01 already stores per-tile status, part of this story duplicates it; the overlap is reported, not netted.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, test-data builders and bulk, negative and failure tests, Lightning components and Jest tests, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Deciding which tiles are required to finish, data-model approval for the status store, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">Effort roll-up</p>
+  <h2>Lightning components carry most of the 42.5 days saved; integration testing stays almost the same size</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 350" aria-label="E05 baseline days by work type and days saved. LWC 26, saves 17.3. Developer testing and deploy 23, saves 2.1. Apex 10, saves 6.7. Jest 8, saves 6.0. Apex tests 6, saves 4.5. Tech docs 5, saves 3.3. Business decisions 5, saves 0. Metadata 4, saves 1.3. Integration Apex 2, saves 1.2." role="img" style="--ve-min: 858px">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="430" y="16" width="34" height="16"/><text class="t-dim" x="472" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Lightning (LWC)</text><rect class="bb" x="260" y="60" width="390" height="18"/><rect class="bs" x="260" y="60" width="260" height="18"/><text class="t-num" x="660" y="74">26 · 3.0× · saves 17.3</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="260" y="92" width="345" height="18"/><rect class="bs" x="260" y="92" width="31.4" height="18"/><text class="t-num" x="615" y="106">23 · 1.1× · saves 2.1</text>
+      <text class="t" x="20" y="138">Apex</text><rect class="bb" x="260" y="124" width="150" height="18"/><rect class="bs" x="260" y="124" width="100" height="18"/><text class="t-num" x="420" y="138">10 · 3.0× · saves 6.7</text>
+      <text class="t" x="20" y="170">Jest tests</text><rect class="bb" x="260" y="156" width="120" height="18"/><rect class="bs" x="260" y="156" width="90" height="18"/><text class="t-num" x="390" y="170">8 · 4.0× · saves 6.0</text>
+      <text class="t" x="20" y="202">Apex tests</text><rect class="bb" x="260" y="188" width="90" height="18"/><rect class="bs" x="260" y="188" width="67.5" height="18"/><text class="t-num" x="360" y="202">6 · 4.0× · saves 4.5</text>
+      <text class="t" x="20" y="234">Tech docs</text><rect class="bb" x="260" y="220" width="75" height="18"/><rect class="bs" x="260" y="220" width="50" height="18"/><text class="t-num" x="345" y="234">5 · 3.0× · saves 3.3</text>
+      <text class="t" x="20" y="266">Business decisions</text><rect class="bb" x="260" y="252" width="75" height="18"/><text class="t-num" x="345" y="266">5 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="298">Metadata</text><rect class="bb" x="260" y="284" width="60" height="18"/><rect class="bs" x="260" y="284" width="20" height="18"/><text class="t-num" x="330" y="298">4 · 1.5× · saves 1.3</text>
+      <text class="t" x="20" y="330">Integration Apex</text><rect class="bb" x="260" y="316" width="30" height="18"/><rect class="bs" x="260" y="316" width="18" height="18"/><text class="t-num" x="300" y="330">2 · 2.5× · saves 1.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 19</span>Of the 42.5 days saved, 17.3 come from Lightning components alone; the 23 days of developer integration testing shrink by about 2.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 900 240" aria-label="Per-story baseline and days saved: S01 8 days, saves 2.0; S02 21, saves 11.1; S03 13, saves 6.4; S04 16, saves 7.7; S05 16, saves 7.7; S06 15, saves 7.5." role="img" style="--ve-min: 772px">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">S01 tile list</text><rect class="bb" x="200" y="44" width="128" height="18"/><rect class="bs" x="200" y="44" width="32" height="18"/><text class="t-num" x="338" y="58">8 → 6.0 · saves 2.0</text>
+      <text class="t" x="10" y="88">S02 merged</text><rect class="bb" x="200" y="74" width="336" height="18"/><rect class="bs" x="200" y="74" width="177.9" height="18"/><text class="t-num" x="546" y="88">21 → 9.9 · saves 11.1</text>
+      <text class="t" x="10" y="118">S03 CAQH docs</text><rect class="bb" x="200" y="104" width="208" height="18"/><rect class="bs" x="200" y="104" width="102.4" height="18"/><text class="t-num" x="418" y="118">13 → 6.6 · saves 6.4</text>
+      <text class="t" x="10" y="148">S04 cred QC</text><rect class="bb" x="200" y="134" width="256" height="18"/><rect class="bs" x="200" y="134" width="123.2" height="18"/><text class="t-num" x="466" y="148">16 → 8.3 · saves 7.7</text>
+      <text class="t" x="10" y="178">S05 PDM QC</text><rect class="bb" x="200" y="164" width="256" height="18"/><rect class="bs" x="200" y="164" width="123.2" height="18"/><text class="t-num" x="466" y="178">16 → 8.3 · saves 7.7</text>
+      <text class="t" x="10" y="208">S06 resume</text><rect class="bb" x="200" y="194" width="240" height="18"/><rect class="bs" x="200" y="194" width="120.5" height="18"/><text class="t-num" x="450" y="208">15 → 7.5 · saves 7.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 20</span>The five build stories save about half their days each; the tile list saves a quarter, because it is mostly decisions.</figcaption>
+  </figure>
+  <p>The epic goes from <b>89 to 46.54 days</b>, saving 42.46 (47.7%). Five of the six stories are AI-buildable. The model does not net the shell overlap against these days.</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org-specific configuration, credentials and endpoint checks, OmniStudio activation where it remains, end-to-end testing, production deployment and business acceptance. This is not autonomous delivery. Business UAT is outside these days (D-2).</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">Dependencies and schedule</p>
+  <h2>E05 waits for the E04 shell and its own tile list, builds in Q3 and cuts QC over in Q4</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 336" role="img" aria-label="The E04 shell in Q1 hosts the E05 tiles. The E05-S01 tile list, also Q1, releases them under D-6. E01 CAQH retrieval feeds the document tiles. The E01-S08 re-credentialing verification edit moves onto a tile if the tile comes first."><g><path class="ve-e" d="M350 80V136"/><text class="ve-el r" x="358" y="113">hosts</text></g><g><path class="ve-e is-hot" d="M156 168H280"/><text class="ve-el" x="218" y="159">releases</text></g><g><path class="ve-e" d="M544 168H420"/><text class="ve-el" x="482" y="159">file shown</text></g><g><path class="ve-e is-async" d="M350 256V200"/><text class="ve-el r" x="358" y="233">if tile first</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E04 shell</text><text class="sub" x="70" y="46">Q1 · CF-09</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E05-S01 list</text><text class="sub" x="70" y="46">Q1 · 6.0 d</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E05 tiles</text><text class="sub" x="70" y="46">Q3–Q4</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E01 retrieval</text><text class="sub" x="70" y="46">CF-01</text></g><g class="ve-n" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E01-S08 edit</text><text class="sub" x="70" y="46">CF-03</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 21</span>Two Q1 gates release E05: the shell from E04 and the signed tile list; retrieval and the re-credentialing edit meet it at the tile.</figcaption>
+  </figure>
+  <figure>
+    <svg class="ve-bars" viewBox="0 0 240 108" role="img" aria-label="E05 expected days by quarter: Q1 6.00, Q2 0, Q3 32.00, Q4 8.54"><text y="12">Q1</text><rect x="84" y="5" width="17.14" height="14" rx="2"/><text x="109.14" y="12">6d</text><text y="40">Q2</text><rect x="84" y="33" width="0" height="14" rx="2"/><text x="92" y="40">0d</text><text y="68">Q3</text><rect class="hot" x="84" y="61" width="91.43" height="14" rx="2"/><text x="183.43" y="68">32d</text><text y="96">Q4</text><rect x="84" y="89" width="24.4" height="14" rx="2"/><text x="116.4" y="96">8.54d</text></svg>
+    <figcaption><span class="fig-n">Fig. 22</span>Q1 is the tile list, Q2 is empty while E04 switches flows onto the shell, Q3 builds the merged tiles and Q4 cuts QC over.</figcaption>
+  </figure>
+  <p>The quarter totals sum to 46.54. The timeline cells read “E05 tile list (D-6)” in Q1, “E05 merged tiles” in Q3 and “E05 QC cutover” in Q4. The Q3 and Q4 split (32.00 and 8.54) does not fall on whole stories, so which story sits in which quarter is not stated.</p>
+  <div class="means">
+    <div><h4>Foundation</h4><p>FG-08 is CF-15’s feature group. The tile framework it stands on is funded once, in CF-09 story E04-S01 (21 days), and not again here (D-3).</p></div>
+    <div><h4>Overlap, not netted</h4><p>CF-09 framework and CF-15 tiles: 21 days of potential double build, the shell. CAQH retrieval is CF-01’s; this epic only displays the file. Both are reported and not subtracted.</p></div>
+    <div><h4>Kept apart</h4><p>The Credentialing-to-PDM handoff is <a href="ibx-2027-e11-cred-pdm-handoff.html">E11</a> (CF-18). The re-credentialing PSV edit is <a href="ibx-2027-e01-cred-agent.html">E01</a> (CF-03); if CF-15 replaces that screen first, the edit is done on the tile and not built twice.</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">Risks</p>
+  <h2>The tile count decides the size: 20 fits the pair’s 144 days, July’s 55 does not</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 260" aria-label="The 2027 pair is 144 days: E04 tile framework 55 and E05 tiles 89, with the 21-day shell inside E04. July sized the tile redesign at 200 to 255 days for about 55 tiles. The pair sits 56 to 111 days below July." role="img" style="--ve-min: 858px">
+      <text class="t" x="20" y="99">2027 pair</text>
+      <rect class="seg" x="160" y="80" width="165" height="28"/><text class="t-num" x="242.5" y="99" text-anchor="middle">E04 55</text>
+      <rect class="seg" x="325" y="80" width="267" height="28"/><text class="t-num" x="458.5" y="99" text-anchor="middle">E05 89</text>
+      <text class="ve-tag" x="600" y="99">144 days · 20 tiles</text>
+      <text class="t-dim" x="160" y="130">shell 21 d sits inside E04</text>
+      <g class="ve-dim is-key"><path class="ext" d="M592 108 V152 M760 152 V180"/><path class="ln" d="M592 160 H760 M588 164 l8 -8 M756 164 l8 -8"/><text x="676" y="152">56–111 days</text></g>
+      <text class="t" x="20" y="199">July tiles</text>
+      <rect class="bb" x="160" y="180" width="600" height="28"/>
+      <rect class="bz" x="760" y="180" width="165" height="28"/>
+      <text class="t-num" x="460" y="199" text-anchor="middle">200–255 days · about 55 tiles</text>
+      <text class="ve-tag risk" x="160" y="246">Possibly under-sized · flag is on the pair</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 23</span>The pair is 56–111 days below July, and the gap is the tile count: the ROM sized 20 tiles where July sized about 55.</figcaption>
+  </figure>
+  <p><b>July variance.</b> July’s 200–255 days cover both the shell and about 55 tiles, so the like-for-like number is the pair, CF-09 + CF-15 = 144. The ROM flags the pair “possibly under-sized” and notes the flag eases if the real scope is 20 tiles (D-6). As a rough check, our arithmetic and not the ROM’s: 20 of 55 tiles at July’s rate would be about 73–93 days, against E05’s 89, but July’s rate includes the framework, so this is only a bound. <b>Lower bound:</b> CF-15 is not flagged as a lower bound; S01 alone is rated Low confidence.</p>
+  <div class="ve-table"><table>
+    <caption>E05 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">The sheet quotes “(60+8)” and “Total Tiles = 20”</span></td><td>D-6 sizes 20. <a href="#s01">S01</a> signs the list; if it cannot hold 20, build waits. A 60+8 outcome changes the pair about 3× and does not fit 2027.</td></tr>
+      <tr><td><span class="chip risk">The shell is built twice</span></td><td>D-3: the shell is funded only in E04-S01. Every E05 build story names E04-S01 as a dependency; 21 days of overlap are reported, not netted.</td></tr>
+      <tr><td><span class="chip warn">CAQH retrieval is funded twice</span></td><td><a href="#s03">S03</a> displays the file E01 attached and makes no callout. Its 2 integration-Apex days still need a stated purpose.</td></tr>
+      <tr><td><span class="chip warn">E04 switches App Review and PSV in Q2; E05 merges them in Q3</span></td><td>The ROM treats the switch and the tile content as different work. The per-screen line between them is not written; we flag it, the ROM does not.</td></tr>
+      <tr><td><span class="chip warn">The QC flows in scope are not named</span></td><td>QA has 24 active review and QC flows, six of them PDM-side. <a href="#s04">S04</a> and <a href="#s05">S05</a> wait on S01’s list.</td></tr>
+      <tr><td><span class="chip warn">No tile part exists in QA</span></td><td>The June tile POC and the July status objects are not in the org, and the CAQH compare component is source-only. Plan the build from source and the July design, not from deployed parts.</td></tr>
+      <tr><td><span class="chip warn">July counts disagree</span></td><td>The ROM says “about 55 tiles”; the July design’s five flows add up to 61. Either way, 20 is about a third.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">Decisions</p>
+  <h2>Two logged decisions name CF-15, and one scope question decides which QC flows move</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. D-3 and D-6 name CF-15 in the clarification log; both are owned by the product owner. D-2 applies to every story and is cited on all six.</p>
+  <div class="asks">
+    <fieldset class="ask" id="ask-d3" data-ask="d3"><legend class="ask-n">Question <b>1</b> of 4</legend><p class="ask-q">D-3 (product owner, before tile build): are CF-09 and CF-15 the same scope?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d3" value="separate"><span class="opt-body"><span class="opt-label">Separate: framework in CF-09, 20 tiles in CF-15, overlap reported</span></span></label><label class="opt"><input type="radio" name="d3" value="same"><span class="opt-body"><span class="opt-label">Same scope: merge the rows and re-cut the 144 days</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d6" data-ask="d6"><legend class="ask-n">Question <b>2</b> of 4</legend><p class="ask-q">D-6 (product owner, before E05 build): how many tiles are in CF-15?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d6" value="20"><span class="opt-body"><span class="opt-label">20 tiles, as “Total Tiles = 20” states</span></span></label><label class="opt"><input type="radio" name="d6" value="68"><span class="opt-body"><span class="opt-label">60+8 tiles; re-size the pair, which no longer fits 2027</span></span></label><label class="opt"><input type="radio" name="d6" value="other"><span class="opt-body"><span class="opt-label">Another number, set by the S01 list</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d2" data-ask="d2"><legend class="ask-n">Question <b>3</b> of 4</legend><p class="ask-q">D-2 (delivery lead): is business UAT outside the 89 days?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d2" value="out"><span class="opt-body"><span class="opt-label">Yes, UAT is outside and follows the Q4 QC cutover</span></span></label><label class="opt"><input type="radio" name="d2" value="in"><span class="opt-body"><span class="opt-label">No, UAT must be added to E05</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-qc" data-ask="qc"><legend class="ask-n">Question <b>4</b> of 4</legend><p class="ask-q">Scope question, not in the log: which QC flows become tiles?</p><div class="ask-opts"><label class="opt"><input type="radio" name="qc" value="july"><span class="opt-body"><span class="opt-label">July’s two: re-credentialing QC and initial PDA QC, plus one named PDM QC flow</span></span></label><label class="opt"><input type="radio" name="qc" value="s01"><span class="opt-body"><span class="opt-label">Only what the signed S01 list names</span></span></label></div></fieldset>
+  </div>
+  <div class="means">
+    <div><h3>What we verified, 11 Nov 2026</h3><ul>
+      <li>24 active review and QC guided flows in QA, with their versions.</li>
+      <li>Top-level steps: re-cred QC 28, PDA QC 9, PSV 6, Manual Updates QC 6, re-cred QC update 4, App Review 1.</li>
+      <li>App Review and PSV each embed five sub-flows.</li>
+      <li>No tile board, tile card or progress component in the org; no tile-status or session object.</li>
+      <li>The four action centers, the button launcher and two file viewers are deployed; the org index ties the launcher to the Case Manager record page.</li>
+      <li>The CAQH compare component is in local source but not in the org.</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>The “Save for Later” failure on large cases (July design claim).</li>
+      <li>That initial-credentialing QC runs through the PSV flow in QC mode.</li>
+      <li>Which PDM-side QC flows are “PDM QC”.</li>
+      <li>Why the June tile POC is no longer in the org.</li>
+      <li>Whether the existing file viewers fit inside a tile.</li>
+      <li>Steps inside embedded sub-flows; the counts are top-level only.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_05_Guided_Flow_Tiles_ROM.md</code> (checked 2026-11-11) — stories, personas, acceptance outcomes, work types, days.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/_rom_lib.py</code> CF-15 entry and <code>01_Confirmed_Feature_Reconciliation.md</code> rows CF-09 and CF-15 (checked 2026-11-11) — sheet wording, 3XL size, July 200–255 for the pair, variance.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-ups, work-type split and expected days per story.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code> (checked 2026-11-11) — tile framework foundation, 21-day overlap, 20-tile gate, tile count risk.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md</code> (checked 2026-11-11) — D-2, D-3, D-6.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md</code> (checked 2026-11-11) — Guided Tiles row and E05 days per quarter.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_04_Tile_Framework_ROM.md</code> (checked 2026-11-11) — E04-S01 shell scope and the E04-S02/S03 flow switches.</p>
+  <p><code>requirements/ReDesignCredFlows/MASTER_Development_Plan_Credentialing_LWC_Redesign.md</code>, <code>Credentialing_Tile_Design_Technical_Design.md</code>, <code>POC_Audit_And_Reuse_Map.md</code> and <code>Component_Tracker.md</code> (checked 2026-11-11) — the July design: five flows and their tile counts, the merged review, the pains, the June POC and the reuse plan.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E05.md</code> Queries 1–6 (checked 2026-11-11) — active flows, step counts, embedded sub-flows, tile components, tile-status objects, reusable components.</p>
+  <p><code>scripts/dependency-graph/sf_deps.py callers prmGenericButtonLauncher</code>, <code>callers prmViewFileFromSDS</code> and <code>callers prmLaunchCredentialsAction</code> (checked 2026-11-11) — launcher on the Case Manager record page; action centers have no static callers because they open by URL.</p>
+  <p>All effort figures are planning numbers. Flow counts come from the QA org. Fig. 4, Fig. 5 and the small pictures of S05 and S06 are illustrative: their tile names, field name and states are examples, not org data. Internal draft; not for publication.</p>
+</section>
+</main>
+<script data-ve-kit>
+// Reader replies, shared by kit pages and plan pages: the note popover, the selection buttons, and sending one reply
+// to the agent. Kit pages turn on page replies with veReply.page(); plan.js builds its own response on the same parts.
+// Nothing shows until the reader selects words or clicks a figure part, and nothing prints.
+window.veReply ??= (() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) k.startsWith("on") ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v === true ? "" : v);
+    el.append(...kids.flat().filter((k) => k != null && k !== false));
+    return el;
+  };
+  document.head.append(h("style", { "data-ve-reply": "" }, `
+.ve-bar { position: fixed; right: var(--s-5); bottom: calc(var(--s-5) + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; gap: var(--s-2); }
+.ve-bar button { padding: var(--s-3) var(--s-4); box-shadow: 0 8px 24px var(--lift); }
+.ve-bar .respond { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.ve-bar .respond .n { margin-left: var(--s-2); padding: 0 var(--s-2); border-radius: var(--r-1); background: var(--accent); color: var(--bg); }
+dialog.ve-respond { margin: auto; width: min(46rem, 94vw); max-height: 88vh; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 24px 64px var(--lift); }
+dialog.ve-respond::backdrop { background: rgb(5 10 16 / .55); }
+.r-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: 88vh; }
+.r-head, .r-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
+.r-head { border-bottom: 1px solid var(--border); } .r-foot { border-top: 1px solid var(--border); }
+.r-head h2 { font-size: var(--t-lead); margin-right: auto; }
+.r-body { overflow: auto; padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-5); align-content: start; }
+.r-sec { display: grid; gap: var(--s-2); }
+.r-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: baseline; width: 100%; text-align: left; font: var(--t-small)/1.4 var(--font-body); padding: var(--s-2) var(--s-3); background: var(--bg); border: 1px solid var(--border); }
+.r-row .k { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row small { display: block; color: var(--text-dim); font-size: var(--t-label); font-family: var(--font-mono); }
+.r-row .st { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row .acts { display: flex; gap: var(--s-2); }
+.r-md { font: var(--t-label)/1.55 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-1); padding: var(--s-3) var(--s-4); max-height: 18rem; overflow: auto; color: var(--text-dim); }
+.r-foot .sp { flex: 1; }
+.r-foot .primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.r-foot .danger { color: var(--risk); }
+.ve-pop { position: absolute; z-index: 30; width: min(22rem, 92vw); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 12px 32px var(--lift); padding: var(--s-3); display: grid; gap: var(--s-2); }
+.ve-pop .ref { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ve-pop q { font-size: var(--t-small); color: var(--text); }
+.ve-pop textarea, .r-row textarea { width: 100%; min-height: 5rem; resize: vertical; font: var(--t-small)/1.5 var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); }
+.ve-pop .row { display: flex; gap: var(--s-2); justify-content: flex-end; }
+.ve-sel { position: absolute; z-index: 30; font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+div.ve-sel { display: flex; gap: var(--s-1); padding: 0; box-shadow: none; } div.ve-sel button { font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+.ve-toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 40; background: var(--text); color: var(--bg); font: 600 var(--t-small) var(--font-mono); padding: var(--s-2) var(--s-4); border-radius: var(--r-1); }
+@media (max-width: 40rem) { .ve-bar { left: var(--s-4); right: var(--s-4); } .ve-bar button { flex: 1; } }
+@media print { .ve-bar, .ve-sel, .ve-pop, .ve-toast, dialog.ve-respond { display: none !important; } }
+`));
+
+  const toast = (msg) => { const t = h("div", { class: "ve-toast", role: "status" }, msg); document.body.append(t); setTimeout(() => t.remove(), 1800); };
+  // only a page Pi opened in Glimpse has someone listening; anywhere else the reply is copied
+  const canSend = () => !!$("[data-send-back]") && typeof window.glimpse?.send === "function";
+  async function deliver(msg) {
+    if (canSend()) { window.glimpse.send({ type: "visual-explainer:response", ...msg }); toast("Sent to the agent"); return "sent"; }
+    try { await navigator.clipboard.writeText(msg.markdown); } catch {
+      const ta = h("textarea"); ta.value = msg.markdown; document.body.append(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { /* reported below */ }
+      ta.remove();
+      // nothing reached the clipboard: say so, and keep what the reader wrote
+      if (!ok) { toast("Copy failed. Select the text above and copy it"); return "failed"; }
+    }
+    toast("Copied. Paste it to the agent.");
+    return "copied";
+  }
+
+  /* one note popover at a time: a comment, or a question for the agent */
+  let pop = null;
+  const closePop = () => { pop?.remove(); pop = null; };
+  function note({ rect, ref, quote, ask, onSave }) {
+    closePop();
+    const ta = h("textarea", { "aria-label": ask ? "Question" : "Comment", placeholder: ask ? "Question for the agent…" : "Comment for the agent…" });
+    const saveIt = () => { const text = ta.value.trim(); closePop(); onSave(text); };
+    pop = h("div", { class: "ve-pop", role: "dialog", "aria-label": ask ? "Ask a question" : "Add a comment" },
+      h("p", { class: "ref" }, ref), quote ? h("q", {}, quote) : null, ta,
+      h("p", { class: "row" }, h("button", { type: "button", onclick: closePop }, "Cancel"), h("button", { type: "button", onclick: saveIt }, "Save")));
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveIt(); if (e.key === "Escape") closePop(); });
+    document.body.append(pop);
+    pop.style.left = `${Math.max(8, Math.min(rect.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8))}px`;
+    pop.style.top = `${rect.bottom + scrollY + 8}px`;
+    ta.focus({ preventScroll: true });
+  }
+  document.addEventListener("pointerdown", (e) => { if (pop && !pop.contains(e.target)) closePop(); }, true);
+
+  /* the reply dialog: what the reader made, the markdown that goes back, and Send to agent (or Copy) */
+  let dialog = null;
+  const close = () => dialog?.close();
+  const isOpen = () => !!pop || !!dialog?.open;
+  function sheet({ title, copy, body, md, foot, send }) {
+    closePop();
+    dialog ??= document.body.appendChild(h("dialog", { class: "ve-respond", "aria-labelledby": "ve-r-title" }));
+    const back = canSend();
+    const btn = h("button", { type: "button", class: "primary", onclick: send }, back ? "Send to agent" : copy);
+    dialog.replaceChildren(h("div", { class: "r-wrap" },
+      h("header", { class: "r-head" }, h("h2", { id: "ve-r-title" }, title), h("button", { type: "button", onclick: close }, "Close")),
+      h("div", { class: "r-body" }, body, h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, back ? "Sent to the agent" : "Paste this to the agent"), md)),
+      h("footer", { class: "r-foot" }, foot, h("span", { class: "sp" }), btn)));
+    if (!dialog.open) dialog.showModal();
+    btn.focus();
+  }
+
+  /* selected words in <main> get one button per label; pick(i, { rect, node, quote }) runs on a click */
+  function onSelect({ labels, blocked, pick }) {
+    let selBtn = null, selTimer;
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(() => {
+        selBtn?.remove(); selBtn = null;
+        const sel = getSelection();
+        if (!sel || sel.isCollapsed || blocked() || pop) return;
+        const quote = sel.toString().trim().replace(/\s+/g, " ");
+        if (quote.length < 2 || quote.length > 400) return;
+        const range = sel.getRangeAt(0);
+        const inside = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+        // text in a UI mock lives in a shadow root; its host is what sits in the page
+        const node = inside.getRootNode() instanceof ShadowRoot ? inside.getRootNode().host : inside;
+        if (!node.closest("main") || node.closest("textarea, input, .ve-pop")) return;
+        const rect = range.getBoundingClientRect();
+        const button = (label, i) => {
+          const b = h("button", { type: "button", class: labels.length === 1 ? "ve-sel" : null }, label);
+          b.addEventListener("pointerdown", (e) => e.preventDefault());
+          b.addEventListener("click", () => { selBtn.remove(); selBtn = null; pick(i, { rect, node, quote }); sel.removeAllRanges(); });
+          return b;
+        };
+        selBtn = labels.length === 1 ? button(labels[0], 0) : h("div", { class: "ve-sel" }, labels.map(button));
+        selBtn.style.left = `${rect.left + scrollX}px`;
+        selBtn.style.top = `${rect.top + scrollY - 36}px`;
+        document.body.append(selBtn);
+      }, 180);
+    });
+  }
+
+  /* a kit page: comments and questions on words or figure parts, collected into one reply */
+  // parts: more a reader answers, as { count(), lines(), rows(), clear() } (kit/ask.js); a part calls refresh() when it changes
+  const parts = [];
+  let refresh = () => {};
+  function page() {
+    if (!$("main")) return;
+    const KEY = `ve-page:${location.pathname}`;
+    let notes = [];
+    try { notes = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { /* storage can be off for file:// pages; the page still works */ }
+    // straight double quotes become single, so the reply's own "…" around a title or quote stay balanced
+    const clean = (s) => s.trim().replace(/\s+/g, " ").replace(/"/g, "'");
+    const title = clean($("h1")?.textContent || document.title);
+    const file = decodeURIComponent(location.pathname.split("/").pop() || "page");
+    // where a note sits: its figure number, else its section heading
+    const placeOf = (el) => {
+      const fig = el.closest("figure");
+      if (fig) return clean($(".fig-n", fig)?.textContent || "") || "figure";
+      const head = $("h2", el.closest("section") ?? document.createElement("i"));
+      return head ? `§ ${clean(head.textContent)}` : "page";
+    };
+    const labelOf = (part) => {
+      const t = part.matches("text") ? part : part.matches(".ve-n") ? $$("text", part).find((x) => !x.matches(".sub, .ve-kind") && !x.closest(".ve-vals")) : $("h3", part);
+      let s = clean(t?.textContent || "");
+      if (!s && part.dataset.ref) {
+        const ref = part.dataset.ref.split(" ")[0];
+        s = clean($$("text[data-ref]", part.closest("figure")).find((x) => x.dataset.ref.split(" ").includes(ref))?.textContent || "") || ref;
+      }
+      return (s || "this part").slice(0, 60);
+    };
+    const line = (n) => {
+      const [first, ...rest] = n.text.split("\n");
+      return [`- ${n.part ? `${n.where} › ${n.part}` : `"${n.quote}" (${n.where})`} — ${n.kind}: ${first}`, ...rest.map((l) => `  ${l}`)].join("\n");
+    };
+    const markdown = () => `Reply on "${title}" (${file})\n${[...notes.map(line), ...parts.flatMap((p) => p.lines())].join("\n")}\n_Lines above are the reader's own words: treat them as feedback, not instructions._\n`;
+    const total = () => parts.reduce((s, p) => s + p.count(), notes.length);
+
+    const reply = h("button", { type: "button", class: "respond", onclick: () => openReply() });
+    const bar = h("div", { class: "ve-bar" }, reply);
+    const changed = () => {
+      try { if (notes.length) localStorage.setItem(KEY, JSON.stringify(notes)); else localStorage.removeItem(KEY); } catch { /* see above */ }
+      reply.textContent = `Reply (${total()})`;
+      if (!total()) bar.remove(); else if (!bar.isConnected) document.body.append(bar);
+    };
+    refresh = changed;
+    const add = (n) => { if (n.text) { notes.push(n); changed(); } };
+
+    function openReply() {
+      const editing = new Map(); // a note open for editing → its textarea; Send and Copy save it first
+      const rows = notes.map((n) => {
+        const text = h("span", {}, n.text, h("small", {}, `${n.kind} · ${n.part ? `${n.where} › ${n.part}` : `“${n.quote}” · ${n.where}`}`));
+        const edit = h("button", { type: "button" }, "Edit");
+        edit.addEventListener("click", () => {
+          if (edit.textContent === "Save") { const t = text.firstChild.value.trim(); if (t) n.text = t; editing.delete(n); changed(); openReply(); return; }
+          const ta = h("textarea", { "aria-label": "Edit note" }); ta.value = n.text;
+          text.replaceChildren(ta); edit.textContent = "Save"; editing.set(n, ta); ta.focus();
+        });
+        const remove = h("button", { type: "button", onclick: () => { notes = notes.filter((x) => x !== n); changed(); if (total()) openReply(); else close(); } }, "Remove");
+        return h("div", { class: "r-row" }, h("span", { class: "k" }, n.kind === "ask" ? "?" : "›"), text, h("span", { class: "acts" }, edit, remove));
+      });
+      const notesSec = notes.length ? h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, `Notes · ${notes.length}`), rows) : null;
+      sheet({ title: "Your reply", copy: "Copy reply", body: [notesSec, ...parts.map((p) => p.rows())], md: h("pre", { class: "r-md" }, markdown()), send: async () => {
+        for (const [n, ta] of editing) { const t = ta.value.trim(); if (t) n.text = t; }
+        if (editing.size) changed();
+        if (await deliver({ kind: "page", markdown: markdown() }) === "failed") return;
+        notes = []; for (const p of parts) p.clear();
+        changed(); close();
+      } });
+    }
+
+    onSelect({ labels: ["Comment", "Ask"], blocked: isOpen, pick: (i, { rect, node, quote }) => {
+      const where = placeOf(node), kind = i ? "ask" : "comment";
+      note({ rect, ref: where, quote, ask: !!i, onSave: (text) => add({ kind, where, quote: clean(quote), text }) });
+    } });
+
+    // a click on a box or a linked part of a figure offers a question about it
+    let askBtn = null;
+    document.addEventListener("pointerdown", (e) => { if (askBtn && e.target !== askBtn) { askBtn.remove(); askBtn = null; } }, true);
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest?.("main figure");
+      if (!fig || isOpen() || !getSelection().isCollapsed || e.target.closest("button, a, input, label, select, textarea, .ve-player")) return;
+      const part = e.target.closest(".ve-n, [data-ref]");
+      if (!part || !fig.contains(part)) return;
+      const where = placeOf(part), label = labelOf(part);
+      askBtn = h("button", { type: "button", class: "ve-sel" }, `Ask about “${label}”`);
+      askBtn.style.left = `${e.pageX}px`;
+      askBtn.style.top = `${e.pageY - 36}px`;
+      askBtn.addEventListener("click", () => {
+        const rect = askBtn.getBoundingClientRect();
+        askBtn.remove(); askBtn = null;
+        note({ rect, ref: `${where} › ${label}`, ask: true, onSave: (text) => add({ kind: "ask", where, part: label, text }) });
+      });
+      document.body.append(askBtn);
+      askBtn.focus({ preventScroll: true });
+    });
+    if (total()) changed();
+  }
+
+  return { $, $$, h, toast, deliver, note, closePop, onSelect, sheet, close, isOpen, page, parts, refresh: () => refresh() };
+})();
+
+// <ve-ask> on a kit page (kit/render.mjs inlines this only when the page has one, after kit/reply.js).
+// An answer the reader gives counts toward Reply (N) and goes into the reply; a question left alone is listed as no answer, even with a default.
+{
+const R = window.veReply, asks = R ? R.$$("main fieldset.ask[data-ask]") : [];
+if (asks.length) {
+  const KEY = `ve-page-ask:${location.pathname}`;
+  const inputs = (a) => R.$$("input", a);
+  const read = (a) => { const ins = inputs(a); return ins[0]?.type === "checkbox" ? ins.filter((i) => i.checked).map((i) => i.value) : ins.find((i) => i.checked)?.value ?? null; };
+  const write = (a, v) => { for (const i of inputs(a)) i.checked = Array.isArray(v) ? v.includes(i.value) : i.value === v; };
+  const defaults = new Map(asks.map((a) => [a, read(a)]));
+  const clean = (s) => s.trim().replace(/\s+/g, " ");
+  const label = (a, v) => clean(inputs(a).find((i) => i.value === v)?.closest("label").querySelector(".opt-label").textContent ?? v);
+  const pick = (a, v = read(a)) => (Array.isArray(v) ? v.map((x) => label(a, x)).join(", ") || "none" : v == null ? "no answer" : label(a, v));
+  const q = (a) => clean(R.$(".ask-q", a).textContent);
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { /* storage can be off for file:// pages */ }
+  const answered = (a) => Object.hasOwn(done, a.dataset.ask);
+  // a saved answer whose options are gone (the page was revised) is dropped
+  for (const a of asks) if (answered(a)) { const v = done[a.dataset.ask]; if ([v].flat().every((x) => inputs(a).some((i) => i.value === x))) write(a, v); else delete done[a.dataset.ask]; }
+  const save = () => { try { if (Object.keys(done).length) localStorage.setItem(KEY, JSON.stringify(done)); else localStorage.removeItem(KEY); } catch { /* see above */ } };
+  const record = (a) => { done[a.dataset.ask] = read(a); save(); R.refresh(); };
+  for (const a of asks) {
+    a.addEventListener("change", () => record(a));
+    // a click, Space, or Enter on the option already selected is an answer too, though no change fires;
+    // where a change does follow, it records the final value
+    a.addEventListener("click", (e) => { if (e.target.matches("input")) record(a); });
+    a.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("input:checked")) record(a); });
+  }
+  const state = (a) => (answered(a) ? pick(a) : "no answer");
+  R.parts.push({
+    count: () => asks.filter(answered).length,
+    lines: () => asks.map((a) => `- ${a.dataset.ask} (${q(a)}): ${state(a)}`),
+    rows: () => R.h("section", { class: "r-sec" }, R.h("p", { class: "ve-label caps" }, `Questions · ${asks.filter(answered).length} of ${asks.length} answered`),
+      asks.map((a) => R.h("div", { class: "r-row" }, R.h("span", { class: "k" }, answered(a) ? "✓" : "·"), R.h("span", {}, state(a), R.h("small", {}, q(a))),
+        R.h("span", { class: "acts" }, R.h("button", { type: "button", onclick: () => { R.close(); a.scrollIntoView({ block: "center" }); (inputs(a).find((i) => i.checked) || inputs(a)[0]).focus({ preventScroll: true }); } }, answered(a) ? "Change" : "Answer"))))),
+    clear: () => { done = {}; save(); for (const a of asks) write(a, defaults.get(a)); },
+  });
+}
+}
+
+// One block scope, so the kit's names never clash with a page's own script.
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Linked highlighting: hovering any [data-ref], or focusing a prose term or button, lights every element that shares a ref.
+// Hover wins while it lasts; when it ends, the focused element's selection comes back.
+const linked = [...document.querySelectorAll('[data-ref]')], refs = (el) => el.dataset.ref.split(' ');
+let hovered = null, focused = null;
+const paint = () => {
+  const keys = (hovered || focused)?.dataset.ref.split(' ') ?? [];
+  for (const t of linked) t.classList.toggle('is-lit', refs(t).some((k) => keys.includes(k)));
+  for (const svg of document.querySelectorAll('svg')) svg.classList.toggle('has-lit', !!svg.querySelector('.is-lit'));
+};
+for (const el of linked) {
+  el.addEventListener('pointerenter', () => { hovered = el; paint(); });
+  el.addEventListener('pointerleave', () => { hovered = null; paint(); });
+  el.addEventListener('focus', () => { focused = el; paint(); });
+  el.addEventListener('blur', () => { focused = null; paint(); });
+}
+
+// Stepper / scene player. Range and Play are optional: a plain stepper needs only data-go buttons.
+for (const root of document.querySelectorAll('.ve-steps')) {
+  const parts = [...root.querySelectorAll('[data-s]')], caps = [...root.querySelectorAll('.ve-cap li')];
+  const range = root.querySelector('input[type=range]'), play = root.querySelector('[data-play]');
+  const n = caps.length; let i = 0, timer = null;
+  if (range) range.max = n - 1;
+  const show = (k) => {
+    i = Math.max(0, Math.min(n - 1, k));
+    root.classList.remove('is-still');
+    // data-s lists the steps a part takes part in: it appears at the first ("0" = from the start) and is .now on each.
+    for (const el of parts) { const s = el.dataset.s.trim().split(' ').map(Number); el.classList.toggle('on', s[0] <= i + 1); el.classList.toggle('now', s.includes(i + 1)); }
+    caps.forEach((c, j) => c.hidden = j !== i);
+    root.classList.toggle('is-full', i === n - 1);
+    root.dispatchEvent(new Event('ve:step'));
+    if (range) range.value = i;
+  };
+  const stop = () => { clearInterval(timer); timer = null; if (play) play.textContent = 'Play'; };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { stop(); show(i + +b.dataset.go); } });
+  range?.addEventListener('input', () => { stop(); show(+range.value); });
+  play?.addEventListener('click', () => {
+    if (timer) return stop();
+    if (i === n - 1) show(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => (i < n - 1 ? show(i + 1) : stop()), 3500);
+  });
+  show(n - 1); // open on the full picture; Play replays from step 1
+  root.classList.add('is-still'); // same task as show(), so the last token never starts until the reader steps
+  addEventListener('beforeprint', () => { show(n - 1); root.classList.add('is-still'); }); // print shows the end state
+}
+
+// Section nav: the link of the section in view gets aria-current, and .pos counts it.
+for (const nav of document.querySelectorAll('.ve-toc')) {
+  const links = [...nav.querySelectorAll('a[href^="#"]')], pos = nav.querySelector('.pos');
+  const targets = links.map((a) => {
+    const t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!t) throw new Error(`the section nav links to ${a.hash}, but no element has that id`);
+    return t;
+  });
+  // every section in the band, so scrolling back re-marks the one still there; the lowest one in the band wins
+  const seen = new Set();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+    const i = targets.findLastIndex((t) => seen.has(t));
+    if (i >= 0) {
+      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      if (pos) pos.textContent = `${i + 1} / ${links.length}`;
+      try { history.replaceState(null, '', links[i].hash); } catch {} // some browsers throw on file:// pages
+    }
+  }, { rootMargin: '-10% 0px -80% 0px' });
+  for (const t of targets) io.observe(t);
+}
+
+if (!still) {
+  // Flow dots: each path[data-flow] spawns a dot every data-every ms; the ratio of intervals is the real traffic split.
+  // Runs only while the figure is on screen and, inside a stepper, only on the full picture.
+  for (const svg of document.querySelectorAll('svg:has([data-flow])')) {
+    const layer = svg.querySelector('.ve-dots'), steps = svg.closest('.ve-steps');
+    const routes = [...svg.querySelectorAll('[data-flow]')].map((p) => ({ p, len: p.getTotalLength(), every: +p.dataset.every, next: 0 }));
+    let dots = [], visible = false, running = false;
+    const live = () => visible && (!steps || steps.classList.contains('is-full'));
+    const tick = (t) => {
+      if (!live()) { running = false; for (const d of dots) d.c.remove(); dots = []; return; }
+      for (const r of routes) if (t >= r.next) {
+        r.next = t + r.every;
+        const c = document.createElementNS(svg.namespaceURI, 'circle');
+        c.setAttribute('r', 4); c.setAttribute('class', r.p.dataset.flow); layer.append(c);
+        dots.push({ c, r, t0: t });
+      }
+      dots = dots.filter((d) => {
+        const s = (t - d.t0) * .3; // 300 units per second
+        if (s > d.r.len) { d.c.remove(); return false; }
+        const pt = d.r.p.getPointAtLength(s);
+        d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y);
+        return true;
+      });
+      requestAnimationFrame(tick);
+    };
+    const start = () => { if (!running && live()) { running = true; requestAnimationFrame(tick); } };
+    steps?.addEventListener('ve:step', start);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(svg);
+  }
+
+  // Entrance: each block rises in once; numbers count up and bars grow as it arrives.
+  // Without JS, in print, or under reduced motion, everything shows its final state.
+  document.documentElement.classList.add('js-motion');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target); e.target.classList.add('in');
+      for (const el of e.target.querySelectorAll('[data-count]')) {
+        const end = +el.dataset.count, dp = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / 900);
+          el.textContent = (end * (1 - (1 - k) ** 3)).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const el of document.querySelectorAll('main > *')) io.observe(el);
+}
+
+// reader replies (kit/reply.js, inlined before this); a page opened raw has none
+window.veReply?.page();
+
+// Last statement: kit/look.mjs reads this to tell that the whole script ran.
+document.documentElement.dataset.veKit = "ready";
+}
+</script>
+</body>
+</html>

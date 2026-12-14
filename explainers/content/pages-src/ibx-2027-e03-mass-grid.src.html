@@ -1,0 +1,1520 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>E03 Mass grid: 15 request types share one grid, so each costs 12 days</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-risk { fill: var(--risk); font-weight: 600; font-size: 14px; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .gate { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 5 4; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.ve-n.dot .sh { stroke-dasharray: 2 4; }
+.meta, .sources p, section p, section li, td { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 70ch; }
+.story p { margin: 0; }
+.story p + p { margin-top: var(--s-3); }
+.divider { border-top: 3px solid var(--accent); padding-top: var(--s-3); margin-bottom: var(--s-6); max-width: 70ch; }
+.divider p { margin: 0; }
+.divider p + p { margin-top: var(--s-2); }
+.part { margin: var(--s-5) 0 var(--s-2); }
+.gwt { margin: 0; }
+.gwt b { display: inline-block; min-width: 3.4em; }
+.facts { color: var(--text-dim); }
+.dep { max-width: 70ch; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">Ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Map</a><a href="#a-s01">A-S01</a><a href="#a-s02">A-S02</a><a href="#a-s03">A-S03</a><a href="#b-s01">B-S01</a><a href="#b-s02">B-S02</a><a href="#b-s03">B-S03</a><a href="#b-s04">B-S04</a><a href="#b-s05">B-S05</a><a href="#c-s01">C-S01</a><a href="#c-s02">C-S02</a><a href="#c-s03">C-S03</a><a href="#c-s04">C-S04</a><a href="#c-s05">C-S05</a><a href="#c-s06">C-S06</a><a href="#d-s01">D-S01</a><a href="#d-s02">D-S02</a><a href="#d-s03">D-S03</a><a href="#d-s04">D-S04</a><a href="#effort">Effort</a><a href="#depends">Depends</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E03 · CF-07</p>
+  <h1><span class="num">15</span> request types share one Mass Grid, so each one costs 12 days instead of its own screen</h1>
+  <p class="lead">The sheet asks for more request types on the POMS / Mass Grid and sizes it 5XL. Today the PDM Specialist changes these records one at a time or uploads a file for five update types. <b>E03 builds one shared grid for 53 days and fits 15 request types onto it at 12 days each: 233 baseline days, about 104.7 expected.</b></p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Org checked in QA on 11 Nov 2026</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 470" aria-label="E03 in one picture. A proposed shared shell of 53 days has three parts: the grid shell, shared checks and fallout, and preview, submit and status. It hosts 15 proposed request types at 12 days each: five location and network types, six identity and roster types, and four contact types. Five of the 15 are marked coming soon in the hub mockup. Everything runs on the existing high-volume engine, which CF-07 does not fund.">
+    <rect class="ve-bnd" x="20" y="40" width="300" height="330" rx="8"/>
+    <text class="ve-bnd-t" x="32" y="60">E03A shell · proposed · 53 d</text>
+    <rect class="ve-bnd" x="400" y="20" width="680" height="350" rx="8"/>
+    <text class="ve-bnd-t" x="412" y="38">15 request types · proposed · 12 d each</text>
+
+    <path class="ve-e is-hot" d="M320 205 H400"/>
+    <text class="ve-el" x="360" y="196">hosts</text>
+    <path class="ve-e is-async" d="M740 370 V400"/>
+    <text class="ve-el r" x="752" y="390">runs on</text>
+
+    <g class="ve-n is-new"><rect class="sh" x="40" y="76" width="260" height="64" rx="6"/><text x="170" y="100">Grid shell</text><text class="sub" x="170" y="122">S01 · 21 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="40" y="166" width="260" height="64" rx="6"/><text x="170" y="190">Shared checks, fallout</text><text class="sub" x="170" y="212">S02 · 21 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="40" y="256" width="260" height="64" rx="6"/><text x="170" y="280">Preview, submit, status</text><text class="sub" x="170" y="302">S03 · 11 d</text></g>
+
+    <text class="t-dim" x="520" y="66" text-anchor="middle">B · location · 60 d</text>
+    <text class="t-dim" x="740" y="66" text-anchor="middle">C · identity · 72 d</text>
+    <text class="t-dim" x="960" y="66" text-anchor="middle">D · contact · 48 d</text>
+
+    <g class="ve-n"><rect class="sh" x="420" y="80" width="200" height="36" rx="5"/><text x="520" y="98">Networks</text></g>
+    <g class="ve-n"><rect class="sh" x="420" y="124" width="200" height="36" rx="5"/><text x="520" y="142">Locations</text></g>
+    <g class="ve-n dash"><rect class="sh" x="420" y="168" width="200" height="36" rx="5"/><text x="520" y="186">Cap sites · soon</text></g>
+    <g class="ve-n"><rect class="sh" x="420" y="212" width="200" height="36" rx="5"/><text x="520" y="230">Panel status</text></g>
+    <g class="ve-n dash"><rect class="sh" x="420" y="256" width="200" height="36" rx="5"/><text x="520" y="274">Info codes · soon</text></g>
+
+    <g class="ve-n"><rect class="sh" x="640" y="80" width="200" height="36" rx="5"/><text x="740" y="98">Group name</text></g>
+    <g class="ve-n"><rect class="sh" x="640" y="124" width="200" height="36" rx="5"/><text x="740" y="142">DBA name</text></g>
+    <g class="ve-n dash"><rect class="sh" x="640" y="168" width="200" height="36" rx="5"/><text x="740" y="186">Tax ID · soon</text></g>
+    <g class="ve-n dash"><rect class="sh" x="640" y="212" width="200" height="36" rx="5"/><text x="740" y="230">Group NPI · soon</text></g>
+    <g class="ve-n"><rect class="sh" x="640" y="256" width="200" height="36" rx="5"/><text x="740" y="274">Link providers</text></g>
+    <g class="ve-n"><rect class="sh" x="640" y="300" width="200" height="36" rx="5"/><text x="740" y="318">Term practitioners</text></g>
+
+    <g class="ve-n"><rect class="sh" x="860" y="80" width="200" height="36" rx="5"/><text x="960" y="98">Billing address</text></g>
+    <g class="ve-n"><rect class="sh" x="860" y="124" width="200" height="36" rx="5"/><text x="960" y="142">Mailing address</text></g>
+    <g class="ve-n"><rect class="sh" x="860" y="168" width="200" height="36" rx="5"/><text x="960" y="186">Phone and fax</text></g>
+    <g class="ve-n dash"><rect class="sh" x="860" y="212" width="200" height="36" rx="5"/><text x="960" y="230">Office hours · soon</text></g>
+
+    <g class="ve-n dot"><rect class="sh" x="400" y="400" width="680" height="50" rx="6"/><text x="740" y="425">HVP engine · existing · not funded by CF-07</text></g>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>A 53-day shared shell carries all 15 request types, so each type adds only its own field checks; the engine underneath is already deployed and is not paid for again.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="233">233</span><span class="unit">days</span></span><small>1,864 hours · 4 sub-epics</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="105">105</span><span class="unit">days</span></span><small>104.66 · 55.1% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="18">18</span><span class="unit">stories</span></span><small>3 shared + 15 request types</small></div>
+  <div class="kpi"><span class="ve-label">Request types with a process</span><span class="val"><span data-count="0">0</span><span class="unit">of 15</span></span><small>QA, 11 Nov 2026 · 5 may overlap</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">1 · The ask</p>
+  <h2>The sheet asks for “additional request types”; we read it as one shared grid plus 15 types</h2>
+  <div class="means">
+    <div><h3>Sheet wording</h3><p>CF-07, “Continued work on Mass Update functionality — POMS / Mass Grid.” Detail: “Additional request types - Add/removing network; 15 request types (updating various fields), add terminate locations, capitation sites, info codes etc.” Size 5XL, 233 days.</p></div>
+    <div><h3>Our reading</h3><p>A visible shared line, CF-07-S, of 53 days for the grid shell, shared validation and fallout, and preview, submit and status. The other 180 days are 15 request types at 12 days each, taken from the hub mockup (decision D-8).</p></div>
+    <div class="out"><h3>Not included</h3><p>The async engine (D-7, D-8), the second file format and delegated workspace (<a href="ibx-2027-e02-mass-update.html">E02</a>), and moving whole flows off their volume limits (<a href="ibx-2027-e06-high-volume.html">E06</a>).</p></div>
+  </div>
+  <p>POMS is the Provider Operations Management System, the legacy tool this grid helps replace in PIE. The person who feels the gap is the <b>PDM Specialist</b>, who makes the same change across a group’s locations.</p>
+  <p>July had no published CF-07 total. The ROM derives 201–249 days from July’s figures, so 233 is <span class="chip ok">within range</span>; the variance is explained under <a href="#risks">Risks</a>.</p>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">2 · Today</p>
+  <h2>Mass update today is a file upload for five update types; the grid does not exist yet</h2>
+  <p>The PDM Specialist changes provider records one at a time in the PDM Manual Update guided forms; QA has 12 of them active, including capitation-site and add-or-remove-practitioner variants. For a few update types there is a second path, Phase 1 mass update: upload a CSV file and the high-volume engine applies it.</p>
+  <figure class="ve-steps">
+    <ve-flow label="Phase 1 mass update in QA. The specialist uploads a CSV file on the Mass Upload page. The page creates a Mass Upload record and stages one payload row per file row. An attribute-validation batch checks the rows. Engine jobs linked to the upload apply them, and a progress view reports the result.">
+      <ve-node id="t-file" at="1 1" sub="specialist" data-s="1">CSV file</ve-node>
+      <ve-node id="t-up" at="2 1" sub="hvpMassUpload" data-s="1">Upload page</ve-node>
+      <ve-node id="t-env" at="3 1" sub="703 in QA" data-s="2">Mass Upload</ve-node>
+      <ve-node id="t-rows" at="4 1" sub="one per row" data-s="3">Staged rows</ve-node>
+      <ve-node id="t-chk" at="4 2" sub="batch" data-s="4">Attr. check</ve-node>
+      <ve-node id="t-eng" at="5 1" sub="469 jobs" key data-s="5">HVP engine</ve-node>
+      <ve-node id="t-prog" at="5 2" sub="existing" data-s="6">Progress view</ve-node>
+      <ve-edge from="t-file" to="t-up" label="uploads" data-s="1"/>
+      <ve-edge from="t-up" to="t-env" label="creates" data-s="2"/>
+      <ve-edge from="t-env" to="t-rows" label="stages" data-s="3"/>
+      <ve-edge from="t-rows" to="t-chk" label="validates" data-s="4"/>
+      <ve-edge from="t-rows" to="t-eng" label="runs" hot data-s="5"/>
+      <ve-edge from="t-eng" to="t-prog" label="reports" data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">The specialist uploads a CSV file on the Mass Upload page; an FHNatic case number and a receipt date are required.</li>
+        <li data-n="2/6">The page creates one Mass Upload record for the session; QA has 703 since 5 Oct 2026.</li>
+        <li data-n="3/6">Each file row becomes one staged payload row, mapped by an 84-column template.</li>
+        <li data-n="4/6">An attribute-validation batch checks the staged rows before they are applied.</li>
+        <li data-n="5/6">Engine jobs linked to the upload run the process steps; QA has 469 of them.</li>
+        <li data-n="6/6">The existing progress view reports each job’s status.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 2</span>Every part of this path exists in QA, but it starts from a file, not from a grid where the specialist picks a request type and a group.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 280" aria-label="Engine jobs started from a mass upload in QA, by process: Practitioner Creation 318, Practice Location Taxonomy 45, Update Tax ID 31, Demographic Information 27, Terminate 27, Practitioner Taxonomy 12, Update Address 9. Update Tax ID, Terminate and Update Address may overlap E03 request types.">
+      <rect class="bs" x="280" y="10" width="28" height="14"/><text class="t-dim" x="316" y="22">may overlap an E03 type</text>
+      <rect class="bb" x="540" y="10" width="28" height="14"/><text class="t-dim" x="576" y="22">other process</text>
+      <text class="t" x="20" y="58">Practitioner Creation</text><rect class="bb" x="280" y="44" width="445.2" height="18"/><text class="t-num" x="735" y="58">318 jobs</text>
+      <text class="t" x="20" y="92">Practice Location Taxonomy</text><rect class="bb" x="280" y="78" width="63" height="18"/><text class="t-num" x="353" y="92">45</text>
+      <text class="t" x="20" y="126">Update Tax ID</text><rect class="bs" x="280" y="112" width="43.4" height="18"/><text class="t-num" x="334" y="126">31 · C-S03?</text>
+      <text class="t" x="20" y="160">Demographic Information</text><rect class="bb" x="280" y="146" width="37.8" height="18"/><text class="t-num" x="328" y="160">27</text>
+      <text class="t" x="20" y="194">Terminate</text><rect class="bs" x="280" y="180" width="37.8" height="18"/><text class="t-num" x="328" y="194">27 · B-S02, C-S06?</text>
+      <text class="t" x="20" y="228">Practitioner Taxonomy</text><rect class="bb" x="280" y="214" width="16.8" height="18"/><text class="t-num" x="307" y="228">12</text>
+      <text class="t" x="20" y="262">Update Address</text><rect class="bs" x="280" y="248" width="12.6" height="18"/><text class="t-num" x="303" y="262">9 · D-S01, D-S02?</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 3</span>Phase 1 already runs five update types; three deployed processes share a name with E03 request types, and nobody has yet checked whether they do the same job.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>The 15 request types against the hub mockup and the QA org, 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Request type</th><th scope="col">Story</th><th scope="col">Hub mockup</th><th scope="col">In the QA org today</th></tr></thead>
+    <tbody>
+      <tr><td>Add or remove networks</td><td><a href="#b-s01">B-S01</a></td><td>Available</td><td>No process. Closed-network rules exist <small>(config and component)</small></td></tr>
+      <tr><td>Add or terminate locations</td><td><a href="#b-s02">B-S02</a></td><td>Available</td><td>No process of its own. A location-termination batch and the Terminate process exist</td></tr>
+      <tr><td>Capitation sites</td><td><a href="#b-s03">B-S03</a></td><td><span class="chip risk">Soon</span></td><td>No process. A capitation flag on Practice Location and a capitation-site component exist</td></tr>
+      <tr><td>Panel status</td><td><a href="#b-s04">B-S04</a></td><td>Available</td><td>No process. Target field not found <small>(not verified)</small></td></tr>
+      <tr><td>Info codes</td><td><a href="#b-s05">B-S05</a></td><td><span class="chip risk">Soon</span> <small>as Info Indicator</small></td><td>No process. Info-code objects exist</td></tr>
+      <tr><td>Group name</td><td><a href="#c-s01">C-S01</a></td><td>Available</td><td>No process</td></tr>
+      <tr><td>Doing-business-as name</td><td><a href="#c-s02">C-S02</a></td><td>Available</td><td>No process. Target field not found <small>(not verified)</small></td></tr>
+      <tr><td>Tax identifier</td><td><a href="#c-s03">C-S03</a></td><td><span class="chip risk">Soon</span></td><td><span class="chip warn">Update Tax ID runs</span> 31 jobs <small>overlap not checked</small></td></tr>
+      <tr><td>Group NPI</td><td><a href="#c-s04">C-S04</a></td><td><span class="chip risk">Soon</span></td><td>No process. An NPI activation batch exists</td></tr>
+      <tr><td>Link providers to locations</td><td><a href="#c-s05">C-S05</a></td><td>Available</td><td>No process. A practitioner link mapper exists in the Practitioner Creation upload</td></tr>
+      <tr><td>Terminate practitioners</td><td><a href="#c-s06">C-S06</a></td><td>Available</td><td><span class="chip warn">Terminate runs</span> 27 jobs <small>overlap not checked</small></td></tr>
+      <tr><td>Billing address</td><td><a href="#d-s01">D-S01</a></td><td>Available</td><td><span class="chip warn">Update Address runs</span> 9 jobs <small>overlap not checked</small></td></tr>
+      <tr><td>Mailing address</td><td><a href="#d-s02">D-S02</a></td><td>Available</td><td><span class="chip warn">Update Address runs</span> same process</td></tr>
+      <tr><td>Phone and fax</td><td><a href="#d-s03">D-S03</a></td><td>Available</td><td>No process. The address record holds phone fields</td></tr>
+      <tr><td>Office hours</td><td><a href="#d-s04">D-S04</a></td><td><span class="chip risk">Soon</span></td><td>No process. The Operating Hours object exists</td></tr>
+    </tbody>
+  </table></div>
+  <p>The hub mockup is a design file in the repo, not a deployed screen: no Mass Grid or hub component is in QA, and neither is the dashboard component the mockup names as its backbone. An earlier reuse analysis counted networks, locations, linking and terming as free because their batch classes were already built. None of those six batch classes is in QA, so the 12 days per type is not padding.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">3 · Target</p>
+  <h2>The specialist picks a tile, names the group once, and sees every row’s result in one place</h2>
+  <div class="means">
+    <div><h3>Before</h3><p>Open each location in a PDM Manual Update form, or build a CSV file for one of five update types. Each path reports failures its own way.</p></div>
+    <div><h3>After</h3><p>Pick one of 15 request types, identify the group, review the rows it fans out to, and confirm once. Failing rows are listed with a reason, and the status can be reopened later.</p></div>
+  </div>
+  <figure class="ve-steps">
+    <ve-flow label="The target grid. The specialist picks a request-type tile, identifies the group, reviews the rows, and confirms. Shared checks send passing rows to the existing engine and list failing rows with a reason. A status view reports the result and can be reopened.">
+      <ve-node id="g-tile" at="1 1" sub="proposed" new data-s="1">Pick a tile</ve-node>
+      <ve-node id="g-id" at="2 1" sub="proposed" new data-s="2">Identify group</ve-node>
+      <ve-node id="g-rev" at="3 1" sub="proposed" new data-s="3">Review rows</ve-node>
+      <ve-node id="g-conf" at="4 1" sub="shared checks" key new data-s="4">Confirm</ve-node>
+      <ve-node id="g-eng" at="5 1" sub="existing" data-s="5">HVP engine</ve-node>
+      <ve-node id="g-fall" at="4 2" sub="with reason" new data-s="5">Fallout list</ve-node>
+      <ve-node id="g-st" at="5 2" sub="proposed" new data-s="6">Status</ve-node>
+      <ve-edge from="g-tile" to="g-id" label="starts" data-s="2"/>
+      <ve-edge from="g-id" to="g-rev" label="fans out" data-s="3"/>
+      <ve-edge from="g-rev" to="g-conf" label="submits" data-s="4"/>
+      <ve-edge from="g-conf" to="g-eng" label="passing rows" hot data-s="5"/>
+      <ve-edge from="g-conf" to="g-fall" label="failing rows" async data-s="5"/>
+      <ve-edge from="g-eng" to="g-st" label="reports" data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">The PDM Specialist opens the Mass Grid and picks a request type; with none configured, the grid says there is nothing to run.</li>
+        <li data-n="2/6">They identify the group the change applies to, for example by its tax identifier.</li>
+        <li data-n="3/6">The grid lists the rows the change fans out to, and the specialist previews them.</li>
+        <li data-n="4/6">They confirm once; shared checks run on every row, and a second submit does not apply the change again.</li>
+        <li data-n="5/6">Passing rows run on the existing engine; failing rows are listed with a reason, and if every row fails nothing is applied.</li>
+        <li data-n="6/6">The specialist can reopen the submission to see the result without asking anyone to query it.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>Every request type walks the same four steps and fails the same way; only the field checks in the middle change from type to type.</figcaption>
+  </figure>
+  <p>The hub mockup draws a fifth step, QC, after Progress. The ROM’s acceptance outcomes name four steps, so a QC step is not in these days.</p>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">4 · Story map</p>
+  <h2>The shared shell comes first; after decision D-8 the 15 types can run in any order</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 300" aria-label="Overview of E03. The E03A shared shell, 53 days in Q1, hosts three groups of request types: E03B location and network, 60 days in Q2; E03C identity and roster, 72 days in Q3; and E03D contact, 48 days in Q3. Decision D-8, confirming the 15 types, gates all three groups. The shell runs on the existing engine, which is not funded here.">
+      <path class="gate" d="M400 26 V280"/>
+      <text class="t-risk" x="410" y="22">D-8: confirm the 15 types</text>
+      <path class="ve-e" d="M260 150 H320 V60 H540"/>
+      <path class="ve-e is-hot" d="M260 150 H540"/>
+      <path class="ve-e" d="M260 150 H320 V240 H540"/>
+      <text class="ve-el" x="290" y="141">hosts</text>
+      <path class="ve-e is-async" d="M140 190 V230"/>
+      <text class="ve-el r" x="152" y="214">runs on</text>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="110" width="240" height="80" rx="6"/><text x="140" y="142">E03A shared shell</text><text class="sub" x="140" y="166">3 stories · 53 d · Q1</text></g>
+      <g class="ve-n"><rect class="sh" x="540" y="30" width="420" height="60" rx="6"/><text x="750" y="54">E03B location and network</text><text class="sub" x="750" y="76">5 types · 60 d · Q2</text></g>
+      <g class="ve-n"><rect class="sh" x="540" y="120" width="420" height="60" rx="6"/><text x="750" y="144">E03C identity and roster</text><text class="sub" x="750" y="166">6 types · 72 d · Q3</text></g>
+      <g class="ve-n"><rect class="sh" x="540" y="210" width="420" height="60" rx="6"/><text x="750" y="234">E03D contact</text><text class="sub" x="750" y="256">4 types · 48 d · Q3</text></g>
+      <g class="ve-n dot"><rect class="sh" x="20" y="230" width="240" height="50" rx="6"/><text x="140" y="255">HVP engine · existing</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 5</span>Only one gate matters inside E03: the 15-type list must be confirmed before any request type is built.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 530" aria-label="Detail of the 18 E03 stories. In Q1, A-S01 grid shell leads to A-S02 shared checks, which leads to A-S03 preview and status. A-S03 unblocks all 15 request types, after decision D-8. The five location and network types run in Q2; the six identity and roster types and four contact types run in Q3. The request types do not depend on each other. Five types, dashed, are marked coming soon in the mockup and have Low confidence.">
+      <rect class="ve-bnd" x="310" y="40" width="780" height="470" rx="8"/>
+      <text class="ve-bnd-t" x="322" y="60">15 request types · each needs A-S01 to A-S03</text>
+      <text class="t-dim" x="120" y="88" text-anchor="middle">A · Q1 · 53 d</text>
+      <text class="t-dim" x="445" y="88" text-anchor="middle">B · Q2 · 60 d</text>
+      <text class="t-dim" x="705" y="88" text-anchor="middle">C · Q3 · 72 d</text>
+      <text class="t-dim" x="965" y="88" text-anchor="middle">D · Q3 · 48 d</text>
+      <path class="ve-e" d="M120 156 V190"/>
+      <path class="ve-e" d="M120 246 V280"/>
+      <path class="ve-e is-hot" d="M220 308 H310"/>
+      <text class="ve-el r" x="226" y="298">unblocks</text>
+      <text class="t-risk" x="265" y="330" text-anchor="middle">after D-8</text>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="100" width="200" height="56" rx="6"/><text x="120" y="120">A-S01 grid shell</text><text class="sub" x="120" y="142">21 d · 9.9 exp.</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="190" width="200" height="56" rx="6"/><text x="120" y="210">A-S02 checks</text><text class="sub" x="120" y="232">21 d · 11.0 exp.</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="280" width="200" height="56" rx="6"/><text x="120" y="300">A-S03 preview</text><text class="sub" x="120" y="322">11 d · 5.2 exp.</text></g>
+
+      <g class="ve-n"><rect class="sh" x="330" y="100" width="230" height="56" rx="6"/><text x="445" y="120">B-S01 networks</text><text class="sub" x="445" y="142">12 d · 5.2 exp.</text></g>
+      <g class="ve-n"><rect class="sh" x="330" y="168" width="230" height="56" rx="6"/><text x="445" y="188">B-S02 locations</text><text class="sub" x="445" y="210">12 d · 5.2 exp.</text></g>
+      <g class="ve-n dash"><rect class="sh" x="330" y="236" width="230" height="56" rx="6"/><text x="445" y="256">B-S03 cap sites</text><text class="sub" x="445" y="278">12 d · soon · Low</text></g>
+      <g class="ve-n"><rect class="sh" x="330" y="304" width="230" height="56" rx="6"/><text x="445" y="324">B-S04 panel status</text><text class="sub" x="445" y="346">12 d · 5.2 exp.</text></g>
+      <g class="ve-n dash"><rect class="sh" x="330" y="372" width="230" height="56" rx="6"/><text x="445" y="392">B-S05 info codes</text><text class="sub" x="445" y="414">12 d · soon · Low</text></g>
+
+      <g class="ve-n"><rect class="sh" x="590" y="100" width="230" height="56" rx="6"/><text x="705" y="120">C-S01 group name</text><text class="sub" x="705" y="142">12 d · 5.2 exp.</text></g>
+      <g class="ve-n"><rect class="sh" x="590" y="168" width="230" height="56" rx="6"/><text x="705" y="188">C-S02 DBA name</text><text class="sub" x="705" y="210">12 d · 5.2 exp.</text></g>
+      <g class="ve-n dash"><rect class="sh" x="590" y="236" width="230" height="56" rx="6"/><text x="705" y="256">C-S03 tax ID</text><text class="sub" x="705" y="278">12 d · soon · Low</text></g>
+      <g class="ve-n dash"><rect class="sh" x="590" y="304" width="230" height="56" rx="6"/><text x="705" y="324">C-S04 group NPI</text><text class="sub" x="705" y="346">12 d · soon · Low</text></g>
+      <g class="ve-n"><rect class="sh" x="590" y="372" width="230" height="56" rx="6"/><text x="705" y="392">C-S05 link providers</text><text class="sub" x="705" y="414">12 d · 5.2 exp.</text></g>
+      <g class="ve-n"><rect class="sh" x="590" y="440" width="230" height="56" rx="6"/><text x="705" y="460">C-S06 terminate</text><text class="sub" x="705" y="482">12 d · 5.2 exp.</text></g>
+
+      <g class="ve-n"><rect class="sh" x="850" y="100" width="230" height="56" rx="6"/><text x="965" y="120">D-S01 billing</text><text class="sub" x="965" y="142">12 d · 5.2 exp.</text></g>
+      <g class="ve-n"><rect class="sh" x="850" y="168" width="230" height="56" rx="6"/><text x="965" y="188">D-S02 mailing</text><text class="sub" x="965" y="210">12 d · 5.2 exp.</text></g>
+      <g class="ve-n"><rect class="sh" x="850" y="236" width="230" height="56" rx="6"/><text x="965" y="256">D-S03 phone, fax</text><text class="sub" x="965" y="278">12 d · 5.2 exp.</text></g>
+      <g class="ve-n dash"><rect class="sh" x="850" y="304" width="230" height="56" rx="6"/><text x="965" y="324">D-S04 office hours</text><text class="sub" x="965" y="346">12 d · soon · Low</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>The three shared stories form a chain; the 15 request types never wait on each other, so they can be re-cut or reordered once D-8 lands.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E03 stories in ROM order; every persona is the PDM Specialist and every story is AI-buildable</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#a-s01">A-S01</a> Extend the Mass Grid for many request types</td><td>PDM Specialist</td><td class="num">21</td><td class="num">9.88</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#a-s02">A-S02</a> Share validation and fallout across request types</td><td>PDM Specialist</td><td class="num">21</td><td class="num">11.03</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#a-s03">A-S03</a> Preview, submit, and watch shared mass-update status</td><td>PDM Specialist</td><td class="num">11</td><td class="num">5.23</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><b>E03A shared</b></td><td></td><td class="num"><b>53</b></td><td class="num"><b>26.14</b></td><td><span class="chip warn">Medium</span></td><td></td></tr>
+      <tr><td><a href="#b-s01">B-S01</a> Add or remove networks</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#b-s02">B-S02</a> Add or terminate locations</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#b-s03">B-S03</a> Update capitation sites</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip risk">Low</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#b-s04">B-S04</a> Update panel status</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#b-s05">B-S05</a> Update info codes</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip risk">Low</span></td><td>AI-buildable</td></tr>
+      <tr><td><b>E03B location and network</b></td><td></td><td class="num"><b>60</b></td><td class="num"><b>26.17</b></td><td><span class="chip warn">Medium</span></td><td></td></tr>
+      <tr><td><a href="#c-s01">C-S01</a> Update group name</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#c-s02">C-S02</a> Update the doing-business-as name</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#c-s03">C-S03</a> Update tax identifier</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip risk">Low</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#c-s04">C-S04</a> Update group NPI</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip risk">Low</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#c-s05">C-S05</a> Link providers to locations</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#c-s06">C-S06</a> Terminate practitioners in bulk</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><b>E03C identity and roster</b></td><td></td><td class="num"><b>72</b></td><td class="num"><b>31.41</b></td><td><span class="chip warn">Medium</span></td><td></td></tr>
+      <tr><td><a href="#d-s01">D-S01</a> Update billing address</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#d-s02">D-S02</a> Update mailing address</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#d-s03">D-S03</a> Update phone and fax</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#d-s04">D-S04</a> Update office hours</td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.23</td><td><span class="chip risk">Low</span></td><td>AI-buildable</td></tr>
+      <tr><td><b>E03D contact</b></td><td></td><td class="num"><b>48</b></td><td class="num"><b>20.94</b></td><td><span class="chip warn">Medium</span></td><td></td></tr>
+      <tr><td><b>E03 total</b></td><td></td><td class="num"><b>233</b></td><td class="num"><b>104.66</b></td><td><span class="chip warn">Medium</span></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>Each request type is 5.2348 days unrounded and shows as 5.23, so the rounded rows add to 104.59; the sub-epic and epic totals in the ROM use the unrounded values.</p>
+</section>
+
+<!-- ===================== E03A ===================== -->
+
+<section id="a-s01" data-step="a-s01">
+  <div class="divider"><p class="ve-label caps">Sub-epic E03A · Shared</p><p><b>53 baseline days, 26.1 expected, three stories.</b> This is the visible shared line CF-07-S: the grid shell, one validation and fallout pattern, and preview, submit and status. Every request type in E03B–E03D reuses it and does not rebuild it.</p></div>
+  <p class="ve-label caps">Story E03A-S01 · CF-07 · FG-02</p>
+  <h2>One grid hosts every request type with the same four steps</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> one Mass Grid where I pick a request type and walk the same identify, review, confirm, and progress steps, <b>so that</b> each new request type does not invent its own screen</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">21 baseline days</span> <span class="chip info">9.88 AI-assisted</span> <span class="chip warn">Medium confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>The shared grid shell can host a request type and show its progress. This is the CF-07-S shared line.</p></div>
+    <div><h3>Scope</h3><p>Shared grid shell, request-type configuration, and the steps already drawn in the hub mockup.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The rules of any one request type, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Shown</span><h3>A type is configured</h3><p class="gwt"><b>Given</b> at least one request type is configured<br><b>When</b> the PDM Specialist opens the Mass Grid and picks it<br><b>Then</b> the identify, review, confirm, and progress steps are shown for that type</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Nothing to run</span><h3>No type is configured</h3><p class="gwt"><b>Given</b> at least one request type is configured<br><b>When</b> no request type is configured<br><b>Then</b> the grid explains that there is nothing to run</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="Proposed request-type configuration lists the types for the proposed grid shell. The shell walks four proposed steps and shows progress in the existing progress view. If no type is configured, the shell says there is nothing to run.">
+      <ve-node id="as1-cfg" at="1 1" sub="proposed" new>Type config</ve-node>
+      <ve-node id="as1-shell" at="2 1" sub="proposed" key new>Grid shell</ve-node>
+      <ve-node id="as1-steps" at="3 1" sub="proposed" new>Four steps</ve-node>
+      <ve-node id="as1-prog" at="4 1" sub="existing">Progress view</ve-node>
+      <ve-node id="as1-none" at="2 2" sub="no type set">Nothing to run</ve-node>
+      <ve-edge from="as1-cfg" to="as1-shell" label="lists types"/>
+      <ve-edge from="as1-shell" to="as1-steps" label="walks" hot/>
+      <ve-edge from="as1-steps" to="as1-prog" label="shows"/>
+      <ve-edge from="as1-shell" to="as1-none" label="if none" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 7</span>A request type is configuration on the shell, not a new screen; progress can come from the engine’s existing progress view.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 262" aria-label="E03A-S01 baseline days by work type and days saved: Apex 3 saves 2.0; Apex tests 2 saves 1.5; Lightning 7 saves 4.7; Jest 2 saves 1.5; tech docs 1 saves 0.7; metadata 1 saves 0.3; developer testing and deploy 5 saves 0.5.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="120" height="18"/><rect class="bs" x="210" y="44" width="80" height="18"/><text class="t-num" x="340" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="280" height="18"/><rect class="bs" x="210" y="104" width="186.7" height="18"/><text class="t-num" x="500" y="118">7 · 3.0× · saves 4.7</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="80" height="18"/><rect class="bs" x="210" y="134" width="60" height="18"/><text class="t-num" x="300" y="148">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="178">Tech docs</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="26.7" height="18"/><text class="t-num" x="260" y="178">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="16" y="208">Metadata</text><rect class="bb" x="210" y="194" width="40" height="18"/><rect class="bs" x="210" y="194" width="13.3" height="18"/><text class="t-num" x="260" y="208">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="238">Dev testing, deploy</text><rect class="bb" x="210" y="224" width="200" height="18"/><rect class="bs" x="210" y="224" width="18.2" height="18"/><text class="t-num" x="420" y="238">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 8</span>The Lightning screen is a third of this story and saves 4.7 of its 11.1 days.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 66.7% · AI-eligible 76.2% · whole-story reduction 53.0%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> nothing; this story opens the epic in Q1.</li>
+    <li><b>Risks and assumptions</b> CF-07-S is 53 days across A-S01, <a href="#a-s02">A-S02</a> and <a href="#a-s03">A-S03</a>. The engine is excluded (D-7, D-8). Business UAT is excluded (D-2). Build on the hub mockup; its screens are proposed, and its named backbone component is not in QA.</li>
+    <li><b>How AI helps</b> Scaffolds the Lightning components and shared layout, drafts bulk-safe Apex, test builders and Jest tests, and drafts technical notes and metadata descriptions for a person to apply.</li>
+    <li><b>Still needs people</b> Architecture and security decisions, data-mapping approval, org configuration, end-to-end testing, production deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="a-s02" data-step="a-s02">
+  <p class="ve-label caps">Story E03A-S02 · CF-07 · FG-02</p>
+  <h2>A bad row fails the same way whichever request type the specialist picked</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> one validation and fallout pattern that every request type uses, <b>so that</b> a bad row fails the same way no matter which type I picked</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">21 baseline days</span> <span class="chip info">11.03 AI-assisted</span> <span class="chip warn">Medium confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>Shared checks run before submit, and failed rows land in one fallout shape.</p></div>
+    <div><h3>Scope</h3><p>Shared validation, fallout, and resubmit contract. Part of CF-07-S.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The field rules that belong to a single request type.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Split</span><h3>Some rows fail</h3><p class="gwt"><b>Given</b> a specialist has reviewed rows for a request type<br><b>When</b> they confirm the submission<br><b>Then</b> shared checks run, passing rows continue, and failing rows are listed with a reason</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Nothing applied</span><h3>Every row fails</h3><p class="gwt"><b>Given</b> a specialist has reviewed rows for a request type<br><b>When</b> every row fails<br><b>Then</b> nothing is applied and the fallout list is shown</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="Reviewed rows go through proposed shared checks. Passing rows continue to the existing engine. Failing rows go to a proposed fallout list with a reason. If every row fails, nothing is applied.">
+      <ve-node id="as2-rows" at="1 1" sub="from A-S01">Reviewed rows</ve-node>
+      <ve-node id="as2-chk" at="2 1" sub="proposed" key new>Shared checks</ve-node>
+      <ve-node id="as2-pass" at="3 1" sub="continue">Passing rows</ve-node>
+      <ve-node id="as2-eng" at="4 1" sub="existing">HVP engine</ve-node>
+      <ve-node id="as2-fall" at="2 2" sub="proposed" new>Fallout list</ve-node>
+      <ve-node id="as2-none" at="3 2" sub="all rows fail">Nothing applied</ve-node>
+      <ve-edge from="as2-rows" to="as2-chk" label="confirm"/>
+      <ve-edge from="as2-chk" to="as2-pass" label="pass" hot/>
+      <ve-edge from="as2-pass" to="as2-eng" label="runs on"/>
+      <ve-edge from="as2-chk" to="as2-fall" label="fail + reason" async/>
+      <ve-edge from="as2-fall" to="as2-none" label="if all fail" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 9</span>One check-and-fallout contract sits in front of the engine, so each request type only adds its own field rules to it.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="E03A-S02 baseline days by work type and days saved: Apex 7 saves 4.7; Apex tests 4 saves 3.0; Lightning 1 saves 0.7; tech docs 1 saves 0.7; metadata 1 saves 0.3; developer testing and deploy 7 saves 0.6.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="280" height="18"/><rect class="bs" x="210" y="44" width="186.7" height="18"/><text class="t-num" x="500" y="58">7 · 3.0× · saves 4.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="160" height="18"/><rect class="bs" x="210" y="74" width="120" height="18"/><text class="t-num" x="380" y="88">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="40" height="18"/><rect class="bs" x="210" y="104" width="26.7" height="18"/><text class="t-num" x="260" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="16" y="148">Tech docs</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="26.7" height="18"/><text class="t-num" x="260" y="148">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="280" height="18"/><rect class="bs" x="210" y="194" width="25.5" height="18"/><text class="t-num" x="500" y="208">7 · 1.1× · saves 0.6</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 10</span>This story is mostly Apex and testing; the 7 days of developer integration testing shrink by under one day.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 57.1% · AI-eligible 66.7% · whole-story reduction 47.5%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>. <a href="ibx-2027-e02-mass-update.html">E02</a> delegated fallout must reuse this pattern, not rebuild it.</li>
+    <li><b>Risks and assumptions</b> Based on D-7, D-8 and D-2. Processing stays on the existing async engine. 12 days per request type sits inside the July 10–15 day band for an extra operation, so it is not flagged as too thin.</li>
+    <li><b>How AI helps</b> Drafts the bulk-safe Apex validation services and selectors, generates bulk, negative and failure tests, and produces technical notes and a deployment checklist.</li>
+    <li><b>Still needs people</b> Architecture and security decisions, data-mapping approval, org configuration, end-to-end testing, production deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="a-s03" data-step="a-s03">
+  <p class="ve-label caps">Story E03A-S03 · CF-07 · FG-02</p>
+  <h2>The specialist previews the change, submits once and can reopen the result</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> a preview of what will change and a status I can reopen later, <b>so that</b> I can see the outcome without asking someone to query it</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">11 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip warn">Medium confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>The specialist sees a preview, submits once, and can reopen status.</p></div>
+    <div><h3>Scope</h3><p>Preview, submit, and status for the shared grid. Part of CF-07-S.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Request-type field edits.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Reopenable</span><h3>Preview and submit</h3><p class="gwt"><b>Given</b> rows have passed shared validation<br><b>When</b> the PDM Specialist previews and submits<br><b>Then</b> the preview matches the rows and the status can be reopened</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Not applied again</span><h3>Submitted twice</h3><p class="gwt"><b>Given</b> rows have passed shared validation<br><b>When</b> they submit twice<br><b>Then</b> the second submit does not apply the change again</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="A proposed preview feeds a proposed submit-once step, which creates an existing engine job. The existing progress view lets the specialist reopen the status. A second submit is not applied again.">
+      <ve-node id="as3-pv" at="1 1" sub="proposed" new>Preview</ve-node>
+      <ve-node id="as3-sub" at="2 1" sub="proposed" key new>Submit once</ve-node>
+      <ve-node id="as3-job" at="3 1" sub="existing">Engine job</ve-node>
+      <ve-node id="as3-st" at="4 1" sub="existing">Progress view</ve-node>
+      <ve-node id="as3-dup" at="2 2" sub="not applied">Second submit</ve-node>
+      <ve-edge from="as3-pv" to="as3-sub" label="matches rows"/>
+      <ve-edge from="as3-sub" to="as3-job" label="creates" hot/>
+      <ve-edge from="as3-job" to="as3-st" label="reopen"/>
+      <ve-edge from="as3-sub" to="as3-dup" label="if twice" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 11</span>Status reuses the engine’s progress view if design confirms it fits; only the preview and the submit-once guard are new.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 202" aria-label="E03A-S03 baseline days by work type and days saved: Apex 2 saves 1.3; Apex tests 1 saves 0.8; Lightning 4 saves 2.7; Jest 1 saves 0.8; developer testing and deploy 3 saves 0.3.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="80" height="18"/><rect class="bs" x="210" y="44" width="53.3" height="18"/><text class="t-num" x="300" y="58">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="40" height="18"/><rect class="bs" x="210" y="74" width="30" height="18"/><text class="t-num" x="260" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="160" height="18"/><rect class="bs" x="210" y="104" width="106.7" height="18"/><text class="t-num" x="380" y="118">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Dev testing, deploy</text><rect class="bb" x="210" y="164" width="120" height="18"/><rect class="bs" x="210" y="164" width="10.9" height="18"/><text class="t-num" x="340" y="178">3 · 1.1× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 12</span>The preview screen carries half the saving; the 3 days of integration testing stay almost whole.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 72.7% · AI-eligible 72.7% · whole-story reduction 52.5%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a> and <a href="#a-s02">A-S02</a>. Every request-type story waits on this one.</li>
+    <li><b>Risks and assumptions</b> Idempotent submit is assumed, not designed. Status reads the existing job progress only if design confirms the mass update already uses it. Based on D-2.</li>
+    <li><b>How AI helps</b> Scaffolds the preview component, drafts the submit service and its bulk and failure tests, and generates Jest mocks and interaction tests.</li>
+    <li><b>Still needs people</b> Architecture and security decisions, org configuration, end-to-end testing, production deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<!-- ===================== E03B ===================== -->
+
+<section id="b-s01" data-step="b-s01">
+  <div class="divider"><p class="ve-label caps">Sub-epic E03B · Location and network</p><p><b>60 baseline days, 26.2 expected, five request types at 12 days each, in Q2.</b> These are the types the sheet names most directly: networks, locations, capitation sites, panel status and info codes. Each plugs into the E03A shell and adds only its own field checks; none starts before D-8 confirms the list.</p></div>
+  <p class="ve-label caps">Story E03B-S01 · CF-07 · FG-02</p>
+  <h2>Network participation changes for a whole group in one submission</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'add or remove networks' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip warn">Medium confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>Network participation can be added or removed for many locations.</p></div>
+    <div><h3>Scope</h3><p>The add or remove networks request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the add or remove networks rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Not changed</span><h3>Closed network</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> a closed network is selected<br><b>Then</b> that network is not changed, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits rows to a proposed network handler. The handler checks the existing closed-network configuration, runs on the existing engine, and applies changes to existing facility network records. A closed network is refused.">
+      <ve-node id="bs1-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="bs1-h" at="2 2" sub="proposed" key new>Network rules</ve-node>
+      <ve-node id="bs1-rule" at="2 1" sub="existing">Closed-network</ve-node>
+      <ve-node id="bs1-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="bs1-tgt" at="4 2" sub="existing">Facility network</ve-node>
+      <ve-node id="bs1-x" at="2 3" sub="not changed">Closed network</ve-node>
+      <ve-edge from="bs1-grid" to="bs1-h" label="submits"/>
+      <ve-edge from="bs1-rule" to="bs1-h" label="checks"/>
+      <ve-edge from="bs1-h" to="bs1-eng" label="runs on" hot/>
+      <ve-edge from="bs1-eng" to="bs1-tgt" label="applies"/>
+      <ve-edge from="bs1-h" to="bs1-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 13</span>The closed-network rule already exists as configuration and a component in QA; the handler that applies it in bulk does not.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 14</span>All 15 request types share this profile: Apex, its tests and the screen carry 5.5 of the 6.8 days saved.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and the confirmed type list (D-8).</li>
+    <li><b>Risks and assumptions</b> Designed in the hub mockup as available. Sheet language: “Add/removing network”. 12 days is the equal share of the 180 days left after the 53-day shared line (D-8, D-2). The batch classes an earlier analysis expected to reuse for networks are not in QA.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> Closed-network policy, data-mapping approval, org configuration, end-to-end testing, production deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="b-s02" data-step="b-s02">
+  <p class="ve-label caps">Story E03B-S02 · CF-07 · FG-02</p>
+  <h2>A group’s locations are added or terminated together, and never without a date</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'add or terminate locations' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip warn">Medium confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>Locations can be added or terminated across a group.</p></div>
+    <div><h3>Scope</h3><p>The add or terminate locations request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the add or terminate locations rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Refused</span><h3>No effective date</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the termination has no effective date<br><b>Then</b> the row is refused, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits rows to a proposed location handler. An existing Terminate process and an existing location-termination batch may be reused. The handler runs on the existing engine and changes existing Practice Location records. A termination with no effective date is refused.">
+      <ve-node id="bs2-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="bs2-h" at="2 2" sub="proposed" key new>Location rules</ve-node>
+      <ve-node id="bs2-old" at="4 1" sub="existing · 27">Terminate</ve-node>
+      <ve-node id="bs2-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="bs2-tgt" at="4 2" sub="existing">Locations</ve-node>
+      <ve-node id="bs2-x" at="2 3" sub="refused">No eff. date</ve-node>
+      <ve-edge from="bs2-grid" to="bs2-h" label="submits"/>
+      <ve-edge from="bs2-old" to="bs2-tgt" label="overlaps?" async/>
+      <ve-edge from="bs2-h" to="bs2-eng" label="runs on" hot/>
+      <ve-edge from="bs2-eng" to="bs2-tgt" label="applies"/>
+      <ve-edge from="bs2-h" to="bs2-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 15</span>The engine already runs a Terminate process with a location-termination step; whether this request type should reuse it is not yet checked.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 16</span>Same profile as every request type: about 6.8 of 12 days saved, mostly in Apex and its tests.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8.</li>
+    <li><b>Risks and assumptions</b> Designed in the hub mockup as available. Sheet language: “add terminate locations”. 12 days is the equal share of the 180 days (D-8, D-2). Possible overlap with the deployed Terminate process, reported here and not netted.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> Termination rules and effective-date policy, data-mapping approval, end-to-end testing, production deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="b-s03" data-step="b-s03">
+  <p class="ve-label caps">Story E03B-S03 · CF-07 · FG-02</p>
+  <h2>Capitation sites are assigned across locations, but only for eligible roles</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'update capitation sites' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip risk">Low confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>Capitation sites can be assigned across locations.</p></div>
+    <div><h3>Scope</h3><p>The update capitation sites request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the update capitation sites rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Refused</span><h3>Role not eligible</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the role is not eligible for capitation<br><b>Then</b> the row is refused, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits rows to a proposed capitation handler. The existing capitation-site component holds the eligibility logic. The handler runs on the existing engine and sets the existing capitation flag on Practice Location. An ineligible role is refused.">
+      <ve-node id="bs3-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="bs3-h" at="2 2" sub="proposed" key new>Cap-site rules</ve-node>
+      <ve-node id="bs3-rule" at="2 1" sub="existing">Cap-site logic</ve-node>
+      <ve-node id="bs3-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="bs3-tgt" at="4 2" sub="cap flag">Locations</ve-node>
+      <ve-node id="bs3-x" at="2 3" sub="refused">Not eligible</ve-node>
+      <ve-edge from="bs3-grid" to="bs3-h" label="submits"/>
+      <ve-edge from="bs3-rule" to="bs3-h" label="checks"/>
+      <ve-edge from="bs3-h" to="bs3-eng" label="runs on" hot/>
+      <ve-edge from="bs3-eng" to="bs3-tgt" label="applies"/>
+      <ve-edge from="bs3-h" to="bs3-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 17</span>The eligibility logic exists in a screen component today, so the handler must move it server-side before it can run in bulk.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 18</span>Same 12-day profile, but this type is not designed yet, so the days are the least certain in the sub-epic.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8.</li>
+    <li><b>Risks and assumptions</b> The hub mockup marks this not yet designed (“soon”). Sheet language: “capitation sites”. 12 days is the equal share of the 180 days (D-8, D-2). No separate capitation-site object was found in QA; the target beyond the location flag is not verified.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> Capitation eligibility policy, the design the mockup lacks, data-mapping approval, end-to-end testing, deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="b-s04" data-step="b-s04">
+  <p class="ve-label caps">Story E03B-S04 · CF-07 · FG-02</p>
+  <h2>Panel status is set across a group, and a value that is not a known panel status is refused</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'update panel status' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip warn">Medium confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>Panel status can be set across a group.</p></div>
+    <div><h3>Scope</h3><p>The update panel status request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the update panel status rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Refused</span><h3>Unknown value</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the status is not a known panel value<br><b>Then</b> the row is refused, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits rows to a proposed panel-status handler, which checks a proposed list of panel values. It runs on the existing engine. The target field was not found in QA. An unknown value is refused.">
+      <ve-node id="bs4-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="bs4-h" at="2 2" sub="proposed" key new>Panel rules</ve-node>
+      <ve-node id="bs4-rule" at="2 1" sub="proposed" new>Panel values</ve-node>
+      <ve-node id="bs4-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="bs4-tgt" at="4 2" sub="not verified">Panel field</ve-node>
+      <ve-node id="bs4-x" at="2 3" sub="refused">Unknown value</ve-node>
+      <ve-edge from="bs4-grid" to="bs4-h" label="submits"/>
+      <ve-edge from="bs4-rule" to="bs4-h" label="checks"/>
+      <ve-edge from="bs4-h" to="bs4-eng" label="runs on" hot/>
+      <ve-edge from="bs4-eng" to="bs4-tgt" label="applies"/>
+      <ve-edge from="bs4-h" to="bs4-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 19</span>The rule and the target are both open: no panel-status field matched a search of the location and practitioner-location objects in QA.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 20</span>Same 12-day profile; the open target field is a design question, not extra build days.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8.</li>
+    <li><b>Risks and assumptions</b> Designed in the hub mockup as available. 12 days is the equal share of the 180 days (D-8, D-2). Where panel status is stored is not verified.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> The list of valid panel values, data-mapping approval, end-to-end testing, production deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="b-s05" data-step="b-s05">
+  <p class="ve-label caps">Story E03B-S05 · CF-07 · FG-02</p>
+  <h2>Directory info codes are set in bulk, and a code that is not valid for a location is refused</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'update info codes' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip risk">Low confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>Directory info codes can be set in bulk.</p></div>
+    <div><h3>Scope</h3><p>The update info codes request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the update info codes rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Refused</span><h3>Code not valid here</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the code is not valid for that location<br><b>Then</b> the row is refused, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits rows to a proposed info-code handler, which checks the existing info-code records. It runs on the existing engine and writes existing info-code assignment records. A code not valid for the location is refused.">
+      <ve-node id="bs5-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="bs5-h" at="2 2" sub="proposed" key new>Info-code rules</ve-node>
+      <ve-node id="bs5-rule" at="2 1" sub="existing">Info codes</ve-node>
+      <ve-node id="bs5-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="bs5-tgt" at="4 2" sub="existing">Assignments</ve-node>
+      <ve-node id="bs5-x" at="2 3" sub="refused">Invalid code</ve-node>
+      <ve-edge from="bs5-grid" to="bs5-h" label="submits"/>
+      <ve-edge from="bs5-rule" to="bs5-h" label="checks"/>
+      <ve-edge from="bs5-h" to="bs5-eng" label="runs on" hot/>
+      <ve-edge from="bs5-eng" to="bs5-tgt" label="applies"/>
+      <ve-edge from="bs5-h" to="bs5-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 21</span>Info codes and their assignments already exist as objects, and the Practitioner Creation upload already picks codes; the bulk change at location level is new.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 22</span>Same 12-day profile; Low confidence because the mockup has not designed this type.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8.</li>
+    <li><b>Risks and assumptions</b> The hub mockup calls this Info Indicator and marks it “soon”. Sheet language: “info codes”. 12 days is the equal share of the 180 days (D-8, D-2). Which level a code applies at (location, network or practitioner) is not settled.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> Which codes are valid at which level, the missing design, data-mapping approval, end-to-end testing, deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<!-- ===================== E03C ===================== -->
+
+<section id="c-s01" data-step="c-s01">
+  <div class="divider"><p class="ve-label caps">Sub-epic E03C · Identity and roster</p><p><b>72 baseline days, 31.4 expected, six request types at 12 days each, in Q3.</b> Four change who the group is (name, doing-business-as name, tax identifier, group NPI) and two change its roster (link providers, terminate practitioners). Tax identifier and NPI are the higher-risk pair: the mockup has not designed them, and a tax identifier change re-keys the group.</p></div>
+  <p class="ve-label caps">Story E03C-S01 · CF-07 · FG-02</p>
+  <h2>A group rename reaches every location, and a blank name renames nothing</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'update group name' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip warn">Medium confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A group name change fans out to its locations.</p></div>
+    <div><h3>Scope</h3><p>The update group name request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the update group name rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Nothing renamed</span><h3>Blank name</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the new name is blank<br><b>Then</b> nothing is renamed, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits a new group name to a proposed rename handler. It runs on the existing engine and renames the existing group account and its existing Practice Locations. A blank name renames nothing.">
+      <ve-node id="cs1-grid" at="1 1" sub="proposed">Shared grid</ve-node>
+      <ve-node id="cs1-h" at="2 1" sub="proposed" key new>Rename rules</ve-node>
+      <ve-node id="cs1-eng" at="3 1" sub="existing">HVP engine</ve-node>
+      <ve-node id="cs1-acc" at="4 1" sub="existing">Group account</ve-node>
+      <ve-node id="cs1-loc" at="4 2" sub="existing">Locations</ve-node>
+      <ve-node id="cs1-x" at="2 2" sub="none renamed">Blank name</ve-node>
+      <ve-edge from="cs1-grid" to="cs1-h" label="submits"/>
+      <ve-edge from="cs1-h" to="cs1-eng" label="runs on" hot/>
+      <ve-edge from="cs1-eng" to="cs1-acc" label="renames"/>
+      <ve-edge from="cs1-acc" to="cs1-loc" label="fans out"/>
+      <ve-edge from="cs1-h" to="cs1-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 23</span>One name change becomes many location updates, so the all-or-nothing rule matters more here than the rename itself.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 24</span>Same 12-day profile as every request type.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8.</li>
+    <li><b>Risks and assumptions</b> Designed in the hub mockup as available. 12 days is the equal share of the 180 days (D-8, D-2). Which location fields carry the group name is a data-mapping question for this story.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> Data-mapping approval, end-to-end testing, production deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="c-s02" data-step="c-s02">
+  <p class="ve-label caps">Story E03C-S02 · CF-07 · FG-02</p>
+  <h2>The doing-business-as name changes across the group, within the naming rule</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'update the doing-business-as name' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip warn">Medium confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>The doing-business-as name can be changed across the group.</p></div>
+    <div><h3>Scope</h3><p>The update the doing-business-as name request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the update the doing-business-as name rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Refused</span><h3>Fails naming rule</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the name fails the naming rule<br><b>Then</b> the row is refused, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits a new doing-business-as name to a proposed handler, which applies a proposed naming rule. It runs on the existing engine and updates the existing group account; the exact target field was not found. A name that fails the rule is refused.">
+      <ve-node id="cs2-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="cs2-h" at="2 2" sub="proposed" key new>DBA rules</ve-node>
+      <ve-node id="cs2-rule" at="2 1" sub="proposed" new>Naming rule</ve-node>
+      <ve-node id="cs2-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="cs2-tgt" at="4 2" sub="not verified">Group account</ve-node>
+      <ve-node id="cs2-x" at="2 3" sub="refused">Fails rule</ve-node>
+      <ve-edge from="cs2-grid" to="cs2-h" label="submits"/>
+      <ve-edge from="cs2-rule" to="cs2-h" label="checks"/>
+      <ve-edge from="cs2-h" to="cs2-eng" label="runs on" hot/>
+      <ve-edge from="cs2-eng" to="cs2-tgt" label="applies"/>
+      <ve-edge from="cs2-h" to="cs2-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 25</span>The naming rule is not written down anywhere the ROM cites, so it must be agreed before the handler can refuse anything.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 26</span>Same 12-day profile as every request type.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8.</li>
+    <li><b>Risks and assumptions</b> Designed in the hub mockup as available. 12 days is the equal share of the 180 days (D-8, D-2). The doing-business-as field name is not verified in QA.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> The naming rule, data-mapping approval, end-to-end testing, production deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="c-s03" data-step="c-s03">
+  <p class="ve-label caps">Story E03C-S03 · CF-07 · FG-02</p>
+  <h2>A tax identifier change carries its cross-references, and an identifier already in use is refused</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'update tax identifier' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip risk">Low confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A tax identifier change is applied with its cross-references.</p></div>
+    <div><h3>Scope</h3><p>The update tax identifier request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the update tax identifier rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Refused</span><h3>Identifier in use</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the new identifier is already in use<br><b>Then</b> the change is refused, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits rows to a proposed tax-identifier handler. The engine already runs an Update Tax ID process with 31 jobs in QA, which may overlap this story. An existing cross-reference batch exists. The handler runs on the existing engine and updates existing identifier records. An identifier already in use is refused.">
+      <ve-node id="cs3-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="cs3-h" at="2 2" sub="proposed" key new>Tax ID rules</ve-node>
+      <ve-node id="cs3-old" at="4 1" sub="existing · 31">Update Tax ID</ve-node>
+      <ve-node id="cs3-xr" at="2 1" sub="existing">Cross-ref batch</ve-node>
+      <ve-node id="cs3-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="cs3-tgt" at="4 2" sub="existing">Identifiers</ve-node>
+      <ve-node id="cs3-x" at="2 3" sub="refused">ID in use</ve-node>
+      <ve-edge from="cs3-grid" to="cs3-h" label="submits"/>
+      <ve-edge from="cs3-old" to="cs3-tgt" label="overlaps?" async/>
+      <ve-edge from="cs3-xr" to="cs3-h" label="carries refs"/>
+      <ve-edge from="cs3-h" to="cs3-eng" label="runs on" hot/>
+      <ve-edge from="cs3-eng" to="cs3-tgt" label="applies"/>
+      <ve-edge from="cs3-h" to="cs3-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 27</span>A deployed Update Tax ID process already writes the group account and its identifiers; this story may be a grid front for it rather than a new handler.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 28</span>Same 12-day profile; if the deployed process fits, some of these days are not needed, and the ROM has not netted them.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8.</li>
+    <li><b>Risks and assumptions</b> The hub mockup marks this “soon”. Higher risk because it re-keys the group. 12 days is the equal share of the 180 days (D-8, D-2). Overlap with the deployed Update Tax ID process is reported here and not netted.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> Whether the deployed process is reused, cross-reference rules, the missing design, end-to-end testing, deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="c-s04" data-step="c-s04">
+  <p class="ve-label caps">Story E03C-S04 · CF-07 · FG-02</p>
+  <h2>A group NPI change is checked before it reaches any location</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'update group npi' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip risk">Low confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A group NPI change is checked and applied across locations.</p></div>
+    <div><h3>Scope</h3><p>The update group npi request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the update group npi rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Refused</span><h3>Bad or used NPI</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the NPI fails the check digit or is already used<br><b>Then</b> the change is refused, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits rows to a proposed NPI handler, which applies a proposed check-digit and uniqueness check. An existing NPI activation batch exists. The handler runs on the existing engine and updates the existing NPI records. An NPI that fails the check or is already used is refused.">
+      <ve-node id="cs4-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="cs4-h" at="2 2" sub="proposed" key new>NPI rules</ve-node>
+      <ve-node id="cs4-act" at="2 1" sub="existing">NPI activation</ve-node>
+      <ve-node id="cs4-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="cs4-tgt" at="4 2" sub="existing">Provider NPI</ve-node>
+      <ve-node id="cs4-x" at="2 3" sub="or in use">Check digit</ve-node>
+      <ve-edge from="cs4-grid" to="cs4-h" label="submits"/>
+      <ve-edge from="cs4-act" to="cs4-h" label="reuse?"/>
+      <ve-edge from="cs4-h" to="cs4-eng" label="runs on" hot/>
+      <ve-edge from="cs4-eng" to="cs4-tgt" label="applies"/>
+      <ve-edge from="cs4-h" to="cs4-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 29</span>The check-digit and uniqueness checks must run before any row is applied, because a wrong NPI on one location would reach every claim it touches.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 30</span>Same 12-day profile; Low confidence because the mockup has not designed this type.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8.</li>
+    <li><b>Risks and assumptions</b> The hub mockup marks this “soon”. 12 days is the equal share of the 180 days (D-8, D-2). Whether the existing NPI activation batch fits a bulk change is not verified.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> Uniqueness rules across active records, the missing design, data-mapping approval, end-to-end testing, deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="c-s05" data-step="c-s05">
+  <p class="ve-label caps">Story E03C-S05 · CF-07 · FG-02</p>
+  <h2>A roster links to locations in one submission, and an unmatched practitioner falls out alone</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'link providers to locations' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip warn">Medium confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A roster of practitioners can be linked to locations in one submission.</p></div>
+    <div><h3>Scope</h3><p>The link providers to locations request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the link providers to locations rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Falls out</span><h3>No match</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> a practitioner cannot be matched<br><b>Then</b> that row falls out and the others can continue, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits a roster to a proposed linking handler. An existing practitioner link mapper from the Practitioner Creation upload may be reused. The handler runs on the existing engine and creates existing practitioner-location link records. A practitioner who cannot be matched falls out while the other rows continue.">
+      <ve-node id="cs5-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="cs5-h" at="2 2" sub="proposed" key new>Link rules</ve-node>
+      <ve-node id="cs5-map" at="2 1" sub="existing">Link mapper</ve-node>
+      <ve-node id="cs5-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="cs5-tgt" at="4 2" sub="existing">Prac. links</ve-node>
+      <ve-node id="cs5-x" at="2 3" sub="row falls out">No match</ve-node>
+      <ve-edge from="cs5-grid" to="cs5-h" label="submits"/>
+      <ve-edge from="cs5-map" to="cs5-h" label="reuse?"/>
+      <ve-edge from="cs5-h" to="cs5-eng" label="runs on" hot/>
+      <ve-edge from="cs5-eng" to="cs5-tgt" label="links"/>
+      <ve-edge from="cs5-h" to="cs5-x" label="if unmatched" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 31</span>This is the only request type whose refusal path keeps the other rows going; one unmatched practitioner must not stop the roster.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 32</span>Same 12-day profile as every request type.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8.</li>
+    <li><b>Risks and assumptions</b> Designed in the hub mockup as available. 12 days is the equal share of the 180 days (D-8, D-2). The batch an earlier analysis expected to reuse for linking is not in QA; whether the upload’s link mapper fits is not verified.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> Matching rules for practitioners, data-mapping approval, end-to-end testing, production deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="c-s06" data-step="c-s06">
+  <p class="ve-label caps">Story E03C-S06 · CF-07 · FG-02</p>
+  <h2>Practitioners are terminated for a group in one submission, never without a date</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'terminate practitioners in bulk' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip warn">Medium confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>Practitioner links can be terminated for a group in one submission.</p></div>
+    <div><h3>Scope</h3><p>The terminate practitioners in bulk request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the terminate practitioners in bulk rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Refused</span><h3>No termination date</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the termination date is missing<br><b>Then</b> that row is refused, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits rows to a proposed termination handler. The engine already runs a Terminate process with 27 jobs in QA, and a full practitioner termination batch exists; either may overlap this story. The handler runs on the existing engine and ends existing practitioner-location links. A row without a termination date is refused.">
+      <ve-node id="cs6-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="cs6-h" at="2 2" sub="proposed" key new>Term rules</ve-node>
+      <ve-node id="cs6-old" at="4 1" sub="existing · 27">Terminate</ve-node>
+      <ve-node id="cs6-b" at="2 1" sub="existing">Full-term batch</ve-node>
+      <ve-node id="cs6-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="cs6-tgt" at="4 2" sub="existing">Prac. links</ve-node>
+      <ve-node id="cs6-x" at="2 3" sub="refused">No term date</ve-node>
+      <ve-edge from="cs6-grid" to="cs6-h" label="submits"/>
+      <ve-edge from="cs6-old" to="cs6-tgt" label="overlaps?" async/>
+      <ve-edge from="cs6-b" to="cs6-h" label="reuse?"/>
+      <ve-edge from="cs6-h" to="cs6-eng" label="runs on" hot/>
+      <ve-edge from="cs6-eng" to="cs6-tgt" label="ends links"/>
+      <ve-edge from="cs6-h" to="cs6-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 33</span>Termination already has the deepest existing inventory of any request type, so the build question is wiring, not new termination logic.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 34</span>Same 12-day profile; reuse of the deployed process could shrink it, and the ROM has not netted that.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8. Shares the deployed Terminate process with <a href="#b-s02">B-S02</a>.</li>
+    <li><b>Risks and assumptions</b> Designed in the hub mockup as available. 12 days is the equal share of the 180 days (D-8, D-2). Overlap with the deployed Terminate process is reported here and not netted.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> Termination policy and future-dated records, data-mapping approval, end-to-end testing, production deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<!-- ===================== E03D ===================== -->
+
+<section id="d-s01" data-step="d-s01">
+  <div class="divider"><p class="ve-label caps">Sub-epic E03D · Contact</p><p><b>48 baseline days, 20.9 expected, four request types at 12 days each, in Q3.</b> Billing address, mailing address, phone and fax, and office hours: how the group is reached and when it is open. Billing and mailing have companion mockups beside the hub; office hours is not designed yet.</p></div>
+  <p class="ve-label caps">Story E03D-S01 · CF-07 · FG-02</p>
+  <h2>A billing address reaches every location, or the row falls out whole</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'update billing address' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip warn">Medium confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A billing address fans out to the group's locations.</p></div>
+    <div><h3>Scope</h3><p>The update billing address request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the update billing address rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Falls out</span><h3>Cannot standardize</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the address cannot be standardized<br><b>Then</b> the row falls out and no location is half-updated, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits a billing address to a proposed handler. The engine already runs an Update Address process, with 9 jobs in QA, whose staged rows carry billing address fields; it may overlap this story. The handler runs on the existing engine and updates existing address records. An address that cannot be standardized falls out whole.">
+      <ve-node id="ds1-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="ds1-h" at="2 2" sub="proposed" key new>Billing rules</ve-node>
+      <ve-node id="ds1-old" at="4 1" sub="existing · 9">Update Address</ve-node>
+      <ve-node id="ds1-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="ds1-tgt" at="4 2" sub="existing">Addresses</ve-node>
+      <ve-node id="ds1-x" at="2 3" sub="falls out">Not standard</ve-node>
+      <ve-edge from="ds1-grid" to="ds1-h" label="submits"/>
+      <ve-edge from="ds1-old" to="ds1-tgt" label="overlaps?" async/>
+      <ve-edge from="ds1-h" to="ds1-eng" label="runs on" hot/>
+      <ve-edge from="ds1-eng" to="ds1-tgt" label="applies"/>
+      <ve-edge from="ds1-h" to="ds1-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 35</span>The deployed Update Address process already stages billing and mailing fields, so this story may need only the grid front and its fallout rule.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 36</span>Same 12-day profile; reuse of the deployed address process could shrink it, and the ROM has not netted that.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8. Shares the deployed Update Address process with <a href="#d-s02">D-S02</a>.</li>
+    <li><b>Risks and assumptions</b> Designed in the hub mockup as available, with a billing mockup beside the hub. 12 days is the equal share of the 180 days (D-8, D-2). Overlap with the deployed Update Address process is reported here and not netted.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> Address standardization rules, whether the deployed process is reused, end-to-end testing, deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="d-s02" data-step="d-s02">
+  <p class="ve-label caps">Story E03D-S02 · CF-07 · FG-02</p>
+  <h2>A mailing address reaches the group’s locations, and an incomplete one is refused</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'update mailing address' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip warn">Medium confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A mailing address fans out to the group's locations.</p></div>
+    <div><h3>Scope</h3><p>The update mailing address request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the update mailing address rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Refused</span><h3>Incomplete address</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the address is incomplete<br><b>Then</b> the row is refused, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits a mailing address to a proposed handler. The deployed Update Address process stages mailing address fields too and may overlap. The handler runs on the existing engine and updates existing address records. An incomplete address is refused.">
+      <ve-node id="ds2-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="ds2-h" at="2 2" sub="proposed" key new>Mailing rules</ve-node>
+      <ve-node id="ds2-old" at="4 1" sub="existing · 9">Update Address</ve-node>
+      <ve-node id="ds2-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="ds2-tgt" at="4 2" sub="existing">Addresses</ve-node>
+      <ve-node id="ds2-x" at="2 3" sub="refused">Incomplete</ve-node>
+      <ve-edge from="ds2-grid" to="ds2-h" label="submits"/>
+      <ve-edge from="ds2-old" to="ds2-tgt" label="overlaps?" async/>
+      <ve-edge from="ds2-h" to="ds2-eng" label="runs on" hot/>
+      <ve-edge from="ds2-eng" to="ds2-tgt" label="applies"/>
+      <ve-edge from="ds2-h" to="ds2-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 37</span>Billing and mailing differ only in their field set and refusal rule, so the two stories can share one handler if design agrees.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 38</span>Same 12-day profile as every request type.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8. Shares the deployed Update Address process with <a href="#d-s01">D-S01</a>.</li>
+    <li><b>Risks and assumptions</b> Designed in the hub mockup as available. 12 days is the equal share of the 180 days (D-8, D-2). Overlap with the deployed Update Address process is reported here and not netted.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> What counts as a complete address, data-mapping approval, end-to-end testing, deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="d-s03" data-step="d-s03">
+  <p class="ve-label caps">Story E03D-S03 · CF-07 · FG-02</p>
+  <h2>Phone and fax numbers are replaced across locations, and an unusable number is refused</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'update phone and fax' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip warn">Medium confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>Phone and fax numbers can be replaced across locations.</p></div>
+    <div><h3>Scope</h3><p>The update phone and fax request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the update phone and fax rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Refused</span><h3>Unusable number</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the number is not usable<br><b>Then</b> the row is refused, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits numbers to a proposed phone handler, which applies a proposed format check. It runs on the existing engine and updates the existing address records, which hold phone fields. Where fax is stored is not verified. An unusable number is refused.">
+      <ve-node id="ds3-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="ds3-h" at="2 2" sub="proposed" key new>Phone rules</ve-node>
+      <ve-node id="ds3-rule" at="2 1" sub="proposed" new>Format check</ve-node>
+      <ve-node id="ds3-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="ds3-tgt" at="4 2" sub="phone fields">Addresses</ve-node>
+      <ve-node id="ds3-x" at="2 3" sub="refused">Unusable no.</ve-node>
+      <ve-edge from="ds3-grid" to="ds3-h" label="submits"/>
+      <ve-edge from="ds3-rule" to="ds3-h" label="checks"/>
+      <ve-edge from="ds3-h" to="ds3-eng" label="runs on" hot/>
+      <ve-edge from="ds3-eng" to="ds3-tgt" label="applies"/>
+      <ve-edge from="ds3-h" to="ds3-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 39</span>The deployed address update already touches phone fields on the address record; fax storage and the “usable” rule are open.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 40</span>Same 12-day profile as every request type.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8.</li>
+    <li><b>Risks and assumptions</b> Designed in the hub mockup as available. 12 days is the equal share of the 180 days (D-8, D-2). Where fax lives is not verified.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> The number format rule, data-mapping approval, end-to-end testing, production deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<section id="d-s04" data-step="d-s04">
+  <p class="ve-label caps">Story E03D-S04 · CF-07 · FG-02</p>
+  <h2>Office hours are set across many locations, and a day whose hours contradict each other is refused</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to run 'update office hours' from the Mass Grid for many records at once, <b>so that</b> I do not open every location to make the same change</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 baseline days</span> <span class="chip info">5.23 AI-assisted</span> <span class="chip risk">Low confidence</span></p>
+  </div>
+  <h3 class="part">What changes</h3>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>Office hours can be set across many locations.</p></div>
+    <div><h3>Scope</h3><p>The update office hours request type on the shared grid, including its own field checks.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The grid shell, shared validation, and the async engine.</p></div>
+  </div>
+  <h3 class="part">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Applied</span><h3>Passing rows apply</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> the PDM Specialist reviews the update office hours rows and submits<br><b>Then</b> passing rows are applied and the submission can be reopened to see the result</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Refused</span><h3>Hours contradict</h3><p class="gwt"><b>Given</b> the shared grid is available and the specialist has identified the group<br><b>When</b> a day's hours contradict each other<br><b>Then</b> the row is refused, and no partial change is left behind</p></div>
+  </div>
+  <h3 class="part">How it works</h3>
+  <figure>
+    <ve-flow label="The proposed shared grid submits a weekly schedule to a proposed office-hours handler, which applies a proposed overlap check. It runs on the existing engine and writes existing Operating Hours records. A day whose hours contradict each other is refused.">
+      <ve-node id="ds4-grid" at="1 2" sub="proposed">Shared grid</ve-node>
+      <ve-node id="ds4-h" at="2 2" sub="proposed" key new>Hours rules</ve-node>
+      <ve-node id="ds4-rule" at="2 1" sub="proposed" new>Overlap check</ve-node>
+      <ve-node id="ds4-eng" at="3 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="ds4-tgt" at="4 2" sub="existing">Op. hours</ve-node>
+      <ve-node id="ds4-x" at="2 3" sub="refused">Hours clash</ve-node>
+      <ve-edge from="ds4-grid" to="ds4-h" label="submits"/>
+      <ve-edge from="ds4-rule" to="ds4-h" label="checks"/>
+      <ve-edge from="ds4-h" to="ds4-eng" label="runs on" hot/>
+      <ve-edge from="ds4-eng" to="ds4-tgt" label="applies"/>
+      <ve-edge from="ds4-h" to="ds4-x" label="refuses" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 41</span>A weekly schedule is many values per location, so this type has the richest row of the 15 and the least design behind it.</figcaption>
+  </figure>
+  <h3 class="part">Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 232" aria-label="Request-type story baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; Lightning 2 saves 1.3; Jest 1 saves 0.8; metadata 1 saves 0.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="210" y="8" width="28" height="14"/><text class="t-dim" x="246" y="20">baseline days</text>
+      <rect class="bs" x="390" y="8" width="28" height="14"/><text class="t-dim" x="426" y="20">days saved, expected</text>
+      <text class="t" x="16" y="58">Apex</text><rect class="bb" x="210" y="44" width="160" height="18"/><rect class="bs" x="210" y="44" width="106.7" height="18"/><text class="t-num" x="380" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="16" y="88">Apex tests</text><rect class="bb" x="210" y="74" width="80" height="18"/><rect class="bs" x="210" y="74" width="60" height="18"/><text class="t-num" x="300" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="16" y="118">Lightning (LWC)</text><rect class="bb" x="210" y="104" width="80" height="18"/><rect class="bs" x="210" y="104" width="53.3" height="18"/><text class="t-num" x="300" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="16" y="148">Jest tests</text><rect class="bb" x="210" y="134" width="40" height="18"/><rect class="bs" x="210" y="134" width="30" height="18"/><text class="t-num" x="260" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="16" y="178">Metadata</text><rect class="bb" x="210" y="164" width="40" height="18"/><rect class="bs" x="210" y="164" width="13.3" height="18"/><text class="t-num" x="260" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="16" y="208">Dev testing, deploy</text><rect class="bb" x="210" y="194" width="80" height="18"/><rect class="bs" x="210" y="194" width="7.3" height="18"/><text class="t-num" x="300" y="208">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 42</span>Same 12-day profile; the most likely of the 15 to outgrow it, because a schedule grid is more screen than a single field.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist level High · custom code 75.0% · AI-eligible 83.3% · whole-story reduction 56.4%</p>
+  <h3 class="part">Dependencies and risks</h3>
+  <ul class="dep">
+    <li><b>Depends on</b> <a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, <a href="#a-s03">A-S03</a>, and D-8.</li>
+    <li><b>Risks and assumptions</b> The hub mockup marks this “soon”. 12 days is the equal share of the 180 days (D-8, D-2). The office-hours batch an earlier analysis expected to extend is not in QA.</li>
+    <li><b>How AI helps</b> Drafts the request-type Apex and its bulk, negative and failure tests, scaffolds the grid columns and Jest tests, and drafts metadata notes for a person to apply.</li>
+    <li><b>Still needs people</b> The schedule design, holiday handling, data-mapping approval, end-to-end testing, deployment and business acceptance.</li>
+  </ul>
+</section>
+
+<!-- ===================== Back sections ===================== -->
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">5 · Effort roll-up</p>
+  <h2>AI saves about 128 of 233 days, almost all of it in Apex, its tests and the screens</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="E03 baseline days by work type and days saved: Apex 72 saves 48.0; developer testing and deploy 45 saves 4.1; Lightning 42 saves 28.0; Apex tests 37 saves 27.8; Jest 18 saves 13.5; metadata 17 saves 5.7; tech docs 2 saves 1.3.">
+      <rect class="bb" x="260" y="10" width="28" height="14"/><text class="t-dim" x="296" y="22">baseline days</text>
+      <rect class="bs" x="440" y="10" width="28" height="14"/><text class="t-dim" x="476" y="22">days saved, expected</text>
+      <text class="t" x="20" y="64">Apex</text><rect class="bb" x="260" y="50" width="432" height="18"/><rect class="bs" x="260" y="50" width="288" height="18"/><text class="t-num" x="702" y="64">72 · 3.0× · saves 48.0</text>
+      <text class="t" x="20" y="98">Dev testing and deploy</text><rect class="bb" x="260" y="84" width="270" height="18"/><rect class="bs" x="260" y="84" width="24.5" height="18"/><text class="t-num" x="540" y="98">45 · 1.1× · saves 4.1</text>
+      <text class="t" x="20" y="132">Lightning (LWC)</text><rect class="bb" x="260" y="118" width="252" height="18"/><rect class="bs" x="260" y="118" width="168" height="18"/><text class="t-num" x="522" y="132">42 · 3.0× · saves 28.0</text>
+      <text class="t" x="20" y="166">Apex tests</text><rect class="bb" x="260" y="152" width="222" height="18"/><rect class="bs" x="260" y="152" width="166.5" height="18"/><text class="t-num" x="492" y="166">37 · 4.0× · saves 27.8</text>
+      <text class="t" x="20" y="200">Jest tests</text><rect class="bb" x="260" y="186" width="108" height="18"/><rect class="bs" x="260" y="186" width="81" height="18"/><text class="t-num" x="378" y="200">18 · 4.0× · saves 13.5</text>
+      <text class="t" x="20" y="234">Metadata</text><rect class="bb" x="260" y="220" width="102" height="18"/><rect class="bs" x="260" y="220" width="34" height="18"/><text class="t-num" x="372" y="234">17 · 1.5× · saves 5.7</text>
+      <text class="t" x="20" y="268">Tech docs</text><rect class="bb" x="260" y="254" width="12" height="18"/><rect class="bs" x="260" y="254" width="8" height="18"/><text class="t-num" x="282" y="268">2 · 3.0× · saves 1.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 43</span>Of the 128.3 days saved, 117.3 come from Apex, Lightning and their tests; the 45 days of developer integration testing shrink by about 4.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 170" aria-label="Baseline and days saved by sub-epic: A shared 53, saves 26.9, 50.7 percent; B location and network 60, saves 33.8, 56.4 percent; C identity and roster 72, saves 40.6, 56.4 percent; D contact 48, saves 27.1, 56.4 percent.">
+      <text class="t" x="20" y="44">A Shared</text><rect class="bb" x="260" y="30" width="318" height="18"/><rect class="bs" x="260" y="30" width="161.2" height="18"/><text class="t-num" x="588" y="44">53 · 26.1 exp. · saves 50.7%</text>
+      <text class="t" x="20" y="80">B Location and network</text><rect class="bb" x="260" y="66" width="360" height="18"/><rect class="bs" x="260" y="66" width="203" height="18"/><text class="t-num" x="630" y="80">60 · 26.2 exp. · saves 56.4%</text>
+      <text class="t" x="20" y="116">C Identity and roster</text><rect class="bb" x="260" y="102" width="432" height="18"/><rect class="bs" x="260" y="102" width="243.5" height="18"/><text class="t-num" x="702" y="116">72 · 31.4 exp. · saves 56.4%</text>
+      <text class="t" x="20" y="152">D Contact</text><rect class="bb" x="260" y="138" width="288" height="18"/><rect class="bs" x="260" y="138" width="162.4" height="18"/><text class="t-num" x="558" y="152">48 · 20.9 exp. · saves 56.4%</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 44</span>The shared shell saves least (50.7%) because it carries more integration testing; every request type saves the same 56.4%.</figcaption>
+  </figure>
+  <p>Total: 233 baseline days, 104.66 expected, 128.34 saved (55.1%). All 18 stories are AI-buildable with High assist, because each is at least 57% custom code. The 1,728-day sheet total is treated as a traditional estimate (D-1), and business UAT is outside every number here (D-2).</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation for each refusal rule, data-mapping approval, org configuration, end-to-end testing, production deployment and business acceptance. This is not autonomous delivery.</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">6 · Dependencies and schedule</p>
+  <h2>E03 needs no other epic to finish first; it shares the engine with E06 and its fallout with E02</h2>
+  <figure>
+    <ve-flow label="The E03A shell hosts the E03B to E03D request types, which run on the existing engine. E02 delegated fallout reuses the E03A pattern. E06 adapters also run on the engine with their own budget. Decision D-8 gates the request types.">
+      <ve-node id="dp-d8" at="2 2" sub="before Q2">Decision D-8</ve-node>
+      <ve-node id="dp-a" at="1 1" sub="Q1 · 26.1 d" key>E03A shell</ve-node>
+      <ve-node id="dp-t" at="2 1" sub="Q2–Q3 · 78.5 d" new>E03B–D types</ve-node>
+      <ve-node id="dp-eng" at="3 1" sub="deployed">HVP engine</ve-node>
+      <ve-node id="dp-e02" at="1 2" sub="reuses fallout">E02 mass upd.</ve-node>
+      <ve-node id="dp-e06" at="3 2" sub="own budget">E06 adapters</ve-node>
+      <ve-edge from="dp-a" to="dp-t" label="hosts" hot/>
+      <ve-edge from="dp-d8" to="dp-t" label="gates"/>
+      <ve-edge from="dp-t" to="dp-eng" label="runs on"/>
+      <ve-edge from="dp-a" to="dp-e02" label="reused by" async/>
+      <ve-edge from="dp-e06" to="dp-eng" label="runs on"/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 45</span>The shell is E03’s only internal predecessor, and D-8 is its only gate; the engine is shared with E06 but funded by neither.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars unit="d" max="55" label="E03 expected days by quarter: Q1 26.1 for the shell, Q2 26.2 for location and network types, Q3 52.4 for identity, roster and contact types, Q4 none"><ve-bar value="26.1">Q1</ve-bar><ve-bar value="26.2">Q2</ve-bar><ve-bar value="52.4" hot>Q3</ve-bar><ve-bar value="0">Q4</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 46</span>E03 finishes in Q3 and leaves Q4 free, which matters because Q4 is already 98% full across the program.</figcaption>
+  </figure>
+  <p>Foundation FG-02 is the sheet’s “Continued work on Mass Update functionality” group, shared with <a href="ibx-2027-e02-mass-update.html">E02</a>. The shell must not rebuild the async engine or the tile framework from <a href="ibx-2027-e04-tile-framework.html">E04</a>.</p>
+  <div class="means">
+    <div><h3>Engine overlap</h3><p>CF-07 and CF-10 (<a href="ibx-2027-e06-high-volume.html">E06</a>) both run on the deployed engine. July had 58–78 engine days; neither row funds them. Avoided, not subtracted.</p></div>
+    <div><h3>Fallout overlap</h3><p>E02’s delegated fallout story must reuse the CF-07-S pattern from <a href="#a-s02">A-S02</a>. Reported, not netted.</p></div>
+    <div><h3>Phase 1 overlap</h3><p>Update Tax ID, Update Address and Terminate already run on the engine and may cover parts of five request types. Found on this page, not in the ROM; reported, not netted.</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">7 · Risks</p>
+  <h2>The real risk is the list: 15 types come from a mockup, and five may already exist</h2>
+  <div class="ve-table"><table>
+    <caption>E03 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">The 15 types come from a design mockup</span></td><td>D-8 must confirm the list before E03B starts. The business list may differ, and 12 days each holds only if the types are this size.</td></tr>
+      <tr><td><span class="chip risk">Five types are not designed</span></td><td>Capitation sites, info codes, tax identifier, group NPI and office hours are “soon” in the mockup and carry Low confidence.</td></tr>
+      <tr><td><span class="chip warn">Five types may overlap deployed processes</span></td><td>Update Tax ID, Update Address and Terminate already run in QA. Check each before its story starts; any saving is reported, not netted.</td></tr>
+      <tr><td><span class="chip warn">An earlier reuse analysis is out of date</span></td><td>Six batch classes it counted as built are not in QA, nor is the mockup’s backbone component. The 12 days per type assume no such reuse.</td></tr>
+      <tr><td><span class="chip warn">Tax identifier re-keys the group</span></td><td>Refuse an identifier already in use and leave no partial change, per its acceptance outcome.</td></tr>
+      <tr><td><span class="chip warn">Submit-once is assumed</span></td><td>A-S03’s acceptance outcome requires that a second submit does not apply again; the design must show how.</td></tr>
+      <tr><td><span class="chip info">Engine funded elsewhere</span></td><td>Under D-7 the engine is deployed and not rebuilt here.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance.</b> July published no CF-07 total. The ROM derives 201–249 days: 80–118 for seven operations, about 12 days for each of eight more (176–214 cumulative), plus 25–35 for testing and UAT. 233 sits inside that range. July’s range includes UAT, which these days exclude (D-2), so the comparison flatters July slightly.</p>
+  <p><b>Lower bound.</b> CF-07 is not marked a lower bound. It becomes one if D-8 adds types or makes any type larger than 12 days.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">8 · Decisions</p>
+  <h2>Three open decisions and one new question decide what E03 builds</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected.</p>
+  <div class="asks">
+    <ve-ask id="d8" q="D-8: are the 15 hub-mockup tiles the CF-07 request types, at 12 days each?">
+      <ve-opt value="confirm">Yes, confirm the 15 as listed</ve-opt>
+      <ve-opt value="recut">No, the business list differs; re-cut the 180 days</ve-opt>
+      <ve-opt value="defer">Confirm the 10 available tiles; defer the 5 marked soon</ve-opt>
+    </ve-ask>
+    <ve-ask id="d7" q="D-7: confirm that no CF-07 days build or extend the async engine?">
+      <ve-opt value="confirm">Confirm: the grid runs on the deployed engine</ve-opt>
+      <ve-opt value="rework">No, the engine needs work for the grid first</ve-opt>
+    </ve-ask>
+    <ve-ask id="d16" q="D-16: the engine is deployed with the HVP_ prefix. Close the naming question?">
+      <ve-opt value="close">Yes, record HVP_ as the engine name</ve-opt>
+      <ve-opt value="keep">No, keep it open for the architect</ve-opt>
+    </ve-ask>
+    <ve-ask id="overlap" q="New: should tax identifier, billing, mailing and termination reuse the deployed processes?">
+      <ve-opt value="check">Check each before its story starts, and net any saving</ve-opt>
+      <ve-opt value="report">Check each, but keep the 12 days and report the saving</ve-opt>
+      <ve-opt value="separate">Treat them as separate; no check needed</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="means">
+    <div><h3>What we verified</h3><p>In QA on 11 Nov 2026: 35 engine config rows across 9 processes, none named for a grid request type; 703 mass uploads and 469 linked jobs; 12 active PDM Manual Update forms; the components and objects each figure labels “existing”; and the absence of the grid, the hub, its backbone component and six expected batch classes.</p></div>
+    <div class="out"><h3>What we did not</h3><p>Whether Update Tax ID, Update Address and Terminate do what the matching request types need; rows per request type and failed-row counts (field access denied to the query user); where panel status, doing-business-as name and fax are stored; and any business owner’s view of the 15-type list.</p></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_03A_Mass_Grid_Shared_ROM.md</code>, <code>Epic_03B_Mass_Grid_Location_Network_ROM.md</code>, <code>Epic_03C_Mass_Grid_Identity_Roster_ROM.md</code>, <code>Epic_03D_Mass_Grid_Contact_ROM.md</code> (checked 2026-11-11) — stories, personas, acceptance outcomes, days.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — work-type split, speed-ups, expected days.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> row CF-07, <code>04_Dependency_Sequencing_And_Risks.md</code>, <code>05_Clarification_Log.md</code>, <code>06_Delivery_Timeline.md</code> (checked 2026-11-11) — derived July range, foundations and overlaps, D-1, D-2, D-7, D-8, D-16, quarter placement.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM_Breakdown_Prompt.md</code> row CF-07 (checked 2026-11-11) — verbatim sheet wording and size.</p>
+  <p><code>docs/implementation-plan/prmMassUpdateHub_Mockup.html</code> (checked 2026-11-11) — the 15 tiles, four groups, “soon” status and the five-step wizard.</p>
+  <p><code>requirements/Enhancements/MassGrid_Reuse_And_CrossFlow_Analysis.md</code> (checked 2026-11-11) — the earlier reuse assumptions this page tested.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E03.md</code> Queries 1–9 (checked 2026-11-11) — engine config, mass-upload jobs, uploads, staged rows, component, class, object and field existence, active PDM Manual Update forms.</p>
+  <p>Org dependency index, <code>scripts/dependency-graph/sf_deps.py</code> (checked 2026-11-11) — the upload component sits on the Mass Upload page and calls its controller; the update batches have only test callers because the engine dispatches them by name from config.</p>
+  <p><code>force-app/main/default/classes/HVP_CSVNetworkController.cls</code> and <code>HVP_CSVInfoCodeController.cls</code> (checked 2026-11-11) — network and info-code pickers inside the Practitioner Creation upload, not request types.</p>
+  <p>All effort figures are planning numbers. QA counts include test data and are not production volume. This page uses no illustrative data. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

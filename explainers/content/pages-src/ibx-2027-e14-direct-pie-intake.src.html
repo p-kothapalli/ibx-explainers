@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>E14 Direct PIE intake: six named forms get a direct path into PIE, so no one retypes them from FHNatic</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-risk { fill: var(--risk); font-weight: 600; }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-num, .ve-mini .t-ok, .ve-mini .t-risk { font-size: 14px; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .box { fill: var(--bg); stroke: var(--border-bright); stroke-width: 1.5; }
+svg .box-off { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .ln { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+svg .ln-ok { fill: none; stroke: var(--ok); stroke-width: 1.75; }
+svg .ln-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 5 4; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.meta, .sources p, section p, section li, td, dd { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3, .means h4 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.means ul { margin: 0; padding-left: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story p:last-child { margin: 0; }
+.gwt { margin: var(--s-2) 0 0; }
+.gwt span { display: block; }
+.facts { color: var(--text-dim); }
+.dr { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--s-2) var(--s-4); max-width: 80ch; margin: 0; }
+.dr dt { font-weight: 600; }
+.dr dd { margin: 0; }
+@media (max-width: 40rem) { .dr { grid-template-columns: 1fr; } .dr dd { margin-bottom: var(--s-3); } }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#s04">S04</a><a href="#s05">S05</a><a href="#s06">S06</a><a href="#s07">S07</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E14 · CF-22</p>
+  <h1><span class="num">Six</span> named forms get a direct path into PIE, so no one retypes them from FHNatic</h1>
+  <p class="lead">Today every named-form request starts as an FHNatic case and a person keys it into a PIE guided flow: in QA, 28,769 of 28,777 such Case Managers carry an FHNatic case number. <b>E14 signs an intake contract per named form, builds a direct intake for each, and parks every failure for a PDM Specialist:</b> 89 baseline days, about 49.2 expected.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Org checked in QA on 11 Nov 2026</span> <span class="chip warn">Universal not yet identified</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 470" aria-label="A named-form request fans out to five proposed direct intakes: PAR, Off-Cycle, Provider Change, Non-Par with Ancillary Assessments, and Universal, which is dashed because the form is not yet identified. A signed S01 contract gates all five. A request that passes checks becomes a Case Manager of an existing case type. A request that fails goes to a proposed S07 failure list. Today the request reaches PIE through FHNatic and a person retypes it.">
+    <rect class="ve-bnd" x="235" y="8" width="855" height="400" rx="8"/>
+    <text class="ve-bnd-t" x="247" y="28">proposed · E14 · 89 days</text>
+
+    <path class="ln" d="M200 202 H225 M225 98 V338"/>
+    <path class="ve-e" d="M225 98 H250"/>
+    <path class="ve-e" d="M225 158 H250"/>
+    <path class="ve-e" d="M225 218 H250"/>
+    <path class="ve-e" d="M225 278 H250"/>
+    <path class="ve-e" d="M225 338 H250"/>
+    <path class="ln" d="M560 98 H600 M560 158 H600 M560 218 H600 M560 278 H600 M560 338 H600 M600 98 V338"/>
+    <path class="ve-e is-hot" d="M600 190 H660"/>
+    <text class="ve-el" x="630" y="180">passes</text>
+    <path class="ve-e is-async" d="M600 330 H660"/>
+    <text class="ve-el" x="630" y="320">fails</text>
+
+    <g class="ve-n"><rect class="sh" x="20" y="170" width="180" height="64" rx="6"/><text x="110" y="194">Named-form request</text><text class="sub" x="110" y="216">6 forms</text></g>
+    <g class="ve-n dash"><rect class="sh" x="250" y="34" width="310" height="32" rx="6"/><text x="405" y="55">S01 contract · 8 d · gates all</text></g>
+    <g class="ve-n is-new is-key"><rect class="sh" x="250" y="74" width="310" height="48" rx="6"/><text x="405" y="93">PAR intake</text><text class="sub" x="405" y="112">S02 · 16 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="250" y="134" width="310" height="48" rx="6"/><text x="405" y="153">Off-Cycle intake</text><text class="sub" x="405" y="172">S03 · 13 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="250" y="194" width="310" height="48" rx="6"/><text x="405" y="213">Provider Change intake</text><text class="sub" x="405" y="232">S04 · 13 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="250" y="254" width="310" height="48" rx="6"/><text x="405" y="273">Non-Par and Ancillary intake</text><text class="sub" x="405" y="292">S05 · 21 d</text></g>
+    <g class="ve-n dash"><rect class="sh" x="250" y="314" width="310" height="48" rx="6"/><text x="405" y="333">Universal intake</text><text class="sub" x="405" y="352">S06 · 13 d · form unknown</text></g>
+    <g class="ve-n"><rect class="sh" x="660" y="150" width="260" height="80" rx="6"/><text x="790" y="180">Case Manager</text><text class="sub" x="790" y="204">existing case types</text></g>
+    <text class="t-ok" x="935" y="195">✓ not retyped</text>
+    <g class="ve-n is-new"><rect class="sh" x="660" y="300" width="410" height="60" rx="6"/><text x="865" y="324">S07 failure list · 5 d</text><text class="sub" x="865" y="346">a person keys or rejects it</text></g>
+
+    <path class="ln-risk" d="M110 234 V440 H230"/>
+    <text class="t-risk" x="240" y="445">✕ today: FHNatic case first, then a person retypes it into a guided flow</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>E14 replaces one manual step for six named forms: a request that passes its checks becomes a case directly, and one that fails waits for a person instead of being half-keyed.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="89">89</span><span class="unit">days</span></span><small>712 hours · CF-22 · 3XL</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="49">49</span><span class="unit">days</span></span><small>49.2 expected · 44.7% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="7">7</span><span class="unit">stories</span></span><small>6 named forms, 1 failure list</small></div>
+  <div class="kpi"><span class="ve-label">FHNatic case refs</span><span class="val">28,769<span class="unit">cases</span></span><small>of 28,777 named-form Case Managers in QA</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">The ask</p>
+  <h2>The sheet asks to feed requests straight to PIE and end manual keying; we read it as six named forms and nothing under “etc”</h2>
+  <div class="means">
+    <div><h3>Sheet wording · CF-22 · 3XL</h3><p>Feature: “Feed requests directly to PIE bypassing FHNatic to eliminate manual keying”. Sub-feature: “—”. Detail: “Par Form, Offcyle, Provider Change, Non Par, Ancillary Assessments, Universal, etc”.</p></div>
+    <div><h3>Our reading</h3><p>Direct intake for the named forms only: PAR, Off-Cycle, Provider Change, Non-Par, Ancillary Assessments, and Universal. “etc” is out of scope (D-9). Universal is a specific form name to confirm, not a platform for every form.</p></div>
+    <div class="out"><h3>Not included</h3><p>Unnamed forms, and the high-volume engine. LexisNexis is CF-23 on <a href="ibx-2027-e15-lexisnexis.html">E15</a>. Large PAR volume is CF-10 on <a href="ibx-2027-e06-high-volume.html">E06</a>. Business UAT is out (D-2).</p></div>
+  </div>
+  <p>The sheet sizes the row at <b>89 days</b>, and the ROM allocates all 89 to seven stories, so the row reconciles with zero difference (PASS). Personas are the <b>PDM Specialist</b> (S01, S04, S06, S07), the <b>Provider Data Admin (PDA) Specialist</b> (S02, S03) and, for S05, the <b>Ancillary Cred Specialist</b>. The ROM notes Non-Par may also involve PDM. No persona is marked “proposed — confirm”.</p>
+  <div class="note"><p><span class="chip info">July · not directly comparable</span> There is no July equivalent for direct intake that removes FHNatic manual keying, so CF-22 carries no variance flag. Both CF-22 and CF-23 serve leaving FHNatic; their builds stay separate, and the only shared piece is about 5 days of list overlap, reported and not netted.</p></div>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">Today</p>
+  <h2>Five of the six named forms already exist as case types, and almost every one carries a hand-entered FHNatic case number</h2>
+  <figure>
+    <ve-bars unit="k" max="25" label="Case Managers in QA that carry an FHNatic case number, by named-form case type: PAR 23.4 thousand, Non-Par claims 12.7 thousand, Off-Cycle 3.2 thousand, Non-Par participation 1.4 thousand, Provider Change 0.6 thousand, Ancillary Assessment 0.3 thousand."><ve-bar value="23.4" hot>PAR</ve-bar><ve-bar value="12.7">NP claims</ve-bar><ve-bar value="3.2">Off-Cycle</ve-bar><ve-bar value="1.4">Non-Par</ve-bar><ve-bar value="0.6">Prov Chg</ve-bar><ve-bar value="0.3">Ancillary</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 2</span>PAR is most of the keying: 23,356 of 23,357 PAR Case Managers in QA carry an FHNatic case number, and every Off-Cycle, Provider Change and Non-Par one does.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 340" aria-label="In QA, four pieces exist: case types for five of the named forms, an FHNatic Case Number field on the Case Manager filled on 28,769 of 28,777 named-form rows, one deployed JSON intake service scoped to Practitioner Creation, and a guided flow per form that captures the FHNatic case number. Four pieces are absent: an inbound endpoint for cases, high-volume engine config for any named form, a Universal form or flow, and an intake failure queue.">
+      <text class="t" x="20" y="30">Exists in QA</text>
+      <text class="t" x="520" y="30">Absent in QA</text>
+      <g class="ve-n"><rect class="sh" x="20" y="50" width="460" height="56" rx="6"/><text x="250" y="72">Case types for the named forms</text><text class="sub" x="250" y="94">5 of 6 · no Universal type</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="120" width="460" height="56" rx="6"/><text x="250" y="142">FHNatic Case Number on Case Manager</text><text class="sub" x="250" y="164">28,769 of 28,777 filled</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="190" width="460" height="56" rx="6"/><text x="250" y="212">HVP JSON intake service</text><text class="sub" x="250" y="234">Practitioner Creation only</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="260" width="460" height="56" rx="6"/><text x="250" y="282">Guided flow per named form</text><text class="sub" x="250" y="304">captures the FHNatic number</text></g>
+      <g class="ve-n dash"><rect class="sh" x="520" y="50" width="460" height="56" rx="6"/><text x="750" y="72">Inbound endpoint for cases</text><text class="sub" x="750" y="94">none · only a settings API</text></g>
+      <g class="ve-n dash"><rect class="sh" x="520" y="120" width="460" height="56" rx="6"/><text x="750" y="142">Engine config for named forms</text><text class="sub" x="750" y="164">0 of 35 HVP config rows</text></g>
+      <g class="ve-n dash"><rect class="sh" x="520" y="190" width="460" height="56" rx="6"/><text x="750" y="212">Universal form or flow</text><text class="sub" x="750" y="234">only a Form Type value</text></g>
+      <g class="ve-n dash"><rect class="sh" x="520" y="260" width="460" height="56" rx="6"/><text x="750" y="282">Intake failure queue</text><text class="sub" x="750" y="304">0 matching queues</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 3</span>The case types and the keying trail exist; the pieces a direct intake needs (an endpoint, engine config, a Universal form, a failure queue) do not.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>What the QA org holds for direct intake, checked 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col">How we checked</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><td>Case Manager record types: PAR 23,357, Non-Par claims 12,681, Off-Cycle 3,157, Non-Par participation 1,353, Provider Change 595, Ancillary Assessment 315</td><td>SOQL, Query 1</td><td><span class="chip ok">5 of 6 forms</span> <small>no Universal type</small></td></tr>
+      <tr><td><code>PRM_FHNaticCaseNumber__c</code> on <code>IndividualApplication</code>, filled, for those types</td><td>SOQL, Query 2</td><td class="num">28,769 of 28,777</td></tr>
+      <tr><td>Form Type value ending in “Universal”</td><td>SOQL, Query 3</td><td class="num">298 rows</td></tr>
+      <tr><td><code>HVP_AsyncJobConfig__mdt</code> rows for any named form</td><td>SOQL, Query 4</td><td class="num">0 of 35</td></tr>
+      <tr><td>Deployed Apex named for intake, inbound or FHNatic</td><td>Tooling SOQL, Query 5</td><td><code>HVP_JsonJobUploadService</code> only</td></tr>
+      <tr><td>Guided flow named Universal</td><td>SOQL, Query 6</td><td class="num">0</td></tr>
+      <tr><td>Queue named for intake, FHNatic, exceptions or direct</td><td>SOQL, Query 7</td><td class="num">0</td></tr>
+    </tbody>
+  </table></div>
+  <p>The field’s own description says it is “Used during Phase 1 to capture the corresponding FHNatic Case for the guided flows”, and each active guided flow (<code>PRM_PractitionerParticipationForm</code>, <code>PRM_OffCycleCredentialing</code>, <code>PRM_ProviderChangeForm</code>, <code>PRM_NonParProviderRegistration</code>, <code>PRM_AncillaryProviderForm</code>) has an <code>FHNaticCaseNumber</code> element; on Off-Cycle it is a text input. <code>sf_deps.py</code> shows <code>HVP_JsonJobUploadService</code> is called only by the CSV job queueable. In source, the only REST resource is <code>/getIntegrationSettings</code>. Who keys, and how long it takes, is not verified; the counts include QA test data.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">Target</p>
+  <h2>A request that passes its checks becomes a case with no retyping, and one that fails waits on a list with its reason</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="Today a named-form request becomes an FHNatic case, a person retypes it into a PIE guided flow, and only then a Case Manager exists. After E14, a proposed direct intake runs checks, and a passing request becomes a Case Manager of an existing type; a failing one goes to the proposed failure list.">
+      <text class="t" x="20" y="83">Today</text>
+      <path class="ve-e" d="M240 78 H290"/>
+      <path class="ve-e" d="M420 78 H470"/>
+      <path class="ve-e" d="M600 78 H650"/>
+      <g class="ve-n"><rect class="sh" x="110" y="50" width="130" height="56" rx="6"/><text x="175" y="72">Request</text><text class="sub" x="175" y="94">named form</text></g>
+      <g class="ve-n"><rect class="sh" x="290" y="50" width="130" height="56" rx="6"/><text x="355" y="72">FHNatic case</text><text class="sub" x="355" y="94">outside org</text></g>
+      <g class="ve-n"><rect class="sh" x="470" y="50" width="130" height="56" rx="6"/><text x="535" y="72">Person keys it</text><text class="sub" x="535" y="94">guided flow</text></g>
+      <g class="ve-n"><rect class="sh" x="650" y="50" width="130" height="56" rx="6"/><text x="715" y="72">Case Manager</text><text class="sub" x="715" y="94">existing</text></g>
+      <text class="t-risk" x="800" y="83">✕ retyped by hand</text>
+
+      <text class="t" x="20" y="223">After E14</text>
+      <path class="ve-e" d="M240 218 H290"/>
+      <path class="ve-e is-hot" d="M420 218 H470"/>
+      <path class="ve-e is-hot" d="M600 218 H650"/>
+      <path class="ln-ok" d="M780 208 H802"/>
+      <path class="ln-risk" d="M780 230 H802"/>
+      <g class="ve-n"><rect class="sh" x="110" y="190" width="130" height="56" rx="6"/><text x="175" y="212">Request</text><text class="sub" x="175" y="234">named form</text></g>
+      <g class="ve-n is-new is-key"><rect class="sh" x="290" y="190" width="130" height="56" rx="6"/><text x="355" y="212">Direct intake</text><text class="sub" x="355" y="234">proposed</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="470" y="190" width="130" height="56" rx="6"/><text x="535" y="212">Checks</text><text class="sub" x="535" y="234">proposed</text></g>
+      <g class="ve-n"><rect class="sh" x="650" y="190" width="130" height="56" rx="6"/><text x="715" y="212">Case Manager</text><text class="sub" x="715" y="234">existing</text></g>
+      <text class="t-ok" x="810" y="213">✓ not retyped</text>
+      <text class="t-risk" x="810" y="235">✕ to the list</text>
+      <text class="ve-tag" x="715" y="276" text-anchor="middle">nothing half-created</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 4</span>For the PDA and PDM Specialists the change is that retyping moves out of their day; they only touch the requests the checks refused.</figcaption>
+  </figure>
+  <figure class="ve-steps">
+    <ve-flow label="A named-form request arrives on the agreed contract at a proposed direct intake. Proposed checks run. A passing request becomes a Case Manager of the existing case type for that form. A failing request is rejected with no case left behind and is parked on a proposed failure list, where a PDM Specialist keys it by hand or rejects it.">
+      <ve-node id="req" at="1 1" sub="named form" data-s="1">Request</ve-node>
+      <ve-node id="in" at="2 1" sub="proposed" new key data-s="2">Direct intake</ve-node>
+      <ve-node id="chk" at="3 1" sub="proposed" new data-s="3">Checks</ve-node>
+      <ve-node id="cm" at="4 1" sub="existing type" data-s="4">Case Manager</ve-node>
+      <ve-node id="list" at="3 2" sub="S07 · proposed" new data-s="5">Failure list</ve-node>
+      <ve-node id="spec" at="4 2" sub="keys or rejects" data-s="6">PDM Specialist</ve-node>
+      <ve-edge from="req" to="in" label="arrives" data-s="2"/>
+      <ve-edge from="in" to="chk" label="runs" data-s="3"/>
+      <ve-edge from="chk" to="cm" label="passes" hot data-s="4"/>
+      <ve-edge from="chk" to="list" label="fails" async data-s="5"/>
+      <ve-edge from="list" to="spec" label="shown to" data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">A request for one of the six named forms arrives; its payload and owner come from the S01 contract.</li>
+        <li data-n="2/6">The direct intake for that form receives it; no one retypes it from FHNatic.</li>
+        <li data-n="3/6">Checks run: required values, the form type, and for Provider Change a provider match.</li>
+        <li data-n="4/6">A passing request becomes a Case Manager of the existing case type for that form.</li>
+        <li data-n="5/6">A failing request is rejected, no case is left behind, and it is parked with its reason.</li>
+        <li data-n="6/6">A PDM Specialist sees the request and the reason, and keys it or rejects it.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 5</span>Only the Case Manager and its case types exist today; the intake, the checks and the failure list are all proposed.</figcaption>
+  </figure>
+  <p>The ROM names the inbound case architecture document as the reference. It proposes a MuleSoft buffer that sends bulk calls to a new accept-and-stage endpoint, which writes an async job and returns at once. That document uses <code>PRM_</code> names; the deployed engine is <code>HVP_</code> (D-16). E14 funds the intake, not the engine.</p>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">Story map</p>
+  <h2>One contract gates five form intakes, and the failure list hangs off the first one</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 340" aria-label="E14-S01 contract gates S02 PAR, S03 Off-Cycle, S04 Provider Change, S05 Non-Par and Ancillary, and S06 Universal, which is dashed because it is blocked on D-9. S07 failure list depends on S02. S07 may share list chrome with E15-S04, about 5 days, not netted.">
+      <path class="ln" d="M220 180 H260 M260 54 V294"/>
+      <path class="ve-e" d="M260 54 H300"/>
+      <path class="ve-e" d="M260 114 H300"/>
+      <path class="ve-e" d="M260 174 H300"/>
+      <path class="ve-e" d="M260 234 H300"/>
+      <path class="ve-e is-async" d="M260 294 H300"/>
+      <text class="ve-tag" x="20" y="232">gates all five</text>
+      <path class="ve-e is-hot" d="M560 54 H640"/>
+      <text class="ve-el" x="600" y="44">reuses</text>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="150" width="200" height="60" rx="6"/><text x="120" y="172">S01 contract</text><text class="sub" x="120" y="194">8 d · Q1 · Low</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="300" y="30" width="260" height="48" rx="6"/><text x="430" y="49">S02 PAR</text><text class="sub" x="430" y="68">16 d · Medium</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="300" y="90" width="260" height="48" rx="6"/><text x="430" y="109">S03 Off-Cycle</text><text class="sub" x="430" y="128">13 d · Medium</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="300" y="150" width="260" height="48" rx="6"/><text x="430" y="169">S04 Provider Change</text><text class="sub" x="430" y="188">13 d · Medium</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="300" y="210" width="260" height="48" rx="6"/><text x="430" y="229">S05 Non-Par, Ancillary</text><text class="sub" x="430" y="248">21 d · Medium</text></g>
+      <g class="ve-n dash"><rect class="sh" x="300" y="270" width="260" height="48" rx="6"/><text x="430" y="289">S06 Universal</text><text class="sub" x="430" y="308">13 d · Low · D-9</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="640" y="30" width="260" height="48" rx="6"/><text x="770" y="49">S07 failure list</text><text class="sub" x="770" y="68">5 d · Medium</text></g>
+      <text class="ve-tag" x="640" y="104">E15-S04 list overlap · ~5 d</text>
+      <text class="ve-tag" x="640" y="126">reported, not netted</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>Nothing is built before the contract is signed; after it, the five intakes are independent, and Universal stays dashed until D-9 names the form.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E14 stories in ROM order, all under CF-22 · FG-14</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01 Confirm the direct-intake contract for the named forms</a></td><td>PDM Specialist</td><td class="num">8</td><td class="num">6.00</td><td><span class="chip risk">Low</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><a href="#s02">S02 Accept PAR requests without FHNatic keying</a></td><td>PDA Specialist</td><td class="num">16</td><td class="num">8.74</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s03">S03 Accept Off-Cycle requests without FHNatic keying</a></td><td>PDA Specialist</td><td class="num">13</td><td class="num">7.00</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s04">S04 Accept Provider Change requests without FHNatic keying</a></td><td>PDM Specialist</td><td class="num">13</td><td class="num">7.00</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s05">S05 Accept Non-Par and Ancillary Assessment requests without FHNatic keying</a></td><td>Ancillary Cred Specialist</td><td class="num">21</td><td class="num">10.63</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s06">S06 Accept the Universal form once it is identified</a></td><td>PDM Specialist</td><td class="num">13</td><td class="num">7.00</td><td><span class="chip risk">Low</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s07">S07 Park direct-intake failures for a person to key</a></td><td>PDM Specialist</td><td class="num">5</td><td class="num">2.82</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>89</b></td><td class="num"><b>49.19</b></td><td>Medium</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>The story figures add to exactly 89 baseline days and 49.19 AI-assisted days, matching the epic.</p>
+</section>
+
+<!-- ============ S01 ============ -->
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E14-S01 · CF-22 · FG-14</p>
+  <h2>A signed intake note fixes the payload and owner for each named form, and drops anything that cannot be confirmed</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the payload and the owner for each named form that will skip FHNatic keying, <b>so that</b> manual keying ends only for forms we actually listed</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">8 d baseline</span> <span class="chip">6.0 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A signed intake note for PAR, Off-Cycle, Provider Change, Non-Par, Ancillary Assessments, and Universal. Anything under “etc” stays out.</p></div>
+    <div><h4>Scope</h4><p>Contract discovery for the named forms.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Building the intakes, and LexisNexis.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Confirmed or dropped</h3>
+      <p class="gwt"><span><b>Given</b> sample requests exist for a named form</span><span><b>When</b> the PDM Specialist reviews the proposed intake</span><span><b>Then</b> the form is confirmed or dropped</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>Universal unknown, not built</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="If Universal cannot be identified, no Universal intake is built and its days stay visible as risk on S06.">
+        <rect class="box-off" x="8" y="44" width="96" height="40" rx="4"/><text class="t-dim" x="56" y="69" text-anchor="middle">Universal ?</text>
+        <path class="ln-risk" d="M104 64 H140"/>
+        <text class="t-risk" x="146" y="69">✕ not built</text>
+        <text class="t-dim" x="8" y="122">days stay on S06</text></svg>
+      <p class="gwt"><span><b>Given</b> sample requests exist for a named form</span><span><b>When</b> Universal cannot be identified</span><span><b>Then</b> that form is not built and the days stay visible as risk on E14-S06</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="Three inputs, sample requests per named form, the D-9 form list, and the existing inbound case architecture document, feed a proposed intake review by the PDM Specialist. The review confirms a form, which releases its build story, or drops it. If Universal is not named, its gap stays as risk on S06.">
+      <ve-node id="samp" at="1 1" sub="per named form">Sample request</ve-node>
+      <ve-node id="list" at="1 2" sub="D-9 · 6 forms">Form list</ve-node>
+      <ve-node id="arch" at="1 3" sub="existing doc">Inbound design</ve-node>
+      <ve-node id="rev" at="2 2" sub="S01 · proposed" new key>Intake review</ve-node>
+      <ve-node id="drop" at="3 1" sub="not built">Form dropped</ve-node>
+      <ve-node id="ok" at="4 2" sub="to S02–S06">Form confirmed</ve-node>
+      <ve-node id="uni" at="3 3" sub="risk on S06">Universal gap</ve-node>
+      <ve-edge from="samp" to="rev"/>
+      <ve-edge from="list" to="rev" label="feed"/>
+      <ve-edge from="arch" to="rev"/>
+      <ve-edge from="rev" to="ok" hot/>
+      <ve-edge from="rev" to="drop"/>
+      <ve-edge from="rev" to="uni" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 7</span>S01 is a decision, not a build: each named form leaves it confirmed, dropped, or (for Universal) parked as visible risk.</figcaption>
+  </figure>
+  <p>The reference, <code>docs/implementation-plan/PRM_Inbound_Case_Integration_Architecture.md</code>, exists and is marked proposed. Form API names stay proposed until the spike. Two inputs from Today matter here: QA has two Non-Par case types (participation and claims), and “Universal” appears only as a Form Type value on 298 Case Managers, not as a form or flow.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 110" aria-label="E14-S01 baseline days by work type and days saved: tech docs 3 days at 3.0 times, saves 2.0; business decisions 5 days at 1.0 times, saves 0.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Tech docs</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Business decisions</text><rect class="bb" x="200" y="74" width="200" height="18"/><text class="t-num" x="410" y="88">5 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 8</span>Five of the eight days are business decisions, which AI does not shorten, so the contract saves only 2 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 0.0% · AI-eligible share 37.5% · whole-story reduction 25.0% (8 → 6.0 days, 64 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd>Nothing. It gates <a href="#s02">S02</a> to <a href="#s06">S06</a>, and through S02, <a href="#s07">S07</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-9 default: Universal is a specific form; “etc” is out. Based on D-2.</dd>
+    <dt>How AI helps</dt><dd>Producing technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Naming an owner per form, collecting sample requests, the product owner’s D-9 answer, and sign-off.</dd>
+  </dl>
+</section>
+
+<!-- ============ S02 ============ -->
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E14-S02 · CF-22 · FG-14</p>
+  <h2>A valid PAR request becomes a case without retyping, and an invalid one leaves nothing half-created</h2>
+  <div class="story">
+    <p><b>As a</b> Provider Data Admin (PDA) Specialist, <b>I want</b> a PAR request to create the case without a person retyping it, <b>so that</b> PAR keying in FHNatic can stop</p>
+    <p><span class="chip">PDA Specialist</span> <span class="chip">16 d baseline</span> <span class="chip">8.7 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A valid PAR request becomes a case. An invalid one is rejected with a reason and is not half-created.</p></div>
+    <div><h4>Scope</h4><p>PAR direct intake only.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The other forms, and the high-volume engine build.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Case, no retyping</h3>
+      <p class="gwt"><span><b>Given</b> a PAR request arrives on the agreed contract</span><span><b>When</b> it passes checks</span><span><b>Then</b> a case exists and no one retyped the request</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Value missing: no case</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A PAR request with a required value missing is rejected and no case is left behind.">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">PAR</text>
+        <path class="ln-risk" d="M80 64 H112"/><text class="t-risk" x="96" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="112" y="44" width="72" height="40" rx="4"/><text class="t-dim" x="148" y="69" text-anchor="middle">case</text>
+        <text class="t-dim" x="8" y="122">missing value: rejected</text></svg>
+      <p class="gwt"><span><b>Given</b> a PAR request arrives on the agreed contract</span><span><b>When</b> a required value is missing</span><span><b>Then</b> the request is rejected and no case is left behind</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A PAR request is handed by a proposed MuleSoft mapping to a proposed inbound handler. If required values are present, a Case Manager of the existing PAR case type is created. If a required value is missing, the request is rejected and no case is left.">
+      <ve-node id="req" at="1 1" sub="external">PAR request</ve-node>
+      <ve-node id="mule" at="2 1" sub="handoff only" new>MuleSoft</ve-node>
+      <ve-node id="h" at="3 1" sub="proposed" new key>Intake handler</ve-node>
+      <ve-node id="cm" at="4 1" sub="existing type">PAR case</ve-node>
+      <ve-node id="rej" at="3 2" sub="no case left">Rejected</ve-node>
+      <ve-edge from="req" to="mule" label="sends"/>
+      <ve-edge from="mule" to="h" label="hands to"/>
+      <ve-edge from="h" to="cm" label="passes" hot/>
+      <ve-edge from="h" to="rej" label="value missing" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 9</span>The PAR handler sets the pattern the other forms reuse: check first, create the case only when every required value is present.</figcaption>
+  </figure>
+  <p>The PAR case type exists (<code>PRM_PractitionerParticipationRequest</code>, 23,357 rows in QA). The inbound handler is proposed; MuleSoft mapping is included only for the handoff into PIE. The source-only <code>PRM_OmniParFormIntake</code> class is not deployed (Query 8), and the deployed engine has 0 PAR config rows, which <a href="ibx-2027-e06-high-volume.html">E06</a> also found.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E14-S02 baseline days by work type and days saved: Apex 3 saves 2.0; integration Apex 4 saves 2.4; Apex tests 2 saves 1.5; metadata 2 saves 0.7; MuleSoft 1 saves 0.3; developer testing and deploy 4 saves 0.4.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Integration Apex</text><rect class="bb" x="200" y="74" width="160" height="18"/><rect class="bs" x="200" y="74" width="96" height="18"/><text class="t-num" x="370" y="88">4 · 2.5× · saves 2.4</text>
+      <text class="t" x="10" y="118">Apex tests</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="60" height="18"/><text class="t-num" x="290" y="118">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">MuleSoft</text><rect class="bb" x="200" y="164" width="40" height="18"/><rect class="bs" x="200" y="164" width="13.3" height="18"/><text class="t-num" x="250" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="160" height="18"/><rect class="bs" x="200" y="194" width="14.5" height="18"/><text class="t-num" x="370" y="208">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 10</span>Integration Apex is the biggest line; with Apex and tests it gives 5.9 of the 7.3 days saved.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 56.2% · AI-eligible share 75.0% · whole-story reduction 45.4% (16 → 8.7 days, 128 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. <a href="#s07">S07</a> builds on it. Large PAR volume depends on CF-10 on <a href="ibx-2027-e06-high-volume.html">E06</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Based on D-9 and D-2. Large PAR volume still depends on CF-10; this story is intake, not the volume ceiling.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, integration Apex for inbound updates, test-data builders and bulk, negative and failure tests, MuleSoft mapping contracts and sample payloads, and metadata and permission notes.</dd>
+    <dt>Still needs people</dt><dd>Data-mapping approval, credentials and endpoint checks, end-to-end testing with the sending system, and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S03 ============ -->
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E14-S03 · CF-22 · FG-14</p>
+  <h2>An Off-Cycle request reuses the PAR pattern, and a request that is not a known Off-Cycle type is refused</h2>
+  <div class="story">
+    <p><b>As a</b> Provider Data Admin (PDA) Specialist, <b>I want</b> an Off-Cycle request to create the case without retyping, <b>so that</b> Off-Cycle keying in FHNatic can stop</p>
+    <p><span class="chip">PDA Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">7.0 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A valid Off-Cycle request becomes a case. The sheet spells this “Offcyle”.</p></div>
+    <div><h4>Scope</h4><p>Off-Cycle direct intake.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>PAR and Provider Change.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Case, no retyping</h3>
+      <p class="gwt"><span><b>Given</b> an Off-Cycle request arrives</span><span><b>When</b> it passes checks</span><span><b>Then</b> a case exists without retyping</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Unknown type: rejected</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A request that is not a known Off-Cycle type is rejected.">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">request</text>
+        <path class="ln" d="M80 64 H104"/><rect class="box" x="104" y="44" width="64" height="40" rx="4"/><text class="t" x="136" y="69" text-anchor="middle">type?</text>
+        <path class="ln-risk" d="M168 64 H186"/><text class="t-risk" x="190" y="69">✕</text>
+        <text class="t-dim" x="8" y="122">not Off-Cycle: rejected</text></svg>
+      <p class="gwt"><span><b>Given</b> an Off-Cycle request arrives</span><span><b>When</b> the request is not a known Off-Cycle type</span><span><b>Then</b> it is rejected</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="An Off-Cycle request reaches a proposed inbound handler that shares the PAR intake pattern. A type check passes known Off-Cycle requests to a Case Manager of the existing Off-Cycle case type, and rejects any other type.">
+      <ve-node id="req" at="1 1" sub="external">Off-Cycle</ve-node>
+      <ve-node id="h" at="2 1" sub="PAR pattern" new key>Intake handler</ve-node>
+      <ve-node id="chk" at="3 1" sub="proposed" new>Type check</ve-node>
+      <ve-node id="cm" at="4 1" sub="existing type">Off-Cycle case</ve-node>
+      <ve-node id="rej" at="3 2" sub="unknown type">Rejected</ve-node>
+      <ve-edge from="req" to="h" label="sends"/>
+      <ve-edge from="h" to="chk" label="checks"/>
+      <ve-edge from="chk" to="cm" label="known type" hot/>
+      <ve-edge from="chk" to="rej" label="unknown" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 11</span>Off-Cycle adds one rule to the PAR pattern: the request must be a known Off-Cycle type, or it is refused.</figcaption>
+  </figure>
+  <p>The Off-Cycle case type exists (<code>PRM_OffCycleRequest</code>, 3,157 rows), and all 3,157 carry an FHNatic case number (Query 2). What counts as a “known Off-Cycle type” is a contract question for <a href="#s01">S01</a>; the ROM does not list the types.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E14-S03 baseline days by work type and days saved: Apex 3 saves 2.0; integration Apex 3 saves 1.8; Apex tests 2 saves 1.5; metadata 1 saves 0.3; developer testing and deploy 4 saves 0.4.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Integration Apex</text><rect class="bb" x="200" y="74" width="120" height="18"/><rect class="bs" x="200" y="74" width="72" height="18"/><text class="t-num" x="330" y="88">3 · 2.5× · saves 1.8</text>
+      <text class="t" x="10" y="118">Apex tests</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="60" height="18"/><text class="t-num" x="290" y="118">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="13.3" height="18"/><text class="t-num" x="250" y="148">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="160" height="18"/><rect class="bs" x="200" y="164" width="14.5" height="18"/><text class="t-num" x="370" y="178">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 12</span>Code and tests are 8 of the 13 days and give 5.3 of the 6.0 days saved; the 4 days of developer testing barely shrink.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 61.5% · AI-eligible share 69.2% · whole-story reduction 46.1% (13 → 7.0 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Shares the pattern from <a href="#s02">S02</a>. Failures go to <a href="#s07">S07</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Based on D-9 and D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, integration Apex for inbound updates, tests, and metadata and permission notes.</dd>
+    <dt>Still needs people</dt><dd>Agreeing the list of Off-Cycle types, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S04 ============ -->
+<section id="s04" data-step="s04">
+  <p class="ve-label caps">Story E14-S04 · CF-22 · FG-14</p>
+  <h2>A provider-change request becomes a case only when the provider matches; otherwise a person picks it up</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> a provider-change request to create the case without retyping, <b>so that</b> provider-change keying in FHNatic can stop</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">7.0 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A valid provider-change request becomes a case.</p></div>
+    <div><h4>Scope</h4><p>Provider Change direct intake.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The volume adapter in CF-10. A request can use both, but the engine is not funded here.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Case, no retyping</h3>
+      <p class="gwt"><span><b>Given</b> a provider-change request arrives</span><span><b>When</b> it passes checks</span><span><b>Then</b> a case exists without retyping</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>No match: listed for a person</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A provider-change request whose provider cannot be matched is rejected and listed for a person.">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">request</text>
+        <path class="ln" d="M80 64 H104"/><rect class="box" x="104" y="44" width="64" height="40" rx="4"/><text class="t" x="136" y="69" text-anchor="middle">match</text>
+        <path class="ln-risk" d="M168 64 H186"/><text class="t-risk" x="190" y="69">0 ✕</text>
+        <text class="t-dim" x="8" y="122">rejected, listed</text></svg>
+      <p class="gwt"><span><b>Given</b> a provider-change request arrives</span><span><b>When</b> the provider cannot be matched</span><span><b>Then</b> the request is rejected and listed for a person</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A provider-change request reaches a proposed inbound handler. A proposed provider match uses rules that S01 signs. A matched request becomes a Case Manager of the existing Provider Change case type. An unmatched request is rejected and listed on the S07 failure list for a person.">
+      <ve-node id="req" at="1 1" sub="external">Change request</ve-node>
+      <ve-node id="h" at="2 1" sub="proposed" new>Intake handler</ve-node>
+      <ve-node id="m" at="3 1" sub="rules from S01" new key>Provider match</ve-node>
+      <ve-node id="cm" at="4 1" sub="existing type">Change case</ve-node>
+      <ve-node id="list" at="3 2" sub="for a person" new>S07 list</ve-node>
+      <ve-edge from="req" to="h" label="sends"/>
+      <ve-edge from="h" to="m" label="matches"/>
+      <ve-edge from="m" to="cm" label="matched" hot/>
+      <ve-edge from="m" to="list" label="no match" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 13</span>Provider Change is the only form whose check is a match: the case is created only when the request points at a provider PIE already knows.</figcaption>
+  </figure>
+  <p>The Provider Change case type exists (<code>PRM_ProviderChangeRequest</code>, 595 rows, all with an FHNatic case number). Matching rules are proposed until S01 signs them; the ROM does not say which identifier the match uses. The deployed engine has 0 Provider Change config rows (Query 4).</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E14-S04 baseline days by work type and days saved: Apex 3 saves 2.0; integration Apex 3 saves 1.8; Apex tests 2 saves 1.5; metadata 1 saves 0.3; developer testing and deploy 4 saves 0.4.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Integration Apex</text><rect class="bb" x="200" y="74" width="120" height="18"/><rect class="bs" x="200" y="74" width="72" height="18"/><text class="t-num" x="330" y="88">3 · 2.5× · saves 1.8</text>
+      <text class="t" x="10" y="118">Apex tests</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="60" height="18"/><text class="t-num" x="290" y="118">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="13.3" height="18"/><text class="t-num" x="250" y="148">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="160" height="18"/><rect class="bs" x="200" y="164" width="14.5" height="18"/><text class="t-num" x="370" y="178">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 14</span>Same split as Off-Cycle: 6.0 of 13 days saved, and the match logic sits in the Apex and integration Apex lines.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 61.5% · AI-eligible share 69.2% · whole-story reduction 46.1% (13 → 7.0 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Unmatched requests go to <a href="#s07">S07</a>. Volume is CF-10 on <a href="ibx-2027-e06-high-volume.html">E06</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Based on D-9 and D-2. A loose match could open a case on the wrong provider; the rules are signed in S01.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, integration Apex for inbound updates, tests, and metadata and permission notes.</dd>
+    <dt>Still needs people</dt><dd>Approving the match rules, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S05 ============ -->
+<section id="s05" data-step="s05">
+  <p class="ve-label caps">Story E14-S05 · CF-22 · FG-14</p>
+  <h2>Non-Par and Ancillary Assessment requests each become the right kind of case, or are refused rather than misfiled</h2>
+  <div class="story">
+    <p><b>As a</b> Ancillary Cred Specialist, <b>I want</b> Non-Par and Ancillary Assessment requests to create cases without retyping, <b>so that</b> those two forms leave manual keying as well</p>
+    <p><span class="chip">Ancillary Cred Specialist</span> <span class="chip">21 d baseline</span> <span class="chip">10.6 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Each of those forms creates a case of the right kind, or is rejected.</p></div>
+    <div><h4>Scope</h4><p>Non-Par and Ancillary Assessments only.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Other ancillary forms hidden inside “etc”.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Right kind of case</h3>
+      <p class="gwt"><span><b>Given</b> a Non-Par or Ancillary Assessment request arrives</span><span><b>When</b> it passes checks</span><span><b>Then</b> the right kind of case exists without retyping</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Ambiguous: rejected</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A request whose form type is ambiguous is rejected rather than filed as the wrong case.">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">request</text>
+        <path class="ln-risk" d="M80 56 H100 V30 H118"/><text class="t-risk" x="122" y="35">Non-Par ?</text>
+        <path class="ln-risk" d="M80 72 H100 V98 H118"/><text class="t-risk" x="122" y="103">Ancillary ?</text>
+        <text class="t-dim" x="8" y="122">ambiguous: rejected</text></svg>
+      <p class="gwt"><span><b>Given</b> a Non-Par or Ancillary Assessment request arrives</span><span><b>When</b> the form type is ambiguous</span><span><b>Then</b> the request is rejected rather than filed as the wrong case</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="Non-Par and Ancillary Assessment requests reach a proposed form-type check that shares the intake pattern. A clear Non-Par request becomes a Non-Par case; QA has two Non-Par case types. A clear assessment request becomes a case of the existing Ancillary Assessment type. An ambiguous request is rejected.">
+      <ve-node id="np" at="1 1" sub="external">Non-Par</ve-node>
+      <ve-node id="an" at="1 2" sub="assessment">Ancillary</ve-node>
+      <ve-node id="chk" at="2 2" sub="proposed" new key>Type check</ve-node>
+      <ve-node id="rej" at="2 3" sub="type unclear">Rejected</ve-node>
+      <ve-node id="npc" at="3 1" sub="2 types exist">Non-Par case</ve-node>
+      <ve-node id="anc" at="3 3" sub="existing type">Ancillary case</ve-node>
+      <ve-edge from="np" to="chk"/>
+      <ve-edge from="an" to="chk" label="sends"/>
+      <ve-edge from="chk" to="npc" hot/>
+      <ve-edge from="chk" to="anc" hot/>
+      <ve-edge from="chk" to="rej" label="ambiguous" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 15</span>Two forms share one check whose job is to refuse rather than guess, because a request filed as the wrong kind of case is harder to undo than one that is rejected.</figcaption>
+  </figure>
+  <p>The Ancillary Assessment case type exists (<code>PRM_AncillaryAssessment</code>, 315 rows; a separate re-assessment type has 1,089). Non-Par is ambiguous in the org itself: <code>PRM_NonParticipationRequest</code> (1,353) and <code>PRM_NonParClaimsRequest</code> (12,681) both exist, and the ROM does not say which one “Non-Par” means. The story adds 2 LWC days; the ROM does not say what the screen is.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E14-S05 baseline days by work type and days saved: Apex 4 saves 2.7; integration Apex 5 saves 3.0; Apex tests 3 saves 2.3; LWC 2 saves 1.3; metadata 2 saves 0.7; developer testing and deploy 5 saves 0.5.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="160" height="18"/><rect class="bs" x="200" y="44" width="106.7" height="18"/><text class="t-num" x="370" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="88">Integration Apex</text><rect class="bb" x="200" y="74" width="200" height="18"/><rect class="bs" x="200" y="74" width="120" height="18"/><text class="t-num" x="410" y="88">5 · 2.5× · saves 3.0</text>
+      <text class="t" x="10" y="118">Apex tests</text><rect class="bb" x="200" y="104" width="120" height="18"/><rect class="bs" x="200" y="104" width="90" height="18"/><text class="t-num" x="330" y="118">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="10" y="148">Lightning (LWC)</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="53.3" height="18"/><text class="t-num" x="290" y="148">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="178">Metadata</text><rect class="bb" x="200" y="164" width="80" height="18"/><rect class="bs" x="200" y="164" width="26.7" height="18"/><text class="t-num" x="290" y="178">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="200" height="18"/><rect class="bs" x="200" y="194" width="18.2" height="18"/><text class="t-num" x="410" y="208">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 16</span>The largest story saves the most: 10.4 of 21 days, because two-thirds of it is code and tests.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 66.7% · AI-eligible share 76.2% · whole-story reduction 49.4% (21 → 10.6 days, 168 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Failures go to <a href="#s07">S07</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Based on D-9 and D-2. Ancillary Cred Specialist is the persona for the assessment form; Non-Par may also involve PDM. The story uses Ancillary Cred Specialist as the primary. Do not generalize to unnamed forms.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, integration Apex for inbound updates, tests, Lightning components and shared layout, and metadata and permission notes.</dd>
+    <dt>Still needs people</dt><dd>Deciding which Non-Par case type is meant, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S06 ============ -->
+<section id="s06" data-step="s06">
+  <p class="ve-label caps">Story E14-S06 · CF-22 · FG-14</p>
+  <h2>Universal gets an intake only after D-9 names the form; until then its 13 days stay visible as risk</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the Universal form, once we know which form that name means, to create a case without retyping, <b>so that</b> that named form is not left on FHNatic by accident</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">7.0 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>If Universal is identified, a valid request creates a case. If it is not identified, this story stops.</p></div>
+    <div><h4>Scope</h4><p>Only the form D-9 confirms as Universal.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>A universal intake platform for every form.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Identified: case created</h3>
+      <p class="gwt"><span><b>Given</b> Universal has been identified in the spike</span><span><b>When</b> a valid request arrives</span><span><b>Then</b> a case exists without retyping</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>Unidentified: no intake</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="While Universal is still unidentified, no intake is built and the gap is explicit.">
+        <rect class="box-off" x="8" y="44" width="96" height="40" rx="4"/><text class="t-dim" x="56" y="69" text-anchor="middle">Universal ?</text>
+        <path class="ln-risk" d="M104 64 H140"/>
+        <text class="t-risk" x="146" y="69">✕ no intake</text>
+        <text class="t-dim" x="8" y="122">gap stays explicit</text></svg>
+      <p class="gwt"><span><b>Given</b> Universal has been identified in the spike</span><span><b>When</b> Universal is still unidentified</span><span><b>Then</b> no intake is built and the gap is explicit</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="The D-9 answer from the product owner names the Universal form in the spike, which unblocks a proposed inbound handler. A valid request then becomes a Case Manager; which case type is not known. If D-9 does not name the form, no intake is built and the gap stays explicit.">
+      <ve-node id="d9" at="1 1" sub="product owner">D-9 answer</ve-node>
+      <ve-node id="uni" at="2 1" sub="in the spike">Form named</ve-node>
+      <ve-node id="h" at="3 1" sub="proposed" new key>Intake handler</ve-node>
+      <ve-node id="cm" at="4 1" sub="type unknown">Universal case</ve-node>
+      <ve-node id="gap" at="1 2" sub="nothing built">Not identified</ve-node>
+      <ve-edge from="d9" to="uni" label="names"/>
+      <ve-edge from="uni" to="h" label="unblocks"/>
+      <ve-edge from="h" to="cm" label="valid" hot/>
+      <ve-edge from="d9" to="gap" label="no answer" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 17</span>S06 is a build blocked on a name: the handler is the same pattern as the others, but nobody may guess which form it serves.</figcaption>
+  </figure>
+  <p>Nothing in QA is a Universal form: no case type, no guided flow (Queries 1 and 6). The only match is a Form Type value ending in “Universal” on 298 Case Managers (Query 3), which reads as a plan-and-application type, not a form. That is one candidate for D-9, not an answer; we did not verify it.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E14-S06 baseline days by work type and days saved: Apex 3 saves 2.0; integration Apex 3 saves 1.8; Apex tests 2 saves 1.5; metadata 1 saves 0.3; developer testing and deploy 4 saves 0.4.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Integration Apex</text><rect class="bb" x="200" y="74" width="120" height="18"/><rect class="bs" x="200" y="74" width="72" height="18"/><text class="t-num" x="330" y="88">3 · 2.5× · saves 1.8</text>
+      <text class="t" x="10" y="118">Apex tests</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="60" height="18"/><text class="t-num" x="290" y="118">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="13.3" height="18"/><text class="t-num" x="250" y="148">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="160" height="18"/><rect class="bs" x="200" y="164" width="14.5" height="18"/><text class="t-num" x="370" y="178">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 18</span>The 13 days are sized like Off-Cycle, but they are at risk as a whole: if D-9 names no form, none of them is spent.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 61.5% · AI-eligible share 69.2% · whole-story reduction 46.1% (13 → 7.0 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a> and D-9. Failures go to <a href="#s07">S07</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-9. Confidence is Low because the form is unnamed. Based on D-2. Do not guess the form.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, integration Apex for inbound updates, tests, and metadata and permission notes.</dd>
+    <dt>Still needs people</dt><dd>The product owner naming the form, then end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S07 ============ -->
+<section id="s07" data-step="s07">
+  <p class="ve-label caps">Story E14-S07 · CF-22 · FG-14</p>
+  <h2>A request that fails direct intake waits on a list with its reason until a PDM Specialist keys it or rejects it</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> requests that fail direct intake parked for a person, with the reason, <b>so that</b> a failed request is not silently dropped and not half-keyed</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">5 d baseline</span> <span class="chip">2.8 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Failed requests sit on a work list until a specialist keys or rejects them.</p></div>
+    <div><h4>Scope</h4><p>The failure queue for the named forms.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The LexisNexis exception queue, except for a possible shared list reported as overlap.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Request and reason visible</h3>
+      <p class="gwt"><span><b>Given</b> a direct request fails checks</span><span><b>When</b> the PDM Specialist opens the failure list</span><span><b>Then</b> the request and the reason are visible</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Rejected: off the list, no case</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="When the specialist rejects a failed request, it leaves the list and no case is created.">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">list</text>
+        <path class="ln-risk" d="M80 64 H112"/><text class="t-risk" x="96" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="112" y="44" width="72" height="40" rx="4"/><text class="t-dim" x="148" y="69" text-anchor="middle">case</text>
+        <text class="t-dim" x="8" y="122">rejected: no case</text></svg>
+      <p class="gwt"><span><b>Given</b> a direct request fails checks</span><span><b>When</b> the specialist rejects it</span><span><b>Then</b> it leaves the list and no case is created</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A request that fails checks in S02 to S06 is parked on a proposed failure list shown in a proposed Lightning component. The PDM Specialist sees the request and its reason. Keying it reuses case creation from the intake stories; rejecting it removes it from the list and no case is created.">
+      <ve-node id="f" at="1 1" sub="from S02–S06">Failed request</ve-node>
+      <ve-node id="list" at="2 1" sub="proposed LWC" new key>Failure list</ve-node>
+      <ve-node id="spec" at="3 1" sub="sees reason">PDM Specialist</ve-node>
+      <ve-node id="cm" at="4 1" sub="reused create">Keyed case</ve-node>
+      <ve-node id="rej" at="3 2" sub="no case">Rejected</ve-node>
+      <ve-edge from="f" to="list" label="parked on"/>
+      <ve-edge from="list" to="spec" label="shows"/>
+      <ve-edge from="spec" to="cm" label="keys it" hot/>
+      <ve-edge from="spec" to="rej" label="rejects" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 19</span>Every failure ends in one of two closed states, keyed or rejected, so no request is silently dropped and none is half-keyed.</figcaption>
+  </figure>
+  <p>No queue named for intake, FHNatic, exceptions or direct intake exists in QA (Query 7), and E15 found none for LexisNexis. Whether the list is a Salesforce queue, a custom object, or reuses an existing staging object is not decided in the ROM. A shared list with <a href="ibx-2027-e15-lexisnexis.html">E15-S04</a> is about 5 days of list chrome, reported and not netted.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 136" aria-label="E14-S07 baseline days by work type and days saved: Apex 1 saves 0.7; LWC 2 saves 1.3; developer testing and deploy 2 saves 0.2.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="40" height="18"/><rect class="bs" x="200" y="44" width="26.7" height="18"/><text class="t-num" x="250" y="58">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="88">Lightning (LWC)</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="53.3" height="18"/><text class="t-num" x="290" y="88">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="118">Dev SIT and deploy</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="7.3" height="18"/><text class="t-num" x="290" y="118">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 20</span>The list screen is most of the saving: 1.3 of the 2.2 days saved come from the Lightning component.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level Medium · custom-code share 60.0% · AI-eligible share 60.0% · whole-story reduction 43.6% (5 → 2.8 days, 40 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s02">S02</a>; also receives failures from <a href="#s03">S03</a> to <a href="#s06">S06</a>. Possible shared list with E15-S04 on <a href="ibx-2027-e15-lexisnexis.html">E15</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Overlap with the LexisNexis queue is about 5 days of list chrome, reported not netted. Based on D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, and scaffolding Lightning components and shared layout.</dd>
+    <dt>Still needs people</dt><dd>Deciding who sees the list, what “rejected” means for the sender, and business acceptance.</dd>
+  </dl>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">Effort roll-up</p>
+  <h2>Code and tests carry 33 of the 39.8 days saved; 23 days of developer testing barely shrink</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 350" aria-label="E14 baseline days by work type and days saved. Developer testing and deploy 23, saves 2.1. Integration Apex 18, saves 10.8. Apex 17, saves 11.3. Apex tests 11, saves 8.3. Metadata 7, saves 2.3. Business decisions 5, saves 0. LWC 4, saves 2.7. Tech docs 3, saves 2.0. MuleSoft 1, saves 0.3.">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="430" y="16" width="34" height="16"/><text class="t-dim" x="472" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Dev testing and deploy</text><rect class="bb" x="260" y="60" width="345" height="18"/><rect class="bs" x="260" y="60" width="31.4" height="18"/><text class="t-num" x="615" y="74">23 · 1.1× · saves 2.1</text>
+      <text class="t" x="20" y="106">Integration Apex</text><rect class="bb" x="260" y="92" width="270" height="18"/><rect class="bs" x="260" y="92" width="162" height="18"/><text class="t-num" x="540" y="106">18 · 2.5× · saves 10.8</text>
+      <text class="t" x="20" y="138">Apex</text><rect class="bb" x="260" y="124" width="255" height="18"/><rect class="bs" x="260" y="124" width="170" height="18"/><text class="t-num" x="525" y="138">17 · 3.0× · saves 11.3</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="260" y="156" width="165" height="18"/><rect class="bs" x="260" y="156" width="123.8" height="18"/><text class="t-num" x="435" y="170">11 · 4.0× · saves 8.3</text>
+      <text class="t" x="20" y="202">Metadata</text><rect class="bb" x="260" y="188" width="105" height="18"/><rect class="bs" x="260" y="188" width="35" height="18"/><text class="t-num" x="375" y="202">7 · 1.5× · saves 2.3</text>
+      <text class="t" x="20" y="234">Business decisions</text><rect class="bb" x="260" y="220" width="75" height="18"/><text class="t-num" x="345" y="234">5 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="266">Lightning (LWC)</text><rect class="bb" x="260" y="252" width="60" height="18"/><rect class="bs" x="260" y="252" width="40" height="18"/><text class="t-num" x="330" y="266">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="298">Tech docs</text><rect class="bb" x="260" y="284" width="45" height="18"/><rect class="bs" x="260" y="284" width="30" height="18"/><text class="t-num" x="315" y="298">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="20" y="330">MuleSoft</text><rect class="bb" x="260" y="316" width="15" height="18"/><rect class="bs" x="260" y="316" width="5" height="18"/><text class="t-num" x="285" y="330">1 · 1.5× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 21</span>Apex, integration Apex, Apex tests and Lightning are 50 of the 89 days but give 33.1 of the 39.8 days saved; developer integration testing, 23 days, shrinks by about 2.1.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 900 256" aria-label="Per-story baseline and days saved: S01 8 days, saves 2.0; S02 16, saves 7.3; S03 13, saves 6.0; S04 13, saves 6.0; S05 21, saves 10.4; S06 13, saves 6.0; S07 5, saves 2.2.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">S01 contract</text><rect class="bb" x="200" y="44" width="128" height="18"/><rect class="bs" x="200" y="44" width="32" height="18"/><text class="t-num" x="338" y="58">8 → 6.0 · saves 2.0</text>
+      <text class="t" x="10" y="88">S02 PAR</text><rect class="bb" x="200" y="74" width="256" height="18"/><rect class="bs" x="200" y="74" width="116.2" height="18"/><text class="t-num" x="466" y="88">16 → 8.7 · saves 7.3</text>
+      <text class="t" x="10" y="118">S03 Off-Cycle</text><rect class="bb" x="200" y="104" width="208" height="18"/><rect class="bs" x="200" y="104" width="96" height="18"/><text class="t-num" x="418" y="118">13 → 7.0 · saves 6.0</text>
+      <text class="t" x="10" y="148">S04 Provider Chg</text><rect class="bb" x="200" y="134" width="208" height="18"/><rect class="bs" x="200" y="134" width="96" height="18"/><text class="t-num" x="418" y="148">13 → 7.0 · saves 6.0</text>
+      <text class="t" x="10" y="178">S05 Non-Par, Anc.</text><rect class="bb" x="200" y="164" width="336" height="18"/><rect class="bs" x="200" y="164" width="165.9" height="18"/><text class="t-num" x="546" y="178">21 → 10.6 · saves 10.4</text>
+      <text class="t" x="10" y="208">S06 Universal</text><rect class="bb" x="200" y="194" width="208" height="18"/><rect class="bs" x="200" y="194" width="96" height="18"/><text class="t-num" x="418" y="208">13 → 7.0 · saves 6.0</text>
+      <text class="t" x="10" y="238">S07 failure list</text><rect class="bb" x="200" y="224" width="80" height="18"/><rect class="bs" x="200" y="224" width="34.9" height="18"/><text class="t-num" x="290" y="238">5 → 2.8 · saves 2.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 22</span>The five form intakes all save 45–49%; only the contract, mostly decisions, saves as little as a quarter.</figcaption>
+  </figure>
+  <p>The epic goes from <b>89 to 49.19 days</b>, saving 39.81 (44.7%). The five intakes share one pattern, so most of the saving is drafted Apex and tests that a person then reviews. The model does not net the E15 overlap against these days, and it does not discount S06 even though its build may never start.</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org-specific configuration, credentials and endpoint checks, OmniStudio activation where it remains, end-to-end testing, production deployment and business acceptance. This is not autonomous delivery. Business UAT is outside these days (D-2).</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">Dependencies and schedule</p>
+  <h2>E14 waits only on its own contract; volume belongs to E06 and the shared list to E15</h2>
+  <figure>
+    <ve-flow label="D-9 answers the S01 contract, which gates the E14 intakes in Q2 and Q3. The intakes feed the S07 failure list in Q4. Large PAR, Off-Cycle and Provider Change volume is carried by E06 on its own budget. The S07 list and the E15-S04 queue may share about 5 days of list chrome, reported and not netted.">
+      <ve-node id="d9" at="1 1" sub="open">D-9</ve-node>
+      <ve-node id="s01" at="2 1" sub="Q1 · 8 d">S01 contract</ve-node>
+      <ve-node id="e14" at="3 1" sub="Q2–Q3" key new>E14 intakes</ve-node>
+      <ve-node id="s07" at="4 1" sub="Q4">S07 list</ve-node>
+      <ve-node id="e06" at="3 2" sub="own budget">E06 volume</ve-node>
+      <ve-node id="e15" at="4 2" sub="E15 budget">E15-S04 queue</ve-node>
+      <ve-edge from="d9" to="s01" label="answers"/>
+      <ve-edge from="s01" to="e14" label="gates" hot/>
+      <ve-edge from="e14" to="s07" label="feeds"/>
+      <ve-edge from="e06" to="e14" label="carries volume" async/>
+      <ve-edge from="s07" to="e15" label="~5 d chrome" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 23</span>No other epic must finish before E14 starts; E06 and E15 sit beside it with their own budgets.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars unit="d" max="20" label="E14 expected days by quarter in the delivery timeline: Q1 8.0, Q2 18.0, Q3 18.19, Q4 5.0"><ve-bar value="8">Q1</ve-bar><ve-bar value="18">Q2</ve-bar><ve-bar value="18.19" hot>Q3</ve-bar><ve-bar value="5">Q4</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 24</span>The timeline puts the contract in Q1 (“E14 intake contract (D-9)”), PAR in Q2, the remaining forms in Q3 and the failure queue in Q4.</figcaption>
+  </figure>
+  <p>The quarter cells sum to 49.19 but do not follow the stories. Q1 holds 8.00, which is S01’s baseline, not its 6.00 AI-assisted days; Q2 holds 18.00 against 8.74 for S02; Q3 holds 18.19 against 31.63 for S03 to S06; Q4 holds 5.00, S07’s baseline, not its 2.82. We report this and do not correct it.</p>
+  <div class="means">
+    <div><h4>Foundation</h4><p>FG-14 is CF-22’s feature group. The ROM lists no shared foundation that E14 consumes. It does not rebuild the async engine (Definition of done).</p></div>
+    <div><h4>Overlap, not netted</h4><p>The CF-22 failure list and the CF-23 exception queue: about 5 days, reported. Each row keeps its days.</p></div>
+    <div><h4>Kept apart</h4><p>LexisNexis is <a href="ibx-2027-e15-lexisnexis.html">E15</a>, joined only by the decision to leave FHNatic. Volume for PAR, Off-Cycle and Provider Change is <a href="ibx-2027-e06-high-volume.html">E06</a>; those flows have 0 engine config rows today.</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">Risks</p>
+  <h2>The real risks are an unnamed form, a wrong-kind case, and a large PAR load arriving before E06 is ready</h2>
+  <div class="ve-table"><table>
+    <caption>E14 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">Universal is never named</span></td><td><a href="#s06">S06</a> does not start; its 13 days stay visible as risk. The only org match is a Form Type value, not a form.</td></tr>
+      <tr><td><span class="chip risk">A request is filed as the wrong kind of case</span></td><td><a href="#s05">S05</a> rejects an ambiguous form type. QA has two Non-Par case types, so the contract must say which one.</td></tr>
+      <tr><td><span class="chip risk">Large PAR volume overloads intake</span></td><td>Volume is CF-10 on <a href="ibx-2027-e06-high-volume.html">E06</a>; no named form has engine config today. The inbound design caps calls and buffers in MuleSoft.</td></tr>
+      <tr><td><span class="chip warn">Scope creeps to “etc”</span></td><td>D-9 keeps unnamed forms out; only six named forms are sized.</td></tr>
+      <tr><td><span class="chip warn">Half-created cases</span></td><td>Each intake rejects with no case left behind (<a href="#s02">S02</a> AC 2), and <a href="#s07">S07</a> parks the request.</td></tr>
+      <tr><td><span class="chip warn">A case opens on the wrong provider</span></td><td><a href="#s04">S04</a> lists unmatched requests for a person; the match rules are signed in S01.</td></tr>
+      <tr><td><span class="chip warn">Names in the design do not match the org</span></td><td>The inbound design uses <code>PRM_</code> engine names; the deployed engine is <code>HVP_</code> (D-16), and the <code>PRM_</code> intake classes are not deployed.</td></tr>
+      <tr><td><span class="chip warn">External calendar time</span></td><td>Waiting on the sending system and MuleSoft environments is not in the 89 days (D-2).</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance.</b> None: July has no equivalent for direct intake that removes FHNatic keying, so CF-22 is “not directly comparable” and carries no size flag. <b>Lower bound:</b> CF-22 is not marked a lower bound; S01 and S06 are rated Low confidence.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">Decisions</p>
+  <h2>One logged decision names CF-22, and it decides whether 13 of the 89 days are ever spent</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. D-9 names CF-22 and is due before <a href="#s06">S06</a>. D-1 and D-2 apply to every row; D-2 is cited on all seven stories.</p>
+  <div class="asks">
+    <ve-ask id="d9" q="D-9 (product owner, before E14-S06): what is Universal, and does “etc” add forms?">
+      <ve-opt value="named">Universal is one form we will name; “etc” is out</ve-opt>
+      <ve-opt value="formtype">Universal is the existing Form Type value; confirm the form behind it</ve-opt>
+      <ve-opt value="drop">No Universal form; drop S06</ve-opt>
+      <ve-opt value="etc">“etc” adds forms; re-size CF-22</ve-opt>
+    </ve-ask>
+    <ve-ask id="d2" q="D-2 (delivery lead): are business UAT and sending-system calendar time outside the 89 days?">
+      <ve-opt value="out">Yes, both are outside</ve-opt>
+      <ve-opt value="in">No, add them to E14</ve-opt>
+    </ve-ask>
+    <ve-ask id="d1" q="D-1 (delivery lead): is the 89 a traditional estimate, so AI savings apply?">
+      <ve-opt value="trad">Yes, traditional; 49.2 days expected</ve-opt>
+      <ve-opt value="ai">No, it already assumes AI; plan on 89</ve-opt>
+    </ve-ask>
+    <ve-ask id="nonpar" q="Scope question, not in the log: which case type is “Non-Par”?">
+      <ve-opt value="part">Non-participation request</ve-opt>
+      <ve-opt value="claims">Non-par claims request</ve-opt>
+      <ve-opt value="both">Both</ve-opt>
+    </ve-ask>
+    <ve-ask id="share" q="Scope question, not in the log: share the failure list with E15?">
+      <ve-opt value="share">Share list chrome with E15-S04</ve-opt>
+      <ve-opt value="separate">Keep separate lists</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="means">
+    <div><h3>What we verified, 11 Nov 2026</h3><ul>
+      <li>Case types exist for PAR, Off-Cycle, Provider Change, Non-Par (two types) and Ancillary Assessment; none for Universal.</li>
+      <li>28,769 of 28,777 Case Managers of the five single-form types carry an FHNatic case number.</li>
+      <li>Each active guided flow for those forms has an FHNatic case number element.</li>
+      <li>0 of 35 engine config rows cover a named form.</li>
+      <li>No deployed intake, inbound or FHNatic Apex besides the Practitioner Creation JSON intake; no source REST resource for cases.</li>
+      <li>No guided flow, case type or queue named Universal, intake or exception.</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>Who keys requests from FHNatic today, how long it takes, and how many arrive per month.</li>
+      <li>Whether the “Universal” Form Type value is the form CF-22 means.</li>
+      <li>Which Non-Par case type the sheet means.</li>
+      <li>Any MuleSoft assets or a sending system’s payload; they sit outside the org.</li>
+      <li>The FHNatic element type in every flow; we confirmed text input on Off-Cycle only.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_14_Direct_PIE_Intake_ROM.md</code> (checked 2026-11-11) — stories, personas, acceptance outcomes, work types, days.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> row CF-22 and <code>_rom_lib.py</code> CF-22 entry (checked 2026-11-11) — sheet wording, 3XL size, PASS, “not directly comparable”.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-ups, work-type split and expected days per story.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code> (checked 2026-11-11) — named-forms gate and the 5-day overlap with CF-23.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md</code> (checked 2026-11-11) — D-1, D-2, D-9, D-16 and the CF-22 interpretation.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md</code> (checked 2026-11-11) — quarter cells and E14 days per quarter.</p>
+  <p><code>docs/implementation-plan/PRM_Inbound_Case_Integration_Architecture.md</code> (checked 2026-11-11) — the inbound case architecture the ROM names as reference.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E14.md</code> Queries 1–8 (checked 2026-11-11) — case types, FHNatic case numbers, Form Type values, engine config, Apex, guided flows, queues.</p>
+  <p><code>force-app/main/default/objects/IndividualApplication/fields/PRM_FHNaticCaseNumber__c.field-meta.xml</code>, the five active named-form OmniScripts under <code>force-app/main/default/omniScripts/</code>, <code>classes/HVP_JsonJobUploadService.cls</code>, <code>classes/PRM_OmniParFormIntake.cls</code> and <code>classes/PRM_IntegrationSetup.cls</code> (checked 2026-11-11). <code>scripts/dependency-graph/sf_deps.py</code> callers resolved <code>HVP_JsonJobUploadService</code> and <code>HVP_CaseService</code>; it could not resolve the source-only <code>PRM_</code> classes or the field.</p>
+  <p>All effort figures are planning numbers. Counts come from the QA org and include test data. This page uses no invented data. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

@@ -2,12 +2,12 @@
   "title": "POC Explainer Library",
   "slug": "prm-poc-explainer-library",
   "file": "prm-poc-explainer-library.html",
-  "summary": "Index of seven credentialing POC and proposal explainers: the shared goal, six journeys, maturity and evidence for each, how they got here, and a presenter path.",
+  "summary": "Index of seven credentialing POC and proposal explainers, plus two duplicate-prevention explainers: the shared goal, the journeys, maturity and evidence for each, how they got here, and a presenter path.",
   "eyebrow": "PRM credentialing · POC explainer library",
   "group": "PRM credentialing POCs",
   "level": 101,
   "order": 10,
-  "updated": "2026-11-08",
+  "updated": "2026-11-10",
   "draft": true,
   "classification": "internal",
   "mode": "published",
@@ -41,6 +41,11 @@
       "label": "Live QA deployment check",
       "path": "requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md",
       "checked": "2026-11-08"
+    },
+    {
+      "label": "Group duplicate check activation check",
+      "path": "requirements/SOQL/2026-11-10_DuplicateGroupExplainerActivationCheck.md",
+      "checked": "2026-11-10"
     }
   ]
 }

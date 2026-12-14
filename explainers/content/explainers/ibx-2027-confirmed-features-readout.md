@@ -1,7 +1,7 @@
 ---
 title: "2027 confirmed features: scope, cost and timeline"
 slug: ibx-2027-confirmed-features-readout
-summary: The 23 confirmed 2027 features for the Provider Information Exchange, sized at 1,728 developer-days, cut to about 1,052 with AI assistance, and sequenced across four quarters for a team of six.
+summary: The 23 confirmed 2027 features for the Provider Information Exchange, sized at 1,728 developer-days, cut to about 1,052 expected, and sequenced across four quarters for a team of six.
 eyebrow: 2027 planning
 order: 2
 tags: [ibx, pie, "2027", rom, roadmap, timeline, capacity, leadership]
@@ -13,7 +13,7 @@ sources: []
 
 This readout is for the Independence Blue Cross leadership team. It covers the 2027 confirmed features for **PIE**, the Provider Information Exchange (the Salesforce platform for credentialing and provider data). By the end you will know what is in scope, what it costs, when each part lands, what could move the plan, and the five decisions we need from you.
 
-> Every number here is a **ROM**, a rough order of magnitude estimate. These are AI-estimated planning figures, and the delivery team must validate them before we commit dates or staffing.
+> Every number here is a **ROM**, a rough order of magnitude estimate. The delivery team must validate them before we commit dates or staffing.
 
 ## Leadership confirmed 23 features worth 1,728 developer-days {#scope}
 
@@ -36,13 +36,13 @@ pie showData
   "High volume" : 144
 ```
 
-## AI assistance brings expected effort down to about 1,052 days {#ai}
+## The speed-up brings expected effort down to about 1,052 days {#expected}
 
-- We split every story by type of work and applied a measured speed-up to each type. For example, custom code and its tests go about three to four times faster with AI. Configuration, OmniStudio and business testing get little or no speed-up.
+- We split every story by type of work and applied a measured speed-up to each type. For example, custom code and its tests go about three to four times faster. Configuration, OmniStudio and business testing get little or no speed-up.
 - The **expected** result is **1,052.4 developer-days**, which is **39.1% less** than the baseline. The range runs from 1,242 days (conservative) to 981 days (optimistic).
 - 67 of the 103 stories are mostly custom code, so they gain the most.
 
-> Assumption D-1: the 1,728 days are a traditional estimate. If the sheet already assumed AI, this saving counts twice and the baseline is the real cost.
+> Assumption D-1: the 1,728 days are a traditional estimate. If the sheet already included this speed-up, the saving counts twice and the baseline is the real cost.
 
 ```mermaid
 xychart-beta
@@ -131,7 +131,7 @@ flowchart TB
 - The plan assumes **6 developers** at about **57.5 productive days each per quarter**, so one quarter holds **345 developer-days**.
 - Use of capacity climbs through the year: **41%, 77%, 89% and 98%**. The first quarter is light because the decision gates come first, not because people are idle.
 - Q4 has about **8 days of slack**, so the reserve can't grow inside 2027.
-- With **4 developers**, the plan runs about 132 days into 2028. With **8 developers**, every quarter fits at about 57%. Without AI assistance, 6 developers run about 348 days past the end of 2027.
+- With **4 developers**, the plan runs about 132 days into 2028. With **8 developers**, every quarter fits at about 57%. At the baseline, 6 developers run about 348 days past the end of 2027.
 
 ```mermaid
 xychart-beta
@@ -148,7 +148,7 @@ xychart-beta
 - **Versioning is a lower bound.** The July plan sized full versioning at 475 to 490 days. This plan has 233.
 - **The tile count is not settled.** The plan uses 20 tiles. The larger figure of 60 plus 8 does not fit 2027.
 - **LexisNexis scope.** The 55 days cover matching and applying updates. Adding the termination cascade (the follow-on updates when a provider is terminated) would push work past Q4.
-- **The AI question (D-1).** If the sheet already assumed AI, the saving disappears.
+- **The speed-up question (D-1).** If the sheet already included the speed-up, the saving disappears.
 
 ```mermaid
 flowchart TB
@@ -170,7 +170,7 @@ flowchart TB
   end
   subgraph k5 [" "]
     direction LR
-    r5["Sheet already had AI?"] --> i5["Saving counts twice"]
+    r5["Sheet already included the speed-up?"] --> i5["Saving counts twice"]
   end
   k1 ~~~ k2 ~~~ k3 ~~~ k4 ~~~ k5
 ```
@@ -184,14 +184,14 @@ We are asking for all six this quarter. The chart shows the latest point each on
 3. **D-6:** confirm 20 tiles, or accept that 60 plus 8 does not fit 2027.
 4. **D-8:** confirm the 15 mass-update request types. The plan uses the list from the design mockup.
 5. **D-10:** decide whether LexisNexis includes the termination cascade.
-6. **D-1:** confirm whether the 1,728 days already assumed AI, because that decides whether the saving is real.
+6. **D-1:** confirm whether the 1,728 days already included the speed-up, because that decides whether the saving is real.
 
 > The full detail is in the Word document *IBX 2027 Confirmed Features ROM*, which has every epic, story and open decision.
 
 ```mermaid
 timeline
   title Latest point for each decision
-  Before estimates are committed : D-1 Did the sheet assume AI?
+  Before estimates are committed : D-1 Did the sheet include the speed-up?
   Q1 2027 : D-5 Versioning scope and technology : D-6 20 tiles or 60+8 : D-8 15 request types
   Before Q3 2027 : D-4 Maintenance Priority 1 and 2 : D-10 LexisNexis cascade
 ```

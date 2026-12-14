@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { withStageLayout } from "./stage-layout.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const REPO = path.resolve(ROOT, "..");
@@ -17,13 +18,12 @@ const RENDERER = path.join(
 const RENDER_TIMEOUT_MS = 180_000;
 const SRC_DIR = path.join(ROOT, "content/pages-src");
 const OUT_DIR = path.join(ROOT, "content/pages");
-
 const args = process.argv.slice(2);
 const noCheck = args.includes("--no-check");
 const slugs = args.includes("--all")
   ? fs
       .readdirSync(SRC_DIR)
-      .filter((file) => file.endsWith(".src.html"))
+      .filter((file) => file.endsWith(".src.html") && !file.startsWith("."))
       .map((file) => file.replace(/\.src\.html$/, ""))
       .sort()
   : args.filter((arg) => !arg.startsWith("--"));
@@ -45,11 +45,16 @@ for (const slug of slugs) {
     failed += 1;
     continue;
   }
+  const html = fs.readFileSync(source, "utf8");
+  const staged = withStageLayout(html);
+  const input =
+    staged === html ? source : path.join(SRC_DIR, `.${slug}.stage.src.html`);
+  if (input !== source) fs.writeFileSync(input, staged);
   const result = spawnSync(
     process.execPath,
     [
       RENDERER,
-      source,
+      input,
       "-o",
       path.join(OUT_DIR, `${slug}.html`),
       "--root",
@@ -58,6 +63,7 @@ for (const slug of slugs) {
     ],
     { encoding: "utf8", timeout: RENDER_TIMEOUT_MS, killSignal: "SIGKILL" }
   );
+  if (input !== source) fs.rmSync(input, { force: true });
   if (result.error?.code === "ETIMEDOUT") {
     console.error(
       `✗ ${slug}: render timed out after ${RENDER_TIMEOUT_MS / 1000}s (the browser check can hang when several renders run at once); run it again`

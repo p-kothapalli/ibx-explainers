@@ -12,6 +12,7 @@
 - A quick page is one local, self-contained answer. It is not a publication.
 - A published page uses the shared site kit, metadata, validation, navigation, and browser matrix.
 - A simulation is a published page with one or two picker groups, a Run button, a trace, and at least one bad path.
+- A feature or requirement explained to a business reader is `published` with `data-layout="stage"` and the story order in [feature-narrative.md](feature-narrative.md). Use `simulation` only when the reader must change an input to understand the rule.
 - A slide deck is not a long page cut into slides.
 - Video is opt-in and requires ffmpeg plus a browser.
 

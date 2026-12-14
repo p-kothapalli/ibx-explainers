@@ -158,5 +158,5 @@
 <circle class="dot" cx="26" cy="707" r="3"/>
 <text class="b-t" x="40" y="712"><tspan class="b-h">Q4 — Harden &amp; Cut Over:</tspan> Agent and tile go-live, high-volume regression, versioning backfill, LexisNexis exception cutover and</text>
 <text class="b-t" x="40" y="731">the CF-14 reserve. Business UAT follows these cutovers in 2028.</text>
-<text class="note" x="20" y="768">AI-estimated — validate with the delivery team. Expected AI-assisted effort is 1,052.4 developer-days. Capacity is 6 developers × 57.5 days = 345 days per quarter.</text>
+<text class="note" x="20" y="768">Expected effort is 1,052.4 developer-days. Capacity is 6 developers × 57.5 days = 345 days per quarter.</text>
 </svg>

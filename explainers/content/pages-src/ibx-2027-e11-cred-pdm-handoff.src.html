@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>E11 Credentialing to PDM handoff: one narrow path today, a handoff and a conversation on the case tomorrow</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-risk { fill: var(--risk); font-weight: 600; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .ln-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 5 4; }
+svg .ln-ok { fill: none; stroke: var(--ok); stroke-width: 1.75; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.ve-n.dot .sh { stroke-dasharray: 2 4; }
+.meta, .sources p, section p, section li, td, dd { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3, .means h4 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.means ul { margin: 0; padding-left: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story p:last-child { margin: 0; }
+.gwt { margin: var(--s-2) 0 0; }
+.gwt span { display: block; }
+.facts { color: var(--text-dim); }
+.dr { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--s-2) var(--s-4); max-width: 80ch; margin: 0; }
+.dr dt { font-weight: 600; }
+.dr dd { margin: 0; }
+@media (max-width: 40rem) { .dr { grid-template-columns: 1fr; } .dr dd { margin-bottom: var(--s-3); } }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#s04">S04</a><a href="#s05">S05</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E11 · CF-18, CF-19</p>
+  <h1>Credentialing reaches PDM on <span class="num">one</span> narrow path today; E11 puts the handoff and the conversation on the case</h1>
+  <p class="lead">Only re-credentialing terminations reach PDM work automatically, and nobody posts on the case. <b>E11 adds a ready-checked handoff and a case conversation, after a spike picks Chatter or Slack:</b> 68 baseline days, about 39.5 expected.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Handoff path checked in QA on 11 Nov 2026</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 420" aria-label="The Credentialing Specialist hands a case to the PDM Specialist through two proposed CF-18 stories: S01 re-credentialing and S02 other agreed areas. Below, CF-19 starts with the S03 Chatter-or-Slack spike, then S04 lets both specialists post on the case and S05 keeps the conversation with it.">
+    <rect class="ve-bnd" x="300" y="20" width="460" height="160" rx="8"/>
+    <text class="ve-bnd-t" x="312" y="40">proposed · CF-18 handoff · 34 days</text>
+    <rect class="ve-bnd" x="300" y="210" width="460" height="190" rx="8"/>
+    <text class="ve-bnd-t" x="312" y="230">proposed · CF-19 conversation · 34 days</text>
+
+    <path class="ve-e" d="M200 200 H250 V79 H320"/>
+    <path class="ve-e" d="M250 139 H320"/>
+    <text class="ve-el l" x="244" y="112">hands off</text>
+    <path class="ve-e is-hot" d="M740 79 H810 V190 H880"/>
+    <path class="ve-e is-hot" d="M740 139 H810"/>
+    <text class="ve-el r" x="816" y="124">arrives</text>
+    <path class="ve-e" d="M450 273 H465"/>
+    <path class="ve-e" d="M595 273 H610"/>
+    <path class="ve-e is-async" d="M60 235 V350 H515 V301"/>
+    <text class="ve-el r" x="68" y="300">posts</text>
+    <path class="ve-e is-async" d="M1040 235 V350 H545 V301"/>
+    <text class="ve-el l" x="1032" y="300">replies</text>
+
+    <g class="ve-n"><rect class="sh" x="20" y="165" width="180" height="70" rx="6"/><text x="110" y="191">Credentialing</text><text class="sub" x="110" y="213">Specialist</text></g>
+    <g class="ve-n is-new is-key"><rect class="sh" x="320" y="55" width="420" height="48" rx="6"/><text x="530" y="79">S01 re-credentialing · 18 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="320" y="115" width="420" height="48" rx="6"/><text x="530" y="139">S02 other agreed areas · 16 d</text></g>
+    <g class="ve-n dash"><rect class="sh" x="320" y="245" width="130" height="56" rx="6"/><text x="385" y="267">S03 spike</text><text class="sub" x="385" y="289">8 d · Q1</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="465" y="245" width="130" height="56" rx="6"/><text x="530" y="267">S04 converse</text><text class="sub" x="530" y="289">16 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="610" y="245" width="130" height="56" rx="6"/><text x="675" y="267">S05 keep</text><text class="sub" x="675" y="289">10 d</text></g>
+    <g class="ve-n"><rect class="sh" x="900" y="165" width="180" height="70" rx="6"/><text x="990" y="191">PDM</text><text class="sub" x="990" y="213">Specialist</text></g>
+    <text class="ve-tag" x="320" y="382">channel: Chatter or Slack · D-12</text>
+    <text class="ve-tag" x="530" y="200" text-anchor="middle">about 3 d notice overlap · not netted</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>Two sheet rows, one budget each: CF-18 moves the case to PDM, CF-19 lets the two teams talk on it, and the conversation build waits for a channel decision.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="68">68</span><span class="unit">days</span></span><small>544 hours · CF-18 34 + CF-19 34</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="39">39</span><span class="unit">days</span></span><small>39.46 expected · 42.0% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="5">5</span><span class="unit">stories</span></span><small>2 under CF-18 · 3 under CF-19</small></div>
+  <div class="kpi"><span class="ve-label">Waiting on RCAT</span><span class="val"><span data-count="845">845</span><span class="unit">cases</span></span><small>re-cred, the only automatic path · QA, 11 Nov 2026</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">The ask</p>
+  <h2>Two sheet rows ask to close the handoff loop and to let the teams talk inside PIE</h2>
+  <div class="means">
+    <div><h3>Sheet wording · CF-18 · 1XL</h3><p>Feature: “Cred-PDM integration within guided flows.” Sub-feature: “—”. Detail: “Close the loop on handoff on the flow from Cred to PDM (Recred and other areas).”</p></div>
+    <div><h3>Sheet wording · CF-19 · 1XL</h3><p>Feature: “Cred-PDM integration within guided flows (sheet part 2 is cut off; treated as the same parent feature).” Sub-feature: “Able to communicate with other team - Cred with PDM (like Chatters / Slack).” Detail: “In Team communication within PIE - Research Needed for Estimation.”</p></div>
+  </div>
+  <div class="means">
+    <div><h4>Our reading</h4><p>CF-18 closes the credentialing-to-PDM handoff for re-credentialing and the other credentialing areas named as in scope. CF-19 is in-PIE communication between the teams; because the sheet says research is needed, its first story is a Chatter-versus-Slack spike (D-12).</p></div>
+    <div><h4>In scope</h4><p>CF-18 and CF-19, 68 days: two handoff stories, one spike, one case conversation, one history story.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>A full Slack enterprise rollout, the tile redesign (<a href="ibx-2027-e04-tile-framework.html">E04</a>, <a href="ibx-2027-e05-guided-flow-tiles.html">E05</a>), provider-facing messages, and business UAT (D-2).</p></div>
+  </div>
+  <p>Each row is sized at <b>34 days</b> and the ROM allocates all 34 to its stories, so both rows reconcile with zero difference. The people involved are the <b>Credentialing Specialist</b>, the <b>Credentialing Supervisor</b> for the channel choice, and the <b>PDM Specialist</b>. No PEAR portal persona applies; none is marked “proposed — confirm”.</p>
+  <div class="note"><p><span class="chip ok">July 27–40 days · within range</span> CF-18’s 34 days sit inside July’s credentialing-to-PDM handoff baseline of 27–40. <span class="chip info">CF-19 · not comparable</span> July has no equivalent for in-PIE chat between credentialing and PDM.</p></div>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">Today</p>
+  <h2>The only automatic handoff is a re-credentialing termination flag, and nobody converses on the case</h2>
+  <figure class="ve-steps">
+    <ve-flow label="Re-credentialing QC or PSV routes a case to Final Development. That sets the Case Manager to Pending Closure with the re-cred term flag and writes an audit note. The existing RCAT screen picks up every Case Manager with those two values, 845 today, and its operator creates a Recred Updates case, 283 so far. The Case Manager has no Chatter feed.">
+      <ve-node id="qc" at="1 1" sub="re-cred review" data-s="1">QC or PSV</ve-node>
+      <ve-node id="cm" at="2 1" sub="Pending Closure" data-s="2">Case Manager</ve-node>
+      <ve-node id="note" at="1 2" sub="27 notes" data-s="2">Audit note</ve-node>
+      <ve-node id="rcat" at="3 1" sub="845 waiting" key data-s="3" data-ref="rcat">RCAT screen</ve-node>
+      <ve-node id="ru" at="4 1" sub="283 cases" data-s="4">Recred Updates</ve-node>
+      <ve-node id="feed" at="2 2" sub="0 posts" gone data-s="5">Chatter feed</ve-node>
+      <ve-edge from="qc" to="cm" label="sets flags" data-s="2"/>
+      <ve-edge from="qc" to="note" label="writes" data-s="2"/>
+      <ve-edge from="cm" to="rcat" label="picked up" hot data-s="3"/>
+      <ve-edge from="rcat" to="ru" label="creates" data-s="4"/>
+      <ve-edge from="cm" to="feed" label="not enabled" gone data-s="5"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/5">A re-credentialing reviewer in QC (or PSV) chooses “Route to Final Development”.</li>
+        <li data-n="2/5">The flow sets the Case Manager to Pending Closure with the re-cred term flag and leaves an audit note; 27 such notes exist.</li>
+        <li data-n="3/5">The RCAT screen picks up every Case Manager with those two values, whatever its stage: 845 wait today.</li>
+        <li data-n="4/5">The RCAT operator finishes the termination and a Recred Updates case is created: 283 so far, 118 still New.</li>
+        <li data-n="5/5">Nothing carries the conversation: the Case Manager has no feed, and no one has posted on any case.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 2</span>The existing path is termination-shaped: it moves a finished re-cred case to the <span class="ve-ref" data-ref="rcat" tabindex="0">RCAT screen</span> by two flag values, and carries neither open items nor questions.</figcaption>
+  </figure>
+  <p>Every box in Fig. 2 exists. The pickup rule is in <code>PRM_RCATProcessingService</code> (lines 78–79); the org dependency index lists 9 callers, including the RCAT termination batches. <code>PRM_UpdateCaseManagerBatch</code> uses the same rule for “no CAQH access this month” cases. <code>PRM_ReviewRCAT_English</code> is active at version 10 and <code>PRM_RecredQC_English</code> at version 13.</p>
+  <div class="ve-table"><table>
+    <caption>What the records show about the handoff and the conversation, QA, 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Check</th><th scope="col" class="num">Count</th><th scope="col">Reading</th></tr></thead>
+    <tbody>
+      <tr><td>Re-cred Case Managers that meet the RCAT pickup rule</td><td class="num">845</td><td><span class="chip warn">Waiting</span> <small>Query 1</small></td></tr>
+      <tr><td>Recred Updates cases created by the RCAT step</td><td class="num">283</td><td><small>157 closed, 118 new, 8 other · Query 3</small></td></tr>
+      <tr><td>Chatter posts on Case Managers</td><td class="num">0</td><td><span class="chip risk">Feed not enabled</span> <small>Query 5, describe</small></td></tr>
+      <tr><td>Text posts on any case</td><td class="num">0</td><td><small>370,111 tracked field changes and 121 comment posts instead · Query 5</small></td></tr>
+      <tr><td>Case comments on Recred Updates cases</td><td class="num">0</td><td><small>Query 6</small></td></tr>
+      <tr><td>Initial Cred, PAR or other areas with a PDM handoff</td><td class="num">0</td><td><span class="chip risk">No path</span> <small>July Feature 5 audit, not re-queried</small></td></tr>
+    </tbody>
+  </table></div>
+  <p>The number that shows the gap is <b>0 posts</b>: case feeds record field changes, not people. The re-credentialing team’s handoff to PDM today is a flag pair, and any question goes elsewhere; the ROM calls it “a side email”, which we could not verify from the org. In the repo source, the Case record page hides Chatter actions and leaves the Slack action visible; the deployed page was not checked.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">Target</p>
+  <h2>A ready case arrives in PDM with its outcome and open items, and both teams talk on the same case</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="Today the Credentialing Specialist sets two flags, the existing RCAT screen picks the case up for termination only, and questions leave the case. After E11 the specialist sends the case through a proposed ready check and handoff; the PDM Specialist sees outcome and open items and both post on the case.">
+      <text class="t" x="20" y="83">Today</text>
+      <path class="ve-e" d="M240 78 H290"/>
+      <path class="ve-e" d="M420 78 H470"/>
+      <path class="ln-risk" d="M600 78 H630"/>
+      <g class="ve-n"><rect class="sh" x="110" y="50" width="130" height="56" rx="6"/><text x="175" y="72">Cred</text><text class="sub" x="175" y="94">Specialist</text></g>
+      <g class="ve-n"><rect class="sh" x="290" y="50" width="130" height="56" rx="6"/><text x="355" y="72">Two flags</text><text class="sub" x="355" y="94">existing</text></g>
+      <g class="ve-n" data-ref="rcat"><rect class="sh" x="470" y="50" width="130" height="56" rx="6"/><text x="535" y="72">RCAT screen</text><text class="sub" x="535" y="94">existing</text></g>
+      <text class="t-risk" x="640" y="74">✕ termination only</text>
+      <text class="t-dim" x="640" y="96">questions leave the case</text>
+
+      <text class="t" x="20" y="223">After E11</text>
+      <path class="ve-e" d="M240 218 H290"/>
+      <path class="ve-e is-hot" d="M420 218 H470"/>
+      <path class="ve-e is-hot" d="M600 218 H650"/>
+      <path class="ln-ok" d="M780 208 H802"/>
+      <path class="ln-ok" d="M780 230 H802"/>
+      <g class="ve-n"><rect class="sh" x="110" y="190" width="130" height="56" rx="6"/><text x="175" y="212">Cred</text><text class="sub" x="175" y="234">Specialist</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="290" y="190" width="130" height="56" rx="6"/><text x="355" y="212">Ready check</text><text class="sub" x="355" y="234">proposed</text></g>
+      <g class="ve-n is-new is-key"><rect class="sh" x="470" y="190" width="130" height="56" rx="6"/><text x="535" y="212">Handoff</text><text class="sub" x="535" y="234">proposed</text></g>
+      <g class="ve-n"><rect class="sh" x="650" y="190" width="130" height="56" rx="6"/><text x="715" y="212">PDM</text><text class="sub" x="715" y="234">Specialist</text></g>
+      <text class="t-ok" x="810" y="213">✓ outcome, open</text>
+      <text class="t-ok" x="810" y="235">✓ talk on case</text>
+      <text class="ve-tag" x="535" y="276" text-anchor="middle">same case · no second case</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 3</span>The case itself is the handoff: the PDM Specialist starts from what credentialing decided and what is still open, instead of from two flags.</figcaption>
+  </figure>
+  <figure class="ve-steps">
+    <ve-flow label="The Credentialing Specialist sends a case. A proposed ready check refuses it if outcome data is missing, and the case stays with credentialing. A complete case becomes a proposed handoff that the PDM Specialist sees. The handoff opens a proposed conversation on the case in the channel the spike chose, and the conversation is kept as history.">
+      <ve-node id="cs" at="1 1" sub="sends" data-s="1">Cred Specialist</ve-node>
+      <ve-node id="chk" at="2 1" sub="proposed" new data-s="2">Ready check</ve-node>
+      <ve-node id="ref" at="2 2" sub="stays in cred" data-s="3">Refused</ve-node>
+      <ve-node id="ho" at="3 1" sub="proposed" new key data-s="4">Handoff</ve-node>
+      <ve-node id="pdm" at="4 1" sub="sees outcome" data-s="4">PDM Specialist</ve-node>
+      <ve-node id="conv" at="3 2" sub="S03 channel" new data-s="5">Conversation</ve-node>
+      <ve-node id="hist" at="4 2" sub="on the case" new data-s="6">History</ve-node>
+      <ve-edge from="cs" to="chk" label="sends" data-s="2"/>
+      <ve-edge from="chk" to="ref" label="data missing" async data-s="3"/>
+      <ve-edge from="chk" to="ho" label="complete" hot data-s="4"/>
+      <ve-edge from="ho" to="pdm" label="shows" data-s="4"/>
+      <ve-edge from="ho" to="conv" label="opens" data-s="5"/>
+      <ve-edge from="conv" to="hist" label="kept as" data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">The Credentialing Specialist sends a finished re-credentialing case, or an agreed other area, to PDM.</li>
+        <li data-n="2/6">A proposed ready check looks for the required outcome data.</li>
+        <li data-n="3/6">If anything required is missing, the handoff is refused and the case stays with credentialing.</li>
+        <li data-n="4/6">A complete case becomes a handoff: the PDM Specialist sees the case, the outcome and what is still open.</li>
+        <li data-n="5/6">Both specialists post on that case, in the channel the spike chose (Chatter by default).</li>
+        <li data-n="6/6">The conversation stays with the case after the handoff, visible only to people on the case.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>Every new box is proposed; the refusal path is as important as the handoff, because a case that is not ready must not move.</figcaption>
+  </figure>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">Story map</p>
+  <h2>The re-cred handoff and the channel spike start the two chains; the conversation needs both</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 300" aria-label="CF-18: S01 re-credentialing handoff is reused by S02 other areas. CF-19: S03 spike chooses the channel for S04 case conversation, which also needs a handed-off case from S01. S05 history keeps the S04 conversation. About 3 days of notice overlap sit between S01 and S05, not netted.">
+      <text class="ve-bnd-t" x="20" y="34">CF-18 · FG-11</text>
+      <text class="ve-bnd-t" x="20" y="194">CF-19 · FG-11</text>
+      <path class="ve-e" d="M240 80 H330"/>
+      <text class="ve-el" x="285" y="70">reused by</text>
+      <path class="ve-e" d="M240 240 H330"/>
+      <text class="ve-el" x="285" y="230">chooses</text>
+      <path class="ve-e is-hot" d="M130 105 V150 H430 V215"/>
+      <text class="ve-el r" x="140" y="142">handed-off case</text>
+      <path class="ve-e" d="M530 240 H620"/>
+      <text class="ve-el" x="575" y="230">kept by</text>
+      <text class="ve-tag risk" x="620" y="172">about 3 d notice overlap</text>
+      <text class="ve-tag" x="620" y="194">with S01 · not netted</text>
+      <g class="ve-n is-key is-new"><rect class="sh" x="20" y="55" width="220" height="50" rx="6"/><text x="130" y="72">S01 re-cred</text><text class="sub" x="130" y="93">18 d · Q2</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="330" y="55" width="220" height="50" rx="6"/><text x="440" y="72">S02 other areas</text><text class="sub" x="440" y="93">16 d · Q2</text></g>
+      <g class="ve-n dash"><rect class="sh" x="20" y="215" width="220" height="50" rx="6"/><text x="130" y="232">S03 spike</text><text class="sub" x="130" y="253">8 d · Q1 gate</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="330" y="215" width="200" height="50" rx="6"/><text x="430" y="232">S04 converse</text><text class="sub" x="430" y="253">16 d</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="620" y="215" width="200" height="50" rx="6"/><text x="720" y="232">S05 history</text><text class="sub" x="720" y="253">10 d · Q4</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 5</span>S04 is the join: it cannot start until the spike picks a channel and S01 produces a handed-off case to talk on.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E11 stories in ROM order, all under FG-11</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">CF</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01 Hand a finished re-credentialing case to PDM</a></td><td>CF-18</td><td>Credentialing Specialist</td><td class="num">18</td><td class="num">10.05</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s02">S02 Hand the other credentialing outcomes to PDM</a></td><td>CF-18</td><td>Credentialing Specialist</td><td class="num">16</td><td class="num">10.05</td><td><span class="chip risk">Low</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#s03">S03 Choose how credentialing and PDM talk inside PIE</a></td><td>CF-19</td><td>Credentialing Supervisor</td><td class="num">8</td><td class="num">6.00</td><td><span class="chip risk">Low</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><a href="#s04">S04 Let credentialing and PDM converse on a case</a></td><td>CF-19</td><td>Credentialing Specialist</td><td class="num">16</td><td class="num">8.05</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s05">S05 Keep the conversation with the handoff</a></td><td>CF-19</td><td>PDM Specialist</td><td class="num">10</td><td class="num">5.31</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><b>Total</b></td><td></td><td></td><td class="num"><b>68</b></td><td class="num"><b>39.46</b></td><td>Medium</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>CF-18 carries 34 baseline days and 20.10 AI-assisted; CF-19 carries 34 and 19.36.</p>
+</section>
+
+<!-- ============ S01 ============ -->
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E11-S01 · CF-18 · FG-11</p>
+  <h2>A ready re-credentialing case reaches PDM with its outcome, and an incomplete one stays put</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> a finished re-credentialing case to arrive in PDM with the outcome and the open items, <b>so that</b> PDM does not wait for a side email to start</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">18 d baseline</span> <span class="chip">10.05 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>When re-credentialing is ready for PDM, a PDM Specialist sees the case and the outcome. A case that is not ready does not move.</p></div>
+    <div><h4>Scope</h4><p>Re-credentialing handoff only.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Other credentialing areas (E11-S02) and in-PIE chat (CF-19).</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>PDM sees what is open</h3>
+      <p class="gwt"><span><b>Given</b> re-credentialing is complete enough to hand off</span><span><b>When</b> the Credentialing Specialist sends it to PDM</span><span><b>Then</b> a PDM Specialist sees the case, the outcome, and what is still open</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Missing data, no move</h3>
+      <p class="gwt"><span><b>Given</b> re-credentialing is complete enough to hand off</span><span><b>When</b> required outcome data is missing</span><span><b>Then</b> the handoff is refused and the case stays with credentialing</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="The existing re-credentialing Case Manager is sent to a proposed ready check. Missing outcome data refuses the handoff and the case stays with credentialing. A complete case becomes a proposed handoff view on the same Case Manager, which the PDM Specialist sees. The existing RCAT pickup rule shows the pattern the handoff builds on.">
+      <ve-node id="cm" at="1 1" sub="existing">Case Manager</ve-node>
+      <ve-node id="chk" at="2 1" sub="proposed" new>Ready check</ve-node>
+      <ve-node id="ho" at="3 1" sub="proposed" new key>Handoff view</ve-node>
+      <ve-node id="pdm" at="4 1" sub="outcome, open">PDM Specialist</ve-node>
+      <ve-node id="ref" at="2 2" sub="stays in cred">Refused</ve-node>
+      <ve-node id="rule" at="3 2" sub="existing" data-ref="rcat">RCAT rule</ve-node>
+      <ve-edge from="cm" to="chk" label="sends"/>
+      <ve-edge from="chk" to="ref" label="data missing" async/>
+      <ve-edge from="chk" to="ho" label="complete" hot/>
+      <ve-edge from="rule" to="ho" label="pattern for"/>
+      <ve-edge from="ho" to="pdm" label="shows"/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 6</span>The handoff stays on the existing Case Manager (“do not invent a second case”); only the ready check and what PDM sees are new.</figcaption>
+  </figure>
+  <p>The ROM points the design at the July Feature 5 direction (generalise the RCAT eligibility into a configured outcome-to-PDM-action map) and the re-cred direct-push guide. Which outcome fields count as “required” is not defined yet.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E11-S01 baseline days by work type and days saved: Apex 6 saves 4.0; Apex tests 3 saves 2.3; tech docs 1 saves 0.7; metadata 2 saves 0.7; OmniStudio 2 saves 0; developer testing and deploy 4 saves 0.4.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="240" height="18"/><rect class="bs" x="200" y="44" width="160" height="18"/><text class="t-num" x="450" y="58">6 · 3.0× · saves 4.0</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="120" height="18"/><rect class="bs" x="200" y="74" width="90" height="18"/><text class="t-num" x="330" y="88">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="250" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">OmniStudio</text><rect class="bb" x="200" y="164" width="80" height="18"/><text class="t-num" x="290" y="178">2 · 1.0× · saves 0</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="160" height="18"/><rect class="bs" x="200" y="194" width="14.5" height="18"/><text class="t-num" x="370" y="208">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>Apex and its tests give 6.3 of the 7.95 days saved; the 2 OmniStudio days, where the guided flow changes, do not shrink.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level Medium · custom-code share 50.0% · AI-eligible share 66.7% · whole-story reduction 44.1% (18 → 10.05 days, 144 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd>Nothing. It is reused by <a href="#s02">S02</a> and gives <a href="#s04">S04</a> a handed-off case. CF-18 sits “within guided flows”; if the handoff is launched from a tile, it rides on <a href="ibx-2027-e05-guided-flow-tiles.html">E05</a> and the <a href="ibx-2027-e04-tile-framework.html">E04</a> shell (not decided).</dd>
+    <dt>Risks, assumptions</dt><dd>July’s 27–40 days cover the whole handoff; this story is the re-credentialing slice of the 34. The handoff touches the shared RCAT path, which has 9 callers. D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors; test-data builders and bulk, negative and failure tests; technical notes and a deployment checklist; metadata descriptions and permission notes for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Defining “complete enough to hand off”, data-mapping approval, OmniStudio activation, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S02 ============ -->
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E11-S02 · CF-18 · FG-11</p>
+  <h2>Each agreed credentialing area hands off the same way, and an area nobody agreed gets no button</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> the other credentialing areas the business names to hand off the same way, <b>so that</b> re-credentialing is not the only path that reaches PDM</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">16 d baseline</span> <span class="chip">10.05 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Each named additional area can hand off, and an area that is not named cannot.</p></div>
+    <div><h4>Scope</h4><p>Handoff for the other credentialing areas inside this 34-day row.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>A new area discovered later. That waits on a scope change.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Same kind of handoff</h3>
+      <p class="gwt"><span><b>Given</b> an agreed credentialing area is ready for PDM</span><span><b>When</b> the Credentialing Specialist sends it</span><span><b>Then</b> PDM sees the same kind of handoff as re-credentialing</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not offered</span><h3>Not agreed, not offered</h3>
+      <p class="gwt"><span><b>Given</b> an agreed credentialing area is ready for PDM</span><span><b>When</b> the area was not agreed</span><span><b>Then</b> no handoff is offered</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="Inputs: a credentialing area that is ready, and the agreed area list, which is a design output. Decision: is the area on the list? Yes reuses the S01 handoff, so PDM sees the same kind of handoff. No means no handoff is offered.">
+      <ve-node id="list" at="2 1" sub="design output" new>Agreed list</ve-node>
+      <ve-node id="area" at="1 2" sub="ready for PDM">Cred area</ve-node>
+      <ve-node id="q" at="2 2" sub="per area" key>Area agreed?</ve-node>
+      <ve-node id="s01" at="3 2" sub="S01 · proposed" new>Same handoff</ve-node>
+      <ve-node id="no" at="2 3" sub="no button" gone>Not offered</ve-node>
+      <ve-edge from="area" to="q" label="checked"/>
+      <ve-edge from="list" to="q" label="names"/>
+      <ve-edge from="q" to="s01" label="yes" hot/>
+      <ve-edge from="q" to="no" label="no" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 8</span>The sheet’s “and other areas” becomes a written list; only listed areas reuse the S01 handoff, so the phrase is not a blank cheque.</figcaption>
+  </figure>
+  <p>The sheet does not name the other areas. July’s Feature 5 proposed Initial Cred, with PAR as a stretch at 12–18 extra baseline days; neither is confirmed, and Initial Cred has no PDM handoff in the org today.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E11-S02 baseline days by work type and days saved: Apex 5 saves 3.3; Apex tests 2 saves 1.5; metadata 2 saves 0.7; OmniStudio 2 saves 0; developer testing and deploy 5 saves 0.5.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="200" height="18"/><rect class="bs" x="200" y="44" width="133.3" height="18"/><text class="t-num" x="410" y="58">5 · 3.0× · saves 3.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="60" height="18"/><text class="t-num" x="290" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="118">Metadata</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="290" y="118">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="148">OmniStudio</text><rect class="bb" x="200" y="134" width="80" height="18"/><text class="t-num" x="290" y="148">2 · 1.0× · saves 0</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="200" height="18"/><rect class="bs" x="200" y="164" width="18.2" height="18"/><text class="t-num" x="410" y="178">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>Seven of 16 days are OmniStudio and integration testing, which barely shrink, so S02 saves less than S01: 5.95 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 43.8% · AI-eligible share 56.2% · whole-story reduction 37.2% (16 → 10.05 days, 128 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>The sheet says “Recred and other areas” and does not name the others. The unnamed areas are a risk inside this story, not a blank check. D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors; test-data builders and bulk, negative and failure tests; metadata descriptions and permission notes for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Naming the areas, agreeing what “ready” means for each, data mapping and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S03 ============ -->
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E11-S03 · CF-19 · FG-11</p>
+  <h2>A supervisor signs one channel, or defers the build, before any conversation code starts</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> a recommendation between Chatter and Slack, with what each cannot do, <b>so that</b> the build does not start on a guess</p>
+    <p><span class="chip">Credentialing Supervisor</span> <span class="chip">8 d baseline</span> <span class="chip">6.00 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A signed channel choice, or an explicit decision to defer the build.</p></div>
+    <div><h4>Scope</h4><p>Discovery spike. The sheet says research is needed to estimate this row.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Building the channel.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Chosen or deferred</h3>
+      <p class="gwt"><span><b>Given</b> both options can be described</span><span><b>When</b> the Credentialing Supervisor reviews them</span><span><b>Then</b> one channel is chosen or the build is deferred</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>Unknown rules, no build</h3>
+      <p class="gwt"><span><b>Given</b> both options can be described</span><span><b>When</b> security or retention rules are unknown</span><span><b>Then</b> the build does not start</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="Inputs: Chatter, which exists on cases but is not enabled on Case Managers; Slack, which is not set up for this work; and the security and retention rules. The Credentialing Supervisor reviews them. Outputs: one channel chosen, the build deferred, or no build start while the rules are unknown.">
+      <ve-node id="ch" at="1 1" sub="on cases only">Chatter</ve-node>
+      <ve-node id="sl" at="1 2" sub="not set up">Slack</ve-node>
+      <ve-node id="rules" at="1 3" sub="unknown today">Retention rules</ve-node>
+      <ve-node id="rev" at="2 2" sub="Supervisor" key>Review</ve-node>
+      <ve-node id="pick" at="3 1" sub="unlocks S04">Channel chosen</ve-node>
+      <ve-node id="def" at="3 2" sub="S04 stops">Build deferred</ve-node>
+      <ve-node id="hold" at="3 3" sub="rules unknown" gone>Not started</ve-node>
+      <ve-edge from="ch" to="rev"/>
+      <ve-edge from="sl" to="rev" label="described"/>
+      <ve-edge from="rules" to="rev"/>
+      <ve-edge from="rev" to="pick" hot/>
+      <ve-edge from="rev" to="def" label="decides" async/>
+      <ve-edge from="rev" to="hold" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 10</span>The spike is a decision with three exits; only one of them releases the 26 build days in S04 and S05.</figcaption>
+  </figure>
+  <p>Known inputs from QA: case feeds are on but hold no posts; Case Manager feeds are off; the repo’s Case record page hides Chatter actions and shows the Slack action. Whether a Slack workspace is connected to the org was not verified.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 110" aria-label="E11-S03 baseline days by work type and days saved: tech docs 3 days at 3.0 times, saves 2.0; business decisions 5 days at 1.0 times, saves 0.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Tech docs</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Business decisions</text><rect class="bb" x="200" y="74" width="200" height="18"/><text class="t-num" x="410" y="88">5 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>Five of the eight days are decisions, which AI does not shorten, so the spike saves only 2 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 0.0% · AI-eligible share 37.5% · whole-story reduction 25.0% (8 → 6.00 days, 64 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd>Nothing. It gates <a href="#s04">S04</a>. The same decision, D-12, also sets channels for the credentialing communications in <a href="ibx-2027-e01-cred-agent.html">E01</a> (CF-02, CF-04).</dd>
+    <dt>Risks, assumptions</dt><dd>D-12. The 34 days stay on the row even though the sheet says research is required; the spike is inside the 34, not extra. D-2.</dd>
+    <dt>How AI helps</dt><dd>Producing technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Security and retention rules, the integration owner’s view of Slack, and the supervisor’s signature.</dd>
+  </dl>
+</section>
+
+<!-- ============ S04 ============ -->
+<section id="s04" data-step="s04">
+  <p class="ve-label caps">Story E11-S04 · CF-19 · FG-11</p>
+  <h2>Questions about a handed-off case are asked and answered on that case, not in a side mailbox</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Specialist, <b>I want</b> a conversation on the case with the PDM Specialist who has the handoff, <b>so that</b> questions stay on the case instead of in a side mailbox</p>
+    <p><span class="chip">Credentialing Specialist</span> <span class="chip">16 d baseline</span> <span class="chip">8.05 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A Credentialing Specialist and a PDM Specialist can exchange messages on the case in the channel the spike chose.</p></div>
+    <div><h4>Scope</h4><p>Case conversation for the Cred-PDM handoff.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>A general chat platform, and provider-facing messages.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>The other side reads it</h3>
+      <p class="gwt"><span><b>Given</b> the channel has been chosen and a case has been handed off</span><span><b>When</b> either specialist posts a message</span><span><b>Then</b> the other specialist can read it on the case</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · failure</span><h3>Not marked delivered</h3>
+      <p class="gwt"><span><b>Given</b> the channel has been chosen and a case has been handed off</span><span><b>When</b> the channel is unavailable</span><span><b>Then</b> the message is not marked delivered</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="The Credentialing Specialist posts on a handed-off case through a proposed conversation component. The channel the spike chose, Chatter by default, carries it to the PDM Specialist, who reads and replies on the case. If the channel is unavailable, the message is not marked delivered.">
+      <ve-node id="cs" at="1 1" sub="on the case">Cred Specialist</ve-node>
+      <ve-node id="conv" at="2 1" sub="proposed" new key>Conversation</ve-node>
+      <ve-node id="ch" at="3 1" sub="S03 choice">Channel</ve-node>
+      <ve-node id="pdm" at="4 1" sub="reads, replies">PDM Specialist</ve-node>
+      <ve-node id="ho" at="2 2" sub="from S01">Handed-off case</ve-node>
+      <ve-node id="nd" at="3 2" sub="not delivered" gone>Channel down</ve-node>
+      <ve-edge from="cs" to="conv" label="posts"/>
+      <ve-edge from="ho" to="conv" label="anchors"/>
+      <ve-edge from="conv" to="ch" label="sends" hot/>
+      <ve-edge from="ch" to="pdm" label="delivers" hot/>
+      <ve-edge from="ch" to="nd" label="unavailable" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 12</span>A message counts as delivered only when the channel accepts it; the case, not a mailbox, is the thread.</figcaption>
+  </figure>
+  <p>Chatter is the in-platform default if the spike does not pick Slack. Slack would be an integration and should be re-estimated before build. The conversation component is proposed; no such component exists in the repo.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E11-S04 baseline days by work type and days saved: Apex 3 saves 2.0; Apex tests 2 saves 1.5; LWC 4 saves 2.7; Jest 1 saves 0.8; metadata 2 saves 0.7; developer testing and deploy 4 saves 0.4.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="60" height="18"/><text class="t-num" x="290" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="160" height="18"/><rect class="bs" x="200" y="104" width="106.7" height="18"/><text class="t-num" x="370" y="118">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="148">Jest tests</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="30" height="18"/><text class="t-num" x="250" y="148">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="178">Metadata</text><rect class="bb" x="200" y="164" width="80" height="18"/><rect class="bs" x="200" y="164" width="26.7" height="18"/><text class="t-num" x="290" y="178">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="160" height="18"/><rect class="bs" x="200" y="194" width="14.5" height="18"/><text class="t-num" x="370" y="208">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>The Lightning component is the largest single saving, 2.7 days; S04 halves overall because most of it is custom code.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 62.5% · AI-eligible share 75.0% · whole-story reduction 49.7% (16 → 8.05 days, 128 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s03">S03</a> and <a href="#s01">S01</a>. Kept by <a href="#s05">S05</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-12 and D-2. If the spike defers the channel, this story stops and the days remain risk on the row. A Slack choice means re-estimating before build.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors; test-data builders and bulk, negative and failure tests; scaffolding Lightning web components and shared layout; Jest mocks and interaction tests; metadata descriptions and permission notes.</dd>
+    <dt>Still needs people</dt><dd>Enabling the feed where the spike decides, security review, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S05 ============ -->
+<section id="s05" data-step="s05">
+  <p class="ve-label caps">Story E11-S05 · CF-19 · FG-11</p>
+  <h2>The conversation stays with the case after the handoff, and only people on the case can read it</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the conversation kept with the case after the handoff is done, <b>so that</b> a later question has a record of what was agreed</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">10 d baseline</span> <span class="chip">5.31 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Messages remain visible on the case to both teams, and a person without access cannot read them.</p></div>
+    <div><h4>Scope</h4><p>History and visibility of the case conversation.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>A new archive product.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Still there later</h3>
+      <p class="gwt"><span><b>Given</b> messages exist on a handed-off case</span><span><b>When</b> a PDM Specialist opens the case later</span><span><b>Then</b> the conversation is still there</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Not on the case, not shown</h3>
+      <p class="gwt"><span><b>Given</b> messages exist on a handed-off case</span><span><b>When</b> the specialist is not on the case</span><span><b>Then</b> the conversation is not shown</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="The S04 conversation is kept as proposed history on the same case. A PDM Specialist who opens the case later passes the case access check and sees the history. A specialist who is not on the case is not shown the conversation.">
+      <ve-node id="conv" at="1 1" sub="from S04" new>Conversation</ve-node>
+      <ve-node id="hist" at="2 1" sub="proposed" new key>History</ve-node>
+      <ve-node id="acc" at="3 1" sub="proposed" new>Access check</ve-node>
+      <ve-node id="pdm" at="4 1" sub="on the case">PDM Specialist</ve-node>
+      <ve-node id="out" at="3 2" sub="not shown" gone>Not on case</ve-node>
+      <ve-edge from="conv" to="hist" label="kept as"/>
+      <ve-edge from="hist" to="acc" label="opened"/>
+      <ve-edge from="acc" to="pdm" label="shows" hot/>
+      <ve-edge from="acc" to="out" label="hides" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 14</span>History is the same conversation, kept; the new part is that who sees it follows who is on the case.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E11-S05 baseline days by work type and days saved: Apex 2 saves 1.3; Apex tests 1 saves 0.8; LWC 3 saves 2.0; metadata 1 saves 0.3; developer testing and deploy 3 saves 0.3.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="53.3" height="18"/><text class="t-num" x="290" y="58">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Lightning (LWC)</text><rect class="bb" x="200" y="104" width="120" height="18"/><rect class="bs" x="200" y="104" width="80" height="18"/><text class="t-num" x="330" y="118">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="13.3" height="18"/><text class="t-num" x="250" y="148">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="120" height="18"/><rect class="bs" x="200" y="164" width="10.9" height="18"/><text class="t-num" x="330" y="178">3 · 1.1× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 15</span>The history view is mostly Lightning work, so it saves 2.0 of its 4.69 days there.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 60.0% · AI-eligible share 70.0% · whole-story reduction 46.9% (10 → 5.31 days, 80 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s04">S04</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>About 3 days of notification overlap with CF-18 is reported and not netted. D-2. If Chatter is chosen, case feed history exists on Case today but not on Case Manager.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors; test-data builders and bulk, negative and failure tests; scaffolding Lightning web components and shared layout; metadata descriptions and permission notes.</dd>
+    <dt>Still needs people</dt><dd>Retention rules, who counts as “on the case”, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">Effort roll-up</p>
+  <h2>Apex and its tests carry most of the 28.5 days saved; integration testing, OmniStudio and the spike decisions barely shrink</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 350" aria-label="E11 baseline days by work type and days saved. Apex 16, saves 10.7. Developer testing and deploy 16, saves 1.5. Apex tests 8, saves 6.0. LWC 7, saves 4.7. Metadata 7, saves 2.3. Business decisions 5, saves 0. Tech docs 4, saves 2.7. OmniStudio 4, saves 0. Jest 1, saves 0.8.">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="430" y="16" width="34" height="16"/><text class="t-dim" x="472" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="260" y="60" width="320" height="18"/><rect class="bs" x="260" y="60" width="213.3" height="18"/><text class="t-num" x="590" y="74">16 · 3.0× · saves 10.7</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="260" y="92" width="320" height="18"/><rect class="bs" x="260" y="92" width="29.1" height="18"/><text class="t-num" x="590" y="106">16 · 1.1× · saves 1.5</text>
+      <text class="t" x="20" y="138">Apex tests</text><rect class="bb" x="260" y="124" width="160" height="18"/><rect class="bs" x="260" y="124" width="120" height="18"/><text class="t-num" x="430" y="138">8 · 4.0× · saves 6.0</text>
+      <text class="t" x="20" y="170">Lightning (LWC)</text><rect class="bb" x="260" y="156" width="140" height="18"/><rect class="bs" x="260" y="156" width="93.3" height="18"/><text class="t-num" x="410" y="170">7 · 3.0× · saves 4.7</text>
+      <text class="t" x="20" y="202">Metadata</text><rect class="bb" x="260" y="188" width="140" height="18"/><rect class="bs" x="260" y="188" width="46.7" height="18"/><text class="t-num" x="410" y="202">7 · 1.5× · saves 2.3</text>
+      <text class="t" x="20" y="234">Business decisions</text><rect class="bb" x="260" y="220" width="100" height="18"/><text class="t-num" x="370" y="234">5 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="266">Tech docs</text><rect class="bb" x="260" y="252" width="80" height="18"/><rect class="bs" x="260" y="252" width="53.3" height="18"/><text class="t-num" x="350" y="266">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="298">OmniStudio</text><rect class="bb" x="260" y="284" width="80" height="18"/><text class="t-num" x="350" y="298">4 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="330">Jest tests</text><rect class="bb" x="260" y="316" width="20" height="18"/><rect class="bs" x="260" y="316" width="15" height="18"/><text class="t-num" x="290" y="330">1 · 4.0× · saves 0.8</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 16</span>Of the 28.54 days saved, 21.3 come from Apex, Apex tests and Lightning components; the 16 days of developer integration testing shrink by about 1.5.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 900 210" aria-label="Per-story baseline and AI-assisted days: S01 18 to 10.05, saves 7.95; S02 16 to 10.05, saves 5.95; S03 8 to 6.00, saves 2.00; S04 16 to 8.05, saves 7.95; S05 10 to 5.31, saves 4.69.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">S01 re-cred</text><rect class="bb" x="200" y="44" width="288" height="18"/><rect class="bs" x="200" y="44" width="127.2" height="18"/><text class="t-num" x="498" y="58">18 → 10.05 · saves 7.95</text>
+      <text class="t" x="10" y="88">S02 other areas</text><rect class="bb" x="200" y="74" width="256" height="18"/><rect class="bs" x="200" y="74" width="95.2" height="18"/><text class="t-num" x="466" y="88">16 → 10.05 · saves 5.95</text>
+      <text class="t" x="10" y="118">S03 spike</text><rect class="bb" x="200" y="104" width="128" height="18"/><rect class="bs" x="200" y="104" width="32" height="18"/><text class="t-num" x="338" y="118">8 → 6.00 · saves 2.00</text>
+      <text class="t" x="10" y="148">S04 converse</text><rect class="bb" x="200" y="134" width="256" height="18"/><rect class="bs" x="200" y="134" width="127.2" height="18"/><text class="t-num" x="466" y="148">16 → 8.05 · saves 7.95</text>
+      <text class="t" x="10" y="178">S05 history</text><rect class="bb" x="200" y="164" width="160" height="18"/><rect class="bs" x="200" y="164" width="75" height="18"/><text class="t-num" x="370" y="178">10 → 5.31 · saves 4.69</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 17</span>The conversation stories save about half their days; the spike saves a quarter, because most of it is decisions.</figcaption>
+  </figure>
+  <p>The epic goes from <b>68 to 39.46 days</b>, saving 28.54 (42.0%). CF-18 saves 13.90 of its 34 days and CF-19 saves 14.64 of its 34. The model nets no overlap against these days.</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org-specific configuration, credentials and endpoint checks, OmniStudio activation where it remains, end-to-end testing, production deployment and business acceptance. This is not autonomous delivery. Business UAT is outside these days (D-2).</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">Dependencies and schedule</p>
+  <h2>The spike runs in Q1, the handoff in Q2, and the conversation hardens in Q4</h2>
+  <figure>
+    <ve-flow label="The existing RCAT path is the pattern for the E11 handoff, built in Q2. The S03 spike in Q1 decides the channel for the E11 conversation, finished in Q4. The same D-12 decision sets E01 communication channels. If the handoff launches from a guided-flow tile, it rides on E05.">
+      <ve-node id="rcat" at="1 1" sub="existing" data-ref="rcat">RCAT path</ve-node>
+      <ve-node id="ho" at="2 1" sub="Q2 · S01 S02" key new>E11 handoff</ve-node>
+      <ve-node id="e05" at="3 1" sub="if on a tile">E05 tiles</ve-node>
+      <ve-node id="sp" at="1 2" sub="Q1 gate">S03 spike</ve-node>
+      <ve-node id="cv" at="2 2" sub="E11 · Q4" new>Conversation</ve-node>
+      <ve-node id="e01" at="3 2" sub="same D-12">E01 notices</ve-node>
+      <ve-edge from="rcat" to="ho" label="pattern for"/>
+      <ve-edge from="ho" to="e05" label="may ride on" async/>
+      <ve-edge from="sp" to="cv" label="chooses" hot/>
+      <ve-edge from="ho" to="cv" label="case for"/>
+      <ve-edge from="sp" to="e01" label="shares D-12" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 18</span>No other epic must finish first; the spike is E11’s only gate, and D-12 is shared with E01’s communications.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars unit="d" max="25" label="E11 expected days by quarter: Q1 8.00, Q2 23.00, Q3 0, Q4 8.46"><ve-bar value="8">Q1</ve-bar><ve-bar value="23" hot>Q2</ve-bar><ve-bar value="0">Q3</ve-bar><ve-bar value="8.46">Q4</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 19</span>The timeline puts the channel spike in Q1, the Cred-PDM handoff in Q2, nothing in Q3 and the conversation harden in Q4.</figcaption>
+  </figure>
+  <p>The quarter cells sum to 39.46, but they do not map story by story. Q1 holds 8.00 days while the spike’s AI-assisted figure is 6.00 (8 is its baseline). Q2’s 23.00 is more than S01 + S02 (20.10), and Q4’s 8.46 is less than S04 + S05 (13.36). Our reading is that the timeline spreads S04 across Q2 and Q4; the timeline does not say so.</p>
+  <div class="means">
+    <div><h4>Foundation</h4><p>FG-11 is the feature group for both rows. No shared foundation from another epic is consumed; the existing RCAT eligibility rule is the starting pattern.</p></div>
+    <div><h4>Overlap, not netted</h4><p>CF-18 handoff notice and CF-19 conversation: about 3 days, reported. CF-19 still starts with a spike. Each row keeps its 34.</p></div>
+    <div><h4>Cross-epic</h4><p>Guided flows and tiles are <a href="ibx-2027-e05-guided-flow-tiles.html">E05</a> (on the <a href="ibx-2027-e04-tile-framework.html">E04</a> shell). Provider and SDS communication channels under D-12 are <a href="ibx-2027-e01-cred-agent.html">E01</a>; E11’s messages are internal, so the notices overlap in channel choice, not in build.</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">Risks</p>
+  <h2>The real risks are an unnamed area list, a deferred channel, and a change to the shared RCAT path</h2>
+  <div class="ve-table"><table>
+    <caption>E11 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">“Other areas” is unnamed</span></td><td><a href="#s02">S02</a> builds only areas on an agreed list; an area not agreed gets no handoff. Confidence is Low.</td></tr>
+      <tr><td><span class="chip risk">The spike defers the channel</span></td><td><a href="#s04">S04</a> stops and its days remain risk on the row; <a href="#s05">S05</a> follows it.</td></tr>
+      <tr><td><span class="chip warn">Slack is chosen</span></td><td>Slack would be an integration; S04 must be re-estimated before build.</td></tr>
+      <tr><td><span class="chip warn">The handoff touches the shared RCAT path</span></td><td>9 org callers use the RCAT service, including the termination batches. S01 regression must cover the existing termination pickup.</td></tr>
+      <tr><td><span class="chip warn">“Complete enough” is undefined</span></td><td>S01’s refusal path needs a list of required outcome data before its tests can pass or fail.</td></tr>
+      <tr><td><span class="chip warn">Chatter is off where the handoff lives</span></td><td>Case Manager feeds are not enabled in QA; enabling them, or anchoring the thread on a case, is a spike output.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance.</b> CF-18’s 34 days sit inside July’s 27–40 handoff baseline, and S01 is the re-credentialing slice of it. July also sized shared views (16–23) and no-re-entry data (14–21) under the same feature; those are not on this row. CF-19 has no July equivalent. <b>Lower bound:</b> neither row is flagged as a lower bound; S02 and S03 are rated Low confidence.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">Decisions</p>
+  <h2>One logged decision names CF-19, and one scope question decides what S02 spends</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. D-12 names CF-19 in the clarification log. D-2 applies to every story and is cited on all five; D-1 (the 68 days are a traditional estimate) applies to every row.</p>
+  <div class="asks">
+    <ve-ask id="d12" q="D-12 (integration owner, before the CF-19 build): which channel carries Cred-PDM conversation?">
+      <ve-opt value="chatter">Chatter on the case, the in-platform default</ve-opt>
+      <ve-opt value="slack">Slack, re-estimated as an integration first</ve-opt>
+      <ve-opt value="defer">Defer the build; S04 and S05 stay as risk</ve-opt>
+    </ve-ask>
+    <ve-ask id="d2" q="D-2 (delivery lead): is business UAT outside the 68 days?">
+      <ve-opt value="out">Yes, UAT is outside and follows the Q4 harden</ve-opt>
+      <ve-opt value="in">No, UAT must be added to E11</ve-opt>
+    </ve-ask>
+    <ve-ask id="s02" q="Scope question, not in the log: which other credentialing areas does S02 hand off?">
+      <ve-opt value="initial">Initial Cred only</ve-opt>
+      <ve-opt value="initpar">Initial Cred and PAR</ve-opt>
+      <ve-opt value="none">None named yet; hold S02</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="means">
+    <div><h3>What we verified, 11 Nov 2026</h3><ul>
+      <li>845 re-cred Case Managers meet the RCAT pickup rule; 283 Recred Updates cases exist, 118 new.</li>
+      <li>The pickup rule in source (Pending Closure plus the re-cred term flag), and 9 org callers of the RCAT service.</li>
+      <li>Active versions of the RCAT and re-cred QC guided flows.</li>
+      <li>Case Manager feed off with 0 posts; case feed on with 0 text posts and 121 comment posts.</li>
+      <li>0 case comments on Recred Updates cases; 27 Final Development audit notes.</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>That questions travel by side email today (the ROM’s words).</li>
+      <li>The deployed Case record page’s Chatter and Slack actions (repo source only).</li>
+      <li>Whether a Slack workspace is connected to the org.</li>
+      <li>That Initial Cred and PAR still lack a PDM handoff (July audit, not re-queried).</li>
+      <li>Production volumes; QA counts include test data.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_11_Cred_PDM_Handoff_ROM.md</code> (checked 2026-11-11) — stories, personas, acceptance outcomes, work types, days.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> rows CF-18, CF-19 and <code>_rom_lib.py</code> CF-18, CF-19 entries (checked 2026-11-11) — sheet wording, 1XL sizes, July 27–40 and variance.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-ups, work-type split and expected days per story.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code> (checked 2026-11-11) — about 3 days of notice overlap, the Chatter-versus-Slack gate, Q1 spike.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md</code> (checked 2026-11-11) — D-1, D-2, D-12.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md</code> (checked 2026-11-11) — quarter cells and E11 days per quarter.</p>
+  <p><code>requirements/2027_ROM_TDD/Feature5_CredPDMIntegration_TDD_Estimation.md</code> (checked 2026-11-11) — July handoff baseline, Initial Cred gap, PAR stretch.</p>
+  <p><code>requirements/ReCred_PSV_to_RCAT_DirectPush_Guide.md</code> (checked 2026-11-11) — RCAT pickup rule and the Final Development route.</p>
+  <p><code>force-app/main/default/classes/PRM_RCATProcessingService.cls</code> lines 78–79 (checked 2026-11-11) — the pickup rule.</p>
+  <p><code>force-app/main/default/flexipages/PRM_CaseRecordPage.flexipage-meta.xml</code> and <code>PRM_CaseManagerRecordPage.flexipage-meta.xml</code> (checked 2026-11-11) — Chatter and Slack action settings in source.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E11.md</code> Queries 1–7 (checked 2026-11-11) — RCAT queue, Case Managers by type, Recred Updates cases, active guided flows, feed and comment counts, audit notes; feed-enabled flags by describe.</p>
+  <p><code>scripts/dependency-graph/sf_deps.py callers PRM_RCATProcessingService</code> and <code>callers PRM_UpdateCaseManagerBatch</code> (checked 2026-11-11) — 9 and 2 callers.</p>
+  <p>All effort figures are planning numbers. Counts come from the QA org and include test data. This page uses no invented data. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

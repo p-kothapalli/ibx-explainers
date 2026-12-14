@@ -1,0 +1,39 @@
+{
+  "title": "E12 Versioning",
+  "slug": "ibx-2027-e12-versioning",
+  "file": "ibx-2027-e12-versioning.html",
+  "summary": "In-depth explainer of epics E12A–C (CF-20), story by story: a technology fit-gap, five versioned core records, and a point-in-time read and backfill layer. 233 baseline days, a lower bound against July's 475–490, about 131.1 days with AI assistance, and 207 of them gated by decision D-5.",
+  "eyebrow": "2027 confirmed features · E12 · CF-20",
+  "group": "2027 confirmed features",
+  "level": 201,
+  "order": 220,
+  "updated": "2026-11-11",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "engine": "visual-explainer",
+  "illustrative": true,
+  "steps": [
+    "ask", "today", "target", "map",
+    "a-s01", "a-s02", "a-s03", "a-s04",
+    "b-s01", "b-s02", "b-s03", "b-s04", "b-s05",
+    "c-s01", "c-s02", "c-s03", "c-s04", "c-s05",
+    "effort", "depends", "risks", "decisions"
+  ],
+  "sources": [
+    { "label": "E12A fit-gap ROM", "path": "requirements/2027_Confirmed_Features_ROM/Epic_12A_Versioning_Fit_Gap_ROM.md", "checked": "2026-11-11" },
+    { "label": "E12B core objects ROM", "path": "requirements/2027_Confirmed_Features_ROM/Epic_12B_Versioning_Core_Objects_ROM.md", "checked": "2026-11-11" },
+    { "label": "E12C platform ROM", "path": "requirements/2027_Confirmed_Features_ROM/Epic_12C_Versioning_Platform_ROM.md", "checked": "2026-11-11" },
+    { "label": "Feature reconciliation", "path": "requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md", "checked": "2026-11-11" },
+    { "label": "Effort analysis", "path": "requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md", "checked": "2026-11-11" },
+    { "label": "Dependencies and risks", "path": "requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md", "checked": "2026-11-11" },
+    { "label": "Clarification log", "path": "requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md", "checked": "2026-11-11" },
+    { "label": "2027 delivery timeline", "path": "requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md", "checked": "2026-11-11" },
+    { "label": "E12 QA grounding queries", "path": "requirements/SOQL/2026-11-11_2027Explainer_E12.md", "checked": "2026-11-11" },
+    { "label": "Shared explainer grounding queries", "path": "requirements/SOQL/2026-11-11_2027FeaturesExplainerGrounding.md", "checked": "2026-11-11" },
+    { "label": "Practice Location Latest Version field", "path": "force-app/main/default/objects/HealthcareFacility/fields/PRM_LatestVersionId__c.field-meta.xml", "checked": "2026-11-11" },
+    { "label": "Location history TDD", "path": "requirements/PracticeLocationChangeHistory/TDD_PracticeLocationChangeHistory.md", "checked": "2026-11-11" },
+    { "label": "Location history POC change log", "path": "requirements/PracticeLocation_ChangeHistory_POC_ChangeLog.md", "checked": "2026-11-11" },
+    { "label": "July versioning estimate", "path": "requirements/Provider_Data_Versioning_Estimation.md", "checked": "2026-11-11" }
+  ]
+}

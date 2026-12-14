@@ -1,0 +1,78 @@
+{
+  "title": "How PIE creates a Concierge Provider info code",
+  "slug": "concierge-provider-info-code",
+  "file": "concierge-provider-info-code.html",
+  "summary": "A Yes answer writes a pending Concierge Provider assignment on the practitioner at that location. The practice location gets the same code only when every active PCP or Dual there is already concierge.",
+  "eyebrow": "PIE · Concierge medicine",
+  "group": "PIE credentialing",
+  "level": 201,
+  "order": 19,
+  "updated": "2026-11-10",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "engine": "visual-explainer",
+  "illustrative": true,
+  "steps": [
+    "levels",
+    "answers",
+    "par",
+    "offcycle",
+    "recred",
+    "pda",
+    "location",
+    "open"
+  ],
+  "sources": [
+    {
+      "label": "Active create procedure, version 3",
+      "path": "force-app/main/default/omniIntegrationProcedures/PRM_ConceirgeInfoCodeRecordsCreate_English_3.oip-meta.xml",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "Load that writes the practitioner-at-location assignment",
+      "path": "force-app/main/default/omniDataTransforms/PRMLoadInfoCodeAssignedPracFacilitiesConceirge_1.rpt-meta.xml",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "PDA update load",
+      "path": "force-app/main/default/omniDataTransforms/PRMLoadPPLInfoCodeConceirgePDAReview_1.rpt-meta.xml",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "Off-cycle and PAR PDA procedure",
+      "path": "force-app/main/default/omniIntegrationProcedures/PRM_ConceirgeOffcyclePDAReview_English_1.oip-meta.xml",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "Re-credentialing PDA procedure",
+      "path": "force-app/main/default/omniIntegrationProcedures/PRM_ConceirgeInfoCodeUpdateForPDARecred_English_1.oip-meta.xml",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "PSV create, practitioner create, and terminate loads",
+      "path": "force-app/main/default/omniDataTransforms/PRMDRLoadConciergeICA_1.rpt-meta.xml",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "Location rollup helper",
+      "path": "force-app/main/default/classes/PRM_ConciergeRollupHelper.cls",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "Info-code trigger helper",
+      "path": "force-app/main/default/classes/PRM_InfoCodeAssTriggerHelper.cls",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "Three-level breakdown",
+      "path": "requirements/Visualizations/Concierge_ThreeLevel_Breakdown.html",
+      "checked": "2026-11-10"
+    },
+    {
+      "label": "Concierge medicine user stories",
+      "path": "requirements/Concierge_Medicine_Complete_User_Stories.md",
+      "checked": "2026-11-10"
+    }
+  ]
+}

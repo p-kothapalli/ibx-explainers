@@ -1,0 +1,30 @@
+{
+  "title": "E15 LexisNexis",
+  "slug": "ibx-2027-e15-lexisnexis",
+  "file": "ibx-2027-e15-lexisnexis.html",
+  "summary": "In-depth explainer for epic E15 (CF-23): MuleSoft picks up LexisNexis updates, matches them on a PIE identifier, applies only agreed fields in PIE and queues exceptions, so the update no longer depends on FHNatic keying. 55 baseline days, 33.2 expected AI-assisted days across four stories, grounded in a QA check that found the LexisNexis toggle off and no LexisNexis code, match field or queue.",
+  "eyebrow": "2027 confirmed features · E15 · CF-23",
+  "group": "2027 confirmed features",
+  "level": 201,
+  "order": 250,
+  "updated": "2026-11-11",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "engine": "visual-explainer",
+  "illustrative": false,
+  "steps": ["ask", "today", "target", "map", "s01", "s02", "s03", "s04", "effort", "depends", "risks", "decisions"],
+  "sources": [
+    { "label": "E15 epic ROM", "path": "requirements/2027_Confirmed_Features_ROM/Epic_15_LexisNexis_ROM.md", "checked": "2026-11-11" },
+    { "label": "Confirmed feature reconciliation", "path": "requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md", "checked": "2026-11-11" },
+    { "label": "ROM sheet rows", "path": "requirements/2027_Confirmed_Features_ROM/_rom_lib.py", "checked": "2026-11-11" },
+    { "label": "Effort analysis", "path": "requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md", "checked": "2026-11-11" },
+    { "label": "Dependencies and risks", "path": "requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md", "checked": "2026-11-11" },
+    { "label": "Clarification log", "path": "requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md", "checked": "2026-11-11" },
+    { "label": "2027 delivery timeline", "path": "requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md", "checked": "2026-11-11" },
+    { "label": "July LexisNexis TDD", "path": "requirements/2027_ROM_TDD/Feature8_LexisNexis_Compliance_TDD_Estimation.md", "checked": "2026-11-11" },
+    { "label": "E15 live QA queries", "path": "requirements/SOQL/2026-11-11_2027Explainer_E15.md", "checked": "2026-11-11" },
+    { "label": "Feature toggle reader", "path": "force-app/main/default/classes/PRM_Utility.cls", "checked": "2026-11-11" },
+    { "label": "Org dependency index", "path": "scripts/dependency-graph/sf_deps.py", "checked": "2026-11-11" }
+  ]
+}

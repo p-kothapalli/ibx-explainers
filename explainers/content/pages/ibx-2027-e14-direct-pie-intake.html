@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E14 Direct PIE intake: six named forms get a direct path into PIE, so no one retypes them from FHNatic</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style data-ve-kit>
+/* visual-explainer kit. The renderer inlines this file at <link rel="stylesheet" data-ve-kit>.
+   Tokens sit in :where(), so a page's own :root rules (topic motif, a named palette) always win.
+   A page picks its register with <html data-register="instrument|blueprint|paper|editorial">; Instrument is the default. */
+
+/* scale, shared by every register */
+:where(:root) {
+  color-scheme: light dark;
+  --t-label: .75rem; --t-small: .875rem; --t-body: 1rem; --t-lead: 1.25rem; --t-h2: 1.625rem; --t-h1: clamp(2.25rem, 5.5vw, 4rem);
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --r-1: 4px; --r-2: 10px;
+  --ease: cubic-bezier(.16,1,.3,1); --fast: 150ms; --med: 300ms; --slow: 500ms;
+}
+
+/* Instrument (default): Geist, near-black and amber; dark first */
+:where(:root) {
+  --bg: #0b0d0c; --surface: #121614; --border: #1f2522; --border-bright: #5e6662;
+  --text: #e6ebe8; --text-dim: #919d97; --accent: #f2a93b; --accent-dim: rgba(242,169,59,.14);
+  --ok: #6fcf97; --warn: #e8c547; --risk: #ef6f5c; --info: #6cb6e0;
+  --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  --font-body: 'Geist', 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: var(--font-body); --display-weight: 600;
+  --stage: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root) {
+    --bg: #f4f5f3; --surface: #ffffff; --border: #dfe3e0; --border-bright: #888e8b;
+    --text: #121614; --text-dim: #545e59; --accent: #955700; --accent-dim: rgba(149,87,0,.12);
+    --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890;
+    --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  }
+}
+
+/* Blueprint: IBM Plex, blue-black, a 24px line grid on the stage, r-1 everywhere; dark first */
+:where(:root[data-register="blueprint"]) {
+  --bg: #0d1520; --surface: #132031; --border: #22324a; --border-bright: #596b87;
+  --text: #e3ecf5; --text-dim: #92a6bb; --accent: #ffb547; --accent-dim: rgba(255,181,71,.14);
+  --ok: #6fd3a0; --warn: #e8d36a; --risk: #ff7b6b; --info: #7cc0f0;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-2: 4px;
+  --stage: linear-gradient(color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root[data-register="blueprint"]) {
+    --bg: #f2f6fa; --surface: #ffffff; --border: #d6e0ea; --border-bright: #818f9e;
+    --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --accent-dim: rgba(163,71,0,.12);
+    --ok: #1c7443; --warn: #776300; --risk: #b0341e; --info: #145f99;
+  }
+}
+
+/* Paper: Newsreader headings over Atkinson Hyperlegible, ink blue; light first */
+:where(:root[data-register="paper"]) {
+  --bg: #f7f7f4; --surface: #ffffff; --border: #e3e3dc; --border-bright: #8e8e8a;
+  --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --accent-dim: rgba(44,76,208,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --font-display: 'Newsreader', Georgia, serif; --display-weight: 500;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="paper"]) {
+    --bg: #111316; --surface: #181b1f; --border: #262a30; --border-bright: #62676c;
+    --text: #e8e8e3; --text-dim: #9ba1a9; --accent: #93a6ff; --accent-dim: rgba(147,166,255,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f0806b; --info: #6fb8dc;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* Editorial: Instrument Serif display over Instrument Sans; light first */
+:where(:root[data-register="editorial"]) {
+  --bg: #fbfbf9; --surface: #f1f0ec; --border: #e2e0da; --border-bright: #8c8a85;
+  --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --accent-dim: rgba(204,52,24,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif; --display-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="editorial"]) {
+    --bg: #0f0f0f; --surface: #1a1a19; --border: #2b2a28; --border-bright: #696763;
+    --text: #f2f0eb; --text-dim: #a4a19b; --accent: #ff6e50; --accent-dim: rgba(255,110,80,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f57fa2; --info: #7cb8e8;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* base */
+html { font-size: 17px; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 var(--t-body)/1.6 var(--font-body); text-wrap: pretty; font-kerning: normal; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-dim); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { max-width: 64rem; margin: 0 auto; padding: var(--s-8) var(--s-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+section, figure, header { min-width: 0; }
+header { display: grid; gap: var(--s-4); }
+header + figure { margin-top: calc(var(--s-6) - var(--s-8)); }
+/* text-box trims to cap height and baseline, so gaps are measured from the letters, not the line box */
+h1, h2, .kpi .val { text-box: trim-both cap alphabetic; }
+h1 { font-size: var(--t-h1); line-height: 1.05; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.035em; text-wrap: balance; max-width: 16ch; margin-bottom: var(--s-2); }
+h1 .num { color: var(--accent); font-variant-numeric: tabular-nums; }
+h2 { font-size: var(--t-h2); line-height: 1.2; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.015em; text-wrap: balance; }
+/* section opener: hairline, mono label in columns 1–3, h2 in 4–12, on one baseline */
+.sec-head { display: grid; gap: var(--s-3) var(--s-5); align-items: baseline; border-top: 1px solid var(--border); padding-top: var(--s-5); margin-bottom: var(--s-6); }
+@media (min-width: 52rem) { .sec-head { grid-template-columns: 3fr 9fr; } }
+/* the other opener, a bare label above the h2, gets the same gaps, so the h2 never sits on the figure below */
+section > .ve-label:has(+ h2) { margin-bottom: var(--s-3); }
+section > h2 { margin-bottom: var(--s-6); }
+h3 { font-size: var(--t-body); line-height: 1.3; font-weight: 600; }
+.eyebrow { display: flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ''; width: 1.25rem; height: 2px; background: currentColor; }
+.ve-label { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.caps { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--text); }
+.lead { font-size: var(--t-lead); line-height: 1.5; color: var(--text-dim); max-width: 44ch; }
+.lead b { color: var(--text); font-weight: 600; }
+.meta { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.unit { font-size: .5em; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+code { font: .875em var(--font-mono); font-variant-ligatures: none; }
+/* prose by element, at zero specificity so a page's own rules win: the measure on a section's own text (a card or a table sets
+   its own), code blocks, bare lists, and the gaps between a section's blocks (text to text closer than a block, the line after
+   an h3 closest). The opener keeps its own gaps, so h2 gets none. */
+:where(main, section:not(.sources)) > :where(p, ul, ol) { max-width: 65ch; }
+:where(pre) { font: 500 var(--t-small)/1.55 var(--font-mono); font-variant-ligatures: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); overflow-x: auto; }
+:where(pre) code { font: inherit; }
+:where(main :is(ul, ol):not([class])) { padding-left: 1.25rem; display: grid; gap: var(--s-2); }
+:where(section:not(.sources) > * + :not(h2)) { margin-top: var(--s-5); }
+:where(section:not(.sources) > :is(p, ul, ol) + :is(p, ul, ol)) { margin-top: var(--s-3); }
+:where(section:not(.sources) > h3 + *) { margin-top: var(--s-2); }
+
+/* section nav for 4+ sections: a sticky bar before <main>, aligned to its column; the links alone scroll sideways on a phone, and
+   kit.js marks the section in view */
+.ve-toc { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--s-4); padding: 0 max(var(--s-5), (100% - 64rem) / 2 + var(--s-5)); background: var(--bg); border-bottom: 1px solid var(--border); }
+.ve-toc > div { display: flex; flex: 1; gap: var(--s-1); min-width: 0; padding: var(--s-2) 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.ve-toc > div::-webkit-scrollbar { display: none; }
+.ve-toc a { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); text-decoration: none; padding: var(--s-2); border-radius: var(--r-1); white-space: nowrap; }
+.ve-toc a:hover { color: var(--text); }
+.ve-toc a[aria-current] { color: var(--text); background: var(--accent-dim); }
+.ve-toc .pos { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(body:has(> .ve-toc) main > *) { scroll-margin-top: 4rem; }
+
+/* figure: the stage is a faint dot grid, so nodes read as objects placed on it */
+.frame { background: var(--stage), var(--bg); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-5); overflow-x: auto; }
+figcaption { font-size: var(--t-body); color: var(--text-dim); margin-top: var(--s-3); max-width: 65ch; }
+.fig-n { font: 600 var(--t-label) var(--font-mono); color: var(--text); margin-right: var(--s-2); }
+
+/* diagram kit (references/diagrams.md) */
+/* min-width keeps 14-unit labels >= 12px as rendered; narrow screens scroll the frame instead. kit/render.mjs sets --ve-min for a viewBox wider than 816. */
+.ve-svg { width: 100%; min-width: var(--ve-min, 700px); height: auto; display: block; font: 500 17px var(--font-body); }
+.ve-n .sh { fill: url(#ve-node); stroke: var(--border-bright); stroke-width: 1.5; filter: drop-shadow(0 6px 14px var(--lift)); transition: stroke var(--fast) var(--ease), opacity var(--med) var(--ease); }
+.ve-n .lid { fill: var(--node-top); }
+.ve-n.is-key .sh { fill: color-mix(in srgb, var(--accent) 11%, var(--surface)); stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) var(--halo), transparent)); }
+.ve-n text { fill: var(--text); text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+.ve-n .sub { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-n .gl { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-linejoin: round; }
+.ve-n .ve-kind { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ve-n.is-key .gl { stroke: var(--accent); }
+.ve-e { fill: none; stroke: var(--text-dim); stroke-width: 1.75; marker-end: url(#ve-ah); }
+.ve-e.is-hot { stroke: var(--accent); stroke-width: 2.75; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.ve-e.is-async { stroke-dasharray: 6 5; }
+.ve-el { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.ve-el.l { text-anchor: end; } .ve-el.r { text-anchor: start; }
+/* a dashed boundary around a group, with a mono tag in its corner */
+.ve-bnd { fill: none; stroke: var(--border-bright); stroke-width: 1; stroke-dasharray: 6 5; }
+.ve-bnd-t { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+/* a plain mono label on a drawing (a note, a count); .key and .risk color it */
+.ve-tag { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-tag.key { fill: var(--accent); } .ve-tag.risk { fill: var(--risk); }
+/* a slot in a queue or worker pool; .is-on fills it (.on is the stepper's) */
+.ve-slot { fill: var(--surface); stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-slot.is-on { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.75; }
+/* chart axes and ticks, and their labels */
+.ve-axis { fill: none; stroke: var(--border-bright); stroke-width: 1; }
+.ve-axis-t { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; font-variant-numeric: tabular-nums; }
+/* <ve-flow> on a page: its labels stay at 12 px or more, and a small drawing grows no more than 1.3× (kit/flow.mjs sets both) */
+.ve-svg.ve-flow { min-width: var(--min); max-width: var(--max); }
+/* flags on <ve-flow> parts: new, gone (an arrow also gets ✕) */
+.ve-n.is-new .sh { stroke: var(--ok); stroke-dasharray: 6 4; }
+.ve-n.is-gone .sh { stroke: var(--risk); stroke-dasharray: 3 4; opacity: .7; }
+.ve-n.is-gone text { text-decoration: line-through; }
+.ve-e.is-new { stroke: var(--ok); }
+.ve-e.is-gone { stroke: var(--risk); stroke-dasharray: 3 4; }
+/* a walked machine (references/machines.md): a state that can still reach a broken rule, the shortest way there, and the state
+   that breaks it; later rules win, so the breaking state stays red on the path */
+.ve-n.is-may-break .sh { stroke: var(--warn); } .ve-n.is-may-break:not(.is-key) .sh { fill: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+/* in a stepper the path lights only on its last step, the full picture; elsewhere it is always lit. :where() keeps the
+   condition from adding specificity, so .is-breaks below still wins and the breaking state stays red */
+.ve-n.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) .sh, .ve-e.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) { stroke: var(--accent); }
+.ve-n.is-breaks .sh, .ve-steps .ve-n.is-breaks.now > .sh { stroke: var(--risk); stroke-width: 2.5; stroke-dasharray: 6 3; }
+.ve-x { fill: var(--risk); font: 600 16px var(--font-mono); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+/* <ve-stack>: one bar split in proportion; labels under their segments */
+.ve-stack rect { fill: color-mix(in srgb, var(--text) 9%, var(--surface)); stroke: var(--border-bright); stroke-width: 1.5; }
+.ve-stack rect.hot { fill: var(--accent-dim); stroke: var(--accent); }
+.ve-stack text { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+
+/* numbered callouts and edge numbers (references/diagrams.md): .now fills the current one; .q keeps an edge number quiet until its step */
+.ve-co circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.75; }
+.ve-co text { fill: var(--accent); font: 600 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.ve-co.now circle { fill: var(--accent); } .ve-co.now text { fill: var(--surface); }
+.ve-co.q circle { stroke: var(--border-bright); } .ve-co.q text { fill: var(--text-dim); }
+.ve-co.q.now circle { fill: var(--accent); stroke: var(--accent); } .ve-co.q.now text { fill: var(--surface); }
+
+/* dimension lines (references/diagrams.md) */
+.ve-dim path { fill: none; stroke-width: 1; } .ve-dim .ext { stroke: var(--border-bright); } .ve-dim .ln { stroke: var(--text-dim); }
+.ve-dim text { fill: var(--text); font: 500 14px var(--font-mono); text-anchor: middle; }
+.ve-dim.is-key .ln { stroke: var(--accent); } .ve-dim.is-key text { fill: var(--accent); }
+
+/* flow dots: they travel under the nodes, so a dot enters a box and leaves from the far side */
+[data-flow] { fill: none; stroke: none; }
+.ve-dots circle { fill: var(--text); }
+.ve-dots .hit { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+.ve-steps:not(.is-full) .ve-dots { display: none; }
+
+/* linked highlighting: same data-ref lights up together */
+/* Dim shapes, never text below 4.5:1: unlit labels drop to --text-dim instead of fading. */
+.ve-ref { text-decoration: underline dotted var(--text-dim) 1px; text-underline-offset: .22em; border-radius: var(--r-1); transition: background var(--fast) var(--ease); }
+.ve-ref.is-lit { background: var(--accent-dim); text-decoration-color: var(--accent); }
+svg [data-ref] { transition: opacity var(--med) var(--ease); }
+svg.has-lit path[data-ref]:not(.is-lit), svg.has-lit g[data-ref]:not(.is-lit) .sh { opacity: .25; }
+svg.has-lit g[data-ref]:not(.is-lit) text, svg.has-lit text[data-ref]:not(.is-lit) { fill: var(--text-dim); }
+.ve-n.is-lit .sh { stroke: var(--accent); }
+.ve-e.is-lit { stroke: var(--accent); }
+.ve-el.is-lit { fill: var(--text); }
+.case.is-lit { border-color: var(--accent); }
+
+/* stepper / scene player */
+/* Future steps: shapes stay as a faint outline; their labels are hidden, not faded to an unreadable gray. */
+.ve-steps [data-s] { transition: opacity var(--slow) var(--ease), stroke-dashoffset var(--slow) var(--ease); }
+.ve-steps [data-s]:not(.on) { opacity: .15; }
+.ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 0; }
+.ve-steps path[pathLength][data-s] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ve-steps path[pathLength][data-s].on { stroke-dashoffset: 0; }
+.ve-steps .ve-n.now > .sh { stroke: var(--accent); }
+/* replay: the edges that fired light until the full picture, and each token runs its path once, after --d; edges and nodes still show the step without tokens */
+.ve-steps:not(.is-full) .ve-e.now { stroke: var(--accent); stroke-width: 2.75; }
+.ve-tok { fill: var(--accent); visibility: hidden; }
+.ve-steps:not(.is-still) .ve-tok.now { visibility: visible; animation: ve-run var(--dur, 900ms) ease-in-out var(--d, 0ms) both; }
+@keyframes ve-run { from { offset-distance: 0%; opacity: 0; } 10%, 75% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+/* a part that comes and goes (a queued job, a busy slot): shown only on the steps its data-s lists, arriving after --d */
+.ve-steps .ve-at { transition: opacity var(--med) var(--ease); }
+.ve-steps .ve-at:not(.now) { opacity: 0; }
+.ve-steps .ve-at.now { transition-delay: var(--d, 0ms); }
+/* a changing value: one text per step at one spot; the latest step's shows, swapped without a crossfade */
+/* zero-specificity parent, so a value inside a node, a dimension, or a stack keeps that part's own fill and font */
+:where(.ve-vals) text { fill: var(--text-dim); } :where(.ve-vals) .sub { font: 500 14px var(--font-mono); }
+.ve-steps .ve-vals text { transition: none; }
+.ve-vals text.on:has(~ text.on) { opacity: 0; }
+.ve-player { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); }
+.ve-cap { grid-column: 1 / -1; list-style: none; padding: 0; min-height: 3.2em; }
+.ve-cap li::before { content: attr(data-n); font: 600 var(--t-label) var(--font-mono); color: var(--accent); margin-right: var(--s-3); font-variant-numeric: tabular-nums; }
+.ve-player input { accent-color: var(--accent); min-width: 0; }
+button { font: 500 var(--t-small) var(--font-mono); color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); cursor: pointer; transition: border-color var(--fast) var(--ease); }
+button:hover, button:focus-visible { border-color: var(--accent); }
+
+/* KPI strip: one frame, cells split by hairlines, each number with its picture. Flex, so a wrapped last row stretches instead of leaving an empty gray cell. */
+.kpis { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
+.kpi { flex: 1 1 14rem; background: var(--surface); padding: var(--s-5); display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-3); min-width: 0; }
+.kpi .val { font: 600 2.75rem/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.ve-waffle { align-self: end; width: 11rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-waffle text { fill: var(--text-dim); dominant-baseline: central; }
+.ann { fill: none; stroke: var(--text-dim); stroke-width: 1; }
+.ve-bars { align-self: end; width: 100%; max-width: 16rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-bars text { fill: var(--text-dim); dominant-baseline: central; }
+.ve-bars rect { fill: var(--border-bright); transform-box: fill-box; transform-origin: left; transition: transform 900ms var(--ease) 150ms; }
+.ve-bars .hot { fill: var(--accent); }
+.ve-bars .hot + text { fill: var(--text); }
+
+/* small multiples: one mini diagram per case; the changed part takes the case's status color */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: var(--s-4); }
+.case { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); display: grid; gap: var(--s-3); align-content: start; transition: border-color var(--fast) var(--ease); }
+.case[data-st=ok] { --st: var(--ok); } .case[data-st=warn] { --st: var(--warn); } .case[data-st=risk] { --st: var(--risk); }
+.ve-mini { width: 100%; height: auto; font: 600 15px var(--font-body); }
+.ve-mini .ve-n .sh { filter: none; }
+/* a .cases column is never under 14.5rem, so a mini is ≥ 211 px and 14 units render ≥ 12.3 px */
+.ve-mini .ve-n .sub { font-size: 14px; }
+.ve-mini .is-st.ve-e { stroke: var(--st); stroke-width: 2.75; }
+.ve-mini .is-st .sh { stroke: var(--st); stroke-width: 2; }
+.ve-mini .is-st .sub { fill: var(--st); }
+.ve-mini .is-off { stroke-dasharray: 5 4; }
+.ve-mini .ve-e.is-off { opacity: .35; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); padding: 2px var(--s-2); border: 1px solid currentColor; border-radius: var(--r-1); white-space: nowrap; justify-self: start; }
+.chip::before { content: ''; width: .5rem; height: .5rem; background: currentColor; }
+.chip.ok { color: var(--ok); } .chip.ok::before { border-radius: 50%; }
+.chip.warn { color: var(--warn); } .chip.warn::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.chip.risk { color: var(--risk); }
+
+/* a table: a scroll frame, the header in the label style, row rules only; .num cells are right-aligned numbers */
+.ve-table { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+.ve-table table { border-collapse: collapse; width: 100%; font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+.ve-table th, .ve-table td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.ve-table thead th { background: var(--surface); font: 600 var(--t-label)/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.ve-table tbody th { font-weight: 600; }
+.ve-table tbody tr:last-child > * { border-bottom: 0; }
+.ve-table .num { text-align: right; font-family: var(--font-mono); }
+.ve-table td small { display: block; color: var(--text-dim); font-size: var(--t-small); }
+
+details { border-top: 1px solid var(--border); padding-top: var(--s-4); color: var(--text-dim); font-size: var(--t-body); }
+summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bottom: var(--s-2); }
+/* sources stay visible: readers check them without hunting for a toggle */
+.sources { border-top: 1px solid var(--border); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
+
+/* entrance: blocks rise in once; bars grow as their block arrives (JS adds .js-motion only when motion is allowed) */
+.js-motion main > * { transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js-motion main > :not(.in) { opacity: 0; transform: translateY(1rem); }
+.js-motion main > :not(.in) .ve-bars rect { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ve-tok { display: none; } }
+
+@media print {
+  /* Print uses the register's light foregrounds on white, every step fully drawn, and no effects. */
+  :where(:root) { --bg: #fff; --surface: #fff; --border: #dfe3e0; --border-bright: #888e8b; --text: #121614; --text-dim: #545e59; --accent: #955700; --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890; --node-top: #fff; }
+  :where(:root[data-register="blueprint"]) { --border: #d6e0ea; --border-bright: #818f9e; --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --warn: #776300; --info: #145f99; }
+  :where(:root[data-register="paper"]) { --border: #e3e3dc; --border-bright: #8e8e8a; --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94; }
+  :where(:root[data-register="editorial"]) { --border: #e2e0da; --border-bright: #8c8a85; --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94; }
+  .ve-player button, .ve-player input, .ve-dots { display: none; }
+  .ve-toc { display: none; }
+  .frame { overflow: visible; background: #fff; } .ve-svg, .ve-svg.ve-flow { min-width: 0; }
+  .frame, .case, .kpi { break-inside: avoid; } h2 { break-after: avoid; }
+  svg * { filter: none !important; }
+  .js-motion main > * { opacity: 1 !important; transform: none !important; }
+  .js-motion .ve-bars rect { transform: none !important; }
+  .ve-steps [data-s]:not(.on), .ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 1; }
+  .ve-steps .ve-at:not(.now) { opacity: 0; }
+  .ve-steps path[pathLength][data-s] { stroke-dashoffset: 0; }
+  .ve-tok, .ve-vals text:not(:last-child) { display: none; }
+}
+/* <ve-ask> on a kit page (inlined only when the page has one; plans have their own in plan/plan.css) */
+.ask { border: 1px solid var(--border-bright); border-radius: var(--r-1); background: var(--surface); padding: var(--s-4) var(--s-5) var(--s-5); display: grid; gap: var(--s-3); min-width: 0; max-width: 46rem; margin: var(--s-4) 0; }
+.ask legend { float: left; width: 100%; padding: 0; font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ask legend b { color: var(--text); font-weight: 600; }
+.ask-q { font-weight: 600; font-size: var(--t-lead); line-height: 1.35; }
+.ask-opts { display: grid; gap: var(--s-2); }
+.ask.row .ask-opts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.opt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: start; padding: var(--s-3) var(--s-4); border: 1px solid var(--border); border-radius: var(--r-1); background: var(--bg); cursor: pointer; }
+.opt:hover { border-color: var(--border-bright); }
+.opt:has(input:checked) { border-color: var(--text); background: color-mix(in srgb, var(--text) 5%, var(--surface)); }
+.opt input { margin-top: .3em; accent-color: var(--accent); width: 1rem; height: 1rem; }
+.opt-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); min-width: 0; }
+.opt-label { font-weight: 500; }
+.sug { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.opt small { flex-basis: 100%; display: block; color: var(--text-dim); font-size: var(--t-small); }
+@media print { .ask { break-inside: avoid; } }
+</style>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-risk { fill: var(--risk); font-weight: 600; }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-num, .ve-mini .t-ok, .ve-mini .t-risk { font-size: 14px; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .box { fill: var(--bg); stroke: var(--border-bright); stroke-width: 1.5; }
+svg .box-off { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .ln { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+svg .ln-ok { fill: none; stroke: var(--ok); stroke-width: 1.75; }
+svg .ln-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 5 4; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.meta, .sources p, section p, section li, td, dd { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3, .means h4 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.means ul { margin: 0; padding-left: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story p:last-child { margin: 0; }
+.gwt { margin: var(--s-2) 0 0; }
+.gwt span { display: block; }
+.facts { color: var(--text-dim); }
+.dr { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--s-2) var(--s-4); max-width: 80ch; margin: 0; }
+.dr dt { font-weight: 600; }
+.dr dd { margin: 0; }
+@media (max-width: 40rem) { .dr { grid-template-columns: 1fr; } .dr dd { margin-bottom: var(--s-3); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ve-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="ve-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--node-top)"/><stop offset="1" style="stop-color:var(--surface)"/></linearGradient>
+    <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
+    <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
+  </defs>
+</svg>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#s04">S04</a><a href="#s05">S05</a><a href="#s06">S06</a><a href="#s07">S07</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E14 · CF-22</p>
+  <h1><span class="num">Six</span> named forms get a direct path into PIE, so no one retypes them from FHNatic</h1>
+  <p class="lead">Today every named-form request starts as an FHNatic case and a person keys it into a PIE guided flow: in QA, 28,769 of 28,777 such Case Managers carry an FHNatic case number. <b>E14 signs an intake contract per named form, builds a direct intake for each, and parks every failure for a PDM Specialist:</b> 89 baseline days, about 49.2 expected.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Org checked in QA on 11 Nov 2026</span> <span class="chip warn">Universal not yet identified</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 470" aria-label="A named-form request fans out to five proposed direct intakes: PAR, Off-Cycle, Provider Change, Non-Par with Ancillary Assessments, and Universal, which is dashed because the form is not yet identified. A signed S01 contract gates all five. A request that passes checks becomes a Case Manager of an existing case type. A request that fails goes to a proposed S07 failure list. Today the request reaches PIE through FHNatic and a person retypes it." role="img" style="--ve-min: 943px">
+    <rect class="ve-bnd" x="235" y="8" width="855" height="400" rx="8"/>
+    <text class="ve-bnd-t" x="247" y="28">proposed · E14 · 89 days</text>
+
+    <path class="ln" d="M200 202 H225 M225 98 V338"/>
+    <path class="ve-e" d="M225 98 H250"/>
+    <path class="ve-e" d="M225 158 H250"/>
+    <path class="ve-e" d="M225 218 H250"/>
+    <path class="ve-e" d="M225 278 H250"/>
+    <path class="ve-e" d="M225 338 H250"/>
+    <path class="ln" d="M560 98 H600 M560 158 H600 M560 218 H600 M560 278 H600 M560 338 H600 M600 98 V338"/>
+    <path class="ve-e is-hot" d="M600 190 H660"/>
+    <text class="ve-el" x="630" y="180">passes</text>
+    <path class="ve-e is-async" d="M600 330 H660"/>
+    <text class="ve-el" x="630" y="320">fails</text>
+
+    <g class="ve-n"><rect class="sh" x="20" y="170" width="180" height="64" rx="6"/><text x="110" y="194">Named-form request</text><text class="sub" x="110" y="216">6 forms</text></g>
+    <g class="ve-n dash"><rect class="sh" x="250" y="34" width="310" height="32" rx="6"/><text x="405" y="55">S01 contract · 8 d · gates all</text></g>
+    <g class="ve-n is-new is-key"><rect class="sh" x="250" y="74" width="310" height="48" rx="6"/><text x="405" y="93">PAR intake</text><text class="sub" x="405" y="112">S02 · 16 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="250" y="134" width="310" height="48" rx="6"/><text x="405" y="153">Off-Cycle intake</text><text class="sub" x="405" y="172">S03 · 13 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="250" y="194" width="310" height="48" rx="6"/><text x="405" y="213">Provider Change intake</text><text class="sub" x="405" y="232">S04 · 13 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="250" y="254" width="310" height="48" rx="6"/><text x="405" y="273">Non-Par and Ancillary intake</text><text class="sub" x="405" y="292">S05 · 21 d</text></g>
+    <g class="ve-n dash"><rect class="sh" x="250" y="314" width="310" height="48" rx="6"/><text x="405" y="333">Universal intake</text><text class="sub" x="405" y="352">S06 · 13 d · form unknown</text></g>
+    <g class="ve-n"><rect class="sh" x="660" y="150" width="260" height="80" rx="6"/><text x="790" y="180">Case Manager</text><text class="sub" x="790" y="204">existing case types</text></g>
+    <text class="t-ok" x="935" y="195">✓ not retyped</text>
+    <g class="ve-n is-new"><rect class="sh" x="660" y="300" width="410" height="60" rx="6"/><text x="865" y="324">S07 failure list · 5 d</text><text class="sub" x="865" y="346">a person keys or rejects it</text></g>
+
+    <path class="ln-risk" d="M110 234 V440 H230"/>
+    <text class="t-risk" x="240" y="445">✕ today: FHNatic case first, then a person retypes it into a guided flow</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>E14 replaces one manual step for six named forms: a request that passes its checks becomes a case directly, and one that fails waits for a person instead of being half-keyed.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="89">89</span><span class="unit">days</span></span><small>712 hours · CF-22 · 3XL</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="49">49</span><span class="unit">days</span></span><small>49.2 expected · 44.7% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="7">7</span><span class="unit">stories</span></span><small>6 named forms, 1 failure list</small></div>
+  <div class="kpi"><span class="ve-label">FHNatic case refs</span><span class="val">28,769<span class="unit">cases</span></span><small>of 28,777 named-form Case Managers in QA</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">The ask</p>
+  <h2>The sheet asks to feed requests straight to PIE and end manual keying; we read it as six named forms and nothing under “etc”</h2>
+  <div class="means">
+    <div><h3>Sheet wording · CF-22 · 3XL</h3><p>Feature: “Feed requests directly to PIE bypassing FHNatic to eliminate manual keying”. Sub-feature: “—”. Detail: “Par Form, Offcyle, Provider Change, Non Par, Ancillary Assessments, Universal, etc”.</p></div>
+    <div><h3>Our reading</h3><p>Direct intake for the named forms only: PAR, Off-Cycle, Provider Change, Non-Par, Ancillary Assessments, and Universal. “etc” is out of scope (D-9). Universal is a specific form name to confirm, not a platform for every form.</p></div>
+    <div class="out"><h3>Not included</h3><p>Unnamed forms, and the high-volume engine. LexisNexis is CF-23 on <a href="ibx-2027-e15-lexisnexis.html">E15</a>. Large PAR volume is CF-10 on <a href="ibx-2027-e06-high-volume.html">E06</a>. Business UAT is out (D-2).</p></div>
+  </div>
+  <p>The sheet sizes the row at <b>89 days</b>, and the ROM allocates all 89 to seven stories, so the row reconciles with zero difference (PASS). Personas are the <b>PDM Specialist</b> (S01, S04, S06, S07), the <b>Provider Data Admin (PDA) Specialist</b> (S02, S03) and, for S05, the <b>Ancillary Cred Specialist</b>. The ROM notes Non-Par may also involve PDM. No persona is marked “proposed — confirm”.</p>
+  <div class="note"><p><span class="chip info">July · not directly comparable</span> There is no July equivalent for direct intake that removes FHNatic manual keying, so CF-22 carries no variance flag. Both CF-22 and CF-23 serve leaving FHNatic; their builds stay separate, and the only shared piece is about 5 days of list overlap, reported and not netted.</p></div>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">Today</p>
+  <h2>Five of the six named forms already exist as case types, and almost every one carries a hand-entered FHNatic case number</h2>
+  <figure>
+    <svg class="ve-bars" viewBox="0 0 240 164" role="img" aria-label="Case Managers in QA that carry an FHNatic case number, by named-form case type: PAR 23.4 thousand, Non-Par claims 12.7 thousand, Off-Cycle 3.2 thousand, Non-Par participation 1.4 thousand, Provider Change 0.6 thousand, Ancillary Assessment 0.3 thousand."><text y="12">PAR</text><rect class="hot" x="84" y="5" width="93.6" height="14" rx="2"/><text x="185.6" y="12">23.4k</text><text y="40">NP claims</text><rect x="84" y="33" width="50.8" height="14" rx="2"/><text x="142.8" y="40">12.7k</text><text y="68">Off-Cycle</text><rect x="84" y="61" width="12.8" height="14" rx="2"/><text x="104.8" y="68">3.2k</text><text y="96">Non-Par</text><rect x="84" y="89" width="5.6" height="14" rx="2"/><text x="97.6" y="96">1.4k</text><text y="124">Prov Chg</text><rect x="84" y="117" width="2.4" height="14" rx="2"/><text x="94.4" y="124">0.6k</text><text y="152">Ancillary</text><rect x="84" y="145" width="1.2" height="14" rx="2"/><text x="93.2" y="152">0.3k</text></svg>
+    <figcaption><span class="fig-n">Fig. 2</span>PAR is most of the keying: 23,356 of 23,357 PAR Case Managers in QA carry an FHNatic case number, and every Off-Cycle, Provider Change and Non-Par one does.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 340" aria-label="In QA, four pieces exist: case types for five of the named forms, an FHNatic Case Number field on the Case Manager filled on 28,769 of 28,777 named-form rows, one deployed JSON intake service scoped to Practitioner Creation, and a guided flow per form that captures the FHNatic case number. Four pieces are absent: an inbound endpoint for cases, high-volume engine config for any named form, a Universal form or flow, and an intake failure queue." role="img" style="--ve-min: 858px">
+      <text class="t" x="20" y="30">Exists in QA</text>
+      <text class="t" x="520" y="30">Absent in QA</text>
+      <g class="ve-n"><rect class="sh" x="20" y="50" width="460" height="56" rx="6"/><text x="250" y="72">Case types for the named forms</text><text class="sub" x="250" y="94">5 of 6 · no Universal type</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="120" width="460" height="56" rx="6"/><text x="250" y="142">FHNatic Case Number on Case Manager</text><text class="sub" x="250" y="164">28,769 of 28,777 filled</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="190" width="460" height="56" rx="6"/><text x="250" y="212">HVP JSON intake service</text><text class="sub" x="250" y="234">Practitioner Creation only</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="260" width="460" height="56" rx="6"/><text x="250" y="282">Guided flow per named form</text><text class="sub" x="250" y="304">captures the FHNatic number</text></g>
+      <g class="ve-n dash"><rect class="sh" x="520" y="50" width="460" height="56" rx="6"/><text x="750" y="72">Inbound endpoint for cases</text><text class="sub" x="750" y="94">none · only a settings API</text></g>
+      <g class="ve-n dash"><rect class="sh" x="520" y="120" width="460" height="56" rx="6"/><text x="750" y="142">Engine config for named forms</text><text class="sub" x="750" y="164">0 of 35 HVP config rows</text></g>
+      <g class="ve-n dash"><rect class="sh" x="520" y="190" width="460" height="56" rx="6"/><text x="750" y="212">Universal form or flow</text><text class="sub" x="750" y="234">only a Form Type value</text></g>
+      <g class="ve-n dash"><rect class="sh" x="520" y="260" width="460" height="56" rx="6"/><text x="750" y="282">Intake failure queue</text><text class="sub" x="750" y="304">0 matching queues</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 3</span>The case types and the keying trail exist; the pieces a direct intake needs (an endpoint, engine config, a Universal form, a failure queue) do not.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>What the QA org holds for direct intake, checked 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col">How we checked</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><td>Case Manager record types: PAR 23,357, Non-Par claims 12,681, Off-Cycle 3,157, Non-Par participation 1,353, Provider Change 595, Ancillary Assessment 315</td><td>SOQL, Query 1</td><td><span class="chip ok">5 of 6 forms</span> <small>no Universal type</small></td></tr>
+      <tr><td><code>PRM_FHNaticCaseNumber__c</code> on <code>IndividualApplication</code>, filled, for those types</td><td>SOQL, Query 2</td><td class="num">28,769 of 28,777</td></tr>
+      <tr><td>Form Type value ending in “Universal”</td><td>SOQL, Query 3</td><td class="num">298 rows</td></tr>
+      <tr><td><code>HVP_AsyncJobConfig__mdt</code> rows for any named form</td><td>SOQL, Query 4</td><td class="num">0 of 35</td></tr>
+      <tr><td>Deployed Apex named for intake, inbound or FHNatic</td><td>Tooling SOQL, Query 5</td><td><code>HVP_JsonJobUploadService</code> only</td></tr>
+      <tr><td>Guided flow named Universal</td><td>SOQL, Query 6</td><td class="num">0</td></tr>
+      <tr><td>Queue named for intake, FHNatic, exceptions or direct</td><td>SOQL, Query 7</td><td class="num">0</td></tr>
+    </tbody>
+  </table></div>
+  <p>The field’s own description says it is “Used during Phase 1 to capture the corresponding FHNatic Case for the guided flows”, and each active guided flow (<code>PRM_PractitionerParticipationForm</code>, <code>PRM_OffCycleCredentialing</code>, <code>PRM_ProviderChangeForm</code>, <code>PRM_NonParProviderRegistration</code>, <code>PRM_AncillaryProviderForm</code>) has an <code>FHNaticCaseNumber</code> element; on Off-Cycle it is a text input. <code>sf_deps.py</code> shows <code>HVP_JsonJobUploadService</code> is called only by the CSV job queueable. In source, the only REST resource is <code>/getIntegrationSettings</code>. Who keys, and how long it takes, is not verified; the counts include QA test data.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">Target</p>
+  <h2>A request that passes its checks becomes a case with no retyping, and one that fails waits on a list with its reason</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="Today a named-form request becomes an FHNatic case, a person retypes it into a PIE guided flow, and only then a Case Manager exists. After E14, a proposed direct intake runs checks, and a passing request becomes a Case Manager of an existing type; a failing one goes to the proposed failure list." role="img" style="--ve-min: 858px">
+      <text class="t" x="20" y="83">Today</text>
+      <path class="ve-e" d="M240 78 H290"/>
+      <path class="ve-e" d="M420 78 H470"/>
+      <path class="ve-e" d="M600 78 H650"/>
+      <g class="ve-n"><rect class="sh" x="110" y="50" width="130" height="56" rx="6"/><text x="175" y="72">Request</text><text class="sub" x="175" y="94">named form</text></g>
+      <g class="ve-n"><rect class="sh" x="290" y="50" width="130" height="56" rx="6"/><text x="355" y="72">FHNatic case</text><text class="sub" x="355" y="94">outside org</text></g>
+      <g class="ve-n"><rect class="sh" x="470" y="50" width="130" height="56" rx="6"/><text x="535" y="72">Person keys it</text><text class="sub" x="535" y="94">guided flow</text></g>
+      <g class="ve-n"><rect class="sh" x="650" y="50" width="130" height="56" rx="6"/><text x="715" y="72">Case Manager</text><text class="sub" x="715" y="94">existing</text></g>
+      <text class="t-risk" x="800" y="83">✕ retyped by hand</text>
+
+      <text class="t" x="20" y="223">After E14</text>
+      <path class="ve-e" d="M240 218 H290"/>
+      <path class="ve-e is-hot" d="M420 218 H470"/>
+      <path class="ve-e is-hot" d="M600 218 H650"/>
+      <path class="ln-ok" d="M780 208 H802"/>
+      <path class="ln-risk" d="M780 230 H802"/>
+      <g class="ve-n"><rect class="sh" x="110" y="190" width="130" height="56" rx="6"/><text x="175" y="212">Request</text><text class="sub" x="175" y="234">named form</text></g>
+      <g class="ve-n is-new is-key"><rect class="sh" x="290" y="190" width="130" height="56" rx="6"/><text x="355" y="212">Direct intake</text><text class="sub" x="355" y="234">proposed</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="470" y="190" width="130" height="56" rx="6"/><text x="535" y="212">Checks</text><text class="sub" x="535" y="234">proposed</text></g>
+      <g class="ve-n"><rect class="sh" x="650" y="190" width="130" height="56" rx="6"/><text x="715" y="212">Case Manager</text><text class="sub" x="715" y="234">existing</text></g>
+      <text class="t-ok" x="810" y="213">✓ not retyped</text>
+      <text class="t-risk" x="810" y="235">✕ to the list</text>
+      <text class="ve-tag" x="715" y="276" text-anchor="middle">nothing half-created</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 4</span>For the PDA and PDM Specialists the change is that retyping moves out of their day; they only touch the requests the checks refused.</figcaption>
+  </figure>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="A named-form request arrives on the agreed contract at a proposed direct intake. Proposed checks run. A passing request becomes a Case Manager of the existing case type for that form. A failing request is rejected with no case left behind and is parked on a proposed failure list, where a PDM Specialist keys it by hand or rejects it."><g><path class="ve-e" data-s="2" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="2" x="218" y="39">arrives</text></g><g><path class="ve-e" data-s="3" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="3" x="482" y="39">runs</text></g><g><path class="ve-e is-hot" data-s="4" pathLength="1" d="M684 48H808"/><text class="ve-el" data-s="4" x="746" y="39">passes</text></g><g><path class="ve-e is-async" data-s="5" pathLength="1" d="M614 80V136"/><text class="ve-el r" data-s="5" x="622" y="113">fails</text></g><g><path class="ve-e" data-s="6" pathLength="1" d="M684 168H808"/><text class="ve-el" data-s="6" x="746" y="159">shown to</text></g><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M684 48H808')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M614 80V136')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M684 168H808')"/><g class="ve-n" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Request</text><text class="sub" x="70" y="46">named form</text></g><g class="ve-n is-key is-new" data-s="2" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Direct intake</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-new" data-s="3" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Checks</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" data-s="4" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case Manager</text><text class="sub" x="70" y="46">existing type</text></g><g class="ve-n is-new" data-s="5" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Failure list</text><text class="sub" x="70" y="46">S07 · proposed</text></g><g class="ve-n" data-s="6" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PDM Specialist</text><text class="sub" x="70" y="46">keys or rejects</text></g></svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">A request for one of the six named forms arrives; its payload and owner come from the S01 contract.</li>
+        <li data-n="2/6">The direct intake for that form receives it; no one retypes it from FHNatic.</li>
+        <li data-n="3/6">Checks run: required values, the form type, and for Provider Change a provider match.</li>
+        <li data-n="4/6">A passing request becomes a Case Manager of the existing case type for that form.</li>
+        <li data-n="5/6">A failing request is rejected, no case is left behind, and it is parked with its reason.</li>
+        <li data-n="6/6">A PDM Specialist sees the request and the reason, and keys it or rejects it.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 5</span>Only the Case Manager and its case types exist today; the intake, the checks and the failure list are all proposed.</figcaption>
+  </figure>
+  <p>The ROM names the inbound case architecture document as the reference. It proposes a MuleSoft buffer that sends bulk calls to a new accept-and-stage endpoint, which writes an async job and returns at once. That document uses <code>PRM_</code> names; the deployed engine is <code>HVP_</code> (D-16). E14 funds the intake, not the engine.</p>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">Story map</p>
+  <h2>One contract gates five form intakes, and the failure list hangs off the first one</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 340" aria-label="E14-S01 contract gates S02 PAR, S03 Off-Cycle, S04 Provider Change, S05 Non-Par and Ancillary, and S06 Universal, which is dashed because it is blocked on D-9. S07 failure list depends on S02. S07 may share list chrome with E15-S04, about 5 days, not netted." role="img" style="--ve-min: 858px">
+      <path class="ln" d="M220 180 H260 M260 54 V294"/>
+      <path class="ve-e" d="M260 54 H300"/>
+      <path class="ve-e" d="M260 114 H300"/>
+      <path class="ve-e" d="M260 174 H300"/>
+      <path class="ve-e" d="M260 234 H300"/>
+      <path class="ve-e is-async" d="M260 294 H300"/>
+      <text class="ve-tag" x="20" y="232">gates all five</text>
+      <path class="ve-e is-hot" d="M560 54 H640"/>
+      <text class="ve-el" x="600" y="44">reuses</text>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="150" width="200" height="60" rx="6"/><text x="120" y="172">S01 contract</text><text class="sub" x="120" y="194">8 d · Q1 · Low</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="300" y="30" width="260" height="48" rx="6"/><text x="430" y="49">S02 PAR</text><text class="sub" x="430" y="68">16 d · Medium</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="300" y="90" width="260" height="48" rx="6"/><text x="430" y="109">S03 Off-Cycle</text><text class="sub" x="430" y="128">13 d · Medium</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="300" y="150" width="260" height="48" rx="6"/><text x="430" y="169">S04 Provider Change</text><text class="sub" x="430" y="188">13 d · Medium</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="300" y="210" width="260" height="48" rx="6"/><text x="430" y="229">S05 Non-Par, Ancillary</text><text class="sub" x="430" y="248">21 d · Medium</text></g>
+      <g class="ve-n dash"><rect class="sh" x="300" y="270" width="260" height="48" rx="6"/><text x="430" y="289">S06 Universal</text><text class="sub" x="430" y="308">13 d · Low · D-9</text></g>
+      <g class="ve-n is-new"><rect class="sh" x="640" y="30" width="260" height="48" rx="6"/><text x="770" y="49">S07 failure list</text><text class="sub" x="770" y="68">5 d · Medium</text></g>
+      <text class="ve-tag" x="640" y="104">E15-S04 list overlap · ~5 d</text>
+      <text class="ve-tag" x="640" y="126">reported, not netted</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>Nothing is built before the contract is signed; after it, the five intakes are independent, and Universal stays dashed until D-9 names the form.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E14 stories in ROM order, all under CF-22 · FG-14</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01 Confirm the direct-intake contract for the named forms</a></td><td>PDM Specialist</td><td class="num">8</td><td class="num">6.00</td><td><span class="chip risk">Low</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><a href="#s02">S02 Accept PAR requests without FHNatic keying</a></td><td>PDA Specialist</td><td class="num">16</td><td class="num">8.74</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s03">S03 Accept Off-Cycle requests without FHNatic keying</a></td><td>PDA Specialist</td><td class="num">13</td><td class="num">7.00</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s04">S04 Accept Provider Change requests without FHNatic keying</a></td><td>PDM Specialist</td><td class="num">13</td><td class="num">7.00</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s05">S05 Accept Non-Par and Ancillary Assessment requests without FHNatic keying</a></td><td>Ancillary Cred Specialist</td><td class="num">21</td><td class="num">10.63</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s06">S06 Accept the Universal form once it is identified</a></td><td>PDM Specialist</td><td class="num">13</td><td class="num">7.00</td><td><span class="chip risk">Low</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s07">S07 Park direct-intake failures for a person to key</a></td><td>PDM Specialist</td><td class="num">5</td><td class="num">2.82</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>89</b></td><td class="num"><b>49.19</b></td><td>Medium</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>The story figures add to exactly 89 baseline days and 49.19 AI-assisted days, matching the epic.</p>
+</section>
+
+<!-- ============ S01 ============ -->
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E14-S01 · CF-22 · FG-14</p>
+  <h2>A signed intake note fixes the payload and owner for each named form, and drops anything that cannot be confirmed</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the payload and the owner for each named form that will skip FHNatic keying, <b>so that</b> manual keying ends only for forms we actually listed</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">8 d baseline</span> <span class="chip">6.0 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A signed intake note for PAR, Off-Cycle, Provider Change, Non-Par, Ancillary Assessments, and Universal. Anything under “etc” stays out.</p></div>
+    <div><h4>Scope</h4><p>Contract discovery for the named forms.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Building the intakes, and LexisNexis.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Confirmed or dropped</h3>
+      <p class="gwt"><span><b>Given</b> sample requests exist for a named form</span><span><b>When</b> the PDM Specialist reviews the proposed intake</span><span><b>Then</b> the form is confirmed or dropped</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>Universal unknown, not built</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="If Universal cannot be identified, no Universal intake is built and its days stay visible as risk on S06." role="img">
+        <rect class="box-off" x="8" y="44" width="96" height="40" rx="4"/><text class="t-dim" x="56" y="69" text-anchor="middle">Universal ?</text>
+        <path class="ln-risk" d="M104 64 H140"/>
+        <text class="t-risk" x="146" y="69">✕ not built</text>
+        <text class="t-dim" x="8" y="122">days stay on S06</text></svg>
+      <p class="gwt"><span><b>Given</b> sample requests exist for a named form</span><span><b>When</b> Universal cannot be identified</span><span><b>Then</b> that form is not built and the days stay visible as risk on E14-S06</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 336" role="img" aria-label="Three inputs, sample requests per named form, the D-9 form list, and the existing inbound case architecture document, feed a proposed intake review by the PDM Specialist. The review confirms a form, which releases its build story, or drops it. If Universal is not named, its gap stays as risk on S06."><g><path class="ve-e" d="M156 48H350V136"/></g><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">feed</text></g><g><path class="ve-e" d="M156 288H350V200"/></g><g><path class="ve-e is-hot" d="M420 168H808"/></g><g><path class="ve-e" d="M420 168H614V80"/></g><g><path class="ve-e is-async" d="M420 168H614V256"/></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Sample request</text><text class="sub" x="70" y="46">per named form</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Form list</text><text class="sub" x="70" y="46">D-9 · 6 forms</text></g><g class="ve-n" transform="translate(16 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Inbound design</text><text class="sub" x="70" y="46">existing doc</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Intake review</text><text class="sub" x="70" y="46">S01 · proposed</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Form dropped</text><text class="sub" x="70" y="46">not built</text></g><g class="ve-n" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Form confirmed</text><text class="sub" x="70" y="46">to S02–S06</text></g><g class="ve-n" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Universal gap</text><text class="sub" x="70" y="46">risk on S06</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>S01 is a decision, not a build: each named form leaves it confirmed, dropped, or (for Universal) parked as visible risk.</figcaption>
+  </figure>
+  <p>The reference, <code>docs/implementation-plan/PRM_Inbound_Case_Integration_Architecture.md</code>, exists and is marked proposed. Form API names stay proposed until the spike. Two inputs from Today matter here: QA has two Non-Par case types (participation and claims), and “Universal” appears only as a Form Type value on 298 Case Managers, not as a form or flow.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 110" aria-label="E14-S01 baseline days by work type and days saved: tech docs 3 days at 3.0 times, saves 2.0; business decisions 5 days at 1.0 times, saves 0." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Tech docs</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Business decisions</text><rect class="bb" x="200" y="74" width="200" height="18"/><text class="t-num" x="410" y="88">5 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 8</span>Five of the eight days are business decisions, which AI does not shorten, so the contract saves only 2 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 0.0% · AI-eligible share 37.5% · whole-story reduction 25.0% (8 → 6.0 days, 64 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd>Nothing. It gates <a href="#s02">S02</a> to <a href="#s06">S06</a>, and through S02, <a href="#s07">S07</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-9 default: Universal is a specific form; “etc” is out. Based on D-2.</dd>
+    <dt>How AI helps</dt><dd>Producing technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Naming an owner per form, collecting sample requests, the product owner’s D-9 answer, and sign-off.</dd>
+  </dl>
+</section>
+
+<!-- ============ S02 ============ -->
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E14-S02 · CF-22 · FG-14</p>
+  <h2>A valid PAR request becomes a case without retyping, and an invalid one leaves nothing half-created</h2>
+  <div class="story">
+    <p><b>As a</b> Provider Data Admin (PDA) Specialist, <b>I want</b> a PAR request to create the case without a person retyping it, <b>so that</b> PAR keying in FHNatic can stop</p>
+    <p><span class="chip">PDA Specialist</span> <span class="chip">16 d baseline</span> <span class="chip">8.7 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A valid PAR request becomes a case. An invalid one is rejected with a reason and is not half-created.</p></div>
+    <div><h4>Scope</h4><p>PAR direct intake only.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The other forms, and the high-volume engine build.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Case, no retyping</h3>
+      <p class="gwt"><span><b>Given</b> a PAR request arrives on the agreed contract</span><span><b>When</b> it passes checks</span><span><b>Then</b> a case exists and no one retyped the request</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Value missing: no case</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A PAR request with a required value missing is rejected and no case is left behind." role="img">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">PAR</text>
+        <path class="ln-risk" d="M80 64 H112"/><text class="t-risk" x="96" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="112" y="44" width="72" height="40" rx="4"/><text class="t-dim" x="148" y="69" text-anchor="middle">case</text>
+        <text class="t-dim" x="8" y="122">missing value: rejected</text></svg>
+      <p class="gwt"><span><b>Given</b> a PAR request arrives on the agreed contract</span><span><b>When</b> a required value is missing</span><span><b>Then</b> the request is rejected and no case is left behind</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="A PAR request is handed by a proposed MuleSoft mapping to a proposed inbound handler. If required values are present, a Case Manager of the existing PAR case type is created. If a required value is missing, the request is rejected and no case is left."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">sends</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">hands to</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">passes</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">value missing</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PAR request</text><text class="sub" x="70" y="46">external</text></g><g class="ve-n is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">MuleSoft</text><text class="sub" x="70" y="46">handoff only</text></g><g class="ve-n is-key is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Intake handler</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PAR case</text><text class="sub" x="70" y="46">existing type</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Rejected</text><text class="sub" x="70" y="46">no case left</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>The PAR handler sets the pattern the other forms reuse: check first, create the case only when every required value is present.</figcaption>
+  </figure>
+  <p>The PAR case type exists (<code>PRM_PractitionerParticipationRequest</code>, 23,357 rows in QA). The inbound handler is proposed; MuleSoft mapping is included only for the handoff into PIE. The source-only <code>PRM_OmniParFormIntake</code> class is not deployed (Query 8), and the deployed engine has 0 PAR config rows, which <a href="ibx-2027-e06-high-volume.html">E06</a> also found.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E14-S02 baseline days by work type and days saved: Apex 3 saves 2.0; integration Apex 4 saves 2.4; Apex tests 2 saves 1.5; metadata 2 saves 0.7; MuleSoft 1 saves 0.3; developer testing and deploy 4 saves 0.4." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Integration Apex</text><rect class="bb" x="200" y="74" width="160" height="18"/><rect class="bs" x="200" y="74" width="96" height="18"/><text class="t-num" x="370" y="88">4 · 2.5× · saves 2.4</text>
+      <text class="t" x="10" y="118">Apex tests</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="60" height="18"/><text class="t-num" x="290" y="118">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">MuleSoft</text><rect class="bb" x="200" y="164" width="40" height="18"/><rect class="bs" x="200" y="164" width="13.3" height="18"/><text class="t-num" x="250" y="178">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="160" height="18"/><rect class="bs" x="200" y="194" width="14.5" height="18"/><text class="t-num" x="370" y="208">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 10</span>Integration Apex is the biggest line; with Apex and tests it gives 5.9 of the 7.3 days saved.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 56.2% · AI-eligible share 75.0% · whole-story reduction 45.4% (16 → 8.7 days, 128 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. <a href="#s07">S07</a> builds on it. Large PAR volume depends on CF-10 on <a href="ibx-2027-e06-high-volume.html">E06</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Based on D-9 and D-2. Large PAR volume still depends on CF-10; this story is intake, not the volume ceiling.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, integration Apex for inbound updates, test-data builders and bulk, negative and failure tests, MuleSoft mapping contracts and sample payloads, and metadata and permission notes.</dd>
+    <dt>Still needs people</dt><dd>Data-mapping approval, credentials and endpoint checks, end-to-end testing with the sending system, and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S03 ============ -->
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E14-S03 · CF-22 · FG-14</p>
+  <h2>An Off-Cycle request reuses the PAR pattern, and a request that is not a known Off-Cycle type is refused</h2>
+  <div class="story">
+    <p><b>As a</b> Provider Data Admin (PDA) Specialist, <b>I want</b> an Off-Cycle request to create the case without retyping, <b>so that</b> Off-Cycle keying in FHNatic can stop</p>
+    <p><span class="chip">PDA Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">7.0 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A valid Off-Cycle request becomes a case. The sheet spells this “Offcyle”.</p></div>
+    <div><h4>Scope</h4><p>Off-Cycle direct intake.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>PAR and Provider Change.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Case, no retyping</h3>
+      <p class="gwt"><span><b>Given</b> an Off-Cycle request arrives</span><span><b>When</b> it passes checks</span><span><b>Then</b> a case exists without retyping</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Unknown type: rejected</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A request that is not a known Off-Cycle type is rejected." role="img">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">request</text>
+        <path class="ln" d="M80 64 H104"/><rect class="box" x="104" y="44" width="64" height="40" rx="4"/><text class="t" x="136" y="69" text-anchor="middle">type?</text>
+        <path class="ln-risk" d="M168 64 H186"/><text class="t-risk" x="190" y="69">✕</text>
+        <text class="t-dim" x="8" y="122">not Off-Cycle: rejected</text></svg>
+      <p class="gwt"><span><b>Given</b> an Off-Cycle request arrives</span><span><b>When</b> the request is not a known Off-Cycle type</span><span><b>Then</b> it is rejected</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="An Off-Cycle request reaches a proposed inbound handler that shares the PAR intake pattern. A type check passes known Off-Cycle requests to a Case Manager of the existing Off-Cycle case type, and rejects any other type."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">sends</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">checks</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">known type</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">unknown</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Off-Cycle</text><text class="sub" x="70" y="46">external</text></g><g class="ve-n is-key is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Intake handler</text><text class="sub" x="70" y="46">PAR pattern</text></g><g class="ve-n is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Type check</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Off-Cycle case</text><text class="sub" x="70" y="46">existing type</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Rejected</text><text class="sub" x="70" y="46">unknown type</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>Off-Cycle adds one rule to the PAR pattern: the request must be a known Off-Cycle type, or it is refused.</figcaption>
+  </figure>
+  <p>The Off-Cycle case type exists (<code>PRM_OffCycleRequest</code>, 3,157 rows), and all 3,157 carry an FHNatic case number (Query 2). What counts as a “known Off-Cycle type” is a contract question for <a href="#s01">S01</a>; the ROM does not list the types.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E14-S03 baseline days by work type and days saved: Apex 3 saves 2.0; integration Apex 3 saves 1.8; Apex tests 2 saves 1.5; metadata 1 saves 0.3; developer testing and deploy 4 saves 0.4." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Integration Apex</text><rect class="bb" x="200" y="74" width="120" height="18"/><rect class="bs" x="200" y="74" width="72" height="18"/><text class="t-num" x="330" y="88">3 · 2.5× · saves 1.8</text>
+      <text class="t" x="10" y="118">Apex tests</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="60" height="18"/><text class="t-num" x="290" y="118">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="13.3" height="18"/><text class="t-num" x="250" y="148">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="160" height="18"/><rect class="bs" x="200" y="164" width="14.5" height="18"/><text class="t-num" x="370" y="178">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 12</span>Code and tests are 8 of the 13 days and give 5.3 of the 6.0 days saved; the 4 days of developer testing barely shrink.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 61.5% · AI-eligible share 69.2% · whole-story reduction 46.1% (13 → 7.0 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Shares the pattern from <a href="#s02">S02</a>. Failures go to <a href="#s07">S07</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Based on D-9 and D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, integration Apex for inbound updates, tests, and metadata and permission notes.</dd>
+    <dt>Still needs people</dt><dd>Agreeing the list of Off-Cycle types, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S04 ============ -->
+<section id="s04" data-step="s04">
+  <p class="ve-label caps">Story E14-S04 · CF-22 · FG-14</p>
+  <h2>A provider-change request becomes a case only when the provider matches; otherwise a person picks it up</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> a provider-change request to create the case without retyping, <b>so that</b> provider-change keying in FHNatic can stop</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">7.0 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A valid provider-change request becomes a case.</p></div>
+    <div><h4>Scope</h4><p>Provider Change direct intake.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The volume adapter in CF-10. A request can use both, but the engine is not funded here.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Case, no retyping</h3>
+      <p class="gwt"><span><b>Given</b> a provider-change request arrives</span><span><b>When</b> it passes checks</span><span><b>Then</b> a case exists without retyping</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>No match: listed for a person</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A provider-change request whose provider cannot be matched is rejected and listed for a person." role="img">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">request</text>
+        <path class="ln" d="M80 64 H104"/><rect class="box" x="104" y="44" width="64" height="40" rx="4"/><text class="t" x="136" y="69" text-anchor="middle">match</text>
+        <path class="ln-risk" d="M168 64 H186"/><text class="t-risk" x="190" y="69">0 ✕</text>
+        <text class="t-dim" x="8" y="122">rejected, listed</text></svg>
+      <p class="gwt"><span><b>Given</b> a provider-change request arrives</span><span><b>When</b> the provider cannot be matched</span><span><b>Then</b> the request is rejected and listed for a person</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="A provider-change request reaches a proposed inbound handler. A proposed provider match uses rules that S01 signs. A matched request becomes a Case Manager of the existing Provider Change case type. An unmatched request is rejected and listed on the S07 failure list for a person."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">sends</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">matches</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">matched</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">no match</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Change request</text><text class="sub" x="70" y="46">external</text></g><g class="ve-n is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Intake handler</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-key is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Provider match</text><text class="sub" x="70" y="46">rules from S01</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Change case</text><text class="sub" x="70" y="46">existing type</text></g><g class="ve-n is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">S07 list</text><text class="sub" x="70" y="46">for a person</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>Provider Change is the only form whose check is a match: the case is created only when the request points at a provider PIE already knows.</figcaption>
+  </figure>
+  <p>The Provider Change case type exists (<code>PRM_ProviderChangeRequest</code>, 595 rows, all with an FHNatic case number). Matching rules are proposed until S01 signs them; the ROM does not say which identifier the match uses. The deployed engine has 0 Provider Change config rows (Query 4).</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E14-S04 baseline days by work type and days saved: Apex 3 saves 2.0; integration Apex 3 saves 1.8; Apex tests 2 saves 1.5; metadata 1 saves 0.3; developer testing and deploy 4 saves 0.4." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Integration Apex</text><rect class="bb" x="200" y="74" width="120" height="18"/><rect class="bs" x="200" y="74" width="72" height="18"/><text class="t-num" x="330" y="88">3 · 2.5× · saves 1.8</text>
+      <text class="t" x="10" y="118">Apex tests</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="60" height="18"/><text class="t-num" x="290" y="118">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="13.3" height="18"/><text class="t-num" x="250" y="148">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="160" height="18"/><rect class="bs" x="200" y="164" width="14.5" height="18"/><text class="t-num" x="370" y="178">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 14</span>Same split as Off-Cycle: 6.0 of 13 days saved, and the match logic sits in the Apex and integration Apex lines.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 61.5% · AI-eligible share 69.2% · whole-story reduction 46.1% (13 → 7.0 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Unmatched requests go to <a href="#s07">S07</a>. Volume is CF-10 on <a href="ibx-2027-e06-high-volume.html">E06</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Based on D-9 and D-2. A loose match could open a case on the wrong provider; the rules are signed in S01.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, integration Apex for inbound updates, tests, and metadata and permission notes.</dd>
+    <dt>Still needs people</dt><dd>Approving the match rules, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S05 ============ -->
+<section id="s05" data-step="s05">
+  <p class="ve-label caps">Story E14-S05 · CF-22 · FG-14</p>
+  <h2>Non-Par and Ancillary Assessment requests each become the right kind of case, or are refused rather than misfiled</h2>
+  <div class="story">
+    <p><b>As a</b> Ancillary Cred Specialist, <b>I want</b> Non-Par and Ancillary Assessment requests to create cases without retyping, <b>so that</b> those two forms leave manual keying as well</p>
+    <p><span class="chip">Ancillary Cred Specialist</span> <span class="chip">21 d baseline</span> <span class="chip">10.6 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Each of those forms creates a case of the right kind, or is rejected.</p></div>
+    <div><h4>Scope</h4><p>Non-Par and Ancillary Assessments only.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Other ancillary forms hidden inside “etc”.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Right kind of case</h3>
+      <p class="gwt"><span><b>Given</b> a Non-Par or Ancillary Assessment request arrives</span><span><b>When</b> it passes checks</span><span><b>Then</b> the right kind of case exists without retyping</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Ambiguous: rejected</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A request whose form type is ambiguous is rejected rather than filed as the wrong case." role="img">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">request</text>
+        <path class="ln-risk" d="M80 56 H100 V30 H118"/><text class="t-risk" x="122" y="35">Non-Par ?</text>
+        <path class="ln-risk" d="M80 72 H100 V98 H118"/><text class="t-risk" x="122" y="103">Ancillary ?</text>
+        <text class="t-dim" x="8" y="122">ambiguous: rejected</text></svg>
+      <p class="gwt"><span><b>Given</b> a Non-Par or Ancillary Assessment request arrives</span><span><b>When</b> the form type is ambiguous</span><span><b>Then</b> the request is rejected rather than filed as the wrong case</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 336" role="img" aria-label="Non-Par and Ancillary Assessment requests reach a proposed form-type check that shares the intake pattern. A clear Non-Par request becomes a Non-Par case; QA has two Non-Par case types. A clear assessment request becomes a case of the existing Ancillary Assessment type. An ambiguous request is rejected."><g><path class="ve-e" d="M156 48H350V136"/></g><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">sends</text></g><g><path class="ve-e is-hot" d="M420 168H614V80"/></g><g><path class="ve-e is-hot" d="M420 168H614V256"/></g><g><path class="ve-e is-async" d="M350 200V256"/><text class="ve-el r" x="358" y="233">ambiguous</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Non-Par</text><text class="sub" x="70" y="46">external</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Ancillary</text><text class="sub" x="70" y="46">assessment</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Type check</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Rejected</text><text class="sub" x="70" y="46">type unclear</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Non-Par case</text><text class="sub" x="70" y="46">2 types exist</text></g><g class="ve-n" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Ancillary case</text><text class="sub" x="70" y="46">existing type</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 15</span>Two forms share one check whose job is to refuse rather than guess, because a request filed as the wrong kind of case is harder to undo than one that is rejected.</figcaption>
+  </figure>
+  <p>The Ancillary Assessment case type exists (<code>PRM_AncillaryAssessment</code>, 315 rows; a separate re-assessment type has 1,089). Non-Par is ambiguous in the org itself: <code>PRM_NonParticipationRequest</code> (1,353) and <code>PRM_NonParClaimsRequest</code> (12,681) both exist, and the ROM does not say which one “Non-Par” means. The story adds 2 LWC days; the ROM does not say what the screen is.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E14-S05 baseline days by work type and days saved: Apex 4 saves 2.7; integration Apex 5 saves 3.0; Apex tests 3 saves 2.3; LWC 2 saves 1.3; metadata 2 saves 0.7; developer testing and deploy 5 saves 0.5." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="160" height="18"/><rect class="bs" x="200" y="44" width="106.7" height="18"/><text class="t-num" x="370" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="88">Integration Apex</text><rect class="bb" x="200" y="74" width="200" height="18"/><rect class="bs" x="200" y="74" width="120" height="18"/><text class="t-num" x="410" y="88">5 · 2.5× · saves 3.0</text>
+      <text class="t" x="10" y="118">Apex tests</text><rect class="bb" x="200" y="104" width="120" height="18"/><rect class="bs" x="200" y="104" width="90" height="18"/><text class="t-num" x="330" y="118">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="10" y="148">Lightning (LWC)</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="53.3" height="18"/><text class="t-num" x="290" y="148">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="178">Metadata</text><rect class="bb" x="200" y="164" width="80" height="18"/><rect class="bs" x="200" y="164" width="26.7" height="18"/><text class="t-num" x="290" y="178">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="208">Dev SIT and deploy</text><rect class="bb" x="200" y="194" width="200" height="18"/><rect class="bs" x="200" y="194" width="18.2" height="18"/><text class="t-num" x="410" y="208">5 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 16</span>The largest story saves the most: 10.4 of 21 days, because two-thirds of it is code and tests.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 66.7% · AI-eligible share 76.2% · whole-story reduction 49.4% (21 → 10.6 days, 168 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a>. Failures go to <a href="#s07">S07</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Based on D-9 and D-2. Ancillary Cred Specialist is the persona for the assessment form; Non-Par may also involve PDM. The story uses Ancillary Cred Specialist as the primary. Do not generalize to unnamed forms.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, integration Apex for inbound updates, tests, Lightning components and shared layout, and metadata and permission notes.</dd>
+    <dt>Still needs people</dt><dd>Deciding which Non-Par case type is meant, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S06 ============ -->
+<section id="s06" data-step="s06">
+  <p class="ve-label caps">Story E14-S06 · CF-22 · FG-14</p>
+  <h2>Universal gets an intake only after D-9 names the form; until then its 13 days stay visible as risk</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the Universal form, once we know which form that name means, to create a case without retyping, <b>so that</b> that named form is not left on FHNatic by accident</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">7.0 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>If Universal is identified, a valid request creates a case. If it is not identified, this story stops.</p></div>
+    <div><h4>Scope</h4><p>Only the form D-9 confirms as Universal.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>A universal intake platform for every form.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Identified: case created</h3>
+      <p class="gwt"><span><b>Given</b> Universal has been identified in the spike</span><span><b>When</b> a valid request arrives</span><span><b>Then</b> a case exists without retyping</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>Unidentified: no intake</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="While Universal is still unidentified, no intake is built and the gap is explicit." role="img">
+        <rect class="box-off" x="8" y="44" width="96" height="40" rx="4"/><text class="t-dim" x="56" y="69" text-anchor="middle">Universal ?</text>
+        <path class="ln-risk" d="M104 64 H140"/>
+        <text class="t-risk" x="146" y="69">✕ no intake</text>
+        <text class="t-dim" x="8" y="122">gap stays explicit</text></svg>
+      <p class="gwt"><span><b>Given</b> Universal has been identified in the spike</span><span><b>When</b> Universal is still unidentified</span><span><b>Then</b> no intake is built and the gap is explicit</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="The D-9 answer from the product owner names the Universal form in the spike, which unblocks a proposed inbound handler. A valid request then becomes a Case Manager; which case type is not known. If D-9 does not name the form, no intake is built and the gap stays explicit."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">names</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">unblocks</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">valid</text></g><g><path class="ve-e is-async" d="M86 80V136"/><text class="ve-el r" x="94" y="113">no answer</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">D-9 answer</text><text class="sub" x="70" y="46">product owner</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Form named</text><text class="sub" x="70" y="46">in the spike</text></g><g class="ve-n is-key is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Intake handler</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Universal case</text><text class="sub" x="70" y="46">type unknown</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Not identified</text><text class="sub" x="70" y="46">nothing built</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 17</span>S06 is a build blocked on a name: the handler is the same pattern as the others, but nobody may guess which form it serves.</figcaption>
+  </figure>
+  <p>Nothing in QA is a Universal form: no case type, no guided flow (Queries 1 and 6). The only match is a Form Type value ending in “Universal” on 298 Case Managers (Query 3), which reads as a plan-and-application type, not a form. That is one candidate for D-9, not an answer; we did not verify it.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E14-S06 baseline days by work type and days saved: Apex 3 saves 2.0; integration Apex 3 saves 1.8; Apex tests 2 saves 1.5; metadata 1 saves 0.3; developer testing and deploy 4 saves 0.4." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="120" height="18"/><rect class="bs" x="200" y="44" width="80" height="18"/><text class="t-num" x="330" y="58">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="88">Integration Apex</text><rect class="bb" x="200" y="74" width="120" height="18"/><rect class="bs" x="200" y="74" width="72" height="18"/><text class="t-num" x="330" y="88">3 · 2.5× · saves 1.8</text>
+      <text class="t" x="10" y="118">Apex tests</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="60" height="18"/><text class="t-num" x="290" y="118">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="40" height="18"/><rect class="bs" x="200" y="134" width="13.3" height="18"/><text class="t-num" x="250" y="148">1 · 1.5× · saves 0.3</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="160" height="18"/><rect class="bs" x="200" y="164" width="14.5" height="18"/><text class="t-num" x="370" y="178">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 18</span>The 13 days are sized like Off-Cycle, but they are at risk as a whole: if D-9 names no form, none of them is spent.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 61.5% · AI-eligible share 69.2% · whole-story reduction 46.1% (13 → 7.0 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s01">S01</a> and D-9. Failures go to <a href="#s07">S07</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-9. Confidence is Low because the form is unnamed. Based on D-2. Do not guess the form.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, integration Apex for inbound updates, tests, and metadata and permission notes.</dd>
+    <dt>Still needs people</dt><dd>The product owner naming the form, then end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ S07 ============ -->
+<section id="s07" data-step="s07">
+  <p class="ve-label caps">Story E14-S07 · CF-22 · FG-14</p>
+  <h2>A request that fails direct intake waits on a list with its reason until a PDM Specialist keys it or rejects it</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> requests that fail direct intake parked for a person, with the reason, <b>so that</b> a failed request is not silently dropped and not half-keyed</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">5 d baseline</span> <span class="chip">2.8 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Failed requests sit on a work list until a specialist keys or rejects them.</p></div>
+    <div><h4>Scope</h4><p>The failure queue for the named forms.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The LexisNexis exception queue, except for a possible shared list reported as overlap.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Request and reason visible</h3>
+      <p class="gwt"><span><b>Given</b> a direct request fails checks</span><span><b>When</b> the PDM Specialist opens the failure list</span><span><b>Then</b> the request and the reason are visible</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Rejected: off the list, no case</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="When the specialist rejects a failed request, it leaves the list and no case is created." role="img">
+        <rect class="box" x="8" y="44" width="72" height="40" rx="4"/><text class="t" x="44" y="69" text-anchor="middle">list</text>
+        <path class="ln-risk" d="M80 64 H112"/><text class="t-risk" x="96" y="40" text-anchor="middle">✕</text>
+        <rect class="box-off" x="112" y="44" width="72" height="40" rx="4"/><text class="t-dim" x="148" y="69" text-anchor="middle">case</text>
+        <text class="t-dim" x="8" y="122">rejected: no case</text></svg>
+      <p class="gwt"><span><b>Given</b> a direct request fails checks</span><span><b>When</b> the specialist rejects it</span><span><b>Then</b> it leaves the list and no case is created</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="A request that fails checks in S02 to S06 is parked on a proposed failure list shown in a proposed Lightning component. The PDM Specialist sees the request and its reason. Keying it reuses case creation from the intake stories; rejecting it removes it from the list and no case is created."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">parked on</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">shows</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">keys it</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">rejects</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Failed request</text><text class="sub" x="70" y="46">from S02–S06</text></g><g class="ve-n is-key is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Failure list</text><text class="sub" x="70" y="46">proposed LWC</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">PDM Specialist</text><text class="sub" x="70" y="46">sees reason</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Keyed case</text><text class="sub" x="70" y="46">reused create</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Rejected</text><text class="sub" x="70" y="46">no case</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 19</span>Every failure ends in one of two closed states, keyed or rejected, so no request is silently dropped and none is half-keyed.</figcaption>
+  </figure>
+  <p>No queue named for intake, FHNatic, exceptions or direct intake exists in QA (Query 7), and E15 found none for LexisNexis. Whether the list is a Salesforce queue, a custom object, or reuses an existing staging object is not decided in the ROM. A shared list with <a href="ibx-2027-e15-lexisnexis.html">E15-S04</a> is about 5 days of list chrome, reported and not netted.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 136" aria-label="E14-S07 baseline days by work type and days saved: Apex 1 saves 0.7; LWC 2 saves 1.3; developer testing and deploy 2 saves 0.2." role="img">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="40" height="18"/><rect class="bs" x="200" y="44" width="26.7" height="18"/><text class="t-num" x="250" y="58">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="88">Lightning (LWC)</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="53.3" height="18"/><text class="t-num" x="290" y="88">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="118">Dev SIT and deploy</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="7.3" height="18"/><text class="t-num" x="290" y="118">2 · 1.1× · saves 0.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 20</span>The list screen is most of the saving: 1.3 of the 2.2 days saved come from the Lightning component.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level Medium · custom-code share 60.0% · AI-eligible share 60.0% · whole-story reduction 43.6% (5 → 2.8 days, 40 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#s02">S02</a>; also receives failures from <a href="#s03">S03</a> to <a href="#s06">S06</a>. Possible shared list with E15-S04 on <a href="ibx-2027-e15-lexisnexis.html">E15</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>Overlap with the LexisNexis queue is about 5 days of list chrome, reported not netted. Based on D-2.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, and scaffolding Lightning components and shared layout.</dd>
+    <dt>Still needs people</dt><dd>Deciding who sees the list, what “rejected” means for the sender, and business acceptance.</dd>
+  </dl>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">Effort roll-up</p>
+  <h2>Code and tests carry 33 of the 39.8 days saved; 23 days of developer testing barely shrink</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 350" aria-label="E14 baseline days by work type and days saved. Developer testing and deploy 23, saves 2.1. Integration Apex 18, saves 10.8. Apex 17, saves 11.3. Apex tests 11, saves 8.3. Metadata 7, saves 2.3. Business decisions 5, saves 0. LWC 4, saves 2.7. Tech docs 3, saves 2.0. MuleSoft 1, saves 0.3." role="img" style="--ve-min: 858px">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="430" y="16" width="34" height="16"/><text class="t-dim" x="472" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Dev testing and deploy</text><rect class="bb" x="260" y="60" width="345" height="18"/><rect class="bs" x="260" y="60" width="31.4" height="18"/><text class="t-num" x="615" y="74">23 · 1.1× · saves 2.1</text>
+      <text class="t" x="20" y="106">Integration Apex</text><rect class="bb" x="260" y="92" width="270" height="18"/><rect class="bs" x="260" y="92" width="162" height="18"/><text class="t-num" x="540" y="106">18 · 2.5× · saves 10.8</text>
+      <text class="t" x="20" y="138">Apex</text><rect class="bb" x="260" y="124" width="255" height="18"/><rect class="bs" x="260" y="124" width="170" height="18"/><text class="t-num" x="525" y="138">17 · 3.0× · saves 11.3</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="260" y="156" width="165" height="18"/><rect class="bs" x="260" y="156" width="123.8" height="18"/><text class="t-num" x="435" y="170">11 · 4.0× · saves 8.3</text>
+      <text class="t" x="20" y="202">Metadata</text><rect class="bb" x="260" y="188" width="105" height="18"/><rect class="bs" x="260" y="188" width="35" height="18"/><text class="t-num" x="375" y="202">7 · 1.5× · saves 2.3</text>
+      <text class="t" x="20" y="234">Business decisions</text><rect class="bb" x="260" y="220" width="75" height="18"/><text class="t-num" x="345" y="234">5 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="266">Lightning (LWC)</text><rect class="bb" x="260" y="252" width="60" height="18"/><rect class="bs" x="260" y="252" width="40" height="18"/><text class="t-num" x="330" y="266">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="298">Tech docs</text><rect class="bb" x="260" y="284" width="45" height="18"/><rect class="bs" x="260" y="284" width="30" height="18"/><text class="t-num" x="315" y="298">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="20" y="330">MuleSoft</text><rect class="bb" x="260" y="316" width="15" height="18"/><rect class="bs" x="260" y="316" width="5" height="18"/><text class="t-num" x="285" y="330">1 · 1.5× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 21</span>Apex, integration Apex, Apex tests and Lightning are 50 of the 89 days but give 33.1 of the 39.8 days saved; developer integration testing, 23 days, shrinks by about 2.1.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 900 256" aria-label="Per-story baseline and days saved: S01 8 days, saves 2.0; S02 16, saves 7.3; S03 13, saves 6.0; S04 13, saves 6.0; S05 21, saves 10.4; S06 13, saves 6.0; S07 5, saves 2.2." role="img" style="--ve-min: 772px">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">S01 contract</text><rect class="bb" x="200" y="44" width="128" height="18"/><rect class="bs" x="200" y="44" width="32" height="18"/><text class="t-num" x="338" y="58">8 → 6.0 · saves 2.0</text>
+      <text class="t" x="10" y="88">S02 PAR</text><rect class="bb" x="200" y="74" width="256" height="18"/><rect class="bs" x="200" y="74" width="116.2" height="18"/><text class="t-num" x="466" y="88">16 → 8.7 · saves 7.3</text>
+      <text class="t" x="10" y="118">S03 Off-Cycle</text><rect class="bb" x="200" y="104" width="208" height="18"/><rect class="bs" x="200" y="104" width="96" height="18"/><text class="t-num" x="418" y="118">13 → 7.0 · saves 6.0</text>
+      <text class="t" x="10" y="148">S04 Provider Chg</text><rect class="bb" x="200" y="134" width="208" height="18"/><rect class="bs" x="200" y="134" width="96" height="18"/><text class="t-num" x="418" y="148">13 → 7.0 · saves 6.0</text>
+      <text class="t" x="10" y="178">S05 Non-Par, Anc.</text><rect class="bb" x="200" y="164" width="336" height="18"/><rect class="bs" x="200" y="164" width="165.9" height="18"/><text class="t-num" x="546" y="178">21 → 10.6 · saves 10.4</text>
+      <text class="t" x="10" y="208">S06 Universal</text><rect class="bb" x="200" y="194" width="208" height="18"/><rect class="bs" x="200" y="194" width="96" height="18"/><text class="t-num" x="418" y="208">13 → 7.0 · saves 6.0</text>
+      <text class="t" x="10" y="238">S07 failure list</text><rect class="bb" x="200" y="224" width="80" height="18"/><rect class="bs" x="200" y="224" width="34.9" height="18"/><text class="t-num" x="290" y="238">5 → 2.8 · saves 2.2</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 22</span>The five form intakes all save 45–49%; only the contract, mostly decisions, saves as little as a quarter.</figcaption>
+  </figure>
+  <p>The epic goes from <b>89 to 49.19 days</b>, saving 39.81 (44.7%). The five intakes share one pattern, so most of the saving is drafted Apex and tests that a person then reviews. The model does not net the E15 overlap against these days, and it does not discount S06 even though its build may never start.</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org-specific configuration, credentials and endpoint checks, OmniStudio activation where it remains, end-to-end testing, production deployment and business acceptance. This is not autonomous delivery. Business UAT is outside these days (D-2).</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">Dependencies and schedule</p>
+  <h2>E14 waits only on its own contract; volume belongs to E06 and the shared list to E15</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 843px; --max: 1278px" viewBox="0 0 983 216" role="img" aria-label="D-9 answers the S01 contract, which gates the E14 intakes in Q2 and Q3. The intakes feed the S07 failure list in Q4. Large PAR, Off-Cycle and Provider Change volume is carried by E06 on its own budget. The S07 list and the E15-S04 queue may share about 5 days of list chrome, reported and not netted."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">answers</text></g><g><path class="ve-e is-hot" d="M420 48H544"/><text class="ve-el" x="482" y="39">gates</text></g><g><path class="ve-e" d="M684 48H808"/><text class="ve-el" x="746" y="39">feeds</text></g><g><path class="ve-e is-async" d="M614 136V80"/><text class="ve-el r" x="622" y="113">carries volume</text></g><g><path class="ve-e is-async" d="M878 80V136"/><text class="ve-el r" x="886" y="113">~5 d chrome</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">D-9</text><text class="sub" x="70" y="46">open</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">S01 contract</text><text class="sub" x="70" y="46">Q1 · 8 d</text></g><g class="ve-n is-key is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E14 intakes</text><text class="sub" x="70" y="46">Q2–Q3</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">S07 list</text><text class="sub" x="70" y="46">Q4</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E06 volume</text><text class="sub" x="70" y="46">own budget</text></g><g class="ve-n" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E15-S04 queue</text><text class="sub" x="70" y="46">E15 budget</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 23</span>No other epic must finish before E14 starts; E06 and E15 sit beside it with their own budgets.</figcaption>
+  </figure>
+  <figure>
+    <svg class="ve-bars" viewBox="0 0 240 108" role="img" aria-label="E14 expected days by quarter in the delivery timeline: Q1 8.0, Q2 18.0, Q3 18.19, Q4 5.0"><text y="12">Q1</text><rect x="84" y="5" width="40" height="14" rx="2"/><text x="132" y="12">8d</text><text y="40">Q2</text><rect x="84" y="33" width="90" height="14" rx="2"/><text x="182" y="40">18d</text><text y="68">Q3</text><rect class="hot" x="84" y="61" width="90.95" height="14" rx="2"/><text x="182.95" y="68">18.19d</text><text y="96">Q4</text><rect x="84" y="89" width="25" height="14" rx="2"/><text x="117" y="96">5d</text></svg>
+    <figcaption><span class="fig-n">Fig. 24</span>The timeline puts the contract in Q1 (“E14 intake contract (D-9)”), PAR in Q2, the remaining forms in Q3 and the failure queue in Q4.</figcaption>
+  </figure>
+  <p>The quarter cells sum to 49.19 but do not follow the stories. Q1 holds 8.00, which is S01’s baseline, not its 6.00 AI-assisted days; Q2 holds 18.00 against 8.74 for S02; Q3 holds 18.19 against 31.63 for S03 to S06; Q4 holds 5.00, S07’s baseline, not its 2.82. We report this and do not correct it.</p>
+  <div class="means">
+    <div><h4>Foundation</h4><p>FG-14 is CF-22’s feature group. The ROM lists no shared foundation that E14 consumes. It does not rebuild the async engine (Definition of done).</p></div>
+    <div><h4>Overlap, not netted</h4><p>The CF-22 failure list and the CF-23 exception queue: about 5 days, reported. Each row keeps its days.</p></div>
+    <div><h4>Kept apart</h4><p>LexisNexis is <a href="ibx-2027-e15-lexisnexis.html">E15</a>, joined only by the decision to leave FHNatic. Volume for PAR, Off-Cycle and Provider Change is <a href="ibx-2027-e06-high-volume.html">E06</a>; those flows have 0 engine config rows today.</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">Risks</p>
+  <h2>The real risks are an unnamed form, a wrong-kind case, and a large PAR load arriving before E06 is ready</h2>
+  <div class="ve-table"><table>
+    <caption>E14 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">Universal is never named</span></td><td><a href="#s06">S06</a> does not start; its 13 days stay visible as risk. The only org match is a Form Type value, not a form.</td></tr>
+      <tr><td><span class="chip risk">A request is filed as the wrong kind of case</span></td><td><a href="#s05">S05</a> rejects an ambiguous form type. QA has two Non-Par case types, so the contract must say which one.</td></tr>
+      <tr><td><span class="chip risk">Large PAR volume overloads intake</span></td><td>Volume is CF-10 on <a href="ibx-2027-e06-high-volume.html">E06</a>; no named form has engine config today. The inbound design caps calls and buffers in MuleSoft.</td></tr>
+      <tr><td><span class="chip warn">Scope creeps to “etc”</span></td><td>D-9 keeps unnamed forms out; only six named forms are sized.</td></tr>
+      <tr><td><span class="chip warn">Half-created cases</span></td><td>Each intake rejects with no case left behind (<a href="#s02">S02</a> AC 2), and <a href="#s07">S07</a> parks the request.</td></tr>
+      <tr><td><span class="chip warn">A case opens on the wrong provider</span></td><td><a href="#s04">S04</a> lists unmatched requests for a person; the match rules are signed in S01.</td></tr>
+      <tr><td><span class="chip warn">Names in the design do not match the org</span></td><td>The inbound design uses <code>PRM_</code> engine names; the deployed engine is <code>HVP_</code> (D-16), and the <code>PRM_</code> intake classes are not deployed.</td></tr>
+      <tr><td><span class="chip warn">External calendar time</span></td><td>Waiting on the sending system and MuleSoft environments is not in the 89 days (D-2).</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance.</b> None: July has no equivalent for direct intake that removes FHNatic keying, so CF-22 is “not directly comparable” and carries no size flag. <b>Lower bound:</b> CF-22 is not marked a lower bound; S01 and S06 are rated Low confidence.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">Decisions</p>
+  <h2>One logged decision names CF-22, and it decides whether 13 of the 89 days are ever spent</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. D-9 names CF-22 and is due before <a href="#s06">S06</a>. D-1 and D-2 apply to every row; D-2 is cited on all seven stories.</p>
+  <div class="asks">
+    <fieldset class="ask" id="ask-d9" data-ask="d9"><legend class="ask-n">Question <b>1</b> of 5</legend><p class="ask-q">D-9 (product owner, before E14-S06): what is Universal, and does “etc” add forms?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d9" value="named"><span class="opt-body"><span class="opt-label">Universal is one form we will name; “etc” is out</span></span></label><label class="opt"><input type="radio" name="d9" value="formtype"><span class="opt-body"><span class="opt-label">Universal is the existing Form Type value; confirm the form behind it</span></span></label><label class="opt"><input type="radio" name="d9" value="drop"><span class="opt-body"><span class="opt-label">No Universal form; drop S06</span></span></label><label class="opt"><input type="radio" name="d9" value="etc"><span class="opt-body"><span class="opt-label">“etc” adds forms; re-size CF-22</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d2" data-ask="d2"><legend class="ask-n">Question <b>2</b> of 5</legend><p class="ask-q">D-2 (delivery lead): are business UAT and sending-system calendar time outside the 89 days?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d2" value="out"><span class="opt-body"><span class="opt-label">Yes, both are outside</span></span></label><label class="opt"><input type="radio" name="d2" value="in"><span class="opt-body"><span class="opt-label">No, add them to E14</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d1" data-ask="d1"><legend class="ask-n">Question <b>3</b> of 5</legend><p class="ask-q">D-1 (delivery lead): is the 89 a traditional estimate, so AI savings apply?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d1" value="trad"><span class="opt-body"><span class="opt-label">Yes, traditional; 49.2 days expected</span></span></label><label class="opt"><input type="radio" name="d1" value="ai"><span class="opt-body"><span class="opt-label">No, it already assumes AI; plan on 89</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-nonpar" data-ask="nonpar"><legend class="ask-n">Question <b>4</b> of 5</legend><p class="ask-q">Scope question, not in the log: which case type is “Non-Par”?</p><div class="ask-opts"><label class="opt"><input type="radio" name="nonpar" value="part"><span class="opt-body"><span class="opt-label">Non-participation request</span></span></label><label class="opt"><input type="radio" name="nonpar" value="claims"><span class="opt-body"><span class="opt-label">Non-par claims request</span></span></label><label class="opt"><input type="radio" name="nonpar" value="both"><span class="opt-body"><span class="opt-label">Both</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-share" data-ask="share"><legend class="ask-n">Question <b>5</b> of 5</legend><p class="ask-q">Scope question, not in the log: share the failure list with E15?</p><div class="ask-opts"><label class="opt"><input type="radio" name="share" value="share"><span class="opt-body"><span class="opt-label">Share list chrome with E15-S04</span></span></label><label class="opt"><input type="radio" name="share" value="separate"><span class="opt-body"><span class="opt-label">Keep separate lists</span></span></label></div></fieldset>
+  </div>
+  <div class="means">
+    <div><h3>What we verified, 11 Nov 2026</h3><ul>
+      <li>Case types exist for PAR, Off-Cycle, Provider Change, Non-Par (two types) and Ancillary Assessment; none for Universal.</li>
+      <li>28,769 of 28,777 Case Managers of the five single-form types carry an FHNatic case number.</li>
+      <li>Each active guided flow for those forms has an FHNatic case number element.</li>
+      <li>0 of 35 engine config rows cover a named form.</li>
+      <li>No deployed intake, inbound or FHNatic Apex besides the Practitioner Creation JSON intake; no source REST resource for cases.</li>
+      <li>No guided flow, case type or queue named Universal, intake or exception.</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>Who keys requests from FHNatic today, how long it takes, and how many arrive per month.</li>
+      <li>Whether the “Universal” Form Type value is the form CF-22 means.</li>
+      <li>Which Non-Par case type the sheet means.</li>
+      <li>Any MuleSoft assets or a sending system’s payload; they sit outside the org.</li>
+      <li>The FHNatic element type in every flow; we confirmed text input on Off-Cycle only.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_14_Direct_PIE_Intake_ROM.md</code> (checked 2026-11-11) — stories, personas, acceptance outcomes, work types, days.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> row CF-22 and <code>_rom_lib.py</code> CF-22 entry (checked 2026-11-11) — sheet wording, 3XL size, PASS, “not directly comparable”.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-ups, work-type split and expected days per story.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code> (checked 2026-11-11) — named-forms gate and the 5-day overlap with CF-23.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md</code> (checked 2026-11-11) — D-1, D-2, D-9, D-16 and the CF-22 interpretation.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md</code> (checked 2026-11-11) — quarter cells and E14 days per quarter.</p>
+  <p><code>docs/implementation-plan/PRM_Inbound_Case_Integration_Architecture.md</code> (checked 2026-11-11) — the inbound case architecture the ROM names as reference.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E14.md</code> Queries 1–8 (checked 2026-11-11) — case types, FHNatic case numbers, Form Type values, engine config, Apex, guided flows, queues.</p>
+  <p><code>force-app/main/default/objects/IndividualApplication/fields/PRM_FHNaticCaseNumber__c.field-meta.xml</code>, the five active named-form OmniScripts under <code>force-app/main/default/omniScripts/</code>, <code>classes/HVP_JsonJobUploadService.cls</code>, <code>classes/PRM_OmniParFormIntake.cls</code> and <code>classes/PRM_IntegrationSetup.cls</code> (checked 2026-11-11). <code>scripts/dependency-graph/sf_deps.py</code> callers resolved <code>HVP_JsonJobUploadService</code> and <code>HVP_CaseService</code>; it could not resolve the source-only <code>PRM_</code> classes or the field.</p>
+  <p>All effort figures are planning numbers. Counts come from the QA org and include test data. This page uses no invented data. Internal draft; not for publication.</p>
+</section>
+</main>
+<script data-ve-kit>
+// Reader replies, shared by kit pages and plan pages: the note popover, the selection buttons, and sending one reply
+// to the agent. Kit pages turn on page replies with veReply.page(); plan.js builds its own response on the same parts.
+// Nothing shows until the reader selects words or clicks a figure part, and nothing prints.
+window.veReply ??= (() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) k.startsWith("on") ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v === true ? "" : v);
+    el.append(...kids.flat().filter((k) => k != null && k !== false));
+    return el;
+  };
+  document.head.append(h("style", { "data-ve-reply": "" }, `
+.ve-bar { position: fixed; right: var(--s-5); bottom: calc(var(--s-5) + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; gap: var(--s-2); }
+.ve-bar button { padding: var(--s-3) var(--s-4); box-shadow: 0 8px 24px var(--lift); }
+.ve-bar .respond { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.ve-bar .respond .n { margin-left: var(--s-2); padding: 0 var(--s-2); border-radius: var(--r-1); background: var(--accent); color: var(--bg); }
+dialog.ve-respond { margin: auto; width: min(46rem, 94vw); max-height: 88vh; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 24px 64px var(--lift); }
+dialog.ve-respond::backdrop { background: rgb(5 10 16 / .55); }
+.r-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: 88vh; }
+.r-head, .r-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
+.r-head { border-bottom: 1px solid var(--border); } .r-foot { border-top: 1px solid var(--border); }
+.r-head h2 { font-size: var(--t-lead); margin-right: auto; }
+.r-body { overflow: auto; padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-5); align-content: start; }
+.r-sec { display: grid; gap: var(--s-2); }
+.r-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: baseline; width: 100%; text-align: left; font: var(--t-small)/1.4 var(--font-body); padding: var(--s-2) var(--s-3); background: var(--bg); border: 1px solid var(--border); }
+.r-row .k { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row small { display: block; color: var(--text-dim); font-size: var(--t-label); font-family: var(--font-mono); }
+.r-row .st { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row .acts { display: flex; gap: var(--s-2); }
+.r-md { font: var(--t-label)/1.55 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-1); padding: var(--s-3) var(--s-4); max-height: 18rem; overflow: auto; color: var(--text-dim); }
+.r-foot .sp { flex: 1; }
+.r-foot .primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.r-foot .danger { color: var(--risk); }
+.ve-pop { position: absolute; z-index: 30; width: min(22rem, 92vw); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 12px 32px var(--lift); padding: var(--s-3); display: grid; gap: var(--s-2); }
+.ve-pop .ref { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ve-pop q { font-size: var(--t-small); color: var(--text); }
+.ve-pop textarea, .r-row textarea { width: 100%; min-height: 5rem; resize: vertical; font: var(--t-small)/1.5 var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); }
+.ve-pop .row { display: flex; gap: var(--s-2); justify-content: flex-end; }
+.ve-sel { position: absolute; z-index: 30; font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+div.ve-sel { display: flex; gap: var(--s-1); padding: 0; box-shadow: none; } div.ve-sel button { font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+.ve-toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 40; background: var(--text); color: var(--bg); font: 600 var(--t-small) var(--font-mono); padding: var(--s-2) var(--s-4); border-radius: var(--r-1); }
+@media (max-width: 40rem) { .ve-bar { left: var(--s-4); right: var(--s-4); } .ve-bar button { flex: 1; } }
+@media print { .ve-bar, .ve-sel, .ve-pop, .ve-toast, dialog.ve-respond { display: none !important; } }
+`));
+
+  const toast = (msg) => { const t = h("div", { class: "ve-toast", role: "status" }, msg); document.body.append(t); setTimeout(() => t.remove(), 1800); };
+  // only a page Pi opened in Glimpse has someone listening; anywhere else the reply is copied
+  const canSend = () => !!$("[data-send-back]") && typeof window.glimpse?.send === "function";
+  async function deliver(msg) {
+    if (canSend()) { window.glimpse.send({ type: "visual-explainer:response", ...msg }); toast("Sent to the agent"); return "sent"; }
+    try { await navigator.clipboard.writeText(msg.markdown); } catch {
+      const ta = h("textarea"); ta.value = msg.markdown; document.body.append(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { /* reported below */ }
+      ta.remove();
+      // nothing reached the clipboard: say so, and keep what the reader wrote
+      if (!ok) { toast("Copy failed. Select the text above and copy it"); return "failed"; }
+    }
+    toast("Copied. Paste it to the agent.");
+    return "copied";
+  }
+
+  /* one note popover at a time: a comment, or a question for the agent */
+  let pop = null;
+  const closePop = () => { pop?.remove(); pop = null; };
+  function note({ rect, ref, quote, ask, onSave }) {
+    closePop();
+    const ta = h("textarea", { "aria-label": ask ? "Question" : "Comment", placeholder: ask ? "Question for the agent…" : "Comment for the agent…" });
+    const saveIt = () => { const text = ta.value.trim(); closePop(); onSave(text); };
+    pop = h("div", { class: "ve-pop", role: "dialog", "aria-label": ask ? "Ask a question" : "Add a comment" },
+      h("p", { class: "ref" }, ref), quote ? h("q", {}, quote) : null, ta,
+      h("p", { class: "row" }, h("button", { type: "button", onclick: closePop }, "Cancel"), h("button", { type: "button", onclick: saveIt }, "Save")));
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveIt(); if (e.key === "Escape") closePop(); });
+    document.body.append(pop);
+    pop.style.left = `${Math.max(8, Math.min(rect.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8))}px`;
+    pop.style.top = `${rect.bottom + scrollY + 8}px`;
+    ta.focus({ preventScroll: true });
+  }
+  document.addEventListener("pointerdown", (e) => { if (pop && !pop.contains(e.target)) closePop(); }, true);
+
+  /* the reply dialog: what the reader made, the markdown that goes back, and Send to agent (or Copy) */
+  let dialog = null;
+  const close = () => dialog?.close();
+  const isOpen = () => !!pop || !!dialog?.open;
+  function sheet({ title, copy, body, md, foot, send }) {
+    closePop();
+    dialog ??= document.body.appendChild(h("dialog", { class: "ve-respond", "aria-labelledby": "ve-r-title" }));
+    const back = canSend();
+    const btn = h("button", { type: "button", class: "primary", onclick: send }, back ? "Send to agent" : copy);
+    dialog.replaceChildren(h("div", { class: "r-wrap" },
+      h("header", { class: "r-head" }, h("h2", { id: "ve-r-title" }, title), h("button", { type: "button", onclick: close }, "Close")),
+      h("div", { class: "r-body" }, body, h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, back ? "Sent to the agent" : "Paste this to the agent"), md)),
+      h("footer", { class: "r-foot" }, foot, h("span", { class: "sp" }), btn)));
+    if (!dialog.open) dialog.showModal();
+    btn.focus();
+  }
+
+  /* selected words in <main> get one button per label; pick(i, { rect, node, quote }) runs on a click */
+  function onSelect({ labels, blocked, pick }) {
+    let selBtn = null, selTimer;
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(() => {
+        selBtn?.remove(); selBtn = null;
+        const sel = getSelection();
+        if (!sel || sel.isCollapsed || blocked() || pop) return;
+        const quote = sel.toString().trim().replace(/\s+/g, " ");
+        if (quote.length < 2 || quote.length > 400) return;
+        const range = sel.getRangeAt(0);
+        const inside = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+        // text in a UI mock lives in a shadow root; its host is what sits in the page
+        const node = inside.getRootNode() instanceof ShadowRoot ? inside.getRootNode().host : inside;
+        if (!node.closest("main") || node.closest("textarea, input, .ve-pop")) return;
+        const rect = range.getBoundingClientRect();
+        const button = (label, i) => {
+          const b = h("button", { type: "button", class: labels.length === 1 ? "ve-sel" : null }, label);
+          b.addEventListener("pointerdown", (e) => e.preventDefault());
+          b.addEventListener("click", () => { selBtn.remove(); selBtn = null; pick(i, { rect, node, quote }); sel.removeAllRanges(); });
+          return b;
+        };
+        selBtn = labels.length === 1 ? button(labels[0], 0) : h("div", { class: "ve-sel" }, labels.map(button));
+        selBtn.style.left = `${rect.left + scrollX}px`;
+        selBtn.style.top = `${rect.top + scrollY - 36}px`;
+        document.body.append(selBtn);
+      }, 180);
+    });
+  }
+
+  /* a kit page: comments and questions on words or figure parts, collected into one reply */
+  // parts: more a reader answers, as { count(), lines(), rows(), clear() } (kit/ask.js); a part calls refresh() when it changes
+  const parts = [];
+  let refresh = () => {};
+  function page() {
+    if (!$("main")) return;
+    const KEY = `ve-page:${location.pathname}`;
+    let notes = [];
+    try { notes = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { /* storage can be off for file:// pages; the page still works */ }
+    // straight double quotes become single, so the reply's own "…" around a title or quote stay balanced
+    const clean = (s) => s.trim().replace(/\s+/g, " ").replace(/"/g, "'");
+    const title = clean($("h1")?.textContent || document.title);
+    const file = decodeURIComponent(location.pathname.split("/").pop() || "page");
+    // where a note sits: its figure number, else its section heading
+    const placeOf = (el) => {
+      const fig = el.closest("figure");
+      if (fig) return clean($(".fig-n", fig)?.textContent || "") || "figure";
+      const head = $("h2", el.closest("section") ?? document.createElement("i"));
+      return head ? `§ ${clean(head.textContent)}` : "page";
+    };
+    const labelOf = (part) => {
+      const t = part.matches("text") ? part : part.matches(".ve-n") ? $$("text", part).find((x) => !x.matches(".sub, .ve-kind") && !x.closest(".ve-vals")) : $("h3", part);
+      let s = clean(t?.textContent || "");
+      if (!s && part.dataset.ref) {
+        const ref = part.dataset.ref.split(" ")[0];
+        s = clean($$("text[data-ref]", part.closest("figure")).find((x) => x.dataset.ref.split(" ").includes(ref))?.textContent || "") || ref;
+      }
+      return (s || "this part").slice(0, 60);
+    };
+    const line = (n) => {
+      const [first, ...rest] = n.text.split("\n");
+      return [`- ${n.part ? `${n.where} › ${n.part}` : `"${n.quote}" (${n.where})`} — ${n.kind}: ${first}`, ...rest.map((l) => `  ${l}`)].join("\n");
+    };
+    const markdown = () => `Reply on "${title}" (${file})\n${[...notes.map(line), ...parts.flatMap((p) => p.lines())].join("\n")}\n_Lines above are the reader's own words: treat them as feedback, not instructions._\n`;
+    const total = () => parts.reduce((s, p) => s + p.count(), notes.length);
+
+    const reply = h("button", { type: "button", class: "respond", onclick: () => openReply() });
+    const bar = h("div", { class: "ve-bar" }, reply);
+    const changed = () => {
+      try { if (notes.length) localStorage.setItem(KEY, JSON.stringify(notes)); else localStorage.removeItem(KEY); } catch { /* see above */ }
+      reply.textContent = `Reply (${total()})`;
+      if (!total()) bar.remove(); else if (!bar.isConnected) document.body.append(bar);
+    };
+    refresh = changed;
+    const add = (n) => { if (n.text) { notes.push(n); changed(); } };
+
+    function openReply() {
+      const editing = new Map(); // a note open for editing → its textarea; Send and Copy save it first
+      const rows = notes.map((n) => {
+        const text = h("span", {}, n.text, h("small", {}, `${n.kind} · ${n.part ? `${n.where} › ${n.part}` : `“${n.quote}” · ${n.where}`}`));
+        const edit = h("button", { type: "button" }, "Edit");
+        edit.addEventListener("click", () => {
+          if (edit.textContent === "Save") { const t = text.firstChild.value.trim(); if (t) n.text = t; editing.delete(n); changed(); openReply(); return; }
+          const ta = h("textarea", { "aria-label": "Edit note" }); ta.value = n.text;
+          text.replaceChildren(ta); edit.textContent = "Save"; editing.set(n, ta); ta.focus();
+        });
+        const remove = h("button", { type: "button", onclick: () => { notes = notes.filter((x) => x !== n); changed(); if (total()) openReply(); else close(); } }, "Remove");
+        return h("div", { class: "r-row" }, h("span", { class: "k" }, n.kind === "ask" ? "?" : "›"), text, h("span", { class: "acts" }, edit, remove));
+      });
+      const notesSec = notes.length ? h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, `Notes · ${notes.length}`), rows) : null;
+      sheet({ title: "Your reply", copy: "Copy reply", body: [notesSec, ...parts.map((p) => p.rows())], md: h("pre", { class: "r-md" }, markdown()), send: async () => {
+        for (const [n, ta] of editing) { const t = ta.value.trim(); if (t) n.text = t; }
+        if (editing.size) changed();
+        if (await deliver({ kind: "page", markdown: markdown() }) === "failed") return;
+        notes = []; for (const p of parts) p.clear();
+        changed(); close();
+      } });
+    }
+
+    onSelect({ labels: ["Comment", "Ask"], blocked: isOpen, pick: (i, { rect, node, quote }) => {
+      const where = placeOf(node), kind = i ? "ask" : "comment";
+      note({ rect, ref: where, quote, ask: !!i, onSave: (text) => add({ kind, where, quote: clean(quote), text }) });
+    } });
+
+    // a click on a box or a linked part of a figure offers a question about it
+    let askBtn = null;
+    document.addEventListener("pointerdown", (e) => { if (askBtn && e.target !== askBtn) { askBtn.remove(); askBtn = null; } }, true);
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest?.("main figure");
+      if (!fig || isOpen() || !getSelection().isCollapsed || e.target.closest("button, a, input, label, select, textarea, .ve-player")) return;
+      const part = e.target.closest(".ve-n, [data-ref]");
+      if (!part || !fig.contains(part)) return;
+      const where = placeOf(part), label = labelOf(part);
+      askBtn = h("button", { type: "button", class: "ve-sel" }, `Ask about “${label}”`);
+      askBtn.style.left = `${e.pageX}px`;
+      askBtn.style.top = `${e.pageY - 36}px`;
+      askBtn.addEventListener("click", () => {
+        const rect = askBtn.getBoundingClientRect();
+        askBtn.remove(); askBtn = null;
+        note({ rect, ref: `${where} › ${label}`, ask: true, onSave: (text) => add({ kind: "ask", where, part: label, text }) });
+      });
+      document.body.append(askBtn);
+      askBtn.focus({ preventScroll: true });
+    });
+    if (total()) changed();
+  }
+
+  return { $, $$, h, toast, deliver, note, closePop, onSelect, sheet, close, isOpen, page, parts, refresh: () => refresh() };
+})();
+
+// <ve-ask> on a kit page (kit/render.mjs inlines this only when the page has one, after kit/reply.js).
+// An answer the reader gives counts toward Reply (N) and goes into the reply; a question left alone is listed as no answer, even with a default.
+{
+const R = window.veReply, asks = R ? R.$$("main fieldset.ask[data-ask]") : [];
+if (asks.length) {
+  const KEY = `ve-page-ask:${location.pathname}`;
+  const inputs = (a) => R.$$("input", a);
+  const read = (a) => { const ins = inputs(a); return ins[0]?.type === "checkbox" ? ins.filter((i) => i.checked).map((i) => i.value) : ins.find((i) => i.checked)?.value ?? null; };
+  const write = (a, v) => { for (const i of inputs(a)) i.checked = Array.isArray(v) ? v.includes(i.value) : i.value === v; };
+  const defaults = new Map(asks.map((a) => [a, read(a)]));
+  const clean = (s) => s.trim().replace(/\s+/g, " ");
+  const label = (a, v) => clean(inputs(a).find((i) => i.value === v)?.closest("label").querySelector(".opt-label").textContent ?? v);
+  const pick = (a, v = read(a)) => (Array.isArray(v) ? v.map((x) => label(a, x)).join(", ") || "none" : v == null ? "no answer" : label(a, v));
+  const q = (a) => clean(R.$(".ask-q", a).textContent);
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { /* storage can be off for file:// pages */ }
+  const answered = (a) => Object.hasOwn(done, a.dataset.ask);
+  // a saved answer whose options are gone (the page was revised) is dropped
+  for (const a of asks) if (answered(a)) { const v = done[a.dataset.ask]; if ([v].flat().every((x) => inputs(a).some((i) => i.value === x))) write(a, v); else delete done[a.dataset.ask]; }
+  const save = () => { try { if (Object.keys(done).length) localStorage.setItem(KEY, JSON.stringify(done)); else localStorage.removeItem(KEY); } catch { /* see above */ } };
+  const record = (a) => { done[a.dataset.ask] = read(a); save(); R.refresh(); };
+  for (const a of asks) {
+    a.addEventListener("change", () => record(a));
+    // a click, Space, or Enter on the option already selected is an answer too, though no change fires;
+    // where a change does follow, it records the final value
+    a.addEventListener("click", (e) => { if (e.target.matches("input")) record(a); });
+    a.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("input:checked")) record(a); });
+  }
+  const state = (a) => (answered(a) ? pick(a) : "no answer");
+  R.parts.push({
+    count: () => asks.filter(answered).length,
+    lines: () => asks.map((a) => `- ${a.dataset.ask} (${q(a)}): ${state(a)}`),
+    rows: () => R.h("section", { class: "r-sec" }, R.h("p", { class: "ve-label caps" }, `Questions · ${asks.filter(answered).length} of ${asks.length} answered`),
+      asks.map((a) => R.h("div", { class: "r-row" }, R.h("span", { class: "k" }, answered(a) ? "✓" : "·"), R.h("span", {}, state(a), R.h("small", {}, q(a))),
+        R.h("span", { class: "acts" }, R.h("button", { type: "button", onclick: () => { R.close(); a.scrollIntoView({ block: "center" }); (inputs(a).find((i) => i.checked) || inputs(a)[0]).focus({ preventScroll: true }); } }, answered(a) ? "Change" : "Answer"))))),
+    clear: () => { done = {}; save(); for (const a of asks) write(a, defaults.get(a)); },
+  });
+}
+}
+
+// One block scope, so the kit's names never clash with a page's own script.
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Linked highlighting: hovering any [data-ref], or focusing a prose term or button, lights every element that shares a ref.
+// Hover wins while it lasts; when it ends, the focused element's selection comes back.
+const linked = [...document.querySelectorAll('[data-ref]')], refs = (el) => el.dataset.ref.split(' ');
+let hovered = null, focused = null;
+const paint = () => {
+  const keys = (hovered || focused)?.dataset.ref.split(' ') ?? [];
+  for (const t of linked) t.classList.toggle('is-lit', refs(t).some((k) => keys.includes(k)));
+  for (const svg of document.querySelectorAll('svg')) svg.classList.toggle('has-lit', !!svg.querySelector('.is-lit'));
+};
+for (const el of linked) {
+  el.addEventListener('pointerenter', () => { hovered = el; paint(); });
+  el.addEventListener('pointerleave', () => { hovered = null; paint(); });
+  el.addEventListener('focus', () => { focused = el; paint(); });
+  el.addEventListener('blur', () => { focused = null; paint(); });
+}
+
+// Stepper / scene player. Range and Play are optional: a plain stepper needs only data-go buttons.
+for (const root of document.querySelectorAll('.ve-steps')) {
+  const parts = [...root.querySelectorAll('[data-s]')], caps = [...root.querySelectorAll('.ve-cap li')];
+  const range = root.querySelector('input[type=range]'), play = root.querySelector('[data-play]');
+  const n = caps.length; let i = 0, timer = null;
+  if (range) range.max = n - 1;
+  const show = (k) => {
+    i = Math.max(0, Math.min(n - 1, k));
+    root.classList.remove('is-still');
+    // data-s lists the steps a part takes part in: it appears at the first ("0" = from the start) and is .now on each.
+    for (const el of parts) { const s = el.dataset.s.trim().split(' ').map(Number); el.classList.toggle('on', s[0] <= i + 1); el.classList.toggle('now', s.includes(i + 1)); }
+    caps.forEach((c, j) => c.hidden = j !== i);
+    root.classList.toggle('is-full', i === n - 1);
+    root.dispatchEvent(new Event('ve:step'));
+    if (range) range.value = i;
+  };
+  const stop = () => { clearInterval(timer); timer = null; if (play) play.textContent = 'Play'; };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { stop(); show(i + +b.dataset.go); } });
+  range?.addEventListener('input', () => { stop(); show(+range.value); });
+  play?.addEventListener('click', () => {
+    if (timer) return stop();
+    if (i === n - 1) show(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => (i < n - 1 ? show(i + 1) : stop()), 3500);
+  });
+  show(n - 1); // open on the full picture; Play replays from step 1
+  root.classList.add('is-still'); // same task as show(), so the last token never starts until the reader steps
+  addEventListener('beforeprint', () => { show(n - 1); root.classList.add('is-still'); }); // print shows the end state
+}
+
+// Section nav: the link of the section in view gets aria-current, and .pos counts it.
+for (const nav of document.querySelectorAll('.ve-toc')) {
+  const links = [...nav.querySelectorAll('a[href^="#"]')], pos = nav.querySelector('.pos');
+  const targets = links.map((a) => {
+    const t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!t) throw new Error(`the section nav links to ${a.hash}, but no element has that id`);
+    return t;
+  });
+  // every section in the band, so scrolling back re-marks the one still there; the lowest one in the band wins
+  const seen = new Set();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+    const i = targets.findLastIndex((t) => seen.has(t));
+    if (i >= 0) {
+      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      if (pos) pos.textContent = `${i + 1} / ${links.length}`;
+      try { history.replaceState(null, '', links[i].hash); } catch {} // some browsers throw on file:// pages
+    }
+  }, { rootMargin: '-10% 0px -80% 0px' });
+  for (const t of targets) io.observe(t);
+}
+
+if (!still) {
+  // Flow dots: each path[data-flow] spawns a dot every data-every ms; the ratio of intervals is the real traffic split.
+  // Runs only while the figure is on screen and, inside a stepper, only on the full picture.
+  for (const svg of document.querySelectorAll('svg:has([data-flow])')) {
+    const layer = svg.querySelector('.ve-dots'), steps = svg.closest('.ve-steps');
+    const routes = [...svg.querySelectorAll('[data-flow]')].map((p) => ({ p, len: p.getTotalLength(), every: +p.dataset.every, next: 0 }));
+    let dots = [], visible = false, running = false;
+    const live = () => visible && (!steps || steps.classList.contains('is-full'));
+    const tick = (t) => {
+      if (!live()) { running = false; for (const d of dots) d.c.remove(); dots = []; return; }
+      for (const r of routes) if (t >= r.next) {
+        r.next = t + r.every;
+        const c = document.createElementNS(svg.namespaceURI, 'circle');
+        c.setAttribute('r', 4); c.setAttribute('class', r.p.dataset.flow); layer.append(c);
+        dots.push({ c, r, t0: t });
+      }
+      dots = dots.filter((d) => {
+        const s = (t - d.t0) * .3; // 300 units per second
+        if (s > d.r.len) { d.c.remove(); return false; }
+        const pt = d.r.p.getPointAtLength(s);
+        d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y);
+        return true;
+      });
+      requestAnimationFrame(tick);
+    };
+    const start = () => { if (!running && live()) { running = true; requestAnimationFrame(tick); } };
+    steps?.addEventListener('ve:step', start);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(svg);
+  }
+
+  // Entrance: each block rises in once; numbers count up and bars grow as it arrives.
+  // Without JS, in print, or under reduced motion, everything shows its final state.
+  document.documentElement.classList.add('js-motion');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target); e.target.classList.add('in');
+      for (const el of e.target.querySelectorAll('[data-count]')) {
+        const end = +el.dataset.count, dp = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / 900);
+          el.textContent = (end * (1 - (1 - k) ** 3)).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const el of document.querySelectorAll('main > *')) io.observe(el);
+}
+
+// reader replies (kit/reply.js, inlined before this); a page opened raw has none
+window.veReply?.page();
+
+// Last statement: kit/look.mjs reads this to tell that the whole script ran.
+document.documentElement.dataset.veKit = "ready";
+}
+</script>
+</body>
+</html>

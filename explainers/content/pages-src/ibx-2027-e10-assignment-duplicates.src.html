@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>E10 Assignment and duplicate cases: extend routing that already runs, add the duplicate flag that does not</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+.ve-n.dot .sh { stroke-dasharray: 2 4; }
+.meta, .sources p, section p, section li, td { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3 { margin: 0 0 var(--s-2); }
+.means p, .means ul { margin: 0; }
+.means ul { padding-left: 1.1rem; }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; }
+.facts { color: var(--text-dim); font-size: var(--t-small); }
+.case p { margin: var(--s-2) 0 0; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+h3.sub-h { margin-top: var(--s-6); }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Story map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#s04">S04</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E10 · CF-16, CF-17</p>
+  <h1><span class="num">24</span> assignment rules already run; E10 adds the out-of-office notice and the duplicate flag</h1>
+  <p class="lead">Credentialing cases already go to the active group member with the fewest open cases, and people with time off are skipped. Nothing tells a supervisor who is out, and nothing flags a duplicate case. <b>E10 spends 42 baseline days, about 24 expected, on rotation, an out-of-office notice, duplicate detection and a monitoring dashboard.</b></p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Assignment checked in QA on 11 Nov 2026</span> <span class="chip ok">Within July range</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 450" aria-label="Today QA already runs case assignment from 24 rules over 11 case types, an out-of-office log with 131 entries that assignment skips, and an inbound case-creation process whose meaning is decision D-14. E10 adds four proposed stories: S01 rotation 13 days extends assignment, S02 out-of-office notice 8 days uses the log, S03 duplicate flag 13 days checks inbound cases, and S04 dashboard 8 days counts the flags. The Credentialing Supervisor sees the notice, unassigned cases and the counts.">
+    <rect class="ve-bnd" x="20" y="30" width="300" height="400" rx="8"/>
+    <text class="ve-bnd-t" x="32" y="50">exists in QA today</text>
+    <rect class="ve-bnd" x="380" y="30" width="380" height="400" rx="8"/>
+    <text class="ve-bnd-t" x="392" y="50">E10 adds · 42 days · proposed</text>
+
+    <path class="ve-e" d="M300 100 H400"/>
+    <text class="ve-el" x="350" y="92">extends</text>
+    <path class="ve-e" d="M300 200 H400"/>
+    <text class="ve-el" x="350" y="192">feeds</text>
+    <path class="ve-e is-async" d="M300 320 H400"/>
+    <text class="ve-el" x="350" y="312">creates</text>
+    <path class="ve-e" d="M570 346 V370"/>
+    <path class="ve-e" d="M740 100 H790 V215 H850"/>
+    <path class="ve-e is-hot" d="M740 200 H770 V230 H850"/>
+    <path class="ve-e" d="M740 396 H810 V245 H850"/>
+
+    <g class="ve-n"><rect class="sh" x="40" y="70" width="260" height="60" rx="6"/><text x="170" y="92">Case assignment</text><text class="sub" x="170" y="114">24 rules · 11 types</text></g>
+    <g class="ve-n"><rect class="sh" x="40" y="170" width="260" height="60" rx="6"/><text x="170" y="192">Out-of-office log</text><text class="sub" x="170" y="214">131 logs · skipped</text></g>
+    <g class="ve-n dot"><rect class="sh" x="40" y="290" width="260" height="60" rx="6"/><text x="170" y="312">Inbound process</text><text class="sub" x="170" y="334">D-14 · to confirm</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="74" width="340" height="52" rx="6"/><text x="570" y="100">S01 rotation · 13 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="174" width="340" height="52" rx="6"/><text x="570" y="200">S02 out-of-office notice · 8 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="294" width="340" height="52" rx="6"/><text x="570" y="320">S03 duplicate flag · 13 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="370" width="340" height="52" rx="6"/><text x="570" y="396">S04 dashboard · 8 d</text></g>
+    <g class="ve-n is-key"><rect class="sh" x="850" y="180" width="230" height="100" rx="6"/><text x="965" y="220">Credentialing Supervisor</text><text class="sub" x="965" y="246">gaps and flags</text></g>
+    <text class="ve-tag" x="965" y="310" text-anchor="middle">notice · unassigned · counts</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>Two of the three inputs already run in QA; E10’s four stories add what the Credentialing Supervisor cannot see today.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="42">42</span><span class="unit">days</span></span><small>336 hours · CF-16 21 + CF-17 21</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="24">24</span><span class="unit">days</span></span><small>23.9 expected · 43.1% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="4">4</span><span class="unit">stories</span></span><small>two per sheet row</small></div>
+  <div class="kpi"><span class="ve-label">Assignment rules live</span><span class="val"><span data-count="24">24</span><span class="unit">rules</span></span><small>11 case types · QA, 11 Nov 2026</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">1 · The ask</p>
+  <h2>Two XL sheet rows ask for round-robin assignment and duplicate monitoring; we read them as notice and flag, not reassignment</h2>
+  <div class="means">
+    <div><h3>CF-16 · XL · 21 days</h3><p>“Implement round robin assignment.” Sub-feature “—”. Team notes: “Assignment and Routing Issues, Out of Office <b>notification</b>.”</p></div>
+    <div><h3>CF-17 · XL · 21 days</h3><p>“Implement monitoring for duplicate cases.” Sub-feature “—”. Team notes: “BOT, Defects, Latency Issues, and send reports and dashboard.”</p></div>
+    <div><h3>Our reading</h3><p>Rotate new credentialing cases across available specialists and notify the supervisor when one is out. Flag likely duplicates from the automated inbound case process (decision D-14) and show duplicate, defect and latency counts.</p></div>
+    <div class="out"><h3>Not included</h3><p>Out-of-office reassignment of cases already owned, skill-based routing, a general case overhaul, fixing duplicates, a general data-quality program, and inventory dashboards (E07).</p></div>
+  </div>
+  <p>The persona on every story is the <b>Credentialing Supervisor</b>. July sized routing (21–32 days) plus issue tracking (14–21) at <b>35–53 baseline days</b>. The pair is 42, so it is marked <span class="chip ok">within range</span> as a partial scope match: July routing was skill- and workload-based, and July issue tracking was holds.</p>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">2 · Today</p>
+  <h2>A case trigger already gives each new credentialing case to the least-loaded member who is not out</h2>
+  <figure class="ve-steps">
+    <ve-flow label="When a case is inserted or changes status, the active case trigger finds the public group for its case type in 24 config rows, keeps a previous owner for Application Review, PSV and QC Review if that person is free, and otherwise picks the active group member with the fewest open cases, skipping anyone with an out-of-office log for today.">
+      <ve-node id="nc" at="1 1" sub="or changed" data-s="1">New case</ve-node>
+      <ve-node id="trg" at="2 1" sub="active in QA" key data-s="2">Case trigger</ve-node>
+      <ve-node id="cfg" at="2 2" sub="24 in QA" data-s="2">Config rows</ve-node>
+      <ve-node id="prev" at="3 1" sub="App, PSV, QC" data-s="3">Same owner?</ve-node>
+      <ve-node id="pool" at="3 2" sub="active users" data-s="4">Group pool</ve-node>
+      <ve-node id="ooo" at="4 2" sub="31 today" data-s="5">OOO log</ve-node>
+      <ve-node id="own" at="3 3" sub="becomes owner" data-s="6">Fewest open</ve-node>
+      <ve-edge from="nc" to="trg" label="fires" data-s="2"/>
+      <ve-edge from="cfg" to="trg" label="picks group" data-s="2"/>
+      <ve-edge from="trg" to="prev" label="checks" data-s="3"/>
+      <ve-edge from="prev" to="pool" label="if none" data-s="4"/>
+      <ve-edge from="ooo" to="pool" label="removes" async data-s="5"/>
+      <ve-edge from="pool" to="own" label="assigns" hot data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">A credentialing case is created, or an existing case changes status or Case Manager.</li>
+        <li data-n="2/6">The case trigger looks up the public group for this Case Manager type and case type in 24 config rows.</li>
+        <li data-n="3/6">For Application Review, PSV and QC Review it first keeps the owner of the previous case of that type, if they are active and not out.</li>
+        <li data-n="4/6">Otherwise it takes the group’s active members.</li>
+        <li data-n="5/6">Anyone with an out-of-office log covering today is removed from the choice.</li>
+        <li data-n="6/6">The member with the fewest open cases becomes the owner. If nobody qualifies, the owner does not change, so the case stays with whoever created it.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 2</span>What the sheet calls round robin is already a workload balancer; it skips people who are out but tells nobody.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>What exists in QA for E10’s two rows, checked on 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Capability</th><th scope="col">Today</th><th scope="col">How we know</th></tr></thead>
+    <tbody>
+      <tr><td>Automatic assignment</td><td><span class="chip ok">Runs</span> 24 config rows, 11 case types. Credentialing pools: Intake 40 members, Cred PSV 7, Cred QC 5, Cred QM 4, ReCred QC 20.</td><td><small>Queries 1, 2, 8; <code>PRM_CaseTriggerHandler</code> lines 58–220</small></td></tr>
+      <tr><td>Skip people who are out</td><td><span class="chip ok">Runs</span> 131 out-of-office logs since June 2025; 31 cover today.</td><td><small>Queries 3, 4; handler lines 252–259</small></td></tr>
+      <tr><td>Move a person’s open cases when they log time off</td><td><span class="chip warn">Partial</span> Only QM Review and flagged Non-Par QC Review cases move. Two of the four type names in the code match no case.</td><td><small>Query 11; <code>PRM_OutOfOfficeLogTriggerHandler</code></small></td></tr>
+      <tr><td>Tell the supervisor who is out</td><td><span class="chip risk">None</span> No out-of-office notification type; the 5 existing types cover other events.</td><td><small>Query 7</small></td></tr>
+      <tr><td>See unassigned cases</td><td><span class="chip risk">None</span> All 22,068 open credentialing cases are owned by a person; an unplaceable case stays with its creator.</td><td><small>Query 6; handler lines 206–212</small></td></tr>
+      <tr><td>Flag duplicate cases</td><td><span class="chip risk">None</span> No duplicate rule exists for cases or Case Managers.</td><td><small>Query 5</small></td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <ve-bars unit="" max="250" label="Case Managers in QA with two or more cases of the same type created in the same hour, by case type: QC Review 230, PSV 82, Application Review 12"><ve-bar value="230" hot>QC Review</ve-bar><ve-bar value="82">PSV</ve-bar><ve-bar value="12">App Rev</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 3</span>277 Case Managers in QA hold 665 same-hour, same-type cases, and no rule flags any of them.</figcaption>
+  </figure>
+  <p>These are candidate duplicates on QA test data, not confirmed ones. An April 2026 analysis traced the QC Review pattern to a double-submit in a guided flow, not to the inbound process. The inbound process itself was last measured in production: four bot accounts created 11,540 of 107,686 requests from January to August 2026 (saved query, not re-run).</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">3 · Target</p>
+  <h2>The supervisor learns who is out, sees what could not be placed, and sees duplicates while they are new</h2>
+  <div class="ve-table"><table>
+    <caption>Before and after for the Credentialing Supervisor</caption>
+    <thead><tr><th scope="col">Question</th><th scope="col">Today (verified)</th><th scope="col">After E10 (proposed)</th></tr></thead>
+    <tbody>
+      <tr><td>Who gets the next case?</td><td>The free member with the fewest open cases</td><td>The next available specialist in rotation (S01)</td></tr>
+      <tr><td>Nobody is free</td><td>Case stays with its creator, unseen</td><td>Case stays unassigned and the supervisor sees it (S01)</td></tr>
+      <tr><td>A specialist is out</td><td>Skipped silently</td><td>Supervisor notified; new cases skip them even if the notice fails (S02)</td></tr>
+      <tr><td>Inbound process makes a duplicate</td><td>Found when two people work it</td><td>Both cases flagged with the reason; weak matches left alone (S03)</td></tr>
+      <tr><td>Is the inbound process creating noise?</td><td>No view</td><td>Duplicate, defect and latency counts that match the case list (S04)</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="ve-steps">
+    <ve-flow label="Target mechanism. A new case goes to the next specialist in rotation. An out-of-office log removes that person from the rotation and sends a notice to the supervisor. A case from the inbound process passes a match check; a likely duplicate is flagged on both cases and counted on the dashboard the supervisor reads.">
+      <ve-node id="nc" at="1 1" sub="existing" data-s="1">New case</ve-node>
+      <ve-node id="rot" at="2 1" sub="S01 · proposed" new data-s="1">Rotation</ve-node>
+      <ve-node id="sp" at="3 1" sub="owner field" data-s="1">Next specialist</ve-node>
+      <ve-node id="ooo" at="1 2" sub="existing" data-s="2">OOO log</ve-node>
+      <ve-node id="ntc" at="2 2" sub="S02 · proposed" new data-s="3">Notice</ve-node>
+      <ve-node id="sup" at="3 2" sub="reads all three" key data-s="3">Supervisor</ve-node>
+      <ve-node id="inb" at="1 3" sub="D-14" data-s="4">Inbound case</ve-node>
+      <ve-node id="mt" at="2 3" sub="S03 · proposed" new data-s="4">Match check</ve-node>
+      <ve-node id="db" at="3 3" sub="S04 · proposed" new data-s="5">Dashboard</ve-node>
+      <ve-edge from="nc" to="rot" label="next in turn" data-s="1"/>
+      <ve-edge from="rot" to="sp" label="assigns" hot data-s="1"/>
+      <ve-edge from="ooo" to="rot" label="skips" async data-s="2"/>
+      <ve-edge from="ooo" to="ntc" data-s="3"/>
+      <ve-edge from="ntc" to="sup" label="notifies" data-s="3"/>
+      <ve-edge from="inb" to="mt" label="checked" data-s="4"/>
+      <ve-edge from="mt" to="db" label="flags both" hot data-s="5"/>
+      <ve-edge from="db" to="sup" label="counts" data-s="6"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">A new credentialing case goes to the next available specialist, and the rotation advances.</li>
+        <li data-n="2/6">A specialist who logs time off drops out of the rotation for new cases.</li>
+        <li data-n="3/6">The same log sends the supervisor a notice naming who is out.</li>
+        <li data-n="4/6">A case from the inbound process is checked against existing cases as it is created.</li>
+        <li data-n="5/6">A likely duplicate is flagged on both cases with the reason; a weak match is not flagged.</li>
+        <li data-n="6/6">The dashboard counts flags, defects and case ages, and its counts match the case list.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>The rotation and the skip already have a home in the case trigger; the notice, the match and the dashboard are new.</figcaption>
+  </figure>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">4 · Story map</p>
+  <h2>Each sheet row is a two-story chain, and only the duplicate chain waits on a decision</h2>
+  <figure>
+    <ve-flow label="CF-16: S01 rotation, 13 days, comes before S02 out-of-office notice, 8 days. CF-17: decision D-14 scopes S03 duplicate detection, 13 days, which comes before S04 dashboard, 8 days. S04 shares dashboard chrome with E07, about 5 days, and a related-record view with E13, about 3 days; both overlaps are reported, not netted.">
+      <ve-node id="s01" at="2 1" sub="13 d · CF-16">S01 rotation</ve-node>
+      <ve-node id="s02" at="3 1" sub="8 d · CF-16">S02 notice</ve-node>
+      <ve-node id="d14" at="1 2" sub="BOT meaning" key>D-14</ve-node>
+      <ve-node id="s03" at="2 2" sub="13 d · CF-17">S03 duplicates</ve-node>
+      <ve-node id="s04" at="3 2" sub="8 d · CF-17">S04 dashboard</ve-node>
+      <ve-node id="e07" at="4 2" sub="about 5 d">E07 reports</ve-node>
+      <ve-node id="e13" at="3 3" sub="about 3 d">E13 audit</ve-node>
+      <ve-edge from="s01" to="s02" label="needs"/>
+      <ve-edge from="d14" to="s03" label="scopes" hot/>
+      <ve-edge from="s03" to="s04" label="needs"/>
+      <ve-edge from="s04" to="e07" label="shares chrome" async/>
+      <ve-edge from="s04" to="e13" label="related view" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 5</span>S01 and S03 can start together; D-14 is due before the duplicate stories, and E10 is planned entirely in Q1.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E10 stories in ROM order</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01</a> Assign credentialing cases in rotation <small>CF-16</small></td><td>Credentialing Supervisor</td><td class="num">13</td><td class="num">6.56</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s02">S02</a> Notify the team when a specialist is out of office <small>CF-16</small></td><td>Credentialing Supervisor</td><td class="num">8</td><td class="num">4.40</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#s03">S03</a> Detect duplicate cases from the inbound process <small>CF-17</small></td><td>Credentialing Supervisor</td><td class="num">13</td><td class="num">6.80</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s04">S04</a> Show duplicate, defect, and latency counts <small>CF-17</small></td><td>Credentialing Supervisor</td><td class="num">8</td><td class="num">6.15</td><td><span class="chip warn">Medium</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>42</b></td><td class="num"><b>23.92</b></td><td><span class="chip warn">Medium</span></td><td><small>story figures sum to 23.91 by rounding</small></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E10-S01 · CF-16 · FG-09</p>
+  <h2>A new credentialing case goes to the next free specialist, and a case nobody can take is visibly unassigned</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> new credentialing cases assigned in rotation across the people who are available, <b>so that</b> work does not pile up on whoever opened the queue first</p>
+    <p class="chips"><span class="chip">Credentialing Supervisor</span> <span class="chip">13 days baseline</span> <span class="chip">6.56 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A new case lands on the next available Credentialing Specialist, and a specialist who is not available is skipped.</p></div>
+    <div><h3>Scope</h3><p>Round-robin assignment for credentialing cases.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Out-of-office reassignment. This row only notifies. Skill-based routing beyond a simple rotation is out.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Assigned</span><h3>Next specialist</h3><p><b>Given</b> a new credentialing case is ready to assign <b>When</b> PIE assigns it <b>Then</b> it is owned by the next available specialist and the rotation advances</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Not assigned</span><h3>Nobody available</h3><p><b>Given</b> a new credentialing case is ready to assign <b>When</b> no specialist is available <b>Then</b> the case stays unassigned and a supervisor can see that</p></div>
+  </div>
+  <figure>
+    <ve-flow label="S01 mechanism. A new credentialing case fires the existing case trigger. A proposed rotation step, ordered by a proposed rotation list, picks the next available specialist and sets the existing owner field. If nobody is available, the case stays unassigned and is visible to the supervisor, which is also proposed.">
+      <ve-node id="nc" at="1 1" sub="existing">New cred case</ve-node>
+      <ve-node id="trg" at="2 1" sub="existing">Case trigger</ve-node>
+      <ve-node id="rl" at="2 2" sub="proposed" new>Rotation list</ve-node>
+      <ve-node id="rot" at="3 1" sub="proposed" new key>Rotation step</ve-node>
+      <ve-node id="sp" at="4 1" sub="owner field">Next specialist</ve-node>
+      <ve-node id="un" at="3 2" sub="proposed" new>Unassigned</ve-node>
+      <ve-edge from="nc" to="trg" label="fires"/>
+      <ve-edge from="trg" to="rot" label="calls"/>
+      <ve-edge from="rl" to="trg" label="orders"/>
+      <ve-edge from="rot" to="sp" label="assigns" hot/>
+      <ve-edge from="rot" to="un" label="none free" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 6</span>The rotation should live in the existing case trigger’s owner choice; a separate assignment service would run beside the 24 rules already there.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 220" aria-label="S01 baseline days by work type and days saved: Apex 5, saves 3.3; developer testing and deploy 3, saves 0.3; Apex tests 2, saves 1.5; metadata 2, saves 0.7; tech docs 1, saves 0.7.">
+      <rect class="bb" x="250" y="16" width="34" height="16"/><text class="t-dim" x="292" y="29">baseline days</text>
+      <rect class="bs" x="440" y="16" width="34" height="16"/><text class="t-dim" x="482" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="250" y="60" width="300" height="18"/><rect class="bs" x="250" y="60" width="200" height="18"/><text class="t-num" x="560" y="74">5 · 3.0× · saves 3.3</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="250" y="92" width="180" height="18"/><rect class="bs" x="250" y="92" width="16.4" height="18"/><text class="t-num" x="440" y="106">3 · 1.1× · saves 0.3</text>
+      <text class="t" x="20" y="138">Apex tests</text><rect class="bb" x="250" y="124" width="120" height="18"/><rect class="bs" x="250" y="124" width="90" height="18"/><text class="t-num" x="380" y="138">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="20" y="170">Metadata</text><rect class="bb" x="250" y="156" width="120" height="18"/><rect class="bs" x="250" y="156" width="40" height="18"/><text class="t-num" x="380" y="170">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="20" y="202">Tech docs</text><rect class="bb" x="250" y="188" width="60" height="18"/><rect class="bs" x="250" y="188" width="40" height="18"/><text class="t-num" x="320" y="202">1 · 3.0× · saves 0.7</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>Apex carries half of S01’s saving; its 3 days of developer testing barely shrink.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist High · custom code 53.8% · AI-eligible 76.9% · whole-story reduction 49.5% (saves 6.44 days)</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p>Nothing. Starts in Q1 beside <a href="#s03">S03</a>.</p></div>
+    <div><h3>Risks and assumptions</h3><p>D-2: business UAT is outside the 13 days. July routing was wider (skill and workload); this is rotation only. The ROM proposes a new assignment service, but QA already balances by open-case count. A strict rotation would replace that rule, so it needs a decision.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts bulk-safe Apex and selectors, test-data builders with bulk, negative and failure tests, technical notes and metadata descriptions.</p></div>
+    <div><h3>Still needs people</h3><p>Architecture and security decisions, policy interpretation, org configuration, end-to-end testing, production deployment and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E10-S02 · CF-16 · FG-09</p>
+  <h2>Logging time off tells the supervisor and pauses new work, even when the notice cannot be sent</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> a notification when a Credentialing Specialist is out of office, <b>so that</b> supervisors see the gap without waiting for cases to stall</p>
+    <p class="chips"><span class="chip">Credentialing Supervisor</span> <span class="chip">8 days baseline</span> <span class="chip">4.40 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>The Credentialing Supervisor is notified when a specialist is out, and their new assignments pause.</p></div>
+    <div><h3>Scope</h3><p>Out-of-office notification and a pause on new assignments.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Automatically redistributing the cases they already own.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Notified</span><h3>Notice sent</h3><p><b>Given</b> a specialist marks out of office <b>When</b> the notice is sent <b>Then</b> the supervisor sees who is out, and new cases skip that specialist</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Notice failed</span><h3>Still skipped</h3><p><b>Given</b> a specialist marks out of office <b>When</b> the notice cannot be sent <b>Then</b> the specialist is still skipped for new work and the failed notice is visible</p></div>
+  </div>
+  <figure>
+    <ve-flow label="S02 mechanism. A specialist creates an existing out-of-office log, which fires the existing out-of-office trigger. A proposed notice tells the supervisor who is out. The existing assignment logic already skips that person for new cases. If the notice fails, a proposed failed-notice record stays visible.">
+      <ve-node id="ooo" at="1 1" sub="existing">OOO log</ve-node>
+      <ve-node id="otr" at="2 1" sub="existing">OOO trigger</ve-node>
+      <ve-node id="ntc" at="3 1" sub="proposed" new key>Notice</ve-node>
+      <ve-node id="sup" at="4 1" sub="who is out">Supervisor</ve-node>
+      <ve-node id="skip" at="1 2" sub="existing">Skip new work</ve-node>
+      <ve-node id="fail" at="3 2" sub="proposed" new>Failed notice</ve-node>
+      <ve-edge from="ooo" to="otr" label="fires"/>
+      <ve-edge from="otr" to="ntc" label="sends"/>
+      <ve-edge from="ntc" to="sup" label="notifies" hot/>
+      <ve-edge from="ooo" to="skip" label="read by"/>
+      <ve-edge from="ntc" to="fail" label="if it fails" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 8</span>The pause on new work already exists, so the second outcome holds even if the new notice breaks; S02 builds the notice and its failure record.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 220" aria-label="S02 baseline days by work type and days saved: Apex 2, saves 1.3; metadata 2, saves 0.7; developer testing and deploy 2, saves 0.2; Apex tests 1, saves 0.8; tech docs 1, saves 0.7.">
+      <rect class="bb" x="250" y="16" width="34" height="16"/><text class="t-dim" x="292" y="29">baseline days</text>
+      <rect class="bs" x="440" y="16" width="34" height="16"/><text class="t-dim" x="482" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="250" y="60" width="120" height="18"/><rect class="bs" x="250" y="60" width="80" height="18"/><text class="t-num" x="380" y="74">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="20" y="106">Metadata</text><rect class="bb" x="250" y="92" width="120" height="18"/><rect class="bs" x="250" y="92" width="40" height="18"/><text class="t-num" x="380" y="106">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="20" y="138">Dev testing and deploy</text><rect class="bb" x="250" y="124" width="120" height="18"/><rect class="bs" x="250" y="124" width="10.9" height="18"/><text class="t-num" x="380" y="138">2 · 1.1× · saves 0.2</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="250" y="156" width="60" height="18"/><rect class="bs" x="250" y="156" width="45" height="18"/><text class="t-num" x="320" y="170">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="20" y="202">Tech docs</text><rect class="bb" x="250" y="188" width="60" height="18"/><rect class="bs" x="250" y="188" width="40" height="18"/><text class="t-num" x="320" y="202">1 · 3.0× · saves 0.7</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>S02 is small and evenly spread, so it saves 45% with no single work type dominating.</figcaption>
+  </figure>
+  <p class="facts">Mixed · assist Medium · custom code 37.5% · AI-eligible 75.0% · whole-story reduction 45.0% (saves 3.60 days)</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p><a href="#s01">S01</a>, so the pause applies to the new rotation.</p></div>
+    <div><h3>Risks and assumptions</h3><p>The sheet says notification, not reassignment (D-2 applies). QA already moves some open cases when time off is logged: QM Review and flagged Non-Par QC Review. Keep or retire that behaviour explicitly.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts the notice Apex, its bulk and failure tests, technical notes and permission notes for a person to apply.</p></div>
+    <div><h3>Still needs people</h3><p>Who receives the notice, org configuration of the notification, end-to-end testing and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E10-S03 · CF-17 · FG-10</p>
+  <h2>A likely duplicate from the inbound process is flagged on both cases while they are still new</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> duplicate cases created by the automated inbound process flagged while they are still new, <b>so that</b> two people do not credential the same provider twice</p>
+    <p class="chips"><span class="chip">Credentialing Supervisor</span> <span class="chip">13 days baseline</span> <span class="chip">6.80 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A likely duplicate is flagged for the supervisor, and a case that is not a duplicate is left alone.</p></div>
+    <div><h3>Scope</h3><p>Detection against the inbound case-creation process (D-14).</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The dashboard, and a general data-quality program.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Flagged</span><h3>Likely duplicate</h3><p><b>Given</b> the inbound process creates a case <b>When</b> a likely duplicate already exists <b>Then</b> both cases are flagged and the supervisor can see why</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Not flagged</span><h3>Weak match</h3><p><b>Given</b> the inbound process creates a case <b>When</b> the match is weak <b>Then</b> the case is not flagged as a duplicate</p></div>
+  </div>
+  <figure>
+    <ve-flow label="S03 mechanism. The inbound process, whose exact meaning is decision D-14, creates a case through the existing create path. A proposed match check runs on create. A likely duplicate flags both cases with the reason; a weak match leaves the case alone. Match keys are proposed until design confirms them.">
+      <ve-node id="inb" at="1 1" sub="D-14 · confirm">Inbound process</ve-node>
+      <ve-node id="cs" at="2 1" sub="existing">New case</ve-node>
+      <ve-node id="mt" at="3 1" sub="proposed" new key>Match check</ve-node>
+      <ve-node id="fl" at="4 1" sub="with reason" new>Flag both</ve-node>
+      <ve-node id="lv" at="3 2" sub="weak match">Leave alone</ve-node>
+      <ve-edge from="inb" to="cs" label="creates"/>
+      <ve-edge from="cs" to="mt" label="on create"/>
+      <ve-edge from="mt" to="fl" label="likely dup" hot/>
+      <ve-edge from="mt" to="lv" label="weak" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 10</span>No duplicate rule exists for cases today, so every part after the case is created is new, and the match keys are still proposed.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 220" aria-label="S03 baseline days by work type and days saved: Apex 4, saves 2.7; developer testing and deploy 4, saves 0.4; Apex tests 2, saves 1.5; LWC 2, saves 1.3; metadata 1, saves 0.3.">
+      <rect class="bb" x="250" y="16" width="34" height="16"/><text class="t-dim" x="292" y="29">baseline days</text>
+      <rect class="bs" x="440" y="16" width="34" height="16"/><text class="t-dim" x="482" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="250" y="60" width="240" height="18"/><rect class="bs" x="250" y="60" width="160" height="18"/><text class="t-num" x="500" y="74">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="250" y="92" width="240" height="18"/><rect class="bs" x="250" y="92" width="21.8" height="18"/><text class="t-num" x="500" y="106">4 · 1.1× · saves 0.4</text>
+      <text class="t" x="20" y="138">Apex tests</text><rect class="bb" x="250" y="124" width="120" height="18"/><rect class="bs" x="250" y="124" width="90" height="18"/><text class="t-num" x="380" y="138">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="20" y="170">Lightning (LWC)</text><rect class="bb" x="250" y="156" width="120" height="18"/><rect class="bs" x="250" y="156" width="80" height="18"/><text class="t-num" x="380" y="170">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="20" y="202">Metadata</text><rect class="bb" x="250" y="188" width="60" height="18"/><rect class="bs" x="250" y="188" width="20" height="18"/><text class="t-num" x="320" y="202">1 · 1.5× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>S03 saves 6.2 days, mostly in Apex, tests and the flag display; its 4 days of developer testing stay almost whole.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist High · custom code 61.5% · AI-eligible 69.2% · whole-story reduction 47.7% (saves 6.20 days)</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p>No story. Decision D-14 must close first. See the earlier analysis in <code>requirements/DuplicatePrevention/</code>; do not assume that design is deployed.</p></div>
+    <div><h3>Risks and assumptions</h3><p>D-14 default: BOT means the automated inbound case process. The duplicates measured in QA come from a guided-flow double-submit, which this scope would miss. The weak-match threshold is not defined.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts the match service and selectors, bulk and negative tests, and scaffolds the flag display component.</p></div>
+    <div><h3>Still needs people</h3><p>Choosing match keys, the threshold for “weak”, data-mapping approval, end-to-end testing and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="s04" data-step="s04">
+  <p class="ve-label caps">Story E10-S04 · CF-17 · FG-10</p>
+  <h2>The supervisor’s counts match the case list, and an unassigned case is not mistaken for a long wait</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> a dashboard of duplicate flags, open defects, and how long cases have been waiting, <b>so that</b> I can see whether the inbound process is creating noise</p>
+    <p class="chips"><span class="chip">Credentialing Supervisor</span> <span class="chip">8 days baseline</span> <span class="chip">6.15 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>The supervisor sees duplicate, defect, and latency counts that match the underlying cases.</p></div>
+    <div><h3>Scope</h3><p>The monitoring dashboard named on the sheet.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Fixing the duplicates. Detection is E10-S03. Inventory dashboards are CF-11.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Counts match</span><h3>Dashboard opened</h3><p><b>Given</b> flags and case ages exist <b>When</b> the Credentialing Supervisor opens the dashboard <b>Then</b> the counts match the case list</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">No age</span><h3>Not yet assigned</h3><p><b>Given</b> flags and case ages exist <b>When</b> a case has no age because it is not yet assigned <b>Then</b> it is counted separately and not treated as a long wait</p></div>
+  </div>
+  <figure>
+    <ve-flow label="S04 inputs and outputs. Duplicate flags from S03, case ages from the standard case record, and open defects, which the ROM does not define, feed a proposed standard dashboard. The dashboard shows the supervisor counts that match a proposed case list, and counts unassigned cases separately.">
+      <ve-node id="fl" at="1 1" sub="from S03">Duplicate flags</ve-node>
+      <ve-node id="age" at="1 2" sub="standard field">Case ages</ve-node>
+      <ve-node id="def" at="1 3" sub="not defined">Open defects</ve-node>
+      <ve-node id="db" at="2 2" sub="proposed" new key>Dashboard</ve-node>
+      <ve-node id="lst" at="2 1" sub="proposed" new>Case list</ve-node>
+      <ve-node id="sup" at="3 2" sub="reads counts">Supervisor</ve-node>
+      <ve-node id="un" at="2 3" sub="own count" new>Unassigned</ve-node>
+      <ve-edge from="fl" to="db"/>
+      <ve-edge from="age" to="db" label="feed"/>
+      <ve-edge from="def" to="db" async/>
+      <ve-edge from="db" to="lst" label="matches"/>
+      <ve-edge from="db" to="sup" label="shows" hot/>
+      <ve-edge from="db" to="un" label="separates"/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 12</span>Two of the three inputs exist or arrive with S03; “open defects” has no definition yet, so its count cannot be checked against a list.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 188" aria-label="S04 baseline days by work type and days saved: reports 4, saves 0.7; developer testing and deploy 2, saves 0.2; LWC 1, saves 0.7; metadata 1, saves 0.3.">
+      <rect class="bb" x="250" y="16" width="34" height="16"/><text class="t-dim" x="292" y="29">baseline days</text>
+      <rect class="bs" x="440" y="16" width="34" height="16"/><text class="t-dim" x="482" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Reports</text><rect class="bb" x="250" y="60" width="240" height="18"/><rect class="bs" x="250" y="60" width="40" height="18"/><text class="t-num" x="500" y="74">4 · 1.2× · saves 0.7</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="250" y="92" width="120" height="18"/><rect class="bs" x="250" y="92" width="10.9" height="18"/><text class="t-num" x="380" y="106">2 · 1.1× · saves 0.2</text>
+      <text class="t" x="20" y="138">Lightning (LWC)</text><rect class="bb" x="250" y="124" width="60" height="18"/><rect class="bs" x="250" y="124" width="40" height="18"/><text class="t-num" x="320" y="138">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="20" y="170">Metadata</text><rect class="bb" x="250" y="156" width="60" height="18"/><rect class="bs" x="250" y="156" width="20" height="18"/><text class="t-num" x="320" y="170">1 · 1.5× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>Half of S04 is report building, which earns little AI credit, so the story saves only 1.85 of its 8 days.</figcaption>
+  </figure>
+  <p class="facts">Non-code / OmniStudio-dominant · assist Low · custom code 12.5% · AI-eligible 25.0% · whole-story reduction 23.1% (saves 1.85 days)</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p><a href="#s03">S03</a> for the flags. Shares chrome with <a href="ibx-2027-e07-inventory-reporting.html">E07</a> and a related-record view with <a href="ibx-2027-e13-audit-visibility.html">E13</a>.</p></div>
+    <div><h3>Risks and assumptions</h3><p>About 5 days of dashboard chrome overlaps CF-11 and is not netted (D-2, D-14). “Defects” and the latency measure are not defined.</p></div>
+    <div><h3>How AI helps</h3><p>Scaffolds the small list component and drafts metadata descriptions and permission notes.</p></div>
+    <div><h3>Still needs people</h3><p>Report and dashboard building, defining defects and latency, end-to-end testing and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">9 · Effort</p>
+  <h2>E10 saves 18.1 of 42 days, and Apex with its tests supplies 11 of them</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="E10 baseline days by work type and days saved: Apex 11, saves 7.3; developer testing and deploy 11, saves 1.0; metadata 6, saves 2.0; Apex tests 5, saves 3.8; reports 4, saves 0.7; LWC 3, saves 2.0; tech docs 2, saves 1.3.">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="450" y="16" width="34" height="16"/><text class="t-dim" x="492" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="260" y="60" width="440" height="18"/><rect class="bs" x="260" y="60" width="293.3" height="18"/><text class="t-num" x="710" y="74">11 · 3.0× · saves 7.3</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="260" y="92" width="440" height="18"/><rect class="bs" x="260" y="92" width="40" height="18"/><text class="t-num" x="710" y="106">11 · 1.1× · saves 1.0</text>
+      <text class="t" x="20" y="138">Metadata</text><rect class="bb" x="260" y="124" width="240" height="18"/><rect class="bs" x="260" y="124" width="80" height="18"/><text class="t-num" x="510" y="138">6 · 1.5× · saves 2.0</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="260" y="156" width="200" height="18"/><rect class="bs" x="260" y="156" width="150" height="18"/><text class="t-num" x="470" y="170">5 · 4.0× · saves 3.8</text>
+      <text class="t" x="20" y="202">Reports</text><rect class="bb" x="260" y="188" width="160" height="18"/><rect class="bs" x="260" y="188" width="26.7" height="18"/><text class="t-num" x="430" y="202">4 · 1.2× · saves 0.7</text>
+      <text class="t" x="20" y="234">Lightning (LWC)</text><rect class="bb" x="260" y="220" width="120" height="18"/><rect class="bs" x="260" y="220" width="80" height="18"/><text class="t-num" x="390" y="234">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="20" y="266">Tech docs</text><rect class="bb" x="260" y="252" width="80" height="18"/><rect class="bs" x="260" y="252" width="53.3" height="18"/><text class="t-num" x="350" y="266">2 · 3.0× · saves 1.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 14</span>Apex and Apex tests save 11.1 of the 18.1 days; the 11 days of developer integration testing shrink by only 1.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars unit="d" max="7" label="Days saved per story, expected: S01 6.4, S02 3.6, S03 6.2, S04 1.9"><ve-bar value="6.4" hot>S01</ve-bar><ve-bar value="3.6">S02</ve-bar><ve-bar value="6.2">S03</ve-bar><ve-bar value="1.9">S04</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 15</span>The two code-heavy stories save about half their days each; the dashboard story saves under a quarter.</figcaption>
+  </figure>
+  <p>Expected saving is 18.08 days, or 43.1% of the 42-day baseline. CF-16 goes from 21 to 10.96 days and CF-17 from 21 to 12.95.</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org configuration, end-to-end testing, production deployment and business acceptance. Business UAT is outside these days (D-2). This is not autonomous delivery.</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">10 · Dependencies</p>
+  <h2>E10 needs no shared foundation and runs entirely in Q1, so D-14 must close early</h2>
+  <figure>
+    <ve-flow label="Decision D-14, due in Q1, scopes E10. E10 shares dashboard chrome with E07, about 5 days, and a related-record view with E13, about 3 days; both are reported, not netted. E14 direct intake may become a new inbound path that S03 should check; the ROM does not link them. The E09 screen guard handles duplicate records, not duplicate cases.">
+      <ve-node id="d14" at="1 1" sub="due Q1">D-14</ve-node>
+      <ve-node id="e10" at="2 1" sub="Q1 · 23.9 d" key>E10</ve-node>
+      <ve-node id="e07" at="3 1" sub="CF-11 · 5 d">E07 reports</ve-node>
+      <ve-node id="e13" at="2 2" sub="CF-21 · 3 d">E13 audit</ve-node>
+      <ve-node id="e14" at="1 2" sub="may feed S03">E14 intake</ve-node>
+      <ve-node id="e09" at="3 2" sub="record dupes">E09 guard</ve-node>
+      <ve-edge from="d14" to="e10" label="scopes" hot/>
+      <ve-edge from="e10" to="e07" label="shares chrome" async/>
+      <ve-edge from="e10" to="e13" label="related view" async/>
+      <ve-edge from="e14" to="e10" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 16</span>Only D-14 blocks E10; the overlaps with E07 and E13 cost about 8 days if both are built separately.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars unit="d" max="25" label="E10 expected days by quarter: Q1 23.9, Q2 0, Q3 0, Q4 0"><ve-bar value="23.9" hot>Q1</ve-bar><ve-bar value="0">Q2</ve-bar><ve-bar value="0">Q3</ve-bar><ve-bar value="0">Q4</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 17</span>The timeline places all of E10 in Q1, beside the E11 channel spike, in the Case and Report workstream.</figcaption>
+  </figure>
+  <ul>
+    <li><b>FG-09 and FG-10</b> are the sheet’s feature-group IDs for CF-16 and CF-17. No shared foundation in the dependency map is consumed or funded here.</li>
+    <li><b>E07</b> (<a href="ibx-2027-e07-inventory-reporting.html">inventory reporting</a>): about 5 days of dashboard chrome, reported, not netted. Each row keeps its days.</li>
+    <li><b>E13</b> (<a href="ibx-2027-e13-audit-visibility.html">audit visibility</a>): about 3 days of “open a related record”, reported.</li>
+    <li><b>E09</b> (<a href="ibx-2027-e09-duplicate-prevention.html">duplicate group and location screen guard</a>): stops duplicate provider records at entry. It does not flag duplicate cases, so it does not overlap S03.</li>
+    <li><b>E14</b> (<a href="ibx-2027-e14-direct-pie-intake.html">direct PIE intake</a>): a new automated way to create cases in 2027. Whether S03 must cover it is part of D-14; the ROM does not say.</li>
+  </ul>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">11 · Risks</p>
+  <h2>The main risks are building assignment a second time and monitoring the wrong source of duplicates</h2>
+  <div class="ve-table"><table>
+    <caption>E10 risks and how the plan should handle them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How to handle it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">A second assignment engine</span></td><td>The ROM proposes an assignment service; QA already assigns 11 case types from 24 rules. Extend the case trigger’s owner choice and config rows instead.</td></tr>
+      <tr><td><span class="chip risk">Wrong duplicate source</span></td><td>D-14 says inbound process; the duplicates measured in QA come from a guided-flow double-submit. Decide whether S03 covers both.</td></tr>
+      <tr><td><span class="chip warn">Rotation could unbalance work</span></td><td>Today’s rule picks the fewest open cases. A strict rotation ignores load. Decide which the sheet means.</td></tr>
+      <tr><td><span class="chip warn">Existing reassignment on time off</span></td><td>The ROM puts reassignment out of scope, but QA already moves open QM Review and flagged Non-Par QC Review cases. Do not remove it by accident.</td></tr>
+      <tr><td><span class="chip warn">Undefined terms</span></td><td>“Defects”, the latency measure, match keys and the weak-match threshold need owners before S03 and S04 build.</td></tr>
+      <tr><td><span class="chip warn">Unassigned has no home today</span></td><td>An unplaceable case stays with its creator. S01 needs a visible unassigned state, which may mean a queue.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance:</b> 42 days sit inside July’s 35–53 for routing plus issue tracking. It is a partial scope match: July routing was wider (skill and workload), and July issue tracking was holds, not duplicate monitoring. The pair fits only together, not row by row. <b>Lower bound:</b> no; E10 is not flagged as a lower bound.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">12 · Decisions</p>
+  <h2>One open decision names CF-17, and two plan-wide defaults set E10’s numbers</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. The last two questions are raised by this page’s org check and are not yet in the clarification log.</p>
+  <div class="asks">
+    <ve-ask id="d14" q="D-14: what does “BOT” mean on CF-17?">
+      <ve-opt value="inbound">The automated inbound case-creation process (the ROM default)</ve-opt>
+      <ve-opt value="inbound-plus">Inbound process plus guided-flow double-submits</ve-opt>
+      <ve-opt value="monitor">A monitoring bot that reports on cases</ve-opt>
+      <ve-opt value="other">Something else; the product owner will name it</ve-opt>
+    </ve-ask>
+    <ve-ask id="d2" q="D-2: is business UAT outside E10’s 42 days?">
+      <ve-opt value="out">Yes, outside (the ROM default)</ve-opt>
+      <ve-opt value="in">No, it must fit inside the 42</ve-opt>
+    </ve-ask>
+    <ve-ask id="d1" q="D-1: are the 42 days a traditional estimate, so the 18-day saving stands?">
+      <ve-opt value="traditional">Yes, traditional (the ROM default)</ve-opt>
+      <ve-opt value="ai">No, they already assume AI; drop the saving</ve-opt>
+    </ve-ask>
+    <ve-ask id="rr" q="Raised here: what should “round robin” mean?">
+      <ve-opt value="rotate">Strict rotation across available specialists</ve-opt>
+      <ve-opt value="load">Keep today’s fewest-open-cases rule and fix its gaps</ve-opt>
+    </ve-ask>
+    <ve-ask id="ooo" q="Raised here: what happens to today’s reassignment on time off?">
+      <ve-opt value="keep">Keep it as it is</ve-opt>
+      <ve-opt value="fix">Fix its two unmatched case types</ve-opt>
+      <ve-opt value="retire">Retire it; notification only</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="means">
+    <div><h3>What we verified</h3><ul>
+      <li>Both triggers are active; 24 assignment rules over 11 case types (live SOQL).</li>
+      <li>The deployed handler reads the out-of-office log and the config (org dependency index).</li>
+      <li>131 out-of-office logs, 31 current; no out-of-office notification type.</li>
+      <li>No duplicate rule on cases or Case Managers; 277 Case Managers with same-hour same-type cases.</li>
+      <li>Two out-of-office type names match no case.</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>Which process D-14 means, and its current volume in QA.</li>
+      <li>Whether the candidate duplicates are real duplicates.</li>
+      <li>Whether the supervisor list view in source is deployed.</li>
+      <li>Production counts; the bot volume is a saved September query.</li>
+      <li>The definitions of defects and latency.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_10_Assignment_And_Duplicates_ROM.md</code> (checked 2026-11-11): stories, personas, acceptance outcomes, days, work-type profiles.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> rows CF-16 and CF-17, and <code>requirements/2027_Confirmed_Features_ROM_Breakdown_Prompt.md</code> lines 118–119 (checked 2026-11-11): sheet wording, size, July baseline and variance.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11): speed-ups and per-story AI figures.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code>, <code>05_Clarification_Log.md</code>, <code>06_Delivery_Timeline.md</code> (checked 2026-11-11): overlaps, D-1, D-2, D-14, Q1 placement.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E10.md</code> Queries 1–11 (checked 2026-11-11): live QA counts on this page.</p>
+  <p><code>force-app/main/default/classes/PRM_CaseTriggerHandler.cls</code> and <code>PRM_OutOfOfficeLogTriggerHandler.cls</code> (checked 2026-11-11): assignment and out-of-office logic; the org dependency index confirms the deployed handler reads the log and the config.</p>
+  <p><code>requirements/Duplicate_QC_Cases_RootCause_Analysis.md</code> (checked 2026-11-11): April 2026 double-submit root cause for duplicate QC Review cases.</p>
+  <p><code>requirements/SOQL/2026-09-21_TownhallLeadershipMetrics.md</code> Query 9 (checked 2026-11-11, not re-run): production bot-created request volume.</p>
+  <p>All effort figures are planning numbers. QA counts include test data. This page uses no illustrative data. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

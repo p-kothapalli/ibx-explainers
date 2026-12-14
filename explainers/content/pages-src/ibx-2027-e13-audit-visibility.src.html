@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>E13 Audit visibility: three history views on field history the org already keeps</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-risk { fill: var(--risk); font-weight: 600; }
+svg .t-acc { fill: var(--accent); font-weight: 600; font-size: 14px; }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-num, .ve-mini .t-ok, .ve-mini .t-risk { font-size: 14px; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .box { fill: var(--bg); stroke: var(--border-bright); stroke-width: 1.5; }
+svg .box-off { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .gh-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 6 4; }
+svg .mk { fill: none; stroke: var(--accent); stroke-width: 1.75; stroke-dasharray: 3 3; }
+svg .ln { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+svg .ln-ok { fill: none; stroke: var(--ok); stroke-width: 1.75; }
+svg .ln-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 5 4; }
+.ve-n.dash .sh { stroke-dasharray: 6 4; }
+.meta, .sources p, section p, section li, td { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means.three { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.note p { margin: 0 0 var(--s-2); }
+.note p:last-child { margin-bottom: 0; }
+.case p { margin: var(--s-2) 0 0; }
+.facts { color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Story map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E13 · CF-21</p>
+  <h1><span class="num">34 days</span> puts a who-changed-what screen on three records that already keep their history</h1>
+  <p class="lead">Auditors and PDM Specialists cannot answer “who changed this account, location or practitioner?” without a developer extract. The org already records those changes. <b>E13 builds three read-only history views on that field history, not a second history engine:</b> 34 baseline days, about 17.2 expected.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Field history checked in QA on 11 Nov 2026</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 420" aria-label="Existing in QA: Account tracks 40 fields, Practice Location 42, and a Practitioner is an Account record type plus 8 tracked provider fields. Every save writes a field history row, live since 28 May 2025. E13 proposes three views that read that history: S01 Account view 11 days, S02 Practice Location view 12 days, S03 Practitioner view 11 days. E12 answers what was true on a date; about 8 days of reads overlap and are not netted.">
+    <rect class="ve-bnd" x="20" y="40" width="300" height="320" rx="8"/>
+    <text class="ve-bnd-t" x="32" y="60">existing in QA</text>
+    <rect class="ve-bnd" x="680" y="40" width="400" height="320" rx="8"/>
+    <text class="ve-bnd-t" x="692" y="60">E13 proposes · 34 days</text>
+
+    <path class="ve-e" d="M300 106 H350 V185 H410"/>
+    <path class="ve-e" d="M300 206 H410"/>
+    <path class="ve-e" d="M300 306 H350 V225 H410"/>
+    <text class="ve-el r" x="356" y="150">saves</text>
+    <path class="ve-e is-hot" d="M590 202 H635 V102 H700"/>
+    <path class="ve-e is-hot" d="M590 202 H700"/>
+    <path class="ve-e is-hot" d="M590 202 H635 V302 H700"/>
+    <text class="ve-el r" x="641" y="150">read by</text>
+
+    <g class="ve-n"><rect class="sh" x="40" y="70" width="260" height="72" rx="6"/><text x="170" y="98">Account</text><text class="sub" x="170" y="122">40 tracked fields</text></g>
+    <g class="ve-n"><rect class="sh" x="40" y="170" width="260" height="72" rx="6"/><text x="170" y="198">Practice Location</text><text class="sub" x="170" y="222">42 tracked fields</text></g>
+    <g class="ve-n"><rect class="sh" x="40" y="270" width="260" height="72" rx="6"/><text x="170" y="298">Practitioner</text><text class="sub" x="170" y="322">Account type + 8 fields</text></g>
+    <g class="ve-n is-key"><path class="sh" d="M410 160 V245 A90 14 0 0 0 590 245 V160"/><ellipse class="sh lid" cx="500" cy="160" rx="90" ry="14"/><text x="500" y="202">Field history</text><text class="sub" x="500" y="226">since 28 May 2025</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="700" y="70" width="360" height="64" rx="6"/><text x="880" y="102">S01 Account view · 11 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="700" y="170" width="360" height="64" rx="6"/><text x="880" y="202">S02 Location view · 12 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="700" y="270" width="360" height="64" rx="6"/><text x="880" y="302">S03 Practitioner view · 11 d</text></g>
+    <text class="ve-tag" x="20" y="400">E12 answers “true on a date”; about 8 days of reads overlap, reported and not netted</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>Every record in scope already writes field history; E13 adds only the screens that read it.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="34">34</span><span class="unit">days</span></span><small>272 hours · sheet total</small></div>
+  <div class="kpi"><span class="ve-label">Expected</span><span class="val"><span data-count="17">17</span><span class="unit">days</span></span><small>17.2 · 49.5% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="3">3</span><span class="unit">stories</span></span><small>all PDM Specialist</small></div>
+  <div class="kpi"><span class="ve-label">Custom history views in QA</span><span class="val"><span data-count="0">0</span><span class="unit">of 3</span></span><small>standard History list only</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">1 · The ask</p>
+  <h2>The sheet asks for audit visibility on three records; we read it as history screens, not versioning</h2>
+  <div class="means">
+    <div><h3>Sheet wording</h3><p>CF-21, “Audit visibility — Account History, PL, Practitioner History.” 34 sheet days, 34 allocated, difference 0: PASS.</p></div>
+    <div><h3>Our reading</h3><p>History views for Account, Practice Location and Practitioner. This is audit visibility, not effective-dated versioning.</p></div>
+    <div><h3>In scope</h3><p>CF-21, 34 days: an Account view, a Practice Location view that extends the existing change-history design, and a Practitioner view in the same style.</p></div>
+    <div class="out"><h3>Not included</h3><p>Version writes and backfill (CF-20, <a href="ibx-2027-e12-versioning.html">E12</a>), effective-dated versions, and credentialing agent recommendations.</p></div>
+  </div>
+  <p>There is no grounded July baseline. The July v1 range of 40–80 points is superseded, so the row is marked “not directly comparable” rather than over- or under-sized.</p>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">2 · Today</p>
+  <h2>The org writes hundreds of thousands of history rows a month, but no screen answers an audit question</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 250" aria-label="QA on 11 November 2026. Practice Location tracks 42 fields and wrote 709,373 history rows in 30 days. Account tracks 40 fields and wrote 431,950. The practitioner-location link tracks 21 fields and wrote 848,398. HealthcareProvider tracks 8 fields and wrote 76,969.">
+      <text class="t-dim" x="280" y="30">tracked fields</text>
+      <text class="t-dim" x="620" y="30">history rows, last 30 days</text>
+      <text class="t" x="20" y="74">Practice Location</text><rect class="bs" x="280" y="60" width="252" height="18"/><text class="t-num" x="540" y="74">42</text><rect class="bs" x="620" y="60" width="250.8" height="18"/><text class="t-num" x="880" y="74">709k</text>
+      <text class="t" x="20" y="114">Account</text><rect class="bs" x="280" y="100" width="240" height="18"/><text class="t-num" x="528" y="114">40</text><rect class="bs" x="620" y="100" width="152.7" height="18"/><text class="t-num" x="782" y="114">432k</text>
+      <text class="t" x="20" y="154">Practitioner-location link</text><rect class="bs" x="280" y="140" width="126" height="18"/><text class="t-num" x="414" y="154">21</text><rect class="bs" x="620" y="140" width="300" height="18"/><text class="t-num" x="928" y="154">848k</text>
+      <text class="t" x="20" y="194">HealthcareProvider</text><rect class="bs" x="280" y="180" width="48" height="18"/><text class="t-num" x="336" y="194">8</text><rect class="bs" x="620" y="180" width="27.2" height="18"/><text class="t-num" x="655" y="194">77k</text>
+      <text class="t-dim" x="20" y="236">QA, 11 Nov 2026 · includes integration and test loads, not production volume</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>Practice Location alone wrote about 709,000 history rows in 30 days in QA, far more than anyone can read without a filtered view.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>What a PDM Specialist has today for each record in scope, checked 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Record</th><th scope="col">Stored as</th><th scope="col" class="num">Tracked fields</th><th scope="col">On the record page</th><th scope="col">Custom history view</th></tr></thead>
+    <tbody>
+      <tr><td>Account</td><td><code>Account</code>, every record type</td><td class="num">40</td><td>Not checked for business accounts</td><td><span class="chip risk">None</span></td></tr>
+      <tr><td>Practice Location</td><td><code>HealthcareFacility</code></td><td class="num">42</td><td>Standard History list <small>repo source</small></td><td><span class="chip risk">None</span> <small>POC viewer removed 15 Oct 2026</small></td></tr>
+      <tr><td>Practitioner</td><td><code>Account</code> type <code>PRM_Practitioner</code>, plus <code>HealthcareProvider</code></td><td class="num">40 + 8</td><td>Standard History list <small>repo source</small></td><td><span class="chip risk">None</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>The standard History list shows one row per field change. A field that is not tracked writes no rows, so its blank history looks exactly like a field nobody changed. Live history in QA starts on 28 May 2025 for all three records, and the Field Audit Trail archive is readable.</p>
+  <p>Today a PDM Specialist or auditor asks a developer for an extract. A Practice Location change-history viewer was built in QA in September and removed on 15 Oct 2026; its source stays in the repo. A direct Tooling query finds 0 history classes and 0 history components in QA, although the org dependency index still lists the removed controller.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">3 · Target</p>
+  <h2>The specialist opens history on the record and gets who, when and what, with gaps and untracked fields named</h2>
+  <div class="cases">
+    <div class="case" data-st="risk"><span class="chip risk">Before</span><h3>Ask a developer</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Before: the PDM Specialist asks a developer, who runs an extract and sends a file.">
+        <rect class="box" x="4" y="44" width="64" height="40" rx="4"/><text class="t" x="36" y="69" text-anchor="middle">PDM</text>
+        <path class="ln" d="M68 64 H88"/><rect class="box" x="88" y="44" width="64" height="40" rx="4"/><text class="t" x="120" y="69" text-anchor="middle">dev</text>
+        <path class="ln" d="M152 64 H172"/><rect class="box" x="172" y="44" width="64" height="40" rx="4"/><text class="t" x="204" y="69" text-anchor="middle">extract</text>
+        <text class="t-dim" x="4" y="122">wait for a file</text></svg></div>
+    <div class="case" data-st="ok"><span class="chip ok">After</span><h3>Open the history view</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="After: the PDM Specialist opens the record's history view and reads who changed what and when.">
+        <rect class="box" x="4" y="44" width="64" height="40" rx="4"/><text class="t" x="36" y="69" text-anchor="middle">PDM</text>
+        <path class="ln-ok" d="M68 64 H88"/><rect class="box" x="88" y="10" width="148" height="90" rx="4"/>
+        <text class="t-num" x="96" y="32">who · when</text><text class="t-num" x="96" y="52">field: old → new</text><text class="t-dim" x="96" y="72">not tracked</text><text class="t-dim" x="96" y="92">gap</text>
+        <text class="t-dim" x="4" y="122">on the record</text></svg></div>
+  </div>
+  <figure class="ve-steps">
+    <ve-flow label="The PDM Specialist opens a proposed history view. It asks a proposed read service, which reads existing field history with the specialist's own access and checks the existing field tracking flag. The view then shows a proposed who-and-when list that names untracked fields and gaps.">
+      <ve-node id="spec" at="1 1" sub="opens history" data-s="1">PDM Specialist</ve-node>
+      <ve-node id="view" at="2 1" sub="proposed" new data-s="1">History view</ve-node>
+      <ve-node id="svc" at="3 1" sub="proposed" new key data-s="2">Read service</ve-node>
+      <ve-node id="hist" at="4 1" sub="existing" shape="db" data-s="3">Field history</ve-node>
+      <ve-node id="trk" at="3 2" sub="existing" data-s="4">Tracking flag</ve-node>
+      <ve-node id="res" at="2 2" sub="proposed" new data-s="5">Who-when list</ve-node>
+      <ve-edge from="spec" to="view" label="opens" data-s="1"/>
+      <ve-edge from="view" to="svc" label="asks" data-s="2"/>
+      <ve-edge from="svc" to="hist" label="reads as user" hot data-s="3"/>
+      <ve-edge from="svc" to="trk" label="checks" data-s="4"/>
+      <ve-edge from="view" to="res" label="shows" data-s="5"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">The PDM Specialist opens history on an Account, a Practice Location or a Practitioner.</li>
+        <li data-n="2/6">The view asks a read service. All three stories use the same pattern; the ROM forbids a third history framework.</li>
+        <li data-n="3/6">The service reads field history with the specialist’s own access, so a practitioner they cannot see returns nothing.</li>
+        <li data-n="4/6">It checks each field’s tracking flag, so an untracked field is labelled “not tracked” instead of showing a blank.</li>
+        <li data-n="5/6">The view shows one row per change (who, when, field, old and new value) and marks a period with no history as a gap.</li>
+        <li data-n="6/6">The specialist reads the list on the record. No developer extract is needed.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 3</span>Field history and the tracking flag exist today; only the view, the read service and the list are new, and each step comes from an acceptance outcome.</figcaption>
+  </figure>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">4 · Story map</p>
+  <h2>Account comes first, Practitioner reuses its pattern, and Practice Location extends the removed viewer’s design</h2>
+  <figure>
+    <ve-flow label="S01 Account history sets the view pattern that S03 Practitioner history reuses. S02 Practice Location history extends the existing change-history design kept in the repo. S03 overlaps the E12 point-in-time read by about 8 days and S02 overlaps E10 monitoring by about 3 days; both are reported, not netted.">
+      <ve-node id="s1" at="1 1" sub="11 d · 5.6 exp" key>S01 Account</ve-node>
+      <ve-node id="s3" at="2 1" sub="11 d · 5.6 exp">S03 Practitioner</ve-node>
+      <ve-node id="pl" at="1 2" sub="repo source">PL design</ve-node>
+      <ve-node id="s2" at="2 2" sub="12 d · 5.9 exp">S02 Location</ve-node>
+      <ve-node id="e12" at="3 1" sub="8 d overlap">E12 read</ve-node>
+      <ve-node id="e10" at="3 2" sub="3 d overlap">E10 monitor</ve-node>
+      <ve-edge from="s1" to="s3" label="same pattern" hot/>
+      <ve-edge from="pl" to="s2" label="extended by"/>
+      <ve-edge from="s3" to="e12" label="overlaps" async/>
+      <ve-edge from="s2" to="e10" label="overlaps" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 4</span>Only one dependency is written in the ROM, S01 before S03; S02 can run in parallel because it builds on its own prior design.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E13 stories in ROM order; days are developer-days</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01 Show Account history to the specialist</a></td><td>PDM Specialist</td><td class="num">11</td><td class="num">5.64</td><td><span class="chip warn">Medium</span></td><td>AI-buildable · High</td></tr>
+      <tr><td><a href="#s02">S02 Show Practice Location history to the specialist</a></td><td>PDM Specialist</td><td class="num">12</td><td class="num">5.89</td><td><span class="chip warn">Medium</span></td><td>AI-buildable · High</td></tr>
+      <tr><td><a href="#s03">S03 Show Practitioner history to the specialist</a></td><td>PDM Specialist</td><td class="num">11</td><td class="num">5.64</td><td><span class="chip warn">Medium</span></td><td>AI-buildable · High</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>34</b></td><td class="num"><b>17.18</b></td><td></td><td><small>story figures round to 17.17</small></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E13-S01 · CF-21 · FG-13</p>
+  <h2>An Account audit question is answered on the record, and an untracked field says so</h2>
+  <div class="note">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> an Account history view of who changed what, <b>so that</b> I can answer an audit question on the account</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">11 days baseline</span> <span class="chip">5.64 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means three">
+    <div><h3>Business outcome</h3><p>A PDM Specialist can read Account field history, and a field that is not tracked is labeled as not tracked.</p></div>
+    <div><h3>Scope</h3><p>Account audit history view.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Effective-dated versions (CF-20).</p></div>
+  </div>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Outcome 1</span><h3>Changes listed</h3>
+      <p><b>Given</b> Account field history is available<br><b>When</b> the PDM Specialist opens Account history<br><b>Then</b> changes are listed with who and when</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Outcome 2 · untracked</span><h3>Not tracked, not blank</h3>
+      <p><b>Given</b> Account field history is available<br><b>When</b> a field is not tracked<br><b>Then</b> the view says it is not tracked instead of showing a blank history</p></div>
+  </div>
+  <figure>
+    <ve-flow label="Account records, existing, save rows to the existing Account field history. The proposed Account view reads that history and lists who and when for a tracked field. The existing tracking flag feeds the view and marks an untracked field as not tracked.">
+      <ve-node id="acc" at="1 1" sub="existing · 40">Account</ve-node>
+      <ve-node id="ah" at="2 1" sub="existing" shape="db">Field history</ve-node>
+      <ve-node id="av" at="3 1" sub="proposed" new key>Account view</ve-node>
+      <ve-node id="ok" at="4 1" sub="tracked field">Who · when</ve-node>
+      <ve-node id="fl" at="3 2" sub="existing">Tracking flag</ve-node>
+      <ve-node id="nt" at="4 2" sub="untracked">Not tracked</ve-node>
+      <ve-edge from="acc" to="ah" label="saves rows"/>
+      <ve-edge from="ah" to="av" label="read by" hot/>
+      <ve-edge from="av" to="ok" label="lists"/>
+      <ve-edge from="fl" to="av" label="flags"/>
+      <ve-edge from="fl" to="nt" label="marks" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 5</span>Both outcomes come from data the org already keeps: history rows for the 40 tracked fields and the tracking flag for every other field.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 220" aria-label="S01 baseline days by work type and the days saved. Lightning components 4, saves 2.7. Developer testing and deploy 3, saves 0.3. Apex 2, saves 1.3. Apex tests 1, saves 0.8. Metadata 1, saves 0.3.">
+      <rect class="bb" x="260" y="12" width="34" height="16"/><text class="t-dim" x="302" y="25">baseline days</text>
+      <rect class="bs" x="430" y="12" width="34" height="16"/><text class="t-dim" x="472" y="25">days saved, expected</text>
+      <text class="t" x="20" y="70">Lightning (LWC)</text><rect class="bb" x="260" y="56" width="320" height="18"/><rect class="bs" x="260" y="56" width="213.3" height="18"/><text class="t-num" x="590" y="70">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="102">Dev testing and deploy</text><rect class="bb" x="260" y="88" width="240" height="18"/><rect class="bs" x="260" y="88" width="21.8" height="18"/><text class="t-num" x="510" y="102">3 · 1.1× · saves 0.3</text>
+      <text class="t" x="20" y="134">Apex</text><rect class="bb" x="260" y="120" width="160" height="18"/><rect class="bs" x="260" y="120" width="106.7" height="18"/><text class="t-num" x="430" y="134">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="20" y="166">Apex tests</text><rect class="bb" x="260" y="152" width="80" height="18"/><rect class="bs" x="260" y="152" width="60" height="18"/><text class="t-num" x="350" y="166">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="20" y="198">Metadata</text><rect class="bb" x="260" y="184" width="80" height="18"/><rect class="bs" x="260" y="184" width="26.7" height="18"/><text class="t-num" x="350" y="198">1 · 1.5× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>The Lightning view is the biggest piece and the biggest saving; developer integration testing barely shrinks.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 63.6% · AI-eligible share 72.7% · whole-story reduction 48.7% · 11 → 5.64 days, 5.36 saved</p>
+  <div class="means">
+    <div><h3>Dependencies</h3><p>None. <a href="#s03">S03</a> reuses this story’s view pattern.</p></div>
+    <div><h3>Risks and assumptions</h3><p>D-5: this is audit visibility, not versioning. D-2: business UAT is outside the days. Not compared with the superseded July range. Prefer standard field history where it exists; the Case Manager unified-history story is a reference, and its component is not in the org.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts the bulk-safe read service and selector, test-data builders with bulk, negative and failure tests, and the Lightning view scaffold.</p></div>
+    <div><h3>What still needs people</h3><p>Security and access decisions, which Account fields matter for audit, end-to-end testing, deployment and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E13-S02 · CF-21 · FG-13</p>
+  <h2>Practice Location history reuses the removed viewer’s design and shows gaps instead of inventing rows</h2>
+  <div class="note">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> Practice Location history in the same style as Account, <b>so that</b> location audits do not depend on a developer extract</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">12 days baseline</span> <span class="chip">5.89 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means three">
+    <div><h3>Business outcome</h3><p>A PDM Specialist can read Practice Location history, including the changes the existing design already captures.</p></div>
+    <div><h3>Scope</h3><p>Practice Location audit view, extending the existing change-history design.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The version write model in CF-20.</p></div>
+  </div>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Outcome 1</span><h3>Changes listed</h3>
+      <p><b>Given</b> a Practice Location has history<br><b>When</b> the PDM Specialist opens it<br><b>Then</b> the changes are listed</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Outcome 2 · gap</span><h3>Gap visible, nothing invented</h3>
+      <p><b>Given</b> a Practice Location has history<br><b>When</b> history was not captured for a period<br><b>Then</b> the gap is visible and is not filled with invented rows</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="The Practice Location history design kept in the repo, not deployed, is reused by a proposed Location view, which reads existing field history and the readable archive. On a timeline from January 2025 to November 2026, live history in QA starts on 28 May 2025. The period before it is shown as a gap; rows after it are listed with who and when.">
+      <path class="ve-e" d="M280 48 H400"/><text class="ve-el" x="340" y="38" text-anchor="middle">reused by</text>
+      <path class="ve-e is-hot" d="M740 48 H620"/><text class="ve-el" x="680" y="38" text-anchor="middle">read by</text>
+      <g class="ve-n dash"><rect class="sh" x="20" y="20" width="260" height="56" rx="6"/><text x="150" y="42">PL history design</text><text class="sub" x="150" y="64">repo source only</text></g>
+      <g class="ve-n is-new is-key"><rect class="sh" x="400" y="20" width="220" height="56" rx="6"/><text x="510" y="42">Location view</text><text class="sub" x="510" y="64">proposed</text></g>
+      <g class="ve-n"><rect class="sh" x="740" y="20" width="240" height="56" rx="6"/><text x="860" y="42">History + archive</text><text class="sub" x="860" y="64">existing in QA</text></g>
+      <text class="t-risk" x="60" y="126">gap · no live rows</text>
+      <rect class="gh-risk" x="60" y="140" width="200" height="40"/>
+      <rect class="bs" x="260" y="140" width="700" height="40"/><text class="t" x="280" y="165">live rows listed with who and when</text>
+      <path class="mk" d="M260 130 V230"/>
+      <path class="ve-axis" d="M60 230 H960"/>
+      <text class="ve-axis-t" x="60" y="252">Jan 2025</text><text class="ve-axis-t" x="551" y="252">Jan 2026</text><text class="ve-axis-t" x="960" y="252" text-anchor="end">Nov 2026</text>
+      <text class="t-acc" x="260" y="278" text-anchor="middle">28 May 2025 · first live row in QA</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>In QA, live Practice Location history starts on 28 May 2025; the view must show the earlier period as a gap and never fill it.</figcaption>
+  </figure>
+  <p>The removed viewer read the location plus 12 active sources of related records (practitioners, networks, taxonomies, NPI, info codes, provider features and associations), capped reads at 5,000 history rows per object and used the specialist’s own access. Its component names must be re-verified at build time.</p>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 220" aria-label="S02 baseline days by work type and the days saved. Lightning components 4, saves 2.7. Developer testing and deploy 3, saves 0.3. Apex 2, saves 1.3. Apex tests 2, saves 1.5. Metadata 1, saves 0.3.">
+      <rect class="bb" x="260" y="12" width="34" height="16"/><text class="t-dim" x="302" y="25">baseline days</text>
+      <rect class="bs" x="430" y="12" width="34" height="16"/><text class="t-dim" x="472" y="25">days saved, expected</text>
+      <text class="t" x="20" y="70">Lightning (LWC)</text><rect class="bb" x="260" y="56" width="320" height="18"/><rect class="bs" x="260" y="56" width="213.3" height="18"/><text class="t-num" x="590" y="70">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="102">Dev testing and deploy</text><rect class="bb" x="260" y="88" width="240" height="18"/><rect class="bs" x="260" y="88" width="21.8" height="18"/><text class="t-num" x="510" y="102">3 · 1.1× · saves 0.3</text>
+      <text class="t" x="20" y="134">Apex</text><rect class="bb" x="260" y="120" width="160" height="18"/><rect class="bs" x="260" y="120" width="106.7" height="18"/><text class="t-num" x="430" y="134">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="20" y="166">Apex tests</text><rect class="bb" x="260" y="152" width="160" height="18"/><rect class="bs" x="260" y="152" width="120" height="18"/><text class="t-num" x="430" y="166">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="20" y="198">Metadata</text><rect class="bb" x="260" y="184" width="80" height="18"/><rect class="bs" x="260" y="184" width="26.7" height="18"/><text class="t-num" x="350" y="198">1 · 1.5× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 8</span>S02 carries one more day of Apex tests than S01, which makes it the largest and the best-saving story in the epic.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 66.7% · AI-eligible share 75.0% · whole-story reduction 50.9% · 12 → 5.89 days, 6.11 saved</p>
+  <div class="means">
+    <div><h3>Dependencies</h3><p>None in the ROM. Builds on the Practice Location change-history design; see the <a href="practice-location-change-history.html">change history explainer</a>.</p></div>
+    <div><h3>Risks and assumptions</h3><p>D-2. Reuse the existing design rather than a second engine. The ROM does not say whether “extend” means all 12 related-record sources or the location’s own fields.</p></div>
+    <div><h3>How AI helps</h3><p>Adapts the existing service and selector, writes the gap and access tests, and scaffolds the view in the Account style.</p></div>
+    <div><h3>What still needs people</h3><p>Choosing which related records count as location history, the archive retention policy, access grants, end-to-end testing and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E13-S03 · CF-21 · FG-13</p>
+  <h2>Practitioner history follows the Account pattern and stays hidden from a specialist without access</h2>
+  <div class="note">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> Practitioner history in the same style, <b>so that</b> practitioner audits have the same answer as account and location</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">11 days baseline</span> <span class="chip">5.64 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means three">
+    <div><h3>Business outcome</h3><p>A PDM Specialist can read Practitioner history.</p></div>
+    <div><h3>Scope</h3><p>Practitioner audit view.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Versioning and credentialing agent recommendations.</p></div>
+  </div>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Outcome 1</span><h3>Changes listed</h3>
+      <p><b>Given</b> a Practitioner has history<br><b>When</b> the PDM Specialist opens it<br><b>Then</b> the changes are listed with who and when</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Outcome 2 · no access</span><h3>Hidden without access</h3>
+      <p><b>Given</b> a Practitioner has history<br><b>When</b> the specialist has no access to that practitioner<br><b>Then</b> the history is not shown</p></div>
+  </div>
+  <figure>
+    <div class="cases">
+      <div class="case"><span class="chip">Sources exist · list proposed</span><h3>Two sources, one list</h3>
+        <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A practitioner's history comes from the Account record, 40 tracked fields, and the HealthcareProvider record, 8 tracked fields, merged into one proposed list.">
+          <rect class="box" x="4" y="14" width="112" height="36" rx="4"/><text class="t" x="60" y="37" text-anchor="middle">Account · 40</text>
+          <rect class="box" x="4" y="62" width="112" height="36" rx="4"/><text class="t" x="60" y="85" text-anchor="middle">Provider · 8</text>
+          <path class="ln" d="M116 32 H140 V56 H156 M116 80 H140 V56"/>
+          <rect class="box-off" x="156" y="36" width="80" height="40" rx="4"/><text class="t" x="196" y="61" text-anchor="middle">list</text>
+          <text class="t-dim" x="4" y="122">tracked fields</text></svg></div>
+      <div class="case" data-st="ok"><span class="chip ok">Has access</span><h3>Rows listed</h3>
+        <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A specialist who can see the practitioner gets the history rows.">
+          <rect class="box" x="4" y="44" width="72" height="40" rx="4"/><text class="t" x="40" y="69" text-anchor="middle">PDM</text>
+          <path class="ln-ok" d="M76 64 H100"/><rect class="box" x="100" y="44" width="72" height="40" rx="4"/><text class="t" x="136" y="69" text-anchor="middle">read</text>
+          <path class="ln-ok" d="M172 64 H186"/><text class="t-ok" x="190" y="69">✓ rows</text>
+          <text class="t-dim" x="4" y="122">read as the user</text></svg></div>
+      <div class="case" data-st="risk"><span class="chip risk">No access</span><h3>Not shown</h3>
+        <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A specialist who cannot see the practitioner gets no history.">
+          <rect class="box" x="4" y="44" width="72" height="40" rx="4"/><text class="t" x="40" y="69" text-anchor="middle">PDM</text>
+          <path class="ln-risk" d="M76 64 H100"/><rect class="box" x="100" y="44" width="72" height="40" rx="4"/><text class="t" x="136" y="69" text-anchor="middle">read</text>
+          <path class="ln-risk" d="M172 64 H186"/><text class="t-risk" x="190" y="69">✕ none</text>
+          <text class="t-dim" x="4" y="122">sharing decides</text></svg></div>
+    </div>
+    <figcaption><span class="fig-n">Fig. 9</span>A practitioner is an Account record type with 8 more tracked provider fields, so reading as the specialist lets sharing hide what they cannot see.</figcaption>
+  </figure>
+  <p>The proposed list and read are labelled proposed; the two sources and their tracked-field counts were checked in QA. The removed Practice Location viewer read in user mode in the same way (repo source).</p>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 220" aria-label="S03 baseline days by work type and the days saved. Lightning components 4, saves 2.7. Developer testing and deploy 3, saves 0.3. Apex 2, saves 1.3. Apex tests 1, saves 0.8. Metadata 1, saves 0.3.">
+      <rect class="bb" x="260" y="12" width="34" height="16"/><text class="t-dim" x="302" y="25">baseline days</text>
+      <rect class="bs" x="430" y="12" width="34" height="16"/><text class="t-dim" x="472" y="25">days saved, expected</text>
+      <text class="t" x="20" y="70">Lightning (LWC)</text><rect class="bb" x="260" y="56" width="320" height="18"/><rect class="bs" x="260" y="56" width="213.3" height="18"/><text class="t-num" x="590" y="70">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="102">Dev testing and deploy</text><rect class="bb" x="260" y="88" width="240" height="18"/><rect class="bs" x="260" y="88" width="21.8" height="18"/><text class="t-num" x="510" y="102">3 · 1.1× · saves 0.3</text>
+      <text class="t" x="20" y="134">Apex</text><rect class="bb" x="260" y="120" width="160" height="18"/><rect class="bs" x="260" y="120" width="106.7" height="18"/><text class="t-num" x="430" y="134">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="20" y="166">Apex tests</text><rect class="bb" x="260" y="152" width="80" height="18"/><rect class="bs" x="260" y="152" width="60" height="18"/><text class="t-num" x="350" y="166">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="20" y="198">Metadata</text><rect class="bb" x="260" y="184" width="80" height="18"/><rect class="bs" x="260" y="184" width="26.7" height="18"/><text class="t-num" x="350" y="198">1 · 1.5× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 10</span>S03 has the same work-type split as S01, which is what “same view pattern” should cost.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 63.6% · AI-eligible share 72.7% · whole-story reduction 48.7% · 11 → 5.64 days, 5.36 saved</p>
+  <div class="means">
+    <div><h3>Dependencies</h3><p><a href="#s01">S01</a>, whose view pattern this story reuses. Do not create a third history framework.</p></div>
+    <div><h3>Risks and assumptions</h3><p>D-2. The ROM does not say whether practitioner-location links (21 tracked fields) belong in this view. Access grants to the read service are a known gap from the removed viewer.</p></div>
+    <div><h3>How AI helps</h3><p>Generates the access tests (with and without sharing) and adapts the Account view to the provider fields.</p></div>
+    <div><h3>What still needs people</h3><p>Who may see practitioner history, permission-set grants, end-to-end testing and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">8 · Effort roll-up</p>
+  <h2>Half the 34 days go: Lightning, Apex and tests shrink, developer integration testing stays</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 220" aria-label="E13 baseline days by work type and the days saved. Lightning components 12, saves 8.0. Developer testing and deploy 9, saves 0.8. Apex 6, saves 4.0. Apex tests 4, saves 3.0. Metadata 3, saves 1.0.">
+      <rect class="bb" x="260" y="12" width="34" height="16"/><text class="t-dim" x="302" y="25">baseline days</text>
+      <rect class="bs" x="430" y="12" width="34" height="16"/><text class="t-dim" x="472" y="25">days saved, expected</text>
+      <text class="t" x="20" y="70">Lightning (LWC)</text><rect class="bb" x="260" y="56" width="360" height="18"/><rect class="bs" x="260" y="56" width="240" height="18"/><text class="t-num" x="630" y="70">12 · 3.0× · saves 8.0</text>
+      <text class="t" x="20" y="102">Dev testing and deploy</text><rect class="bb" x="260" y="88" width="270" height="18"/><rect class="bs" x="260" y="88" width="24.5" height="18"/><text class="t-num" x="540" y="102">9 · 1.1× · saves 0.8</text>
+      <text class="t" x="20" y="134">Apex</text><rect class="bb" x="260" y="120" width="180" height="18"/><rect class="bs" x="260" y="120" width="120" height="18"/><text class="t-num" x="450" y="134">6 · 3.0× · saves 4.0</text>
+      <text class="t" x="20" y="166">Apex tests</text><rect class="bb" x="260" y="152" width="120" height="18"/><rect class="bs" x="260" y="152" width="90" height="18"/><text class="t-num" x="390" y="166">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="20" y="198">Metadata</text><rect class="bb" x="260" y="184" width="90" height="18"/><rect class="bs" x="260" y="184" width="30" height="18"/><text class="t-num" x="360" y="198">3 · 1.5× · saves 1.0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>Of the 16.8 days saved, 15 come from Lightning, Apex and Apex tests; the 9 days of developer integration testing shrink by under one.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars unit="d" max="12" label="Baseline and expected days per story: S01 11 and 5.64, S02 12 and 5.89, S03 11 and 5.64"><ve-bar value="11">S01 base</ve-bar><ve-bar value="5.64">S01 exp</ve-bar><ve-bar value="12" hot>S02 base</ve-bar><ve-bar value="5.89">S02 exp</ve-bar><ve-bar value="11">S03 base</ve-bar><ve-bar value="5.64">S03 exp</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 12</span>Each story roughly halves; the three expected figures sum to 17.18 days unrounded, 16.82 days or 49.5% saved.</figcaption>
+  </figure>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, which fields matter for audit, access grants, end-to-end testing, production deployment and business acceptance. Business user acceptance testing is outside these days (decision D-2). This is not autonomous delivery.</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">9 · Dependencies and schedule</p>
+  <h2>E13 waits on no other epic and sits entirely in Q3, beside the E07 dashboards</h2>
+  <figure>
+    <ve-flow label="The Practice Location change-history design in the repo feeds E13. E13 is itself a foundation for readers who do not use the version model. It overlaps the E12 point-in-time read by about 8 days and E10 monitoring by about 3 days; both overlaps are reported, not netted.">
+      <ve-node id="pl" at="1 2" sub="repo source">PL design</ve-node>
+      <ve-node id="e13" at="2 2" sub="Q3 · 17.2 exp" key>E13 views</ve-node>
+      <ve-node id="rd" at="3 2" sub="no versions">Audit readers</ve-node>
+      <ve-node id="e12" at="2 1" sub="8 d overlap">E12 read</ve-node>
+      <ve-node id="e10" at="2 3" sub="3 d overlap">E10 monitor</ve-node>
+      <ve-edge from="pl" to="e13" label="extended by"/>
+      <ve-edge from="e13" to="rd" label="serves" hot/>
+      <ve-edge from="e12" to="e13" label="overlaps" async/>
+      <ve-edge from="e13" to="e10" label="overlaps" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 13</span>No predecessor epic gates E13; its two overlaps are shared data access, kept in both budgets and reported.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars unit="d" max="20" label="E13 expected days by quarter: Q1 0, Q2 0, Q3 17.2, Q4 0"><ve-bar value="0">Q1</ve-bar><ve-bar value="0">Q2</ve-bar><ve-bar value="17.2" hot>Q3</ve-bar><ve-bar value="0">Q4</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 14</span>All 17.2 expected days land in Q3, the Case and Report workstream’s scale quarter, which runs at 89% of capacity.</figcaption>
+  </figure>
+  <div class="means">
+    <div><h3>FG-13</h3><p>FG-13 is the feature-group code for CF-21. The ROM gives it no further definition. The dependency plan lists audit history views as their own foundation: readers who are not using the version model, and “not a second versioning build.”</p></div>
+    <div><h3><a href="ibx-2027-e12-versioning.html">E12 versioning</a></h3><p>About 8 days of data access overlap with the point-in-time read. Different questions: E13 answers who changed what; E12 answers what was true on a date.</p></div>
+    <div><h3><a href="ibx-2027-e10-assignment-duplicates.html">E10 monitoring</a></h3><p>About 3 days of “open a related record” overlap with CF-17 monitoring. Reported, not netted.</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">10 · Risks</p>
+  <h2>The real risks are an undefined “extend”, history volume, and fields nobody tracks</h2>
+  <div class="ve-table"><table>
+    <caption>E13 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">“Extend the existing design” is undefined</span></td><td>The removed viewer read 12 related-record sources; S02’s 12 days may only cover the location’s own fields. Confirm the scope before build (question below).</td></tr>
+      <tr><td><span class="chip risk">History volume</span></td><td>QA wrote about 709,000 Practice Location rows in 30 days. Each view needs filters and row caps; the removed viewer capped at 5,000 rows per object.</td></tr>
+      <tr><td><span class="chip warn">Some links track nothing</span></td><td>The account-to-account link tracks 0 fields in QA, so group membership changes have no history to show. The “not tracked” label covers this honestly; adding tracking is outside E13.</td></tr>
+      <tr><td><span class="chip warn">Two readers for one history</span></td><td>About 8 days overlap with the E12 read. Reported, not netted; agree one read path before both build.</td></tr>
+      <tr><td><span class="chip warn">Access grants</span></td><td>The removed viewer never got its permission-set grants. S03’s no-access outcome needs those decisions made before the view ships.</td></tr>
+      <tr><td><span class="chip warn">Practitioner scope</span></td><td>Practitioner-location links (21 tracked fields) are not named in S03. Confirm whether the view includes them.</td></tr>
+    </tbody>
+  </table></div>
+  <p>There is no July variance to explain: the July v1 range of 40–80 points is superseded and not a grounded baseline, so CF-21 is “not directly comparable.” E13 is not a lower bound; the sheet total is 34 and the stories allocate exactly 34.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">11 · Decisions</p>
+  <h2>D-5 keeps audit screens apart from versioning; three more answers would firm up the days</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. D-5 names CF-21 directly; D-1 and D-2 apply to every row and are cited by every E13 story.</p>
+  <div class="asks">
+    <ve-ask id="d5" q="D-5: is CF-20 audit history, versioning, or both? (CF-21 holds the audit screens.)">
+      <ve-opt value="split">Versioning in CF-20; audit screens stay in CF-21</ve-opt>
+      <ve-opt value="merge">Both in CF-20; fold E13 into E12</ve-opt>
+      <ve-opt value="audit">Audit history only; rethink E12</ve-opt>
+    </ve-ask>
+    <ve-ask id="d2" q="D-2: what effort is inside E13’s 34 days?">
+      <ve-opt value="build">Build through developer SIT and defects; business UAT outside</ve-opt>
+      <ve-opt value="uat">Include business UAT; re-estimate</ve-opt>
+    </ve-ask>
+    <ve-ask id="d1" q="D-1: do the 34 days already assume AI-assisted development?">
+      <ve-opt value="no">No, a traditional estimate; savings apply</ve-opt>
+      <ve-opt value="yes">Yes; the 16.8 days saved double-count</ve-opt>
+    </ve-ask>
+    <ve-ask id="s02scope" q="Not in the log yet: what should S02’s Practice Location history cover?">
+      <ve-opt value="own">The location’s own fields only</ve-opt>
+      <ve-opt value="related">The location plus the related records the removed design read</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="means">
+    <div><h3>What we verified (QA, 11 Nov 2026)</h3><p>Tracked fields: Account 40, Practice Location 42, practitioner-location link 21, HealthcareProvider 8, account-to-account link 0. History rows in 30 days per object. Live history starts 28 May 2025. The archive is readable. Practitioner is an Account record type. No history classes or components are deployed.</p></div>
+    <div class="out"><h3>What we did not verify</h3><p>History lists on the record pages come from repo source, not a fresh retrieve. Business Account pages were not checked. Archive volume and retention policies were not checked. Why the dependency index still lists the removed controller was not investigated.</p></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_13_Audit_Visibility_ROM.md</code> (checked 2026-11-11) — stories, personas, acceptance outcomes, work-type days, AI figures.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> row CF-21 (checked 2026-11-11) — sheet wording, PASS, July range superseded.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-ups and E13 story figures.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code>, <code>05_Clarification_Log.md</code>, <code>06_Delivery_Timeline.md</code> (checked 2026-11-11) — audit-views foundation, 8- and 3-day overlaps, D-1, D-2, D-5, Q3 placement.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/_rom_lib.py</code> (checked 2026-11-11) — CF-21 maps to FG-13.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E13.md</code> Queries 1–6 (checked 2026-11-11) — tracked fields, record types, history volume, first live row, archive, deployed history components.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027FeaturesExplainerGrounding.md</code> Query 4 (checked 2026-11-11) — the same tracked-field counts, first run for E12.</p>
+  <p><code>requirements/PracticeLocationChangeHistory/README.md</code> and <code>requirements/PracticeLocation_ChangeHistory_POC_ChangeLog.md</code> (checked 2026-11-11) — removed viewer, 14 config rows (12 active related-record sources), removal on 15 Oct 2026, open access grants.</p>
+  <p><code>force-app/main/default/classes/PRM_PracticeLocationHistorySelector.cls</code> and <code>PRM_PracticeLocationHistoryService.cls</code> (checked 2026-11-11) — user-mode reads and the 5,000-row cap, repo source only.</p>
+  <p><code>force-app/main/default/flexipages/PRM_HealthcareFacilityRecordPage.flexipage-meta.xml</code> and <code>PRM_PractitionerRecordPage.flexipage-meta.xml</code> (checked 2026-11-11) — standard History list on each page, repo source.</p>
+  <p><code>requirements/Enhancements/PRM_CaseManagerUnifiedHistoryLWC_UserStory.md</code> (checked 2026-11-11) — reference story; its component is not deployed.</p>
+  <p>All effort figures are planning numbers. History counts come from the QA org and include integration and test data. This page uses no illustrative data. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

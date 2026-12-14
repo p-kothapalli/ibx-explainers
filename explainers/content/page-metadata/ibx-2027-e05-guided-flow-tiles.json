@@ -1,0 +1,33 @@
+{
+  "title": "E05 Guided flow tiles",
+  "slug": "ibx-2027-e05-guided-flow-tiles",
+  "file": "ibx-2027-e05-guided-flow-tiles.html",
+  "summary": "In-depth explainer for epic E05 (CF-15): 20 tiles on the E04 shell let Credentialing, Network Management QC and PDM specialists work review and QC in any ready order, story by story across six stories. 89 baseline days, 46.5 expected AI-assisted days, grounded in a live QA check of 24 active review and QC guided flows and no tile components yet in the org.",
+  "eyebrow": "2027 confirmed features · E05 · CF-15",
+  "group": "2027 confirmed features",
+  "level": 201,
+  "order": 150,
+  "updated": "2026-11-11",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "engine": "visual-explainer",
+  "illustrative": true,
+  "steps": ["ask", "today", "target", "map", "s01", "s02", "s03", "s04", "s05", "s06", "effort", "depends", "risks", "decisions"],
+  "sources": [
+    { "label": "E05 epic ROM", "path": "requirements/2027_Confirmed_Features_ROM/Epic_05_Guided_Flow_Tiles_ROM.md", "checked": "2026-11-11" },
+    { "label": "E04 epic ROM", "path": "requirements/2027_Confirmed_Features_ROM/Epic_04_Tile_Framework_ROM.md", "checked": "2026-11-11" },
+    { "label": "Confirmed feature reconciliation", "path": "requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md", "checked": "2026-11-11" },
+    { "label": "ROM sheet rows", "path": "requirements/2027_Confirmed_Features_ROM/_rom_lib.py", "checked": "2026-11-11" },
+    { "label": "Effort analysis", "path": "requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md", "checked": "2026-11-11" },
+    { "label": "Dependencies and risks", "path": "requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md", "checked": "2026-11-11" },
+    { "label": "Clarification log", "path": "requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md", "checked": "2026-11-11" },
+    { "label": "2027 delivery timeline", "path": "requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md", "checked": "2026-11-11" },
+    { "label": "July tile redesign master plan", "path": "requirements/ReDesignCredFlows/MASTER_Development_Plan_Credentialing_LWC_Redesign.md", "checked": "2026-11-11" },
+    { "label": "July tile technical design", "path": "requirements/ReDesignCredFlows/Credentialing_Tile_Design_Technical_Design.md", "checked": "2026-11-11" },
+    { "label": "June POC audit and reuse map", "path": "requirements/ReDesignCredFlows/POC_Audit_And_Reuse_Map.md", "checked": "2026-11-11" },
+    { "label": "June POC component tracker", "path": "requirements/ReDesignCredFlows/Component_Tracker.md", "checked": "2026-11-11" },
+    { "label": "E05 live QA queries", "path": "requirements/SOQL/2026-11-11_2027Explainer_E05.md", "checked": "2026-11-11" },
+    { "label": "Org dependency index", "path": "scripts/dependency-graph/sf_deps.py", "checked": "2026-11-11" }
+  ]
+}

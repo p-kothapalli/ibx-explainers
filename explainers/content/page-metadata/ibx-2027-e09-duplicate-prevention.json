@@ -1,0 +1,25 @@
+{
+  "title": "E09 Duplicate prevention screen guard",
+  "slug": "ibx-2027-e09-duplicate-prevention",
+  "file": "ibx-2027-e09-duplicate-prevention.html",
+  "summary": "The duplicate group and practice location checks from the QA demo, taken to all five entry forms as a screen-level guard: 10 stories, 166 points, about 51 developer-days left after crediting the POC. Funded from the CF-14 maintenance reserve.",
+  "eyebrow": "2027 confirmed features · E09 · CF-14",
+  "group": "2027 confirmed features",
+  "level": 201,
+  "order": 27,
+  "updated": "2026-11-11",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "engine": "visual-explainer",
+  "illustrative": false,
+  "steps": ["ask", "demo", "how", "forms", "built", "stories", "effort", "decisions"],
+  "sources": [
+    { "label": "Screen guard epic and 10 stories", "path": "requirements/DuplicatePrevention/Duplicate_Prevention_Screen_Guard_Epic.md", "checked": "2026-11-11" },
+    { "label": "Group check solution design", "path": "requirements/DuplicatePrevention/Duplicate_Group_Check_Solution_Design.md", "checked": "2026-11-11" },
+    { "label": "Practice location check solution design", "path": "requirements/DuplicatePrevention/Practice_Location_Duplicate_Check_Solution_Design.md", "checked": "2026-11-11" },
+    { "label": "Demo script", "path": "requirements/DuplicatePrevention/Demo_Script_Duplicate_Group_And_Location.md", "checked": "2026-11-11" },
+    { "label": "Epic grounding queries", "path": "requirements/SOQL/2026-11-11_DuplicatePreventionScreenGuardEpic.md", "checked": "2026-11-11" },
+    { "label": "Shared location row helper", "path": "force-app/main/default/lwc/prmLocationRowUtils/prmLocationRowUtils.js", "checked": "2026-11-11" }
+  ]
+}

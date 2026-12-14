@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>2027 confirmed features: 1,728 developer-days across 15 epics</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-link { fill: var(--accent); font-size: 15px; font-weight: 600; text-decoration: underline; }
+svg .t-st { fill: var(--st, var(--accent)); font-weight: 600; }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-num { font-size: 14px; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .ba { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .bz { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .cap { fill: none; stroke: var(--risk); stroke-width: 2; stroke-dasharray: 8 5; }
+svg .box { fill: var(--bg); stroke: var(--border-bright); stroke-width: 1.5; }
+svg .box-st { fill: var(--bg); stroke: var(--st, var(--accent)); stroke-width: 1.75; }
+svg .ln { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+.meta, .sources p, section p, section li, td { overflow-wrap: anywhere; }
+.lib { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--s-5); max-width: none; }
+.lib .jr { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.lib h3 { margin: 0 0 var(--s-2); font-size: var(--t-small); color: var(--text-dim); }
+.lib ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); }
+.lib li b { font-variant-numeric: tabular-nums; }
+.lib li small { display: block; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.tg-wrap { overflow-x: auto; max-width: none; }
+.tg { display: grid; grid-template-columns: 9.5rem repeat(4, minmax(9rem, 1fr)); min-width: 50rem; border-top: 1px solid var(--border-bright); }
+.tg > div { padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--border); font-size: var(--t-small); }
+.tg .h { font-weight: 600; color: var(--text-dim); }
+.tg .ws { font-weight: 600; }
+.tg .band { grid-column: 2 / span 4; border: 1px dashed var(--border-bright); border-radius: var(--r-1); }
+.tg a { font-weight: 600; }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#scope">Scope</a><a href="#expected">Expected effort</a><a href="#foundations">Foundations</a><a href="#gates">Decision gates</a><a href="#timeline">Timeline</a><a href="#capacity">Capacity</a><a href="#decisions">Risks and decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a></p>
+  <p class="eyebrow">2027 planning · confirmed features · series hub</p>
+  <h1><span class="num">1,728</span> developer-days across 15 epics, about 1,052 expected</h1>
+  <p class="lead">Leadership confirmed 23 features for PIE, the Provider Information Exchange (the Salesforce platform for credentialing and provider data). We grouped them into 15 epics and 103 stories. <b>Every number here is a rough order of magnitude (ROM) estimate that the delivery team must validate.</b> Each epic has its own full-analysis explainer, linked below.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> · one developer point = one developer-day of 8 hours · sources checked 11 Nov 2026</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1060 545" aria-label="Baseline and expected developer-days for each of the 15 epics, largest first. E09 Maintenance 322 baseline, 290 expected, of which 238 is an unallocated reserve. E03 Mass Grid 233 to 105. E12 Versioning 233 to 131. E01 Cred Agent 165 to 99. E06 High volume 144 to 73. E02, E05 and E14 are 89 each, expected 47 to 49. E11 68 to 39. E04, E07, E08 and E15 are 55 each, expected 30 to 37. E10 42 to 24. E13 34 to 17.">
+    <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+    <rect class="ba" x="430" y="16" width="34" height="16"/><text class="t-dim" x="472" y="29">expected days</text>
+
+    <a href="ibx-2027-e09-maintenance.html"><text class="t-link" x="20" y="74">E09 Maintenance ↗</text></a><rect class="bb" x="260" y="60" width="579.6" height="18"/><rect class="ba" x="260" y="60" width="522.7" height="18"/><text class="t-num" x="850" y="74">322 → 290 · 238 reserve</text>
+    <a href="ibx-2027-e03-mass-grid.html"><text class="t-link" x="20" y="106">E03 Mass Grid ↗</text></a><rect class="bb" x="260" y="92" width="419.4" height="18"/><rect class="ba" x="260" y="92" width="188.4" height="18"/><text class="t-num" x="690" y="106">233 → 105</text>
+    <a href="ibx-2027-e12-versioning.html"><text class="t-link" x="20" y="138">E12 Versioning ↗</text></a><rect class="bb" x="260" y="124" width="419.4" height="18"/><rect class="ba" x="260" y="124" width="235.9" height="18"/><text class="t-num" x="690" y="138">233 → 131 · lower bound</text>
+    <a href="ibx-2027-e01-cred-agent.html"><text class="t-link" x="20" y="170">E01 Cred Agent ↗</text></a><rect class="bb" x="260" y="156" width="297" height="18"/><rect class="ba" x="260" y="156" width="177.8" height="18"/><text class="t-num" x="568" y="170">165 → 99</text>
+    <a href="ibx-2027-e06-high-volume.html"><text class="t-link" x="20" y="202">E06 High volume ↗</text></a><rect class="bb" x="260" y="188" width="259.2" height="18"/><rect class="ba" x="260" y="188" width="130.9" height="18"/><text class="t-num" x="530" y="202">144 → 73</text>
+    <a href="ibx-2027-e02-mass-update.html"><text class="t-link" x="20" y="234">E02 Mass update ↗</text></a><rect class="bb" x="260" y="220" width="160.2" height="18"/><rect class="ba" x="260" y="220" width="85.5" height="18"/><text class="t-num" x="431" y="234">89 → 47</text>
+    <a href="ibx-2027-e05-guided-flow-tiles.html"><text class="t-link" x="20" y="266">E05 Guided tiles ↗</text></a><rect class="bb" x="260" y="252" width="160.2" height="18"/><rect class="ba" x="260" y="252" width="83.8" height="18"/><text class="t-num" x="431" y="266">89 → 47</text>
+    <a href="ibx-2027-e14-direct-pie-intake.html"><text class="t-link" x="20" y="298">E14 Direct intake ↗</text></a><rect class="bb" x="260" y="284" width="160.2" height="18"/><rect class="ba" x="260" y="284" width="88.5" height="18"/><text class="t-num" x="431" y="298">89 → 49</text>
+    <a href="ibx-2027-e11-cred-pdm-handoff.html"><text class="t-link" x="20" y="330">E11 Cred–PDM ↗</text></a><rect class="bb" x="260" y="316" width="122.4" height="18"/><rect class="ba" x="260" y="316" width="71" height="18"/><text class="t-num" x="393" y="330">68 → 39</text>
+    <a href="ibx-2027-e04-tile-framework.html"><text class="t-link" x="20" y="362">E04 Tile shell ↗</text></a><rect class="bb" x="260" y="348" width="99" height="18"/><rect class="ba" x="260" y="348" width="53.8" height="18"/><text class="t-num" x="370" y="362">55 → 30</text>
+    <a href="ibx-2027-e07-inventory-reporting.html"><text class="t-link" x="20" y="394">E07 Reporting ↗</text></a><rect class="bb" x="260" y="380" width="99" height="18"/><rect class="ba" x="260" y="380" width="65.7" height="18"/><text class="t-num" x="370" y="394">55 → 37</text>
+    <a href="ibx-2027-e08-pear-cred-status.html"><text class="t-link" x="20" y="426">E08 PEAR status ↗</text></a><rect class="bb" x="260" y="412" width="99" height="18"/><rect class="ba" x="260" y="412" width="56.5" height="18"/><text class="t-num" x="370" y="426">55 → 31</text>
+    <a href="ibx-2027-e15-lexisnexis.html"><text class="t-link" x="20" y="458">E15 LexisNexis ↗</text></a><rect class="bb" x="260" y="444" width="99" height="18"/><rect class="ba" x="260" y="444" width="59.8" height="18"/><text class="t-num" x="370" y="458">55 → 33</text>
+    <a href="ibx-2027-e10-assignment-duplicates.html"><text class="t-link" x="20" y="490">E10 Assignment ↗</text></a><rect class="bb" x="260" y="476" width="75.6" height="18"/><rect class="ba" x="260" y="476" width="43.1" height="18"/><text class="t-num" x="346" y="490">42 → 24</text>
+    <a href="ibx-2027-e13-audit-visibility.html"><text class="t-link" x="20" y="522">E13 Audit history ↗</text></a><rect class="bb" x="260" y="508" width="61.2" height="18"/><rect class="ba" x="260" y="508" width="30.9" height="18"/><text class="t-num" x="332" y="522">34 → 17</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>Three epics hold nearly half the baseline, and the largest, E09, barely shrinks because its 238-day reserve has no named work to speed up.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Confirmed sheet rows</span><span class="val"><span data-count="23">23</span><span class="unit">rows</span></span><small>grouped into 15 epics</small></div>
+  <div class="kpi"><span class="ve-label">High-level stories</span><span class="val"><span data-count="103">103</span><span class="unit">stories</span></span><small>plus one 238-day reserve line</small></div>
+  <div class="kpi"><span class="ve-label">Baseline effort</span><span class="val"><span data-count="1728">1,728</span><span class="unit">days</span></span><small>13,824 hours</small></div>
+  <div class="kpi"><span class="ve-label">Expected</span><span class="val"><span data-count="1052">1,052</span><span class="unit">days</span></span><small>39.1% less than baseline</small></div>
+</div>
+
+<section id="scope" data-step="scope">
+  <p class="ve-label caps">1 · Scope</p>
+  <h2>23 sheet rows became 15 epics in eight workstreams</h2>
+  <p>A workstream is one row on the 2027 timeline. Large sheet rows split into sub-epics so no epic file holds more than 10 stories; each explainer covers its sub-epics together. All 15 epic explainers are ready as internal drafts.</p>
+  <div class="lib" role="list" aria-label="Epics by workstream">
+    <div class="jr" role="listitem"><h3>Cred Agent</h3><ul>
+      <li><a href="ibx-2027-e01-cred-agent.html">E01 Cred Agent, letters, re-cred edit, SDS</a> <span class="chip ok">Explainer ready</span><small><b>165</b> days · 9 stories · CF-01 to CF-04</small></li>
+    </ul></div>
+    <div class="jr" role="listitem"><h3>Guided tiles</h3><ul>
+      <li><a href="ibx-2027-e04-tile-framework.html">E04 Tile framework and flow switch</a> <span class="chip ok">Explainer ready</span><small><b>55</b> days · 4 stories · CF-09</small></li>
+      <li><a href="ibx-2027-e05-guided-flow-tiles.html">E05 20 guided-flow tiles</a> <span class="chip ok">Explainer ready</span><small><b>89</b> days · 6 stories · CF-15</small></li>
+    </ul></div>
+    <div class="jr" role="listitem"><h3>Mass update</h3><ul>
+      <li><a href="ibx-2027-e02-mass-update.html">E02 File format, delegated and non-delegated teams</a> <span class="chip ok">Explainer ready</span><small><b>89</b> days · 6 stories · CF-05, 06, 08</small></li>
+      <li><a href="ibx-2027-e03-mass-grid.html">E03 Mass Grid shell plus 15 request types (A–D)</a> <span class="chip ok">Explainer ready</span><small><b>233</b> days · 18 stories · CF-07</small></li>
+    </ul></div>
+    <div class="jr" role="listitem"><h3>High volume</h3><ul>
+      <li><a href="ibx-2027-e06-high-volume.html">E06 High-volume limits</a> <span class="chip ok">Explainer ready</span><small><b>144</b> days · 7 stories · CF-10</small></li>
+    </ul></div>
+    <div class="jr" role="listitem"><h3>Case and reporting</h3><ul>
+      <li><a href="ibx-2027-e07-inventory-reporting.html">E07 Case sub-status, reports, dashboards</a> <span class="chip ok">Explainer ready</span><small><b>55</b> days · 4 stories · CF-11</small></li>
+      <li><a href="ibx-2027-e10-assignment-duplicates.html">E10 Round-robin and duplicate monitoring</a> <span class="chip ok">Explainer ready</span><small><b>42</b> days · 4 stories · CF-16, 17</small></li>
+      <li><a href="ibx-2027-e11-cred-pdm-handoff.html">E11 Cred-to-PDM handoff and chat</a> <span class="chip ok">Explainer ready</span><small><b>68</b> days · 5 stories · CF-18, 19</small></li>
+      <li><a href="ibx-2027-e13-audit-visibility.html">E13 Audit history views</a> <span class="chip ok">Explainer ready</span><small><b>34</b> days · 3 stories · CF-21</small></li>
+    </ul></div>
+    <div class="jr" role="listitem"><h3>Versioning</h3><ul>
+      <li><a href="ibx-2027-e12-versioning.html">E12 Versioning (A–C)</a> <span class="chip ok">Explainer ready</span><small><b>233</b> days · 14 stories · CF-20 · lower bound</small></li>
+    </ul></div>
+    <div class="jr" role="listitem"><h3>Intake and feeds</h3><ul>
+      <li><a href="ibx-2027-e08-pear-cred-status.html">E08 PEAR credentialing status</a> <span class="chip ok">Explainer ready</span><small><b>55</b> days · 4 stories · CF-12, 13</small></li>
+      <li><a href="ibx-2027-e14-direct-pie-intake.html">E14 Direct intake into PIE</a> <span class="chip ok">Explainer ready</span><small><b>89</b> days · 7 stories · CF-22</small></li>
+      <li><a href="ibx-2027-e15-lexisnexis.html">E15 LexisNexis match and update</a> <span class="chip ok">Explainer ready</span><small><b>55</b> days · 4 stories · CF-23</small></li>
+    </ul></div>
+    <div class="jr" role="listitem"><h3>Maintenance</h3><ul>
+      <li><a href="ibx-2027-e09-maintenance.html">E09 Leftovers plus reserve (A–C)</a> <span class="chip ok">Explainer ready</span><small><b>322</b> days · 8 stories + 238-day reserve · CF-14 · lower bound</small></li>
+      <li><a href="ibx-2027-e09-duplicate-prevention.html">E09 Duplicate prevention screen guard</a> <span class="chip info">Deep dive · reserve draw</span><small><b>51</b> days · 10 stories · CF-14 reserve · units differ from the 238-day reserve</small></li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="expected" data-step="expected">
+  <p class="ve-label caps">2 · Expected effort</p>
+  <h2>Custom code shrinks most; testing, decisions and the reserve barely move</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1060 490" aria-label="Baseline days by work type with the days saved. Developer integration testing 354 days, saves 32. Apex 342, saves 228. Reserve 238, saves 0. Apex tests 191, saves 143. LWC 164, saves 109. Metadata 133, saves 44. Tech docs 84, saves 56. Business decisions 67, saves 0. Jest 42, saves 32. OmniStudio 37, saves 0. Integration Apex 33, saves 20. MuleSoft 24, saves 8. Reports 19, saves 3.">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="430" y="16" width="34" height="16"/><text class="t-dim" x="472" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Dev testing and deploy</text><rect class="bb" x="260" y="60" width="566.4" height="18"/><rect class="bs" x="260" y="60" width="51.5" height="18"/><text class="t-num" x="837" y="74">354 · 1.1× · saves 32</text>
+      <text class="t" x="20" y="106">Apex</text><rect class="bb" x="260" y="92" width="547.2" height="18"/><rect class="bs" x="260" y="92" width="364.8" height="18"/><text class="t-num" x="818" y="106">342 · 3.0× · saves 228</text>
+      <text class="t" x="20" y="138">Reserve (E09C)</text><rect class="bz" x="260" y="124" width="380.8" height="18"/><text class="t-num" x="652" y="138">238 · no work named · saves 0</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="260" y="156" width="305.6" height="18"/><rect class="bs" x="260" y="156" width="229.1" height="18"/><text class="t-num" x="576" y="170">191 · 4.0× · saves 143</text>
+      <text class="t" x="20" y="202">Lightning (LWC)</text><rect class="bb" x="260" y="188" width="262.4" height="18"/><rect class="bs" x="260" y="188" width="174.9" height="18"/><text class="t-num" x="533" y="202">164 · 3.0× · saves 109</text>
+      <text class="t" x="20" y="234">Metadata</text><rect class="bb" x="260" y="220" width="212.8" height="18"/><rect class="bs" x="260" y="220" width="70.9" height="18"/><text class="t-num" x="483" y="234">133 · 1.5× · saves 44</text>
+      <text class="t" x="20" y="266">Tech docs</text><rect class="bb" x="260" y="252" width="134.4" height="18"/><rect class="bs" x="260" y="252" width="89.6" height="18"/><text class="t-num" x="405" y="266">84 · 3.0× · saves 56</text>
+      <text class="t" x="20" y="298">Business decisions</text><rect class="bb" x="260" y="284" width="107.2" height="18"/><text class="t-num" x="378" y="298">67 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="330">Jest tests</text><rect class="bb" x="260" y="316" width="67.2" height="18"/><rect class="bs" x="260" y="316" width="50.4" height="18"/><text class="t-num" x="338" y="330">42 · 4.0× · saves 32</text>
+      <text class="t" x="20" y="362">OmniStudio</text><rect class="bb" x="260" y="348" width="59.2" height="18"/><text class="t-num" x="330" y="362">37 · 1.0× · saves 0</text>
+      <text class="t" x="20" y="394">Integration Apex</text><rect class="bb" x="260" y="380" width="52.8" height="18"/><rect class="bs" x="260" y="380" width="31.7" height="18"/><text class="t-num" x="324" y="394">33 · 2.5× · saves 20</text>
+      <text class="t" x="20" y="426">MuleSoft</text><rect class="bb" x="260" y="412" width="38.4" height="18"/><rect class="bs" x="260" y="412" width="12.8" height="18"/><text class="t-num" x="310" y="426">24 · 1.5× · saves 8</text>
+      <text class="t" x="20" y="458">Reports</text><rect class="bb" x="260" y="444" width="30.4" height="18"/><rect class="bs" x="260" y="444" width="5.1" height="18"/><text class="t-num" x="302" y="458">19 · 1.2× · saves 3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>Apex, its tests and Lightning components carry 480 of the 676 saved days; developer testing, decisions, OmniStudio and the reserve keep almost all of their 696 days.</figcaption>
+  </figure>
+  <p>We split every story by type of work and divided each part by a measured speed-up. The expected total is <b>1,052.4 days</b>; the range runs from 1,242 days (conservative) to 981 days (optimistic). 67 of the 103 stories are mostly custom code, so they gain the most.</p>
+  <div class="note"><p><span class="chip warn">Assumption D-1</span> The 1,728 days are a traditional estimate. If the sheet already included this speed-up, the saving counts twice and 1,728 is the real cost.</p></div>
+</section>
+
+<section id="foundations" data-step="foundations">
+  <p class="ve-label caps">3 · Foundations</p>
+  <h2>Four shared pieces are paid for once and reused by the rest</h2>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Deployed · 0 days</span><h3>High-volume engine</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="The deployed high-volume engine already runs nine processes; E06 adds four flows to it.">
+        <rect class="box-st" x="8" y="40" width="92" height="48" rx="6"/><text class="t" x="54" y="69" text-anchor="middle">engine</text>
+        <path class="ln" d="M100 64 H140"/>
+        <rect class="box" x="156" y="28" width="76" height="40" rx="4"/><rect class="box" x="150" y="34" width="76" height="40" rx="4"/><rect class="box" x="144" y="40" width="76" height="40" rx="4"/><text class="t-num" x="182" y="65" text-anchor="middle">9 + 4</text>
+        <text class="t-dim" x="8" y="116">processes today + E06</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">E04 · 21 days</span><h3>Tile shell</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="The tile shell is built once in E04 and reused by the 20 tiles in E05.">
+        <rect class="box-st" x="8" y="40" width="92" height="48" rx="6"/><text class="t" x="54" y="69" text-anchor="middle">shell</text>
+        <path class="ln" d="M100 64 H140"/>
+        <rect class="box" x="156" y="28" width="76" height="40" rx="4"/><rect class="box" x="150" y="34" width="76" height="40" rx="4"/><rect class="box" x="144" y="40" width="76" height="40" rx="4"/><text class="t-num" x="182" y="65" text-anchor="middle">20 tiles</text>
+        <text class="t-dim" x="8" y="116">E05 reuses, not rebuilds</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">E03A · 53 days</span><h3>Mass Grid shell</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="The Mass Grid shell is built once and reused by 15 request types at 12 days each.">
+        <rect class="box-st" x="8" y="40" width="92" height="48" rx="6"/><text class="t" x="54" y="69" text-anchor="middle">grid</text>
+        <path class="ln" d="M100 64 H140"/>
+        <rect class="box" x="156" y="28" width="76" height="40" rx="4"/><rect class="box" x="150" y="34" width="76" height="40" rx="4"/><rect class="box" x="144" y="40" width="76" height="40" rx="4"/><text class="t-num" x="182" y="65" text-anchor="middle">15 × 12 d</text>
+        <text class="t-dim" x="8" y="116">request types, E03B–D</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">E12A · 55 days</span><h3>Version contract</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="The version contract comes out of the E12A fit-gap; no object is versioned before it.">
+        <rect class="box-st" x="8" y="40" width="92" height="48" rx="6"/><text class="t" x="54" y="69" text-anchor="middle">contract</text>
+        <path class="ln" d="M100 64 H140"/>
+        <rect class="box" x="156" y="28" width="76" height="40" rx="4"/><rect class="box" x="150" y="34" width="76" height="40" rx="4"/><rect class="box" x="144" y="40" width="76" height="40" rx="4"/><text class="t-num" x="182" y="65" text-anchor="middle">5 objects</text>
+        <text class="t-dim" x="8" y="116">waits for decision D-5</text></svg></div>
+  </div>
+  <p>The engine runs large submissions in the background in smaller batches. A live check on 11 Nov 2026 found it configured for nine processes in QA, so no 2027 days build a second one. The other three foundations are funded once in the epic named on each card.</p>
+</section>
+
+<section id="gates" data-step="gates">
+  <p class="ve-label caps">4 · Decision gates</p>
+  <h2>Two decisions set the end of the year; the rest release single epics</h2>
+  <p>A decision gate is a business or architecture question that must be answered before a build starts. Most sit in Q1 2027.</p>
+  <div class="ve-table"><table>
+    <caption>Open decisions, what each one blocks, and the latest point it can land</caption>
+    <thead><tr><th scope="col">Decision</th><th scope="col">Blocks</th><th scope="col">Latest point</th><th scope="col">Owner</th><th scope="col">Effect</th></tr></thead>
+    <tbody>
+      <tr><td>D-5 Versioning scope and technology</td><td><a href="ibx-2027-e12-versioning.html">E12B, E12C</a> <small>about 97 expected days</small></td><td>Q1 2027</td><td>Product owner, architect</td><td><span class="chip risk">Critical path</span></td></tr>
+      <tr><td>D-4 What Priority 1 and 2 maintenance means</td><td><a href="ibx-2027-e09-maintenance.html">E09A, E09B and the 238-day reserve</a></td><td>Before Q3</td><td>Product owner</td><td><span class="chip risk">Critical path</span></td></tr>
+      <tr><td>D-6 20 tiles, or 60+8</td><td><a href="ibx-2027-e05-guided-flow-tiles.html">E05 tiles</a></td><td>Q1 2027</td><td>Product owner</td><td><span class="chip warn">One epic</span></td></tr>
+      <tr><td>D-8 The 15 mass-update request types</td><td><a href="ibx-2027-e03-mass-grid.html">E03B, E03C, E03D</a></td><td>Before Q2</td><td>Product owner</td><td><span class="chip warn">One epic</span></td></tr>
+      <tr><td>D-9 Named intake forms, including Universal</td><td><a href="ibx-2027-e14-direct-pie-intake.html">E14 direct intake</a></td><td>Q1 2027</td><td>Product owner</td><td><span class="chip warn">One epic</span></td></tr>
+      <tr><td>D-10 LexisNexis contract and termination cascade</td><td><a href="ibx-2027-e15-lexisnexis.html">E15 match and update</a></td><td>Before E15 build</td><td>Integration owner</td><td><span class="chip warn">One epic</span></td></tr>
+      <tr><td>D-7, D-16 Engine reuse and object names</td><td><a href="ibx-2027-e06-high-volume.html">E06 adapters</a></td><td>Q1 2027</td><td>Architect</td><td><span class="chip ok">Org evidence found</span></td></tr>
+      <tr><td>D-1 Did the sheet already include the speed-up?</td><td>Every expected figure</td><td>Before estimates are committed</td><td>Delivery lead</td><td><span class="chip info">All numbers</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>Three Q1 discovery spikes also gate single epics: the missing-document policy (E01), the second file format (E02), and Chatter or Slack for team chat (E11).</p>
+</section>
+
+<section id="timeline" data-step="timeline">
+  <p class="ve-label caps">5 · Timeline</p>
+  <h2>Q1 settles decisions and shells; Q2 and Q3 build in parallel; Q4 cuts over</h2>
+  <p>A sprint-level version of this timeline is ready: <a href="ibx-2027-delivery-plan.html">24 two-week sprints, all 103 stories placed, and a breakdown of each epic ↗</a>.</p>
+  <figure>
+    <div class="tg-wrap"><div class="tg" role="table" aria-label="2027 delivery timeline by workstream and quarter">
+      <div class="h" role="columnheader">Workstream</div><div class="h" role="columnheader">Q1 · Foundations</div><div class="h" role="columnheader">Q2 · Build</div><div class="h" role="columnheader">Q3 · Scale</div><div class="h" role="columnheader">Q4 · Harden and cut over</div>
+      <div class="ws" role="rowheader"><a href="ibx-2027-e01-cred-agent.html">Cred Agent</a></div><div role="cell">E01 missing-doc policy</div><div role="cell">E01 agent and retrieval</div><div role="cell">E01 letters and SDS</div><div role="cell">E01 agent go-live</div>
+      <div class="ws" role="rowheader"><a href="ibx-2027-e04-tile-framework.html">Guided tiles</a></div><div role="cell">E04 tile shell · E05 tile list (D-6)</div><div role="cell">E04 flow switch</div><div role="cell">E05 merged tiles</div><div role="cell">E05 QC cutover</div>
+      <div class="ws" role="rowheader"><a href="ibx-2027-e03-mass-grid.html">Mass update</a></div><div role="cell">E02 format spike · E03A grid shell</div><div role="cell">E02 delegated · E03B types (D-8)</div><div role="cell">E03C roster · E03D contact types</div><div role="cell">—</div>
+      <div class="ws" role="rowheader"><a href="ibx-2027-e06-high-volume.html">High volume</a></div><div role="cell">E06 engine gap list</div><div role="cell">E06 PAR and Off-Cycle</div><div role="cell">E06 Provider Change and PDM</div><div role="cell">E06 regression cutover</div>
+      <div class="ws" role="rowheader"><a href="ibx-2027-e07-inventory-reporting.html">Case and reporting</a></div><div role="cell">E10 assign and duplicates · E11 chat spike</div><div role="cell">E11 handoff · E07 sub-status</div><div role="cell">E07 dashboards · E13 audit history</div><div role="cell">E11 chat hardening</div>
+      <div class="ws" role="rowheader"><a href="ibx-2027-e12-versioning.html">Versioning</a></div><div role="cell">E12A fit-gap (D-5)</div><div role="cell">E12A version contract</div><div role="cell">E12B core objects</div><div role="cell">E12C read and backfill</div>
+      <div class="ws" role="rowheader"><a href="ibx-2027-e14-direct-pie-intake.html">Intake and feeds</a></div><div role="cell">E14, E15 contracts (D-9, D-10)</div><div role="cell">E08 PEAR status · E14 PAR intake</div><div role="cell">E14 other forms · E15 match</div><div role="cell">E14 failure queue · E15 cutover</div>
+      <div class="ws" role="rowheader"><a href="ibx-2027-e09-maintenance.html">Maintenance</a></div><div class="band" role="cell">Runs all year: Q1 confirms the leftover list (D-4), Q3 builds the named leftovers, Q4 holds the 238-day reserve.</div>
+    </div></div>
+    <figcaption><span class="fig-n">Fig. 3</span>Each workstream starts with a decision or a shell in Q1; business user acceptance testing follows the Q4 cutovers in 2028.</figcaption>
+  </figure>
+</section>
+
+<section id="capacity" data-step="capacity">
+  <p class="ve-label caps">6 · Capacity</p>
+  <h2>Six developers fit 2027, but Q4 is 98% full</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 380" aria-label="Planned expected days per quarter against a 345-day capacity for six developers. Q1 142 days, 41 percent. Q2 266 days, 77 percent. Q3 307 days, 89 percent. Q4 337 days, 98 percent, about 8 days of slack.">
+      <path class="ve-axis" d="M100 320 H960"/>
+      <rect class="ba" x="140" y="206.3" width="120" height="113.7"/><text class="t-num" x="200" y="230" text-anchor="middle">142 d · 41%</text>
+      <rect class="ba" x="360" y="107" width="120" height="213"/><text class="t-num" x="420" y="131" text-anchor="middle">266 d · 77%</text>
+      <rect class="ba" x="580" y="74.6" width="120" height="245.4"/><text class="t-num" x="640" y="98" text-anchor="middle">307 d · 89%</text>
+      <rect class="ba" x="800" y="50.1" width="120" height="269.9"/><text class="t-num" x="860" y="78" text-anchor="middle">337 d · 98%</text>
+      <path class="cap" d="M100 44 H960"/>
+      <text class="ve-tag risk" x="100" y="34">345-day capacity · 6 developers × 57.5 days</text>
+      <text class="ve-tag risk" x="925" y="34" text-anchor="end">Q4 slack about 8 days</text>
+      <text class="ve-axis-t" x="200" y="345" text-anchor="middle">Q1 · Foundations</text>
+      <text class="ve-axis-t" x="420" y="345" text-anchor="middle">Q2 · Build</text>
+      <text class="ve-axis-t" x="640" y="345" text-anchor="middle">Q3 · Scale</text>
+      <text class="ve-axis-t" x="860" y="345" text-anchor="middle">Q4 · Cut over</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 4</span>Load rises every quarter; Q1 is light because decisions come first, and Q4 has room for only about 8 more days.</figcaption>
+  </figure>
+  <div class="cases">
+    <div class="case" data-st="risk"><span class="chip risk">Spills ≈ 132 days</span><h3>4 developers</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Four developers: 920 days of capacity against a 1,052-day plan, about 132 days spill into 2028.">
+        <rect class="bb" x="8" y="22" width="92" height="28"/><text class="t-dim" x="108" y="41">cap 920</text>
+        <rect class="box-st" x="8" y="62" width="105.2" height="28"/><text class="t-num" x="121" y="81">plan 1,052</text>
+        <text class="t-dim" x="8" y="116">into 2028</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Fits · ≈ 8 days slack</span><h3>6 developers</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Six developers: 1,380 days of capacity against a 1,052-day plan; the year fits but Q4 is nearly full.">
+        <rect class="bb" x="8" y="22" width="138" height="28"/><text class="t-dim" x="154" y="41">cap 1,380</text>
+        <rect class="box-st" x="8" y="62" width="105.2" height="28"/><text class="t-num" x="121" y="81">plan 1,052</text>
+        <text class="t-dim" x="8" y="116">drawn plan, 76% used</text></svg></div>
+    <div class="case" data-st="ok"><span class="chip ok">Fits · ≈ 57% used</span><h3>8 developers</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Eight developers: 1,840 days of capacity against a 1,052-day plan; every quarter fits.">
+        <rect class="bb" x="8" y="22" width="184" height="28"/><text class="t-dim" x="14" y="41">cap 1,840</text>
+        <rect class="box-st" x="8" y="62" width="105.2" height="28"/><text class="t-num" x="121" y="81">plan 1,052</text>
+        <text class="t-dim" x="8" y="116">every quarter fits</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Spills ≈ 348 days</span><h3>6 developers, baseline</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Six developers at the baseline: 1,380 days of capacity against 1,728 baseline days, about 348 days past 2027.">
+        <rect class="bb" x="8" y="22" width="138" height="28"/><text class="t-dim" x="154" y="41">cap 1,380</text>
+        <rect class="box-st" x="8" y="62" width="172.8" height="28"/><text class="t-num" x="14" y="81">plan 1,728</text>
+        <text class="t-dim" x="8" y="116">past end of 2027</text></svg></div>
+  </div>
+  <p>Each developer gives about 57.5 productive days a quarter, 230 a year. These are effort figures; decision gates and the reserve still serialize part of the work.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">7 · Risks and decisions</p>
+  <h2>Five risks could move the plan, and six decisions settle them</h2>
+  <div class="ve-table"><table>
+    <caption>Top risks to the 2027 plan</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col" class="num">Days at stake</th><th scope="col">What happens</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">Reserve has no stories</span></td><td class="num">238</td><td>If the maintenance list is still open at the end of Q3, these days move to 2028.</td></tr>
+      <tr><td><span class="chip risk">Versioning is a lower bound</span></td><td class="num">233</td><td>July sized full versioning at 475–490 days. See <a href="ibx-2027-e12-versioning.html">E12</a>.</td></tr>
+      <tr><td><span class="chip warn">Tile count unsettled</span></td><td class="num">144</td><td>E04 and E05 are sized for 20 tiles. The 60+8 figure is roughly three times larger and does not fit 2027.</td></tr>
+      <tr><td><span class="chip warn">LexisNexis scope</span></td><td class="num">55</td><td>Covers match and apply. Adding the termination cascade pushes work past Q4.</td></tr>
+      <tr><td><span class="chip info">The speed-up question</span></td><td class="num">676</td><td>If the sheet already included the speed-up (D-1), the expected saving disappears.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The six questions below need an owner this quarter. Pick an answer to include it in your reply; no answer is pre-selected.</p>
+  <div class="asks">
+    <ve-ask id="d4" q="D-4: what happens to the 238-day maintenance reserve?">
+      <ve-opt value="name">Name the Priority 1 and 2 work in Q1</ve-opt>
+      <ve-opt value="shrink">Shrink the reserve</ve-opt>
+      <ve-opt value="defer">Hold it; move to 2028 if still unnamed after Q3</ve-opt>
+    </ve-ask>
+    <ve-ask id="d5" q="D-5: what does versioning mean in 2027?">
+      <ve-opt value="slice">Five-object slice, as planned</ve-opt>
+      <ve-opt value="full">Full record and hierarchy versioning</ve-opt>
+      <ve-opt value="audit">Audit history only</ve-opt>
+    </ve-ask>
+    <ve-ask id="d6" q="D-6: how many guided-flow tiles?">
+      <ve-opt value="20">20 tiles</ve-opt>
+      <ve-opt value="68">60+8, and accept a 2028 finish</ve-opt>
+    </ve-ask>
+    <ve-ask id="d8" q="D-8: are the 15 mass-update request types right?">
+      <ve-opt value="mockup">Yes, the design-mockup list</ve-opt>
+      <ve-opt value="revise">No, the business will supply a list</ve-opt>
+    </ve-ask>
+    <ve-ask id="d10" q="D-10: does LexisNexis include the termination cascade?">
+      <ve-opt value="no">No, match and apply only</ve-opt>
+      <ve-opt value="yes">Yes, and add days</ve-opt>
+    </ve-ask>
+    <ve-ask id="d1" q="D-1: did the 1,728 days already include the speed-up?">
+      <ve-opt value="no">No, a traditional estimate</ve-opt>
+      <ve-opt value="yes">Yes, the saving is already inside</ve-opt>
+    </ve-ask>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/00_Executive_Summary.md</code> (checked 2026-11-11) — scope, epic totals, effort headline, decisions.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> (checked 2026-11-11) — the 23 rows and their 1,728-day total.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-up table, work-type mix, sensitivity range; the reserve sits in the business-decisions column.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code>, <code>05_Clarification_Log.md</code>, <code>06_Delivery_Timeline.md</code> (checked 2026-11-11) — foundations, gates, timeline, capacity.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_*_ROM.md</code> (checked 2026-11-11) — per-epic baseline and expected days.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027FeaturesExplainerGrounding.md</code> (checked 2026-11-11) — live QA check of the engine’s configuration.</p>
+  <p>All effort figures are planning numbers, not a staffing commitment. This page uses no illustrative data. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

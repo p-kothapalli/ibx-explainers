@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>A Yes answer writes a pending Concierge Provider code</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-st { fill: var(--st, var(--accent)); font-weight: 600; }
+svg .t-mono { fill: var(--text); font-size: 13px; font-family: var(--font-mono, monospace); }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-mono { font-size: 14px; }
+.meta, .sources p, .sources li, section p, code, td, th { overflow-wrap: anywhere; }
+.frame:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); margin-top: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div tabindex="0">
+<a href="#levels">Three levels</a>
+<a href="#answers">The answers</a>
+<a href="#par">Initial cred</a>
+<a href="#offcycle">Off-cycle</a>
+<a href="#recred">Re-credentialing</a>
+<a href="#pda">PDA</a>
+<a href="#location">Location code</a>
+<a href="#open">Still open</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a></p>
+  <p class="eyebrow">PIE · Concierge medicine</p>
+  <h1>A Yes answer writes one pending <span class="num">Concierge Provider</span> code on the practitioner at that location</h1>
+  <p class="lead">The practice location receives the same code only when every active PCP or Dual there already has it. <b>One specialist at the location blocks the location code.</b></p>
+  <p class="meta">Internal draft · org procedure version 3 is active · checked 2026-11-10</p>
+</header>
+
+<figure>
+  <div class="frame" tabindex="0" aria-label="Diagram of the three assignments. Scroll sideways on a small screen."><svg class="ve-svg" viewBox="0 0 960 240" aria-label="Three assignments in order. The practitioner assignment on the Account must exist first. The form then writes the assignment on the practitioner at one location. The location assignment is written only when the 100 percent rule passes.">
+    <path class="ve-e is-hot" d="M276 130 H372"/>
+    <text class="ve-el" x="324" y="112">before</text>
+    <path class="ve-e is-hot" d="M612 130 H728"/>
+    <text class="ve-el" x="670" y="112">if 100%</text>
+    <g class="ve-n" data-ref="prac"><rect class="sh" x="16" y="90" width="260" height="80" rx="6"/><text x="146" y="118">Practitioner</text><text class="sub" x="146" y="142">Account assignment</text></g>
+    <g class="ve-n is-key" data-ref="ppl"><rect class="sh" x="372" y="90" width="240" height="80" rx="6"/><text x="492" y="118">At this location</text><text class="sub" x="492" y="142">the form writes this</text></g>
+    <g class="ve-n" data-ref="loc"><rect class="sh" x="728" y="90" width="216" height="80" rx="6"/><text x="836" y="118">Location</text><text class="sub" x="836" y="142">rollup writes this</text></g>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>The form writes the middle assignment. The location assignment is a later result, not a second answer.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Levels</span><span class="val"><span data-count="3">3</span></span><small>practitioner, link, location</small></div>
+  <div class="kpi"><span class="ve-label">Active create procedure</span><span class="val"><span data-count="3">3</span></span><small>versions 1, 2, and 4 are off</small></div>
+  <div class="kpi"><span class="ve-label">Location codes the form writes</span><span class="val"><span data-count="0">0</span></span><small>the rollup writes that one</small></div>
+  <div class="kpi"><span class="ve-label">Rule for the location</span><span class="val"><span data-count="100">100</span><span class="unit">%</span></span><small>every active PCP or Dual</small></div>
+</div>
+
+<section id="levels" data-step="levels">
+  <p class="ve-label caps">1 · Three levels</p>
+  <h2>One code name sits on three different parents</h2>
+  <p>The code name is Concierge Provider. A <span class="ve-ref" data-ref="prac" tabindex="0">practitioner</span> assignment points at the Account. A <span class="ve-ref" data-ref="ppl" tabindex="0">practitioner-at-location</span> assignment points at the link between that practitioner and one practice location. A <span class="ve-ref" data-ref="loc" tabindex="0">location</span> assignment points at the practice location, and only at that. The form writes the middle record. The location record appears only when the rollup qualifies the whole location.</p>
+  <div class="cases">
+    <div class="case" data-st="ok">
+      <span class="chip ok">Foundation</span>
+      <h3>Practitioner</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="The practitioner assignment parent is the Account. The other two parent fields stay empty.">
+        <text class="t-dim" x="12" y="28">parent</text>
+        <text class="t-mono" x="12" y="52">Account</text>
+        <text class="t-dim" x="12" y="80">location fields</text>
+        <text class="t t-st" x="12" y="104">empty</text>
+      </svg>
+    </div>
+    <div class="case" data-st="ok">
+      <span class="chip ok">Form write</span>
+      <h3>At this location</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="The form assignment parent is the practitioner-at-location link.">
+        <text class="t-dim" x="12" y="28">parent</text>
+        <text class="t-mono" x="12" y="52">location link</text>
+        <text class="t-dim" x="12" y="80">written by</text>
+        <text class="t t-st" x="12" y="104">the form</text>
+      </svg>
+    </div>
+    <div class="case" data-st="warn">
+      <span class="chip warn">Later</span>
+      <h3>Practice location</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="The location assignment parent is the practice location. The rollup writes it. The form does not.">
+        <text class="t-dim" x="12" y="28">parent</text>
+        <text class="t-mono" x="12" y="52">practice location</text>
+        <text class="t-dim" x="12" y="80">written by</text>
+        <text class="t t-st" x="12" y="104">the 100% rollup</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="answers" data-step="answers">
+  <p class="ve-label caps">2 · The answers</p>
+  <h2>The Case Manager stores the questions, not the code</h2>
+  <p>The Case Manager can hold five answers: concierge medicine, optional fee, optional fee for existing patients, offered before the cutoff date, and new non-concierge patients. Those fields are the audit of what was asked. The rollup never changes them. None of them is the info-code assignment.</p>
+  <figure>
+    <div class="frame" tabindex="0" aria-label="Diagram of Case Manager answers beside the info-code assignment. Scroll sideways on a small screen."><svg class="ve-svg" viewBox="0 0 960 280" aria-label="Five Case Manager answer fields sit in one record. An arrow from that record to the info-code assignment is blocked. The answers are not the code.">
+      <rect class="ve-bnd" x="24" y="28" width="520" height="228" rx="8"/>
+      <text class="ve-bnd-t" x="40" y="50">Case Manager answers</text>
+      <text class="t" x="48" y="88">Concierge medicine</text>
+      <text class="t" x="48" y="118">Fee optional</text>
+      <text class="t" x="48" y="148">Fee optional for existing patients</text>
+      <text class="t" x="48" y="178">Offered before the cutoff date</text>
+      <text class="t" x="48" y="208">Accepts new non-concierge patients</text>
+      <path class="ve-e is-async" d="M544 140 H640"/>
+      <text class="ve-x" x="590" y="128">✕</text>
+      <text class="ve-el" x="592" y="168">not the code</text>
+      <g class="ve-n is-key" data-ref="ppl"><rect class="sh" x="660" y="96" width="270" height="88" rx="6"/><text x="795" y="128">Info-code assignment</text><text class="sub" x="795" y="152">a separate record</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>Saving the answer does not create the code. A later step writes the assignment.</figcaption>
+  </figure>
+</section>
+
+<section id="par" data-step="par">
+  <p class="ve-label caps">3 · Initial credentialing</p>
+  <h2>PAR writes the code only for locations answered Yes</h2>
+  <p>Initial credentialing enters the live procedure when CallFromPAR is true. In the connected org, version 3 is the active procedure. Versions 1, 2, and 4 are not. The block keeps locations whose concierge answer is Yes, joins each one to the practitioner-at-location just created, and loads one assignment. The code name is Concierge Provider. Pending is true. The start date is today. The procedure name keeps the spelling Conceirge.</p>
+  <figure class="ve-steps">
+    <div class="frame" tabindex="0" aria-label="PAR create sequence. Scroll sideways on a small screen.">
+      <svg class="ve-svg" viewBox="0 0 800 240" aria-label="PAR submit enters the procedure, keeps Yes locations, joins each to the new practitioner-at-location, and inserts one pending Concierge Provider assignment.">
+        <path class="ve-e" data-s="2" d="M176 70 H250"/>
+        <text class="ve-el" data-s="2" x="213" y="58">enters</text>
+        <path class="ve-e is-hot" data-s="3" d="M410 70 H500"/>
+        <text class="ve-el" data-s="3" x="455" y="58">keeps</text>
+        <path class="ve-e is-hot" data-s="4" d="M580 104 V150"/>
+        <text class="ve-el r" data-s="4" x="592" y="132">inserts</text>
+        <g class="ve-n" data-s="1"><rect class="sh" x="16" y="36" width="160" height="68" rx="6"/><text x="96" y="62">PAR submit</text><text class="sub" x="96" y="84">CallFromPAR</text></g>
+        <g class="ve-n" data-s="2"><rect class="sh" x="250" y="36" width="160" height="68" rx="6"/><text x="330" y="62">Keep rows</text><text class="sub" x="330" y="84">answer is Yes</text></g>
+        <g class="ve-n" data-s="3"><rect class="sh" x="500" y="36" width="160" height="68" rx="6"/><text x="580" y="62">Join link</text><text class="sub" x="580" y="84">match by name</text></g>
+        <g class="ve-n is-key" data-s="4"><rect class="sh" x="500" y="150" width="160" height="68" rx="6"/><text x="580" y="176">Write code</text><text class="sub" x="580" y="198">pending · today</text></g>
+      </svg>
+    </div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/4"><b>Enter.</b> The PAR path calls the procedure. The other two blocks in that procedure stay closed.</li>
+        <li data-n="2/4"><b>Keep.</b> Only locations marked Yes for concierge medicine stay in the list.</li>
+        <li data-n="3/4"><b>Join.</b> Each kept location is matched to the practitioner-at-location row just created.</li>
+        <li data-n="4/4"><b>Write.</b> One pending Concierge Provider assignment is inserted per kept location. The start date is today.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 3</span>A No location never reaches the load. A Yes location gets one pending assignment.</figcaption>
+  </figure>
+</section>
+
+<section id="offcycle" data-step="offcycle">
+  <p class="ve-label caps">4 · Off-cycle</p>
+  <h2>Off-cycle uses the same load on two branches</h2>
+  <p>A new location runs when CallFromOffcycle is true. The load runs only when the first kept row answered Yes. An existing location runs when CallFromOffcycleExisting is true. That load runs only when the filtered list is not blank. Both branches call the same load and write a pending Concierge Provider assignment on the practitioner at that location.</p>
+  <div class="cases">
+    <div class="case" data-st="ok">
+      <span class="chip ok">New location</span>
+      <h3>CallFromOffcycle</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A new off-cycle location writes the code only when the concierge answer is Yes.">
+        <text class="t-dim" x="12" y="28">gate</text>
+        <text class="t-mono" x="12" y="52">answer = Yes</text>
+        <text class="t-dim" x="12" y="80">writes</text>
+        <text class="t t-st" x="12" y="104">pending code</text>
+      </svg>
+    </div>
+    <div class="case" data-st="ok">
+      <span class="chip ok">Existing location</span>
+      <h3>CallFromOffcycleExisting</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="An existing off-cycle location writes the code only when the filtered list is not blank.">
+        <text class="t-dim" x="12" y="28">gate</text>
+        <text class="t-mono" x="12" y="52">list not blank</text>
+        <text class="t-dim" x="12" y="80">writes</text>
+        <text class="t t-st" x="12" y="104">same pending code</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="recred" data-step="recred">
+  <p class="ve-label caps">5 · Re-credentialing</p>
+  <h2>PSV can create the code or end it</h2>
+  <p>Re-credentialing does not use the PAR procedure. Three loads do this work. One creates the practitioner assignment on the Account, with today as the start, when PSV says to create it. One creates or updates the practitioner-at-location assignment, and reuses an existing assignment id when one is already there. One ends an assignment by setting the end date to today.</p>
+  <div class="cases">
+    <div class="case" data-st="ok">
+      <span class="chip ok">Yes</span>
+      <h3>Create or update</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A Yes answer creates the practitioner assignment and creates or updates the assignment on the location link. The code name is Concierge Provider.">
+        <text class="t-dim" x="12" y="28">practitioner</text>
+        <text class="t-mono" x="12" y="52">create · start today</text>
+        <text class="t-dim" x="12" y="80">location link</text>
+        <text class="t t-st" x="12" y="104">create or update</text>
+      </svg>
+    </div>
+    <div class="case" data-st="risk">
+      <span class="chip risk">No, was Yes</span>
+      <h3>End the code</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Turning the answer from Yes to No sets the assignment end date to today. It does not delete the row.">
+        <text class="t-dim" x="12" y="28">same assignment</text>
+        <text class="t-mono" x="12" y="52">row stays</text>
+        <text class="t-dim" x="12" y="80">end date</text>
+        <text class="t t-st" x="12" y="104">today</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="pda" data-step="pda">
+  <p class="ve-label caps">6 · PDA</p>
+  <h2>PDA clears pending on the row the form already wrote</h2>
+  <p>The create load leaves the assignment pending. PDA review for PAR and for off-cycle calls one update. That update sets pending to false, active to true, and the start date from the case approval date. It updates the existing assignment by id. It does not insert a second code. The re-credentialing PDA procedure renames its list before that same update. That rename path is only partly verified.</p>
+  <figure>
+    <div class="frame" tabindex="0" aria-label="Pending assignment updated to active. Scroll sideways on a small screen."><svg class="ve-svg" viewBox="0 0 960 220" aria-label="The form writes a pending assignment. PDA updates that same row: pending becomes false, active becomes true, and the start date becomes the approval date.">
+      <path class="ve-e is-hot" d="M400 110 H500"/>
+      <text class="ve-el" x="450" y="98">updates</text>
+      <g class="ve-n"><rect class="sh" x="40" y="60" width="360" height="100" rx="6"/><text x="220" y="96">Pending</text><text class="sub" x="220" y="122">form insert · start is today</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="500" y="60" width="420" height="100" rx="6"/><text x="710" y="96">Active</text><text class="sub" x="710" y="122">same row · start is approval date</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 4</span>Activation edits the pending row. It does not create another Concierge Provider assignment.</figcaption>
+  </figure>
+</section>
+
+<section id="location" data-step="location">
+  <p class="ve-label caps">7 · Location code</p>
+  <h2>The location code appears only when every PCP or Dual qualifies</h2>
+  <p>The info-code trigger sets the practitioner flag and the location-link flag, then queues the location check. A location qualifies when no specialist is active there, at least one PCP or Dual is active on the evaluation date, and every one of those has the practitioner flag, an active practitioner assignment, and an active assignment on that link. Pending rows and error rows do not count. The helper then creates or reopens the location code. A terminate-only call can end that code and cannot create one.</p>
+  <div class="cases">
+    <div class="case" data-st="ok">
+      <span class="chip ok">Create</span>
+      <h3>2 of 2 covered</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Illustrative location with two PCP or Dual practitioners, both covered, and no specialist. The location code is created.">
+        <text class="t-dim" x="12" y="28">specialists</text>
+        <text class="t-mono" x="12" y="52">0</text>
+        <text class="t-dim" x="12" y="80">covered</text>
+        <text class="t t-st" x="12" y="104">2 of 2 · create</text>
+      </svg>
+    </div>
+    <div class="case" data-st="warn">
+      <span class="chip warn">End</span>
+      <h3>1 of 2 covered</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Illustrative location where one of two PCP or Dual practitioners is missing a required fact. The location code ends.">
+        <text class="t-dim" x="12" y="28">specialists</text>
+        <text class="t-mono" x="12" y="52">0</text>
+        <text class="t-dim" x="12" y="80">covered</text>
+        <text class="t t-st" x="12" y="104">1 of 2 · end</text>
+      </svg>
+    </div>
+    <div class="case" data-st="risk">
+      <span class="chip risk">Blocked</span>
+      <h3>A specialist is active</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Illustrative location with one active specialist. The location does not qualify, even if the PCP practitioners are concierge.">
+        <text class="t-dim" x="12" y="28">specialists</text>
+        <text class="t-mono" x="12" y="52">1</text>
+        <text class="t-dim" x="12" y="80">result</text>
+        <text class="t t-st" x="12" y="104">end · no create</text>
+      </svg>
+    </div>
+  </div>
+  <p>The headcounts above are illustrative. Turning the practitioner flag on does not create a location code. The Account path runs terminate-only.</p>
+</section>
+
+<section id="open" data-step="open">
+  <p class="ve-label caps">8 · Still open</p>
+  <h2>The write is defined; two counting rules are not</h2>
+  <div class="ve-table" tabindex="0" aria-label="Fields written when the form creates the code and when PDA updates it."><table>
+    <thead><tr><th>On the assignment</th><th>Form create</th><th>PDA update</th></tr></thead>
+    <tbody>
+      <tr><td>Code name</td><td>Concierge Provider</td><td>unchanged</td></tr>
+      <tr><td>Parent</td><td>practitioner at the location</td><td>same row</td></tr>
+      <tr><td>Pending</td><td>true</td><td>false</td></tr>
+      <tr><td>Active</td><td>not sent by the PAR input</td><td>true</td></tr>
+      <tr><td>Start date</td><td>today</td><td>approval date</td></tr>
+    </tbody>
+  </table></div>
+  <p>The helper still has two open comments. Today it counts Dual with PCP, and it requires all three facts before it creates a location code. A design note also names an internal code, Concierge PCP. The loads checked here write Concierge Provider only. A comment still names a queueable that the org graph shows only from its test. The running enqueue is the location rollup queueable, and the flags are set in the trigger helper.</p>
+  <div class="asks">
+    <ve-ask id="dual" q="How should a Dual practitioner count toward the location rule?">
+      <ve-opt value="with-pcp" default>Count Dual with PCP</ve-opt>
+      <ve-opt value="as-block">Treat Dual as a block</ve-opt>
+    </ve-ask>
+    <ve-ask id="truth" q="What must already be true before a location code is created?">
+      <ve-opt value="all-three" default>Flag, practitioner code, and location link</ve-opt>
+      <ve-opt value="link-only">The location link alone</ve-opt>
+    </ve-ask>
+  </div>
+  <p class="note">Suggested matches the code as it runs today. Neither choice is a signed business decision. The org marks nearly every Data Mapper inactive, including these loads, so that flag does not show whether the write runs. The procedure flag does.</p>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p>Checked 2026-11-10 against the repo and the connected org. The active create procedure is version 3. Versions 1, 2, and 4 of that procedure are inactive. Headcounts in the location figure are illustrative. No provider, member, or record Id is shown.</p>
+  <ul>
+    <li><code>force-app/main/default/omniIntegrationProcedures/PRM_ConceirgeInfoCodeRecordsCreate_English_3.oip-meta.xml</code></li>
+    <li><code>force-app/main/default/omniDataTransforms/PRMLoadInfoCodeAssignedPracFacilitiesConceirge_1.rpt-meta.xml</code></li>
+    <li><code>force-app/main/default/omniDataTransforms/PRMLoadPPLInfoCodeConceirgePDAReview_1.rpt-meta.xml</code></li>
+    <li><code>force-app/main/default/omniIntegrationProcedures/PRM_ConceirgeOffcyclePDAReview_English_1.oip-meta.xml</code></li>
+    <li><code>force-app/main/default/omniIntegrationProcedures/PRM_ConceirgeInfoCodeUpdateForPDARecred_English_1.oip-meta.xml</code></li>
+    <li><code>force-app/main/default/classes/PRM_ConciergeRollupHelper.cls</code></li>
+    <li><code>force-app/main/default/classes/PRM_InfoCodeAssTriggerHelper.cls</code></li>
+    <li><code>requirements/Visualizations/Concierge_ThreeLevel_Breakdown.html</code></li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

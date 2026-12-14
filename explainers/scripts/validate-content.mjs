@@ -7,6 +7,9 @@ import { loadHtmlPages } from "../server/pages.js";
 import { CONTENT_DIR } from "./lib.mjs";
 import { scanContentTree } from "./ibx/confidentiality.mjs";
 import { checkSourceFreshness } from "./ibx/source-freshness.mjs";
+import { checkUnderstanding } from "./ibx/understanding.mjs";
+import fs from "node:fs";
+import path from "node:path";
 
 let config;
 try {
@@ -53,6 +56,12 @@ for (const page of pages.list) {
     draft: page.draft,
     file: page.metadataFile
   });
+  const understanding = checkUnderstanding(
+    page,
+    fs.readFileSync(path.join(CONTENT_DIR, "pages", page.file), "utf8")
+  );
+  errors.push(...understanding.errors);
+  warnings.push(...understanding.warnings);
 }
 
 errors.push(

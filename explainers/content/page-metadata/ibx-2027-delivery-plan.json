@@ -1,0 +1,72 @@
+{
+  "title": "2027 delivery plan: 24 sprints in 12 months",
+  "slug": "ibx-2027-delivery-plan",
+  "file": "ibx-2027-delivery-plan.html",
+  "summary": "Sprint-level plan for the 2027 confirmed features: 24 two-week sprints in four phases, all 103 stories placed by dependency, a per-sprint load check against 6 developers, decision gates, and a detailed breakdown of each of the 15 epics.",
+  "eyebrow": "2027 planning \u00b7 delivery plan",
+  "group": "2027 confirmed features",
+  "level": 101,
+  "order": 30,
+  "updated": "2026-12-11",
+  "draft": true,
+  "classification": "internal",
+  "mode": "published",
+  "engine": "visual-explainer",
+  "illustrative": false,
+  "steps": [
+    "calendar",
+    "phases",
+    "grid",
+    "load",
+    "gates",
+    "e01",
+    "e02",
+    "e03",
+    "e04",
+    "e05",
+    "e06",
+    "e07",
+    "e08",
+    "e09",
+    "e10",
+    "e11",
+    "e12",
+    "e13",
+    "e14",
+    "e15",
+    "variance",
+    "assumptions"
+  ],
+  "sources": [
+    {
+      "label": "06_Delivery_Timeline.md",
+      "path": "requirements/2027_Confirmed_Features_ROM/06_Delivery_Timeline.md",
+      "checked": "2026-12-11"
+    },
+    {
+      "label": "02_Epic_And_Story_Backlog.md",
+      "path": "requirements/2027_Confirmed_Features_ROM/02_Epic_And_Story_Backlog.md",
+      "checked": "2026-12-11"
+    },
+    {
+      "label": "04_Dependency_Sequencing_And_Risks.md",
+      "path": "requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md",
+      "checked": "2026-12-11"
+    },
+    {
+      "label": "05_Clarification_Log.md",
+      "path": "requirements/2027_Confirmed_Features_ROM/05_Clarification_Log.md",
+      "checked": "2026-12-11"
+    },
+    {
+      "label": "Epic_*_ROM.md",
+      "path": "requirements/2027_Confirmed_Features_ROM/Epic_*_ROM.md",
+      "checked": "2026-12-11"
+    },
+    {
+      "label": "sched.py",
+      "path": "requirements/2027_Confirmed_Features_ROM/sprint_plan/sched.py",
+      "checked": "2026-12-11"
+    }
+  ]
+}

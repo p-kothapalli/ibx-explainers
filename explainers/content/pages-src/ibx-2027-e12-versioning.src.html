@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>E12 Versioning: 233 days buys a five-object slice, not full versioning</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-warn { fill: var(--warn); font-weight: 600; }
+svg .t-risk { fill: var(--risk); font-weight: 600; }
+svg .t-acc { fill: var(--accent); font-weight: 600; font-size: 14px; }
+.ve-mini .t, .ve-mini .t-dim, .ve-mini .t-num { font-size: 14px; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .bz { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .seg { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+svg .v1 { fill: var(--bg); stroke: var(--text); stroke-width: 1.75; }
+svg .v2 { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 2.5; }
+svg .gh-risk { fill: none; stroke: var(--risk); stroke-width: 1.75; stroke-dasharray: 6 4; }
+svg .gh-warn { fill: none; stroke: var(--warn); stroke-width: 1.75; stroke-dasharray: 6 4; }
+svg .mk { fill: none; stroke: var(--accent); stroke-width: 1.75; stroke-dasharray: 3 3; }
+svg .box { fill: var(--bg); stroke: var(--border-bright); stroke-width: 1.5; }
+svg .ln { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+.meta, .sources p, section p, section li, td, dd { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3, .means h4 { margin: 0 0 var(--s-2); }
+.means p { margin: 0; }
+.means ul { margin: 0; padding-left: var(--s-5); }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story p:last-child { margin: 0; }
+.gwt { margin: var(--s-2) 0 0; }
+.gwt span { display: block; }
+.facts { color: var(--text-dim); }
+.dr { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--s-2) var(--s-4); max-width: 80ch; margin: 0; }
+.dr dt { font-weight: 600; }
+.dr dd { margin: 0; }
+@media (max-width: 40rem) { .dr { grid-template-columns: 1fr; } .dr dd { margin-bottom: var(--s-3); } }
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Map</a><a href="#a-s01">A-S01</a><a href="#a-s02">A-S02</a><a href="#a-s03">A-S03</a><a href="#a-s04">A-S04</a><a href="#b-s01">B-S01</a><a href="#b-s02">B-S02</a><a href="#b-s03">B-S03</a><a href="#b-s04">B-S04</a><a href="#b-s05">B-S05</a><a href="#c-s01">C-S01</a><a href="#c-s02">C-S02</a><a href="#c-s03">C-S03</a><a href="#c-s04">C-S04</a><a href="#c-s05">C-S05</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E12 · CF-20</p>
+  <h1><span class="num">233 days</span> buys a five-object versioning slice, not full versioning</h1>
+  <p class="lead">The sheet asks for record and hierarchy versioning and calls it bigger than 5XL. July sized full versioning at 475–490 days. <b>E12 spends 233 days on a technology fit-gap, five core records, and a read and backfill layer</b>, about 131.1 days with AI assistance, and treats the number as a lower bound.</p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip risk">Lower bound</span> <span class="chip ok">QA-checked 11 Nov 2026</span> · confidence Low to Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="The 2027 plan is 233 days: E12A fit-gap 55, E12B core objects 89, E12C platform, read and backfill 89. July sized full versioning at 475 to 490 days, leaving 242 to 257 days outside 2027. Zero Data Cloud days are in the plan.">
+    <text class="t" x="20" y="99">2027 plan</text>
+    <rect class="seg" x="160" y="80" width="88" height="28"/><text class="t-num" x="204" y="99" text-anchor="middle">E12A 55</text>
+    <rect class="seg" x="248" y="80" width="142.4" height="28"/><text class="t-num" x="319" y="99" text-anchor="middle">E12B 89</text>
+    <rect class="seg" x="390.4" y="80" width="142.4" height="28"/><text class="t-num" x="461.6" y="99" text-anchor="middle">E12C 89</text>
+    <text class="ve-tag risk" x="545" y="99">233 · lower bound</text>
+    <text class="t" x="20" y="189">July, full</text>
+    <rect class="bb" x="160" y="170" width="760" height="28"/>
+    <rect class="bz" x="920" y="170" width="24" height="28"/>
+    <text class="t-num" x="540" y="189" text-anchor="middle">475–490 days, about 30 objects</text>
+    <g class="ve-dim is-key"><path class="ext" d="M532.8 108 V142 M920 142 V170"/><path class="ln" d="M532.8 136 H920 M528.8 140 l8 -8 M916 140 l8 -8"/><text x="726" y="130">242–257 days not in 2027</text></g>
+    <text class="ve-tag" x="160" y="250">Data Cloud days in the plan: 0 until the fit-gap picks it</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>The plan covers about half of July’s full-versioning estimate; the rest is a known gap, not hidden work.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="233">233</span><span class="unit">days</span></span><small>1,864 hours · lower bound · above 5XL</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="131">131</span><span class="unit">days</span></span><small>131.1 expected · 43.8% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="14">14</span><span class="unit">stories</span></span><small>3 sub-epics, all PDM Specialist</small></div>
+  <div class="kpi"><span class="ve-label">Past versions kept</span><span class="val"><span data-count="0">0</span><span class="unit">records</span></span><small>“Latest Version” empty on 1.19M Account and Location rows, QA</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">The ask</p>
+  <h2>“Change history” covers three different things; E12 is only the version model</h2>
+  <div class="cases">
+    <div class="case"><span class="chip ok">Exists today</span><h3>Field history</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Field history: a list of saved field changes, each with the time someone saved it.">
+        <rect class="box" x="8" y="14" width="224" height="26" rx="3"/><text class="t-num" x="16" y="32">10:02 status changed</text>
+        <rect class="box" x="8" y="46" width="224" height="26" rx="3"/><text class="t-num" x="16" y="64">14:40 phone changed</text>
+        <rect class="box" x="8" y="78" width="224" height="26" rx="3"/><text class="t-num" x="16" y="96">09:15 address changed</text>
+        <text class="t-dim" x="8" y="122">when it was saved</text></svg></div>
+    <div class="case"><span class="chip warn">E13 · 34 days</span><h3>Audit views</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Audit views: a history screen for Account, Practice Location and Practitioner, built in E13.">
+        <rect class="box" x="8" y="10" width="224" height="96" rx="4"/>
+        <path class="ln" d="M28 30 V90"/><circle cx="28" cy="34" r="5" class="box"/><circle cx="28" cy="60" r="5" class="box"/><circle cx="28" cy="86" r="5" class="box"/>
+        <text class="t" x="44" y="39">Account</text><text class="t" x="44" y="65">Location</text><text class="t" x="44" y="91">Practitioner</text>
+        <text class="t-dim" x="8" y="122">a screen to read it</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">E12 · 233 days</span><h3>Versions</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Versions: each version has a business effective date, so a reader can ask what was true on any date.">
+        <rect class="v1" x="8" y="40" width="96" height="36"/><text class="t" x="56" y="63" text-anchor="middle">v1</text>
+        <rect class="v2" x="104" y="40" width="128" height="36"/><text class="t" x="168" y="63" text-anchor="middle">v2</text>
+        <path class="ln" d="M8 90 H232"/><text class="t-dim" x="104" y="106" text-anchor="middle">effective date</text>
+        <text class="t-dim" x="8" y="122">true on a date</text></svg></div>
+  </div>
+  <div class="means">
+    <div><h3>Sheet wording · CF-20 · 5XL (more than 5XL)</h3><p>Feature: “Change History and Versioning enhancements (record/hierarchy level).” Sub-feature: “—”. Detail: “This is more than 5XL - Need to explore other tools; Need Data Cloud.”</p></div>
+    <div><h3>Our reading</h3><p>Record and hierarchy versioning. It starts with a technology fit-gap; Data Cloud is a candidate, not a decision (D-5). Audit screens are CF-21. The first slice is five records: Account, Practitioner, Practice Location and the two links between them.</p></div>
+    <div class="out"><h3>Not included</h3><p>Audit-history screens (<a href="ibx-2027-e13-audit-visibility.html">E13</a>, CF-21), Data Cloud by assumption, a full historical reconstruction the source systems do not have, closing the gap to 475–490 days, and business acceptance (D-2).</p></div>
+  </div>
+  <p>The sheet sizes the row at <b>233 days</b> and the ROM allocates all 233 to 14 stories, so the row reconciles with zero difference. The persona on every story is the <b>PDM Specialist</b>, who wants to answer “what did this record say on a given date?” without a developer.</p>
+  <div class="note"><p><span class="chip risk">July 475–490 days · possibly under-sized</span> July sized full versioning of about 30 objects at 475–490 days. The reconciliation flags this row “possibly under-sized” and calls 233 a lower bound: the gap stands if D-5 keeps the scope at full record and hierarchy versioning.</p></div>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">Today</p>
+  <h2>The core records track field changes and carry one effective span each, but nothing keeps a second version</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 230" aria-label="Fields with field history tracking in QA: Practice Location 42, Account 40, practitioner-location link 21, HealthcareProvider 8. The standard account-to-account relationship object does not exist in QA.">
+      <text class="t" x="20" y="44">Practice Location</text><rect class="bs" x="300" y="30" width="504" height="18"/><text class="t-num" x="814" y="44">42 fields</text>
+      <text class="t" x="20" y="80">Account</text><rect class="bs" x="300" y="66" width="480" height="18"/><text class="t-num" x="790" y="80">40 fields</text>
+      <text class="t" x="20" y="116">Practitioner-location link</text><rect class="bs" x="300" y="102" width="252" height="18"/><text class="t-num" x="562" y="116">21 fields</text>
+      <text class="t" x="20" y="152">HealthcareProvider</text><rect class="bs" x="300" y="138" width="96" height="18"/><text class="t-num" x="406" y="152">8 fields</text>
+      <text class="t" x="20" y="188">Account-to-account link</text><rect class="bz" x="300" y="174" width="4" height="18"/><text class="t-num" x="314" y="188">object not in QA</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 2</span>Practice Location and Account track about 40 fields each, so “who changed what” is answerable today; “what was true on a date” is not.</figcaption>
+  </figure>
+  <p>Field history records the moment someone saved a change. It has no business effective date, so it cannot hold a future-dated change or a back-dated correction. Practice Location is the <code>HealthcareFacility</code> object; the practitioner-location link is <code>HealthcarePractitionerFacility</code>. The Field Audit Trail archive, which keeps history past the normal retention, returns Practice Location rows in QA.</p>
+  <div class="ve-table"><table>
+    <caption>Effective-date and version fields that already exist, QA, 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Record</th><th scope="col" class="num">Tracked fields</th><th scope="col">Effective span</th><th scope="col">Filled</th><th scope="col">“Latest Version” link</th></tr></thead>
+    <tbody>
+      <tr><td>Account</td><td class="num">40</td><td>Effective From / To <small>custom</small></td><td>662,828 of 688,789 have a start</td><td><span class="chip warn">Exists, 0 set</span></td></tr>
+      <tr><td>Practice Location</td><td class="num">42</td><td>Effective From / To <small>custom</small></td><td>496,100 of 499,308 have a start</td><td><span class="chip warn">Exists, 0 set</span></td></tr>
+      <tr><td>Practitioner-location link</td><td class="num">21</td><td>Effective From / To <small>standard</small></td><td>1,384,001 of 1,428,184 have a start; 72,275 have an end</td><td>None</td></tr>
+      <tr><td>HealthcareProvider</td><td class="num">8</td><td>Effective From / To <small>standard</small></td><td>661,809 rows; fill not checked</td><td>None</td></tr>
+      <tr><td>Group–location link</td><td class="num">—</td><td colspan="3">Which object holds it is <b>not verified</b>; the standard account-to-account relationship object is not in QA</td></tr>
+    </tbody>
+  </table></div>
+  <p>The number that shows the gap is <b>0</b>. Account and Practice Location already have a “Latest Version” lookup, described as the latest version “if it is a past version”, but no record uses it, and the org dependency index shows only page layouts reference it: no Apex, Flow or trigger writes it. Each record holds one effective span that a save overwrites. A Practice Location change-history viewer was built in QA in September and removed on 15 Oct 2026; it is a reference for reading history, not a version model.</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">Target</p>
+  <h2>One contract writes a new version, keeps the old one, refuses conflicts and reads any date</h2>
+  <div class="ve-table"><table>
+    <caption>The PDM Specialist’s history questions, before and after E12</caption>
+    <thead><tr><th scope="col">Question</th><th scope="col">Today</th><th scope="col">After E12</th></tr></thead>
+    <tbody>
+      <tr><td>Who changed this field, and when?</td><td>Field history answers it</td><td>Unchanged; <a href="ibx-2027-e13-audit-visibility.html">E13</a> adds audit screens</td></tr>
+      <tr><td>What did this record say on 1 March?</td><td>Rebuilt by hand from history, with a developer</td><td>Pick a date and see the version in effect</td></tr>
+      <tr><td>A change takes effect next month</td><td>Overwrites the one effective span</td><td>A new version with its own start; the old one stays</td></tr>
+      <tr><td>Two changes collide</td><td>The last save wins</td><td>The second change is refused</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 300" aria-label="An illustrative Practice Location. Version 1 starts 1 February. A change effective 1 April creates version 2 and keeps version 1. A second change with the same date is refused. A back-dated change to 1 March waits for the back-date rules. A read on 1 July returns version 2. A read on 15 January returns no version instead of today's record.">
+      <path class="ve-axis" d="M80 230 H960"/>
+      <text class="ve-axis-t" x="80" y="252">Jan</text><text class="ve-axis-t" x="300" y="252">Apr</text><text class="ve-axis-t" x="520" y="252">Jul</text><text class="ve-axis-t" x="740" y="252">Oct</text><text class="ve-axis-t" x="960" y="252" text-anchor="end">2027</text>
+      <g class="ve-at" data-s="1"><rect class="v1" x="153.3" y="150" width="806.7" height="40"/><text class="t" x="170" y="175">v1 · 100 Main St</text></g>
+      <g class="ve-at" data-s="2 3 4 5 6"><rect class="v1" x="153.3" y="150" width="146.7" height="40"/><text class="t" x="166" y="175">v1 · Main St</text></g>
+      <g data-s="2"><rect class="v2" x="300" y="150" width="660" height="40"/><text class="t" x="316" y="175">v2 · 200 Oak Ave</text></g>
+      <g data-s="3"><rect class="gh-risk" x="300" y="40" width="300" height="36"/><text class="t-risk" x="314" y="63">same key and date · refused ✕</text></g>
+      <g data-s="4"><rect class="gh-warn" x="226.7" y="90" width="290" height="36"/><text class="t-warn" x="240" y="113">back-date to 1 Mar · rules decide</text></g>
+      <g data-s="5"><path class="mk" d="M520 140 V230"/><text class="t-acc" x="520" y="282" text-anchor="middle">read 1 Jul → v2</text></g>
+      <g data-s="6"><path class="mk" d="M113 140 V230"/><text class="t-acc" x="113" y="282">read 15 Jan → no version</text></g>
+    </svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">Version 1 of a Practice Location is in effect from 1 February.</li>
+        <li data-n="2/6">A change effective 1 April creates version 2; version 1 stays and now ends on that date.</li>
+        <li data-n="3/6">A second change with the same key and effective date is refused, and the current version is unchanged.</li>
+        <li data-n="4/6">A back-dated fix to 1 March waits for the written back-date rules; the build does not guess.</li>
+        <li data-n="5/6">A read on 1 July returns the version in effect that day: version 2.</li>
+        <li data-n="6/6">A read before version 1 says there is no version, rather than showing today’s record as history.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 3</span>Every versioned record follows these six rules from the acceptance outcomes; the addresses and dates are illustrative.</figcaption>
+  </figure>
+  <p>The same contract applies to the two hierarchy links: a location joining or leaving a group, and a practitioner starting or ending at a location. An end date before a start date is refused.</p>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">Story map</p>
+  <h2>A fit-gap and a contract come first; no record is versioned before decision D-5</h2>
+  <figure>
+    <ve-flow label="Overview. The fit-gap informs decision D-5, which unblocks the version contract. The contract is used by the five object stories in E12B and by the platform in E12C; E12C then adds the point-in-time read, backfill and reconciliation.">
+      <ve-node id="fg" at="1 1" sub="S01–S02 · 26 d">Fit-gap</ve-node>
+      <ve-node id="d5" at="2 1" sub="scope, tech" key>Decision D-5</ve-node>
+      <ve-node id="ct" at="3 1" sub="S03–S04 · 29 d">Contract</ve-node>
+      <ve-node id="b" at="4 1" sub="E12B · 89 d" new>5 records</ve-node>
+      <ve-node id="c" at="4 2" sub="E12C · 89 d" new>Platform, read</ve-node>
+      <ve-edge from="fg" to="d5" label="informs"/>
+      <ve-edge from="d5" to="ct" label="unblocks" hot/>
+      <ve-edge from="ct" to="b" label="used by"/>
+      <ve-edge from="b" to="c" label="read, backfill"/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 4</span>Decision D-5 is due before the contract story, so it gates everything after discovery: 207 of the 233 days.</figcaption>
+  </figure>
+  <figure>
+    <ve-flow label="Detail, E12A. A-S01 compares technologies and informs A-S02, which names the objects and keys. Decision D-5 comes before A-S03, the write and read contract, which A-S04's effective-date rules build on.">
+      <ve-node id="a1" at="1 1" sub="13 d · Low">A-S01 compare</ve-node>
+      <ve-node id="a2" at="2 1" sub="13 d · Low">A-S02 keys</ve-node>
+      <ve-node id="d5" at="3 1" sub="before A-S03" key>D-5</ve-node>
+      <ve-node id="a3" at="4 1" sub="21 d · Medium">A-S03 contract</ve-node>
+      <ve-node id="a4" at="5 1" sub="8 d · Low">A-S04 dates</ve-node>
+      <ve-edge from="a1" to="a2" label="informs"/>
+      <ve-edge from="a2" to="d5" label="feeds"/>
+      <ve-edge from="d5" to="a3" label="unblocks" hot/>
+      <ve-edge from="a3" to="a4" label="proves"/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 5</span>E12A is a straight line: two workshops, the decision, then the contract and the rules it will be tested against.</figcaption>
+  </figure>
+  <figure>
+    <ve-flow label="Detail, E12B. The A-S03 contract and A-S04 rules are used by B-S01 Account, B-S03 Practice Location and B-S02 Practitioner. B-S04 group-location link needs Account and Location. B-S05 practitioner-location link needs Location and Practitioner.">
+      <ve-node id="ct" at="1 2" sub="A-S03, A-S04">Contract, rules</ve-node>
+      <ve-node id="b1" at="2 1" sub="21 d">B-S01 Account</ve-node>
+      <ve-node id="b3" at="2 2" sub="21 d" key>B-S03 Location</ve-node>
+      <ve-node id="b2" at="2 3" sub="21 d">B-S02 Prac.</ve-node>
+      <ve-node id="b4" at="3 1" sub="13 d">B-S04 group link</ve-node>
+      <ve-node id="b5" at="3 3" sub="13 d">B-S05 prac. link</ve-node>
+      <ve-edge from="ct" to="b1"/>
+      <ve-edge from="ct" to="b3" hot/>
+      <ve-edge from="ct" to="b2"/>
+      <ve-edge from="b1" to="b4"/>
+      <ve-edge from="b3" to="b4"/>
+      <ve-edge from="b3" to="b5"/>
+      <ve-edge from="b2" to="b5"/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 6</span>Practice Location is the hinge of E12B: both link stories wait for it.</figcaption>
+  </figure>
+  <figure>
+    <ve-flow label="Detail, E12C. A-S01 and A-S03 feed C-S01 platform. C-S01 and B-S01 Account feed C-S02 point-in-time read and C-S03 backfill. C-S03 feeds C-S04 reconciliation. C-S02 and C-S04 feed C-S05 developer tests.">
+      <ve-node id="ax" at="1 1" sub="needed first">A-S01, A-S03</ve-node>
+      <ve-node id="bx" at="1 2" sub="first record">B-S01</ve-node>
+      <ve-node id="c1" at="2 1" sub="21 d · Low" key>C-S01 platform</ve-node>
+      <ve-node id="c2" at="3 1" sub="21 d">C-S02 read</ve-node>
+      <ve-node id="c3" at="3 2" sub="21 d">C-S03 backfill</ve-node>
+      <ve-node id="c4" at="4 2" sub="13 d">C-S04 reconcile</ve-node>
+      <ve-node id="c5" at="5 1" sub="13 d">C-S05 dev tests</ve-node>
+      <ve-edge from="ax" to="c1" label="selects" hot/>
+      <ve-edge from="c1" to="c2"/>
+      <ve-edge from="c1" to="c3"/>
+      <ve-edge from="bx" to="c3"/>
+      <ve-edge from="bx" to="c2"/>
+      <ve-edge from="c3" to="c4" label="checked by"/>
+      <ve-edge from="c2" to="c5"/>
+      <ve-edge from="c4" to="c5"/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 7</span>E12C cannot start until the platform story has a go decision; the developer-test story closes the epic.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E12 stories in ROM order, all under CF-20 · FG-12</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th><th scope="col">Needs</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#a-s01">A-S01 Compare versioning technologies</a></td><td>PDM Specialist</td><td class="num">13</td><td class="num">9.67</td><td><span class="chip risk">Low</span></td><td>Non-code / OmniStudio-dominant</td><td>—</td></tr>
+      <tr><td><a href="#a-s02">A-S02 Name the objects and keys</a></td><td>PDM Specialist</td><td class="num">13</td><td class="num">9.67</td><td><span class="chip risk">Low</span></td><td>Non-code / OmniStudio-dominant</td><td>A-S01</td></tr>
+      <tr><td><a href="#a-s03">A-S03 Define how a version is written and read</a></td><td>PDM Specialist</td><td class="num">21</td><td class="num">9.64</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td><td>A-S01, A-S02</td></tr>
+      <tr><td><a href="#a-s04">A-S04 Effective-date and back-date rules</a></td><td>PDM Specialist</td><td class="num">8</td><td class="num">5.25</td><td><span class="chip risk">Low</span></td><td>Mixed</td><td>A-S03</td></tr>
+      <tr><td><a href="#b-s01">B-S01 Version the Account record</a></td><td>PDM Specialist</td><td class="num">21</td><td class="num">10.79</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td><td>A-S03, A-S04</td></tr>
+      <tr><td><a href="#b-s02">B-S02 Version the Practitioner record</a></td><td>PDM Specialist</td><td class="num">21</td><td class="num">10.79</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td><td>A-S03</td></tr>
+      <tr><td><a href="#b-s03">B-S03 Version the Practice Location record</a></td><td>PDM Specialist</td><td class="num">21</td><td class="num">10.79</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td><td>A-S03, A-S04</td></tr>
+      <tr><td><a href="#b-s04">B-S04 Version the group–location link</a></td><td>PDM Specialist</td><td class="num">13</td><td class="num">7.14</td><td><span class="chip warn">Medium</span></td><td>Mixed</td><td>B-S01, B-S03</td></tr>
+      <tr><td><a href="#b-s05">B-S05 Version the practitioner–location link</a></td><td>PDM Specialist</td><td class="num">13</td><td class="num">7.14</td><td><span class="chip warn">Medium</span></td><td>Mixed</td><td>B-S02, B-S03</td></tr>
+      <tr><td><a href="#c-s01">C-S01 Implement the chosen technology</a></td><td>PDM Specialist</td><td class="num">21</td><td class="num">12.30</td><td><span class="chip risk">Low</span></td><td>Mixed</td><td>A-S01, A-S03</td></tr>
+      <tr><td><a href="#c-s02">C-S02 Read a point in time</a></td><td>PDM Specialist</td><td class="num">21</td><td class="num">10.79</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td><td>B-S01, C-S01</td></tr>
+      <tr><td><a href="#c-s03">C-S03 Backfill opening versions</a></td><td>PDM Specialist</td><td class="num">21</td><td class="num">11.36</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td><td>C-S01, B-S01</td></tr>
+      <tr><td><a href="#c-s04">C-S04 Reconcile before cutover</a></td><td>PDM Specialist</td><td class="num">13</td><td class="num">7.55</td><td><span class="chip warn">Medium</span></td><td>Mixed</td><td>C-S03</td></tr>
+      <tr><td><a href="#c-s05">C-S05 Developer-test the signed objects</a></td><td>PDM Specialist</td><td class="num">13</td><td class="num">8.20</td><td><span class="chip warn">Medium</span></td><td>Mixed</td><td>C-S02, C-S04</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>233</b></td><td class="num"><b>131.08</b></td><td>Low to Medium</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>The story rows sum to 131.08 AI-assisted days; the sub-epic totals sum to 131.06. The 0.02 difference is rounding inside the ROM. No persona is marked “proposed — confirm”.</p>
+</section>
+
+<!-- ============ A-S01 ============ -->
+<section id="a-s01" data-step="a-s01">
+  <p class="ve-label caps">Story E12A-S01 · CF-20 · FG-12</p>
+  <h2>The fit-gap scores every real option and refuses to pick a tool while licensing or limits are unknown</h2>
+  <div class="note"><p><span class="chip info">E12A · 55 → 34.2 days</span> Sub-epic A, fit-gap and contract. Four stories decide what versioning means here before anything is built: which technology, which objects and keys, one write-and-read contract, and the back-date rules. Confidence Low; it saves least (37.8%) because two stories are workshops.</p></div>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> a fit-gap that compares Data Cloud, Salesforce field history and Field Audit Trail, a custom effective-dated model, and any other real option, <b>so that</b> we do not assume Data Cloud just because the sheet names it</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">9.7 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A recommendation with cost, limits, and what each option cannot do. No build is authorized by this story.</p></div>
+    <div><h4>Scope</h4><p>Technology fit-gap only.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Building versioning, and audit-history screens (CF-21).</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Scored and recommended</h3>
+      <p class="gwt"><span><b>Given</b> the object families to version are sketched</span><span><b>When</b> the PDM Specialist reviews the fit-gap</span><span><b>Then</b> each option is scored and one is recommended or the decision is escalated</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>No pick on unknowns</h3>
+      <p class="gwt"><span><b>Given</b> the object families to version are sketched</span><span><b>When</b> Data Cloud licensing or Field Audit Trail limits are unknown</span><span><b>Then</b> the recommendation says so and does not pick a tool</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="Four options feed a proposed fit-gap: field history and the Field Audit Trail archive, both existing in QA; a custom effective-dated model, partly existing as effective-date fields; and Data Cloud, whose licensing is not verified. The fit-gap recommends one option or escalates, and picks no tool if limits are unknown.">
+      <ve-node id="fh" at="1 1" sub="existing · QA">Field history</ve-node>
+      <ve-node id="fat" at="1 2" sub="existing · QA">Audit Trail</ve-node>
+      <ve-node id="cus" at="1 3" sub="partly exists">Custom dated</ve-node>
+      <ve-node id="dc" at="1 4" sub="not verified">Data Cloud</ve-node>
+      <ve-node id="fg" at="2 2" sub="proposed" key new>Fit-gap</ve-node>
+      <ve-node id="rec" at="3 1" sub="or escalate">Recommend</ve-node>
+      <ve-node id="no" at="3 3" sub="limits unknown">No tool picked</ve-node>
+      <ve-edge from="fh" to="fg"/>
+      <ve-edge from="fat" to="fg"/>
+      <ve-edge from="cus" to="fg"/>
+      <ve-edge from="dc" to="fg"/>
+      <ve-edge from="fg" to="rec" hot/>
+      <ve-edge from="fg" to="no" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 8</span>Three of the four options already have something in QA to measure; only Data Cloud starts from nothing we could check.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 110" aria-label="E12A-S01 baseline days by work type and days saved: tech docs 5 days at 3.0 times, saves 3.3; business decisions 8 days at 1.0 times, saves 0.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Tech docs</text><rect class="bb" x="200" y="44" width="200" height="18"/><rect class="bs" x="200" y="44" width="133.3" height="18"/><text class="t-num" x="410" y="58">5 · 3.0× · saves 3.3</text>
+      <text class="t" x="10" y="88">Business decisions</text><rect class="bb" x="200" y="74" width="320" height="18"/><text class="t-num" x="530" y="88">8 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>Eight of the 13 days are decisions, which AI does not shorten, so the story saves only 3.3 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 0.0% · AI-eligible share 38.5% · whole-story reduction 25.6% (13 → 9.7 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd>Nothing. Gates every versioning build story, including <a href="#a-s03">A-S03</a> and <a href="#c-s01">C-S01</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-5 default: record and hierarchy versioning, technology not chosen. The 233 days are a lower bound. D-2. Zero Data Cloud configuration in this story. Whether Data Cloud is licensed in QA, and the Field Audit Trail retention policy, are not verified.</dd>
+    <dt>How AI helps</dt><dd>Producing technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Scoring the options, licensing and cost answers, and the architect’s recommendation.</dd>
+  </dl>
+</section>
+
+<!-- ============ A-S02 ============ -->
+<section id="a-s02" data-step="a-s02">
+  <p class="ve-label caps">Story E12A-S02 · CF-20 · FG-12</p>
+  <h2>Only objects with an agreed business key enter the first release</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the first objects and the business keys that define one version, <b>so that</b> the build does not try to version every object in the org</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">9.7 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A signed object list and key list for Account, Practitioner, Practice Location, and the links between them, or a smaller list if that is all the 233 days can hold.</p></div>
+    <div><h4>Scope</h4><p>Scope inventory for the version model.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The model build.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Now or later</h3>
+      <p class="gwt"><span><b>Given</b> the fit-gap has a recommended direction</span><span><b>When</b> the PDM Specialist reviews the object list</span><span><b>Then</b> each object is in the first release or explicitly later</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>No key, no release</h3>
+      <p class="gwt"><span><b>Given</b> the fit-gap has a recommended direction</span><span><b>When</b> a natural key cannot be agreed</span><span><b>Then</b> that object is not in the first release</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="The A-S01 direction, the July versioning estimate in the repository, used as input only, and the five candidate objects feed a proposed key review. An object with a signed key goes into the first release; one without an agreed key is moved to later.">
+      <ve-node id="fg" at="1 1" sub="proposed">A-S01 direction</ve-node>
+      <ve-node id="est" at="1 2" sub="repo doc">July estimate</ve-node>
+      <ve-node id="can" at="1 3" sub="records, links">5 candidates</ve-node>
+      <ve-node id="rev" at="2 2" sub="proposed" key new>Key review</ve-node>
+      <ve-node id="in" at="3 1" sub="key agreed">First release</ve-node>
+      <ve-node id="later" at="3 3" sub="no agreed key">Later</ve-node>
+      <ve-edge from="fg" to="rev"/>
+      <ve-edge from="est" to="rev"/>
+      <ve-edge from="can" to="rev"/>
+      <ve-edge from="rev" to="in" hot/>
+      <ve-edge from="rev" to="later" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 10</span>The key is the gate: July’s list of about 30 objects is an input, and the first release may be smaller than five.</figcaption>
+  </figure>
+  <p>The group–location link is the likeliest to fail this gate: we could not confirm which object holds it in QA, and the standard account-to-account relationship object is not enabled there.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 110" aria-label="E12A-S02 baseline days by work type and days saved: tech docs 5 days at 3.0 times, saves 3.3; business decisions 8 days at 1.0 times, saves 0.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Tech docs</text><rect class="bb" x="200" y="44" width="200" height="18"/><rect class="bs" x="200" y="44" width="133.3" height="18"/><text class="t-num" x="410" y="58">5 · 3.0× · saves 3.3</text>
+      <text class="t" x="10" y="88">Business decisions</text><rect class="bb" x="200" y="74" width="320" height="18"/><text class="t-num" x="530" y="88">8 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>A-S02 has the same split as A-S01: AI drafts the inventory, and people still agree every key.</figcaption>
+  </figure>
+  <p class="facts">AI category Non-code / OmniStudio-dominant · assist level Medium · custom-code share 0.0% · AI-eligible share 38.5% · whole-story reduction 25.6% (13 → 9.7 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#a-s01">A-S01</a>. Feeds <a href="#a-s03">A-S03</a> and the field lists of every <a href="#b-s01">E12B</a> story.</dd>
+    <dt>Risks, assumptions</dt><dd>D-5, D-2. July’s full model covered on the order of 30 objects; this inventory may be smaller because 233 is a lower bound. Uses <code>requirements/Provider_Data_Versioning_Estimation.md</code> and the July Feature 4 TDD as input, not as a commitment.</dd>
+    <dt>How AI helps</dt><dd>Producing technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Agreeing each natural key, and deciding what moves to later.</dd>
+  </dl>
+</section>
+
+<!-- ============ A-S03 ============ -->
+<section id="a-s03" data-step="a-s03">
+  <p class="ve-label caps">Story E12A-S03 · CF-20 · FG-12</p>
+  <h2>One write-and-read rule, proven on a sample object, is the contract every later object reuses</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> a single rule for creating a version, reading the current version, and refusing a conflicting one, <b>so that</b> every later object uses the same contract</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">21 d baseline</span> <span class="chip">9.6 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>The write and read contract is documented and proven on one sample object.</p></div>
+    <div><h4>Scope</h4><p>The version contract and a thin proof on one object.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Account, Practitioner, and Practice Location production rollout.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>New kept, old kept</h3>
+      <p class="gwt"><span><b>Given</b> the technology and the keys are chosen</span><span><b>When</b> a sample change is saved</span><span><b>Then</b> a new version exists, the prior version remains, and the current view shows the new one</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Conflict refused</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Two changes with the same key and effective point: the first becomes a version, the second is refused.">
+        <rect class="v1" x="8" y="20" width="110" height="32"/><text class="t" x="63" y="41" text-anchor="middle">change 1</text>
+        <rect class="gh-risk" x="8" y="66" width="110" height="32"/><text class="t-risk" x="63" y="87" text-anchor="middle">change 2</text>
+        <text class="t" x="130" y="41">→ version</text><text class="t-risk" x="130" y="87">✕ refused</text>
+        <text class="t-dim" x="8" y="122">same key and date</text></svg>
+      <p class="gwt"><span><b>Given</b> the technology and the keys are chosen</span><span><b>When</b> two changes use the same key and effective point</span><span><b>Then</b> the second change is refused</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A sample change goes through the proposed version contract, which writes a new version and keeps the prior one, and the current view shows the new one. A second change with the same key and effective point is refused.">
+      <ve-node id="chg" at="1 1" sub="one object">Sample change</ve-node>
+      <ve-node id="dup" at="1 3" sub="second change">Same key, date</ve-node>
+      <ve-node id="ct" at="2 2" sub="proposed" key new>Contract</ve-node>
+      <ve-node id="nv" at="3 1" sub="prior kept">New version</ve-node>
+      <ve-node id="cur" at="3 2" sub="shows new">Current view</ve-node>
+      <ve-node id="ref" at="3 3" sub="second one">Refused</ve-node>
+      <ve-edge from="chg" to="ct"/>
+      <ve-edge from="dup" to="ct"/>
+      <ve-edge from="ct" to="nv" hot/>
+      <ve-edge from="ct" to="cur"/>
+      <ve-edge from="ct" to="ref" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 12</span>The contract has three verbs, write, read current and refuse, and every object story in E12B inherits them unchanged.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E12A-S03 baseline days by work type and days saved: Apex 8 saves 5.3; Apex tests 4 saves 3.0; tech docs 3 saves 2.0; metadata 2 saves 0.7; developer testing and deploy 4 saves 0.4.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="320" height="18"/><rect class="bs" x="200" y="44" width="213.3" height="18"/><text class="t-num" x="530" y="58">8 · 3.0× · saves 5.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="160" height="18"/><rect class="bs" x="200" y="74" width="120" height="18"/><text class="t-num" x="370" y="88">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="120" height="18"/><rect class="bs" x="200" y="104" width="80" height="18"/><text class="t-num" x="330" y="118">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="160" height="18"/><rect class="bs" x="200" y="164" width="14.5" height="18"/><text class="t-num" x="370" y="178">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>A-S03 saves the most of any E12 story, 54.1%, because more than half of it is Apex and tests.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 57.1% · AI-eligible share 81.0% · whole-story reduction 54.1% (21 → 9.6 days, 168 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#a-s01">A-S01</a>, <a href="#a-s02">A-S02</a>, and decision D-5 (due before this story). Used by every E12B story and <a href="#c-s01">C-S01</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-5, D-2. Implementation type depends on the spike; do not start Data Cloud modelling here. Whether the empty “Latest Version” lookups on Account and Practice Location become part of the contract is not decided.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, test-data builders and bulk, negative and failure tests, technical notes and a deployment checklist, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Architecture sign-off on the contract, and choosing the sample object.</dd>
+  </dl>
+</section>
+
+<!-- ============ A-S04 ============ -->
+<section id="a-s04" data-step="a-s04">
+  <p class="ve-label caps">Story E12A-S04 · CF-20 · FG-12</p>
+  <h2>Back-date rules are signed as test cases before any object build relies on them</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> rules for future dates, back-dates, and overlapping versions, <b>so that</b> a back-dated fix does not wipe the versions after it</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">8 d baseline</span> <span class="chip">5.3 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Signed rules say what a back-date may change and what it must refuse.</p></div>
+    <div><h4>Scope</h4><p>Business rules for effective dating.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Building those rules into every object.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Rule becomes the oracle</h3>
+      <p class="gwt"><span><b>Given</b> a back-date example is reviewed</span><span><b>When</b> the PDM Specialist confirms the expected result</span><span><b>Then</b> the rule is written down as the test oracle</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not scheduled</span><h3>Two answers, no guess</h3>
+      <p class="gwt"><span><b>Given</b> a back-date example is reviewed</span><span><b>When</b> the example has two legal outcomes</span><span><b>Then</b> the rule stays open and the object build does not guess</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A worked back-date example and the proposed A-S03 sample object feed a rules review with the PDM Specialist. One confirmed result becomes a written test oracle. An example with two legal outcomes keeps the rule open, and the object builds do not guess.">
+      <ve-node id="ex" at="1 1" sub="worked example">Back-date case</ve-node>
+      <ve-node id="smp" at="1 2" sub="proposed">A-S03 sample</ve-node>
+      <ve-node id="rv" at="2 1" sub="PDM Specialist" key new>Rules review</ve-node>
+      <ve-node id="or" at="3 1" sub="written rule">Test oracle</ve-node>
+      <ve-node id="open" at="3 2" sub="two outcomes">Rule open</ve-node>
+      <ve-node id="obj" at="4 2" sub="do not guess">Object builds</ve-node>
+      <ve-edge from="ex" to="rv"/>
+      <ve-edge from="smp" to="rv"/>
+      <ve-edge from="rv" to="or" hot/>
+      <ve-edge from="rv" to="open" async/>
+      <ve-edge from="open" to="obj" label="holds"/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 14</span>The rules are an input to testing, not code: each signed rule becomes a case that <a href="#c-s05">C-S05</a> must pass.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 166" aria-label="E12A-S04 baseline days by work type and days saved: Apex 1 saves 0.7; Apex tests 1 saves 0.8; tech docs 2 saves 1.3; business decisions 4 saves 0.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="40" height="18"/><rect class="bs" x="200" y="44" width="26.7" height="18"/><text class="t-num" x="250" y="58">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="53.3" height="18"/><text class="t-num" x="290" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="148">Business decisions</text><rect class="bb" x="200" y="134" width="160" height="18"/><text class="t-num" x="370" y="148">4 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 15</span>Half of A-S04 is the rules workshop, so the story saves 2.8 of 8 days.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 25.0% · AI-eligible share 50.0% · whole-story reduction 34.4% (8 → 5.3 days, 64 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#a-s03">A-S03</a>. Needed by <a href="#b-s01">B-S01</a>, <a href="#b-s03">B-S03</a> and <a href="#c-s05">C-S05</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-5, D-2. A rule left open blocks the objects that need it.</dd>
+    <dt>How AI helps</dt><dd>Drafting the small proof Apex and its tests, and the technical notes.</dd>
+    <dt>Still needs people</dt><dd>Confirming each expected result, and policy interpretation of back-dates.</dd>
+  </dl>
+</section>
+
+<!-- ============ B-S01 ============ -->
+<section id="b-s01" data-step="b-s01">
+  <p class="ve-label caps">Story E12B-S01 · CF-20 · FG-12</p>
+  <h2>An Account save keeps the prior version and refuses a conflicting one</h2>
+  <div class="note"><p><span class="chip info">E12B · 89 → 46.6 days</span> Sub-epic B, core objects. Five object stories apply the E12A contract to Account, Practitioner, Practice Location and the two links. Confidence Medium; it saves most (47.6%) because each story is mostly Apex. If the spike drops an object, its days stay inside CF-20 as unused lower-bound capacity.</p></div>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> Account changes kept as versions I can tell apart, <b>so that</b> I can see what the account said at a point in time</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">21 d baseline</span> <span class="chip">10.8 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>An Account change creates a version, and the current view stays understandable.</p></div>
+    <div><h4>Scope</h4><p>Account versioning on the contract from E12A.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Audit-history screens (CF-21) and other objects.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Both versions kept</h3>
+      <p class="gwt"><span><b>Given</b> Account is in the signed object list</span><span><b>When</b> the PDM Specialist saves a change</span><span><b>Then</b> the prior version and the new version are both retained</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Conflict refused</h3>
+      <p class="gwt"><span><b>Given</b> Account is in the signed object list</span><span><b>When</b> the change conflicts with an existing version</span><span><b>Then</b> the save is refused and the current version is unchanged</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="An Account save on the existing record page goes through the proposed contract from A-S03, which keeps both versions or refuses a conflict and leaves the current version unchanged. The existing Effective From field and the existing but empty Latest Version lookup may be reused; that is not decided.">
+      <ve-node id="save" at="1 1" sub="existing page">Account save</ve-node>
+      <ve-node id="ef" at="1 2" sub="existing · set">Effective From</ve-node>
+      <ve-node id="lv" at="1 3" sub="exists · 0 set">Latest Version</ve-node>
+      <ve-node id="ct" at="2 1" sub="from A-S03" key new>Contract</ve-node>
+      <ve-node id="both" at="3 1" sub="both kept">v1 and v2</ve-node>
+      <ve-node id="ref" at="3 2" sub="current same">Refused</ve-node>
+      <ve-edge from="save" to="ct"/>
+      <ve-edge from="ef" to="ct"/>
+      <ve-edge from="lv" to="ct"/>
+      <ve-edge from="ct" to="both" hot/>
+      <ve-edge from="ct" to="ref" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 16</span>Account already has an effective span on 662,828 of 688,789 QA rows and an empty “Latest Version” link; the story decides whether to build on them or beside them.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E12B-S01 baseline days by work type and days saved: Apex 8 saves 5.3; Apex tests 4 saves 3.0; tech docs 1 saves 0.7; metadata 2 saves 0.7; developer testing and deploy 6 saves 0.5.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="320" height="18"/><rect class="bs" x="200" y="44" width="213.3" height="18"/><text class="t-num" x="530" y="58">8 · 3.0× · saves 5.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="160" height="18"/><rect class="bs" x="200" y="74" width="120" height="18"/><text class="t-num" x="370" y="88">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="250" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="240" height="18"/><rect class="bs" x="200" y="164" width="21.8" height="18"/><text class="t-num" x="450" y="178">6 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 17</span>Apex and its tests give 8.3 of the 10.2 days saved; six days of integration testing barely shrink.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 57.1% · AI-eligible share 71.4% · whole-story reduction 48.6% (21 → 10.8 days, 168 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#a-s03">A-S03</a>, <a href="#a-s04">A-S04</a>. Needed by <a href="#b-s04">B-S04</a>, <a href="#c-s02">C-S02</a> and <a href="#c-s03">C-S03</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-5, D-2. Field list comes from A-S02. If the spike drops Account, this story’s days return to the CF-20 lower-bound gap, not to another row.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, test-data builders and bulk, negative and failure tests, technical notes, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Data-mapping approval, reuse of the existing fields, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ B-S02 ============ -->
+<section id="b-s02" data-step="b-s02">
+  <p class="ve-label caps">Story E12B-S02 · CF-20 · FG-12</p>
+  <h2>A practitioner correction adds a version, and is refused when identity data is missing</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> Practitioner changes kept as versions, <b>so that</b> a practitioner correction does not erase the prior record</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">21 d baseline</span> <span class="chip">10.8 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A Practitioner change creates a version under the same contract.</p></div>
+    <div><h4>Scope</h4><p>Practitioner versioning.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Account, and practitioner-to-location links.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Both versions kept</h3>
+      <p class="gwt"><span><b>Given</b> Practitioner is in the signed list</span><span><b>When</b> the PDM Specialist saves a change</span><span><b>Then</b> both versions are retained</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Identity gap refused</h3>
+      <p class="gwt"><span><b>Given</b> Practitioner is in the signed list</span><span><b>When</b> required practitioner identity data is missing</span><span><b>Then</b> the new version is refused</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A practitioner save passes a proposed identity check. Complete identity data goes through the same contract as Account and both versions are kept. Missing identity data refuses the new version.">
+      <ve-node id="save" at="1 1" sub="existing page">Practitioner</ve-node>
+      <ve-node id="id" at="2 1" sub="proposed" new>Identity check</ve-node>
+      <ve-node id="ct" at="3 1" sub="same as B-S01" key new>Contract</ve-node>
+      <ve-node id="both" at="4 1" sub="retained">Both versions</ve-node>
+      <ve-node id="ref" at="2 2" sub="identity gap">Refused</ve-node>
+      <ve-edge from="save" to="id" label="submits"/>
+      <ve-edge from="id" to="ct" hot/>
+      <ve-edge from="id" to="ref" async/>
+      <ve-edge from="ct" to="both" label="keeps"/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 18</span>The only new step is the identity check; the contract is the Account one, with no second versioning style.</figcaption>
+  </figure>
+  <p>In QA a practitioner is an Account with a practitioner page layout plus a <code>HealthcareProvider</code> record (661,809 rows, standard Effective From / To). Which of the two carries the version, and which fields count as “required identity data”, is for <a href="#a-s02">A-S02</a> to name; neither is verified here.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E12B-S02 baseline days by work type and days saved: Apex 8 saves 5.3; Apex tests 4 saves 3.0; tech docs 1 saves 0.7; metadata 2 saves 0.7; developer testing and deploy 6 saves 0.5.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="320" height="18"/><rect class="bs" x="200" y="44" width="213.3" height="18"/><text class="t-num" x="530" y="58">8 · 3.0× · saves 5.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="160" height="18"/><rect class="bs" x="200" y="74" width="120" height="18"/><text class="t-num" x="370" y="88">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="250" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="240" height="18"/><rect class="bs" x="200" y="164" width="21.8" height="18"/><text class="t-num" x="450" y="178">6 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 19</span>B-S02 has the Account split exactly: 10.2 of 21 days saved.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 57.1% · AI-eligible share 71.4% · whole-story reduction 48.6% (21 → 10.8 days, 168 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#a-s03">A-S03</a>. Needed by <a href="#b-s05">B-S05</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-5, D-2. Same contract as Account; do not invent a second versioning style.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, test-data builders and bulk, negative and failure tests, technical notes, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Defining the required identity data, data-mapping approval, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ B-S03 ============ -->
+<section id="b-s03" data-step="b-s03">
+  <p class="ve-label caps">Story E12B-S03 · CF-20 · FG-12</p>
+  <h2>A Practice Location change keeps the prior address and status, and forbidden overlaps are refused</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> Practice Location changes kept as versions, <b>so that</b> a location correction keeps the prior address and status</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">21 d baseline</span> <span class="chip">10.8 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A Practice Location change creates a version under the same contract.</p></div>
+    <div><h4>Scope</h4><p>Practice Location versioning.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>The existing change-history screen (CF-21 may extend it). This story is the version record, not the history page.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Both versions kept</h3>
+      <p class="gwt"><span><b>Given</b> Practice Location is in the signed list</span><span><b>When</b> the PDM Specialist saves a location change</span><span><b>Then</b> both versions are retained</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Overlap refused</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Two Practice Location versions whose effective dates overlap in a way the rules forbid: the save is refused.">
+        <rect class="v1" x="8" y="24" width="140" height="30"/><text class="t" x="20" y="44">v1</text>
+        <rect class="gh-risk" x="100" y="62" width="132" height="30"/><text class="t-risk" x="112" y="82">v2 overlaps ✕</text>
+        <text class="t-dim" x="8" y="122">rules forbid it</text></svg>
+      <p class="gwt"><span><b>Given</b> Practice Location is in the signed list</span><span><b>When</b> the effective dates overlap in a way the rules forbid</span><span><b>Then</b> the save is refused</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A Practice Location save on the existing record page goes through the proposed contract, checked against the A-S04 rules. Both versions are kept, or a forbidden overlap is refused. The removed change-history viewer is a reading reference only.">
+      <ve-node id="save" at="1 1" sub="existing page">Location save</ve-node>
+      <ve-node id="old" at="1 2" sub="removed 15 Oct" gone>Old viewer</ve-node>
+      <ve-node id="ct" at="2 1" sub="proposed" key new>Contract</ve-node>
+      <ve-node id="rules" at="2 2" sub="overlaps">A-S04 rules</ve-node>
+      <ve-node id="both" at="3 1" sub="addr, status">Both versions</ve-node>
+      <ve-node id="ref" at="3 2" sub="forbidden">Refused</ve-node>
+      <ve-edge from="save" to="ct"/>
+      <ve-edge from="rules" to="ct"/>
+      <ve-edge from="ct" to="both" hot/>
+      <ve-edge from="ct" to="ref" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 20</span>Practice Location is the most-tracked record (42 fields) and already has an effective span on 496,100 of 499,308 QA rows, so the overlap rule bites here first.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E12B-S03 baseline days by work type and days saved: Apex 8 saves 5.3; Apex tests 4 saves 3.0; tech docs 1 saves 0.7; metadata 2 saves 0.7; developer testing and deploy 6 saves 0.5.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="320" height="18"/><rect class="bs" x="200" y="44" width="213.3" height="18"/><text class="t-num" x="530" y="58">8 · 3.0× · saves 5.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="160" height="18"/><rect class="bs" x="200" y="74" width="120" height="18"/><text class="t-num" x="370" y="88">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="250" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="240" height="18"/><rect class="bs" x="200" y="164" width="21.8" height="18"/><text class="t-num" x="450" y="178">6 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 21</span>The three record stories share one split; their 63 baseline days become 32.4.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 57.1% · AI-eligible share 71.4% · whole-story reduction 48.6% (21 → 10.8 days, 168 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#a-s03">A-S03</a>, <a href="#a-s04">A-S04</a>. Needed by <a href="#b-s04">B-S04</a> and <a href="#b-s05">B-S05</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-5, D-2. Overlap with CF-21 is the read experience, reported not netted. The design under <code>requirements/PracticeLocationChangeHistory/</code> is a viewer reference, not this write model.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, test-data builders and bulk, negative and failure tests, technical notes, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Data-mapping approval, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ B-S04 ============ -->
+<section id="b-s04" data-step="b-s04">
+  <p class="ve-label caps">Story E12B-S04 · CF-20 · FG-12</p>
+  <h2>A location joining or leaving a group becomes a new version of the link, not an overwrite</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the group-to-location relationship versioned when locations join or leave, <b>so that</b> a location move does not rewrite history</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">7.1 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Joining or leaving a group creates a version of that link.</p></div>
+    <div><h4>Scope</h4><p>Hierarchy link between group and location.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Practitioner-to-location links.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Link versions kept</h3>
+      <p class="gwt"><span><b>Given</b> a location joins or leaves a group</span><span><b>When</b> the PDM Specialist saves it</span><span><b>Then</b> the link's prior version and new version are both retained</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>Conflict refused</h3>
+      <p class="gwt"><span><b>Given</b> a location joins or leaves a group</span><span><b>When</b> the effective points conflict</span><span><b>Then</b> the save is refused</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A location joining or leaving a group is saved through a proposed link contract, stored on a link object we could not identify in QA. Both link versions are kept, or conflicting effective points are refused.">
+      <ve-node id="ev" at="1 1" sub="location move">Join or leave</ve-node>
+      <ve-node id="obj" at="1 2" sub="not verified">Link object</ve-node>
+      <ve-node id="ct" at="2 1" sub="proposed" key new>Link contract</ve-node>
+      <ve-node id="both" at="3 1" sub="both kept">Link v1, v2</ve-node>
+      <ve-node id="ref" at="3 2" sub="dates clash">Refused</ve-node>
+      <ve-edge from="ev" to="ct"/>
+      <ve-edge from="obj" to="ct"/>
+      <ve-edge from="ct" to="both" hot/>
+      <ve-edge from="ct" to="ref" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 22</span>The link contract is the record contract applied to a relationship; the open question is which object the relationship lives on.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E12B-S04 baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; tech docs 1 saves 0.7; metadata 2 saves 0.7; developer testing and deploy 4 saves 0.4.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="160" height="18"/><rect class="bs" x="200" y="44" width="106.7" height="18"/><text class="t-num" x="370" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="60" height="18"/><text class="t-num" x="290" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="250" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="160" height="18"/><rect class="bs" x="200" y="164" width="14.5" height="18"/><text class="t-num" x="370" y="178">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 23</span>A link story is about half a record story in code, but keeps four days of integration testing, so it saves 45%.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level High · custom-code share 46.2% · AI-eligible share 69.2% · whole-story reduction 45.1% (13 → 7.1 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#b-s01">B-S01</a>, <a href="#b-s03">B-S03</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-5, D-2. Proposed link version using the same contract. The standard account-to-account relationship object is not in QA, so the link’s home object is not verified.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, test-data builders and bulk, negative and failure tests, technical notes, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Naming the link object and its key, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ B-S05 ============ -->
+<section id="b-s05" data-step="b-s05">
+  <p class="ve-label caps">Story E12B-S05 · CF-20 · FG-12</p>
+  <h2>A practitioner’s start and end at a location are kept as link versions, and an end before the start is refused</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the practitioner-to-location relationship versioned when it starts or ends, <b>so that</b> a departure date does not erase the time the practitioner was there</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">7.1 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Starting or ending a practitioner-location link creates a version.</p></div>
+    <div><h4>Scope</h4><p>Hierarchy link between practitioner and location.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Network records and the high-volume engine.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Link versions kept</h3>
+      <p class="gwt"><span><b>Given</b> a practitioner starts or ends at a location</span><span><b>When</b> the PDM Specialist saves it</span><span><b>Then</b> both versions of the link are retained</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>End before start</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="A practitioner-location link whose end date falls before its start date: the save is refused.">
+        <path class="ln" d="M8 70 H232"/>
+        <path class="mk" d="M150 40 V90"/><text class="t" x="156" y="36">start</text>
+        <path class="gh-risk" d="M70 40 V90"/><text class="t-risk" x="20" y="36">end ✕</text>
+        <text class="t-dim" x="8" y="122">end before start</text></svg>
+      <p class="gwt"><span><b>Given</b> a practitioner starts or ends at a location</span><span><b>When</b> the end date falls before the start</span><span><b>Then</b> the save is refused</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="A practitioner starting or ending at a location is saved through the proposed link contract from B-S04, on the existing practitioner-location link, which already has start and end dates. Both link versions are kept, or an end before the start is refused.">
+      <ve-node id="ev" at="1 1" sub="at a location">Start or end</ve-node>
+      <ve-node id="hpf" at="1 2" sub="existing · QA">Prac–loc link</ve-node>
+      <ve-node id="ct" at="2 1" sub="from B-S04" key new>Link contract</ve-node>
+      <ve-node id="both" at="3 1" sub="time kept">Both versions</ve-node>
+      <ve-node id="ref" at="3 2" sub="end &lt; start">Refused</ve-node>
+      <ve-edge from="ev" to="ct"/>
+      <ve-edge from="hpf" to="ct"/>
+      <ve-edge from="ct" to="both" hot/>
+      <ve-edge from="ct" to="ref" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 24</span>The practitioner-location link already holds a start on 1,384,001 of 1,428,184 QA rows and an end on 72,275; what is missing is a second row when those dates change.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E12B-S05 baseline days by work type and days saved: Apex 4 saves 2.7; Apex tests 2 saves 1.5; tech docs 1 saves 0.7; metadata 2 saves 0.7; developer testing and deploy 4 saves 0.4.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="160" height="18"/><rect class="bs" x="200" y="44" width="106.7" height="18"/><text class="t-num" x="370" y="58">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="60" height="18"/><text class="t-num" x="290" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="250" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="160" height="18"/><rect class="bs" x="200" y="164" width="14.5" height="18"/><text class="t-num" x="370" y="178">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 25</span>B-S05 repeats the B-S04 split: 5.9 of 13 days saved.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level High · custom-code share 46.2% · AI-eligible share 69.2% · whole-story reduction 45.1% (13 → 7.1 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#b-s02">B-S02</a>, <a href="#b-s03">B-S03</a>. Same link contract as <a href="#b-s04">B-S04</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-5, D-2. With 1.43M rows in QA, this is the largest object E12 touches; its backfill is the heaviest part of <a href="#c-s03">C-S03</a>.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, test-data builders and bulk, negative and failure tests, technical notes, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Data-mapping approval, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ C-S01 ============ -->
+<section id="c-s01" data-step="c-s01">
+  <p class="ve-label caps">Story E12C-S01 · CF-20 · FG-12</p>
+  <h2>The chosen platform is stood up once for the signed objects, or the object stories stop</h2>
+  <div class="note"><p><span class="chip info">E12C · 89 → 50.2 days</span> Sub-epic C, platform, read and backfill. Five stories stand up whichever technology the spike picks, give the PDM Specialist a point-in-time read, backfill opening versions, reconcile and developer-test. Confidence Low. If the spike picks Data Cloud, re-estimate the platform story before building.</p></div>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> the technology chosen in the fit-gap stood up for the signed objects only, <b>so that</b> object stories are not each inventing a platform</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">21 d baseline</span> <span class="chip">12.3 d AI-assisted</span> <span class="chip risk">Low</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>The chosen platform is ready for the signed objects, and Data Cloud is used only if the spike selected it.</p></div>
+    <div><h4>Scope</h4><p>Platform shell for the chosen option.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Assuming Data Cloud. The 2 decision days in this story are the go or no-go, not configuration of an unchosen tool.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Stored and read back</h3>
+      <p class="gwt"><span><b>Given</b> the spike has selected a technology</span><span><b>When</b> the platform is prepared for the signed objects</span><span><b>Then</b> a sample version from the contract story can be stored and read back</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · failure</span><h3>Stop and report</h3>
+      <p class="gwt"><span><b>Given</b> the spike has selected a technology</span><span><b>When</b> the technology cannot be licensed or configured in time</span><span><b>Then</b> the object stories stop and the gap is reported against the lower bound</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="The fit-gap pick reaches a go or no-go decision, two decision days. Go stands up the proposed platform, which stores and reads back a sample version. No license stops the object stories and reports the gap.">
+      <ve-node id="pick" at="1 1" sub="A-S01">Fit-gap pick</ve-node>
+      <ve-node id="gng" at="2 1" sub="2 decision d" key>Go / no-go</ve-node>
+      <ve-node id="plat" at="3 1" sub="proposed" new>Platform</ve-node>
+      <ve-node id="smp" at="4 1" sub="stored, read">Sample version</ve-node>
+      <ve-node id="stop" at="2 2" sub="gap reported">Stories stop</ve-node>
+      <ve-edge from="pick" to="gng" label="selects"/>
+      <ve-edge from="gng" to="plat" hot/>
+      <ve-edge from="plat" to="smp" label="stores"/>
+      <ve-edge from="gng" to="stop" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 26</span>The platform is built once and shared; a no-go stops the object stories instead of letting each improvise.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 226" aria-label="E12C-S01 baseline days by work type and days saved: Apex 5 saves 3.3; Apex tests 3 saves 2.3; tech docs 2 saves 1.3; metadata 4 saves 1.3; developer testing and deploy 5 saves 0.5; business decisions 2 saves 0.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="200" height="18"/><rect class="bs" x="200" y="44" width="133.3" height="18"/><text class="t-num" x="410" y="58">5 · 3.0× · saves 3.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="120" height="18"/><rect class="bs" x="200" y="74" width="90" height="18"/><text class="t-num" x="330" y="88">3 · 4.0× · saves 2.3</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="53.3" height="18"/><text class="t-num" x="290" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="160" height="18"/><rect class="bs" x="200" y="134" width="53.3" height="18"/><text class="t-num" x="370" y="148">4 · 1.5× · saves 1.3</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="200" height="18"/><rect class="bs" x="200" y="164" width="18.2" height="18"/><text class="t-num" x="410" y="178">5 · 1.1× · saves 0.5</text>
+      <text class="t" x="10" y="208">Business decisions</text><rect class="bb" x="200" y="194" width="80" height="18"/><text class="t-num" x="290" y="208">2 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 27</span>These days assume no Data Cloud work; Data Cloud speeds up only 1.2× in this model, so picking it would cost more than shown.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 38.1% · AI-eligible share 66.7% · whole-story reduction 41.5% (21 → 12.3 days, 168 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#a-s01">A-S01</a>, <a href="#a-s03">A-S03</a>. Needed by <a href="#c-s02">C-S02</a> and <a href="#c-s03">C-S03</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-5, D-2. Data Cloud days in the plan are zero until this story’s decision. If the choice is Data Cloud, re-estimate this story before building.</dd>
+    <dt>How AI helps</dt><dd>Drafting bulk-safe Apex services and selectors, test-data builders and bulk, negative and failure tests, technical notes and a deployment checklist, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>The go or no-go, licensing, org-specific configuration and security decisions.</dd>
+  </dl>
+</section>
+
+<!-- ============ C-S02 ============ -->
+<section id="c-s02" data-step="c-s02">
+  <p class="ve-label caps">Story E12C-S02 · CF-20 · FG-12</p>
+  <h2>A PDM Specialist picks a date and sees the version in effect, or is told none exists</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> to ask what a record looked like on a given date, <b>so that</b> I can answer a history question without a developer</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">21 d baseline</span> <span class="chip">10.8 d AI-assisted</span> <span class="chip warn">Medium</span> <span class="chip risk">0 Lightning days</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A PDM Specialist can open a point-in-time view for a versioned record.</p></div>
+    <div><h4>Scope</h4><p>Read experience for versioned records. Not the audit trail screens of CF-21.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Account, Practice Location, and Practitioner audit pages.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Version in effect</h3>
+      <p class="gwt"><span><b>Given</b> versions exist for a record</span><span><b>When</b> the PDM Specialist picks a date</span><span><b>Then</b> the view shows the version in effect on that date</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>No version, said plainly</h3>
+      <p class="gwt"><span><b>Given</b> versions exist for a record</span><span><b>When</b> no version covers that date</span><span><b>Then</b> the view says there is no version, and does not show today's record as if it were historical</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="The PDM Specialist picks a date. A proposed read service returns the version in effect to a proposed simple view, which has no Lightning component days in the estimate. If no version covers the date, the view says there is no version.">
+      <ve-node id="dt" at="1 1" sub="PDM Specialist">Pick a date</ve-node>
+      <ve-node id="rs" at="2 1" sub="proposed" key new>Read service</ve-node>
+      <ve-node id="vw" at="3 1" sub="0 LWC days" new>Simple view</ve-node>
+      <ve-node id="hit" at="4 1" sub="in effect">Version shown</ve-node>
+      <ve-node id="none" at="3 2" sub="not today's">No version</ve-node>
+      <ve-edge from="dt" to="rs" label="asks"/>
+      <ve-edge from="rs" to="vw" hot/>
+      <ve-edge from="vw" to="hit" label="shows"/>
+      <ve-edge from="rs" to="none" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 28</span>The read is sized as Apex and metadata only: the story has zero Lightning component days, so “a simple view” is all the 21 days buy.</figcaption>
+  </figure>
+  <div class="note"><p><span class="chip risk">Gap: no Lightning days</span> The work-type split for this story is Apex, Apex tests, tech docs, metadata and developer testing; Lightning components and Jest tests are 0. A richer screen needs <a href="ibx-2027-e13-audit-visibility.html">E13</a>’s audit pages or new days. About 8 days of this read overlap E13’s data access; that overlap is reported, not netted.</p></div>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E12C-S02 baseline days by work type and days saved: Apex 8 saves 5.3; Apex tests 4 saves 3.0; tech docs 1 saves 0.7; metadata 2 saves 0.7; developer testing and deploy 6 saves 0.5. No Lightning component days.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="320" height="18"/><rect class="bs" x="200" y="44" width="213.3" height="18"/><text class="t-num" x="530" y="58">8 · 3.0× · saves 5.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="160" height="18"/><rect class="bs" x="200" y="74" width="120" height="18"/><text class="t-num" x="370" y="88">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="250" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="240" height="18"/><rect class="bs" x="200" y="164" width="21.8" height="18"/><text class="t-num" x="450" y="178">6 · 1.1× · saves 0.5</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 29</span>The only screen-facing story in E12 has the same split as a back-end record story.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 57.1% · AI-eligible share 71.4% · whole-story reduction 48.6% (21 → 10.8 days, 168 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#b-s01">B-S01</a>, <a href="#c-s01">C-S01</a>. Needed by <a href="#c-s05">C-S05</a>. Audit pages are <a href="ibx-2027-e13-audit-visibility.html">E13</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-5, D-2. Overlap with CF-21 is reported. No Lightning days are in the estimate.</dd>
+    <dt>How AI helps</dt><dd>Drafting the bulk-safe read service and selectors, test-data builders and bulk, negative and failure tests, technical notes, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Deciding what the simple view shows, end-to-end testing and business acceptance.</dd>
+  </dl>
+</section>
+
+<!-- ============ C-S03 ============ -->
+<section id="c-s03" data-step="c-s03">
+  <p class="ve-label caps">Story E12C-S03 · CF-20 · FG-12</p>
+  <h2>Existing records get an opening version; a record that cannot be keyed is listed, never guessed</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> a starting version for records that exist before the feature turns on, <b>so that</b> history does not begin as a blank</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">21 d baseline</span> <span class="chip">11.4 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>Each in-scope record gets an opening version, and a record that cannot be backfilled is listed.</p></div>
+    <div><h4>Scope</h4><p>Backfill for the signed objects only.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>A full historical reconstruction the source systems do not have.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Opening versions</h3>
+      <p class="gwt"><span><b>Given</b> the version contract is live in a test environment</span><span><b>When</b> the backfill runs</span><span><b>Then</b> in-scope records have an opening version and exceptions are listed</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · refusal</span><h3>No key, no guess</h3>
+      <p class="gwt"><span><b>Given</b> the version contract is live in a test environment</span><span><b>When</b> a record cannot be keyed</span><span><b>Then</b> it is listed and not given a guessed version</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="The signed objects, about 3.3 million rows across four objects in QA, are read by a proposed backfill, which may run on the existing HVP engine if volume requires it. It writes an opening version per record, and lists any record that cannot be keyed instead of guessing.">
+      <ve-node id="obj" at="1 1" sub="~3.3M in QA">Signed objects</ve-node>
+      <ve-node id="bf" at="2 1" sub="proposed" key new>Backfill</ve-node>
+      <ve-node id="eng" at="2 2" sub="existing">HVP engine</ve-node>
+      <ve-node id="op" at="3 1" sub="per record">Opening version</ve-node>
+      <ve-node id="exl" at="3 2" sub="not guessed">Exception list</ve-node>
+      <ve-edge from="obj" to="bf" label="read by"/>
+      <ve-edge from="bf" to="eng" async/>
+      <ve-edge from="bf" to="op" hot/>
+      <ve-edge from="bf" to="exl" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 30</span>Backfill size, not logic, is the risk: Account, Practice Location, HealthcareProvider and the practitioner-location link hold 3,278,090 rows in QA.</figcaption>
+  </figure>
+  <p>The HVP engine resolves in the org dependency index today (its orchestrator has batch, kickoff and progress callers); see <a href="ibx-2027-e06-high-volume.html">E06</a>. No new engine is funded here.</p>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E12C-S03 baseline days by work type and days saved: Apex 7 saves 4.7; Apex tests 4 saves 3.0; tech docs 1 saves 0.7; metadata 2 saves 0.7; developer testing and deploy 7 saves 0.6.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="280" height="18"/><rect class="bs" x="200" y="44" width="186.7" height="18"/><text class="t-num" x="490" y="58">7 · 3.0× · saves 4.7</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="160" height="18"/><rect class="bs" x="200" y="74" width="120" height="18"/><text class="t-num" x="370" y="88">4 · 4.0× · saves 3.0</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="40" height="18"/><rect class="bs" x="200" y="104" width="26.7" height="18"/><text class="t-num" x="250" y="118">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="80" height="18"/><rect class="bs" x="200" y="134" width="26.7" height="18"/><text class="t-num" x="290" y="148">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="280" height="18"/><rect class="bs" x="200" y="164" width="25.5" height="18"/><text class="t-num" x="490" y="178">7 · 1.1× · saves 0.6</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 31</span>Seven days of integration testing, for runs at this volume, keep the backfill at 9.6 days saved.</figcaption>
+  </figure>
+  <p class="facts">AI category AI-buildable · assist level High · custom-code share 52.4% · AI-eligible share 66.7% · whole-story reduction 45.9% (21 → 11.4 days, 168 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#c-s01">C-S01</a>, <a href="#b-s01">B-S01</a>. Needed by <a href="#c-s04">C-S04</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-5, D-2. Backfill depth is limited by the lower-bound budget. QA counts may include test records; production volume is not verified.</dd>
+    <dt>How AI helps</dt><dd>Drafting the bulk-safe batch and selectors, test-data builders and bulk, negative and failure tests, technical notes, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Deciding what an opening version’s effective date is, and reviewing the exception list.</dd>
+  </dl>
+</section>
+
+<!-- ============ C-S04 ============ -->
+<section id="c-s04" data-step="c-s04">
+  <p class="ve-label caps">Story E12C-S04 · CF-20 · FG-12</p>
+  <h2>Version counts and conflicts are reviewed before cutover, and conflicts block an object</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> a reconciliation that shows version counts and conflicts before anyone relies on them, <b>so that</b> cutover does not hide broken keys</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">7.6 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>A reconciliation report is reviewed, and unresolved conflicts block cutover of that object.</p></div>
+    <div><h4>Scope</h4><p>Cutover reconciliation for the signed objects.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Business sign-off. That remains outside this estimate.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Counts visible</h3>
+      <p class="gwt"><span><b>Given</b> backfill has run</span><span><b>When</b> the PDM Specialist reviews the reconciliation</span><span><b>Then</b> counts and conflicts are visible</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · not ready</span><h3>Conflicts block</h3>
+      <p class="gwt"><span><b>Given</b> backfill has run</span><span><b>When</b> conflicts remain</span><span><b>Then</b> that object is not treated as ready</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="The C-S03 backfill run feeds a proposed reconciliation report showing counts and conflicts. An object with no conflicts is ready; an object with conflicts left is not ready.">
+      <ve-node id="bf" at="1 1" sub="C-S03">Backfill run</ve-node>
+      <ve-node id="rc" at="2 1" sub="proposed" key new>Reconcile</ve-node>
+      <ve-node id="rep" at="3 1" sub="and conflicts">Counts</ve-node>
+      <ve-node id="ready" at="4 1" sub="no conflicts">Ready</ve-node>
+      <ve-node id="nr" at="3 2" sub="conflicts left">Not ready</ve-node>
+      <ve-edge from="bf" to="rc" label="feeds"/>
+      <ve-edge from="rc" to="rep" hot/>
+      <ve-edge from="rep" to="ready" label="clean"/>
+      <ve-edge from="rc" to="nr" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 32</span>Readiness is decided per object, so one object with broken keys does not hold back the others.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 196" aria-label="E12C-S04 baseline days by work type and days saved: Apex 2 saves 1.3; Apex tests 1 saves 0.8; tech docs 3 saves 2.0; metadata 3 saves 1.0; developer testing and deploy 4 saves 0.4.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="53.3" height="18"/><text class="t-num" x="290" y="58">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="40" height="18"/><rect class="bs" x="200" y="74" width="30" height="18"/><text class="t-num" x="250" y="88">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="120" height="18"/><rect class="bs" x="200" y="104" width="80" height="18"/><text class="t-num" x="330" y="118">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="10" y="148">Metadata</text><rect class="bb" x="200" y="134" width="120" height="18"/><rect class="bs" x="200" y="134" width="40" height="18"/><text class="t-num" x="330" y="148">3 · 1.5× · saves 1.0</text>
+      <text class="t" x="10" y="178">Dev SIT and deploy</text><rect class="bb" x="200" y="164" width="160" height="18"/><rect class="bs" x="200" y="164" width="14.5" height="18"/><text class="t-num" x="370" y="178">4 · 1.1× · saves 0.4</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 33</span>Report configuration earns little AI credit on its own; documentation gives the largest single saving here.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 23.1% · AI-eligible share 69.2% · whole-story reduction 41.9% (13 → 7.6 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#c-s03">C-S03</a>. Needed by <a href="#c-s05">C-S05</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-5, D-2. Reconciliation report and a checklist; business sign-off is outside the estimate.</dd>
+    <dt>How AI helps</dt><dd>Drafting the count and conflict queries in Apex, their tests, technical notes, and metadata descriptions for a person to apply.</dd>
+    <dt>Still needs people</dt><dd>Reviewing the report and judging each conflict.</dd>
+  </dl>
+</section>
+
+<!-- ============ C-S05 ============ -->
+<section id="c-s05" data-step="c-s05">
+  <p class="ve-label caps">Story E12C-S05 · CF-20 · FG-12</p>
+  <h2>The signed scope passes create, conflict, back-date and backfill tests, or the object is not ready</h2>
+  <div class="story">
+    <p><b>As a</b> PDM Specialist, <b>I want</b> developer tests for create, conflict, back-date, and backfill, <b>so that</b> the lower-bound build is at least proven for the signed scope</p>
+    <p><span class="chip">PDM Specialist</span> <span class="chip">13 d baseline</span> <span class="chip">8.2 d AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h4>Business outcome</h4><p>The signed scope has passing developer tests, and open defects are fixed or written down.</p></div>
+    <div><h4>Scope</h4><p>Developer SIT and defect repair for CF-20.</p></div>
+    <div class="out"><h4>Out of scope</h4><p>Business UAT, and objects that were deferred.</p></div>
+  </div>
+  <h3>Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">AC 1</span><h3>Matches the rules</h3>
+      <p class="gwt"><span><b>Given</b> the signed objects are in a test environment</span><span><b>When</b> the conflict and back-date cases are run</span><span><b>Then</b> results match the rules from E12A-S04</span></p></div>
+    <div class="case" data-st="risk"><span class="chip risk">AC 2 · failure</span><h3>Not called ready</h3>
+      <p class="gwt"><span><b>Given</b> the signed objects are in a test environment</span><span><b>When</b> a case fails</span><span><b>Then</b> the object is not called ready</span></p></div>
+  </div>
+  <h3>How it works</h3>
+  <figure>
+    <ve-flow label="Four kinds of test case, create, conflict, back-date and backfill, run in proposed developer SIT and are judged against the A-S04 rules. Results that match make the object ready; a failing case means it is not ready.">
+      <ve-node id="cases" at="1 1" sub="4 kinds">Test cases</ve-node>
+      <ve-node id="rules" at="1 2" sub="test oracle">A-S04 rules</ve-node>
+      <ve-node id="sit" at="2 1" sub="proposed" key new>Dev SIT</ve-node>
+      <ve-node id="ok" at="3 1" sub="results match">Ready</ve-node>
+      <ve-node id="nr" at="3 2" sub="a case fails">Not ready</ve-node>
+      <ve-edge from="cases" to="sit"/>
+      <ve-edge from="rules" to="sit"/>
+      <ve-edge from="sit" to="ok" hot/>
+      <ve-edge from="sit" to="nr" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 34</span>The A-S04 rules written in Q2 are the oracle for these tests in Q4; an open rule leaves its object unprovable.</figcaption>
+  </figure>
+  <h3>Effort profile</h3>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 760 166" aria-label="E12C-S05 baseline days by work type and days saved: Apex 2 saves 1.3; Apex tests 2 saves 1.5; tech docs 2 saves 1.3; developer testing and deploy 7 saves 0.6.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">Apex</text><rect class="bb" x="200" y="44" width="80" height="18"/><rect class="bs" x="200" y="44" width="53.3" height="18"/><text class="t-num" x="290" y="58">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="88">Apex tests</text><rect class="bb" x="200" y="74" width="80" height="18"/><rect class="bs" x="200" y="74" width="60" height="18"/><text class="t-num" x="290" y="88">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="10" y="118">Tech docs</text><rect class="bb" x="200" y="104" width="80" height="18"/><rect class="bs" x="200" y="104" width="53.3" height="18"/><text class="t-num" x="290" y="118">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="10" y="148">Dev SIT and deploy</text><rect class="bb" x="200" y="134" width="280" height="18"/><rect class="bs" x="200" y="134" width="25.5" height="18"/><text class="t-num" x="490" y="148">7 · 1.1× · saves 0.6</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 35</span>Integration testing is 7 of 13 days and shrinks least, so this story saves only 36.9%.</figcaption>
+  </figure>
+  <p class="facts">AI category Mixed · assist level Medium · custom-code share 30.8% · AI-eligible share 46.2% · whole-story reduction 36.9% (13 → 8.2 days, 104 hours baseline).</p>
+  <dl class="dr">
+    <dt>Depends on</dt><dd><a href="#c-s02">C-S02</a>, <a href="#c-s04">C-S04</a>. Judged by <a href="#a-s04">A-S04</a>.</dd>
+    <dt>Risks, assumptions</dt><dd>D-2, D-5. This does not close the gap to the July 475–490 baseline. No production deployment approval is included.</dd>
+    <dt>How AI helps</dt><dd>Drafting test-data builders and bulk, negative and failure tests, technical notes and a deployment checklist.</dd>
+    <dt>Still needs people</dt><dd>Running developer SIT, judging defects, and calling each object ready.</dd>
+  </dl>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">Effort roll-up</p>
+  <h2>Apex and its tests carry 70 of the 102 days saved; integration testing and decisions barely shrink</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 260" aria-label="E12 baseline days by work type and the days saved. Apex 65, saves 43. Developer testing and deploy 59, saves 5. Apex tests 35, saves 26. Tech docs 29, saves 19. Metadata 23, saves 8. Business decisions 22, saves 0.">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="430" y="16" width="34" height="16"/><text class="t-dim" x="472" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="260" y="60" width="390" height="18"/><rect class="bs" x="260" y="60" width="260" height="18"/><text class="t-num" x="660" y="74">65 · 3.0× · saves 43</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="260" y="92" width="354" height="18"/><rect class="bs" x="260" y="92" width="32.2" height="18"/><text class="t-num" x="624" y="106">59 · 1.1× · saves 5</text>
+      <text class="t" x="20" y="138">Apex tests</text><rect class="bb" x="260" y="124" width="210" height="18"/><rect class="bs" x="260" y="124" width="157.5" height="18"/><text class="t-num" x="480" y="138">35 · 4.0× · saves 26</text>
+      <text class="t" x="20" y="170">Tech docs</text><rect class="bb" x="260" y="156" width="174" height="18"/><rect class="bs" x="260" y="156" width="116" height="18"/><text class="t-num" x="444" y="170">29 · 3.0× · saves 19</text>
+      <text class="t" x="20" y="202">Metadata</text><rect class="bb" x="260" y="188" width="138" height="18"/><rect class="bs" x="260" y="188" width="46" height="18"/><text class="t-num" x="408" y="202">23 · 1.5× · saves 8</text>
+      <text class="t" x="20" y="234">Business decisions</text><rect class="bb" x="260" y="220" width="132" height="18"/><text class="t-num" x="402" y="234">22 · 1.0× · saves 0</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 36</span>Of the 101.9 days saved, 69.6 come from Apex and its tests; the 59 days of developer integration testing and 22 days of decisions stay almost whole. No Lightning, Data Cloud or OmniStudio days appear anywhere in E12.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 900 466" aria-label="Per-story baseline and days saved. A-S01 13 to 9.7, A-S02 13 to 9.7, A-S03 21 to 9.6, A-S04 8 to 5.3, B-S01 to B-S03 21 to 10.8 each, B-S04 and B-S05 13 to 7.1 each, C-S01 21 to 12.3, C-S02 21 to 10.8, C-S03 21 to 11.4, C-S04 13 to 7.6, C-S05 13 to 8.2.">
+      <rect class="bb" x="200" y="8" width="30" height="14"/><text class="t-dim" x="238" y="20">baseline days</text>
+      <rect class="bs" x="370" y="8" width="30" height="14"/><text class="t-dim" x="408" y="20">days saved, expected</text>
+      <text class="t" x="10" y="58">A-S01 fit-gap</text><rect class="bb" x="200" y="44" width="208" height="18"/><rect class="bs" x="200" y="44" width="53.3" height="18"/><text class="t-num" x="418" y="58">13 → 9.7 · saves 3.3</text>
+      <text class="t" x="10" y="88">A-S02 keys</text><rect class="bb" x="200" y="74" width="208" height="18"/><rect class="bs" x="200" y="74" width="53.3" height="18"/><text class="t-num" x="418" y="88">13 → 9.7 · saves 3.3</text>
+      <text class="t" x="10" y="118">A-S03 contract</text><rect class="bb" x="200" y="104" width="336" height="18"/><rect class="bs" x="200" y="104" width="181.8" height="18"/><text class="t-num" x="546" y="118">21 → 9.6 · saves 11.4</text>
+      <text class="t" x="10" y="148">A-S04 dates</text><rect class="bb" x="200" y="134" width="128" height="18"/><rect class="bs" x="200" y="134" width="44" height="18"/><text class="t-num" x="338" y="148">8 → 5.3 · saves 2.8</text>
+      <text class="t" x="10" y="178">B-S01 Account</text><rect class="bb" x="200" y="164" width="336" height="18"/><rect class="bs" x="200" y="164" width="163.4" height="18"/><text class="t-num" x="546" y="178">21 → 10.8 · saves 10.2</text>
+      <text class="t" x="10" y="208">B-S02 Practitioner</text><rect class="bb" x="200" y="194" width="336" height="18"/><rect class="bs" x="200" y="194" width="163.4" height="18"/><text class="t-num" x="546" y="208">21 → 10.8 · saves 10.2</text>
+      <text class="t" x="10" y="238">B-S03 Location</text><rect class="bb" x="200" y="224" width="336" height="18"/><rect class="bs" x="200" y="224" width="163.4" height="18"/><text class="t-num" x="546" y="238">21 → 10.8 · saves 10.2</text>
+      <text class="t" x="10" y="268">B-S04 group link</text><rect class="bb" x="200" y="254" width="208" height="18"/><rect class="bs" x="200" y="254" width="93.8" height="18"/><text class="t-num" x="418" y="268">13 → 7.1 · saves 5.9</text>
+      <text class="t" x="10" y="298">B-S05 prac. link</text><rect class="bb" x="200" y="284" width="208" height="18"/><rect class="bs" x="200" y="284" width="93.8" height="18"/><text class="t-num" x="418" y="298">13 → 7.1 · saves 5.9</text>
+      <text class="t" x="10" y="328">C-S01 platform</text><rect class="bb" x="200" y="314" width="336" height="18"/><rect class="bs" x="200" y="314" width="139.2" height="18"/><text class="t-num" x="546" y="328">21 → 12.3 · saves 8.7</text>
+      <text class="t" x="10" y="358">C-S02 read</text><rect class="bb" x="200" y="344" width="336" height="18"/><rect class="bs" x="200" y="344" width="163.4" height="18"/><text class="t-num" x="546" y="358">21 → 10.8 · saves 10.2</text>
+      <text class="t" x="10" y="388">C-S03 backfill</text><rect class="bb" x="200" y="374" width="336" height="18"/><rect class="bs" x="200" y="374" width="154.2" height="18"/><text class="t-num" x="546" y="388">21 → 11.4 · saves 9.6</text>
+      <text class="t" x="10" y="418">C-S04 reconcile</text><rect class="bb" x="200" y="404" width="208" height="18"/><rect class="bs" x="200" y="404" width="87.2" height="18"/><text class="t-num" x="418" y="418">13 → 7.6 · saves 5.5</text>
+      <text class="t" x="10" y="448">C-S05 dev tests</text><rect class="bb" x="200" y="434" width="208" height="18"/><rect class="bs" x="200" y="434" width="76.8" height="18"/><text class="t-num" x="418" y="448">13 → 8.2 · saves 4.8</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 37</span>The contract and the object stories save about half their days; the two workshops save a quarter.</figcaption>
+  </figure>
+  <figure>
+    <ve-bars unit="d" max="45" label="Days saved by sub-epic: E12A 20.8 of 55, E12B 42.4 of 89, E12C 38.8 of 89"><ve-bar value="20.8">E12A</ve-bar><ve-bar value="42.4" hot>E12B</ve-bar><ve-bar value="38.8">E12C</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 38</span>E12B saves most, 47.6%, because it is mostly Apex; E12A saves least, 37.8%, because half its days are decisions.</figcaption>
+  </figure>
+  <p>The epic goes from <b>233 to 131.06 days</b>, saving 101.94 (43.8%). E12C saves 43.6%. The model does not net any overlap against these days.</p>
+  <div class="note"><p><span class="chip warn">If the fit-gap picks Data Cloud</span> Re-estimate <a href="#c-s01">C-S01</a> before building. Data Cloud work speeds up only about 1.2× in this model, and none was assumed in these days.</p></div>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org-specific configuration, credentials and endpoint checks, end-to-end testing, production deployment and business acceptance. This is not autonomous delivery. Business UAT is outside these days (D-2).</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">Dependencies and schedule</p>
+  <h2>If D-5 slips past Q1, about 97 AI-assisted days in Q3 and Q4 slip with it</h2>
+  <figure>
+    <ve-bars unit="d" max="55" label="E12 AI-assisted days by quarter: Q1 16.0, Q2 18.2, Q3 46.6, Q4 50.2"><ve-bar value="16">Q1</ve-bar><ve-bar value="18.2">Q2</ve-bar><ve-bar value="46.6" hot>Q3</ve-bar><ve-bar value="50.2" hot>Q4</ve-bar></ve-bars>
+    <figcaption><span class="fig-n">Fig. 39</span>Q1 and Q2 are the fit-gap and contract; Q3 versions the five records; Q4 adds the platform, read and backfill.</figcaption>
+  </figure>
+  <p>The quarter totals sum to 131.06. The timeline splits E12A as 16.00 in Q1 and 18.22 in Q2, which does not fall on a story boundary: A-S01 and A-S02 alone are 19.34 AI-assisted days. We report the timeline’s split as given. Placing all of E12C in Q4 also puts the platform story (C-S01) in the same quarter as the stories it unblocks.</p>
+  <figure>
+    <ve-flow label="FG-12, the E12A version contract, gates E12B and E12C. E13 audit pages share about 8 days of data access with the E12C read; reported, not netted. The E12C backfill may run on the existing HVP engine from E06. The removed Practice Location viewer is prior art for reading only.">
+      <ve-node id="fg" at="1 1" sub="E12A · Q1–Q2" key>FG-12 contract</ve-node>
+      <ve-node id="b" at="2 1" sub="Q3" new>E12B objects</ve-node>
+      <ve-node id="c" at="3 1" sub="Q4" new>E12C platform</ve-node>
+      <ve-node id="e13" at="3 2" sub="CF-21 · Q3">E13 audit</ve-node>
+      <ve-node id="hvp" at="2 2" sub="existing">HVP engine</ve-node>
+      <ve-edge from="fg" to="b" label="gates" hot/>
+      <ve-edge from="b" to="c"/>
+      <ve-edge from="hvp" to="c"/>
+      <ve-edge from="c" to="e13" label="~8 d overlap" async/>
+    </ve-flow>
+    <figcaption><span class="fig-n">Fig. 40</span>E12 depends on nothing outside itself except an engine that already exists; its one cross-epic overlap is with E13 and is not netted.</figcaption>
+  </figure>
+  <p>E12 sits on the 2027 critical path. The timeline says D-5 must land in Q1 or E12B and E12C slip, and the 238-day reserve already fills Q4 down to about 8 days of slack, so a late D-5 pushes versioning into 2028 rather than into spare capacity.</p>
+  <div class="means">
+    <div><h4>Foundation</h4><p>FG-12 is CF-20’s feature group. Its foundation is the version contract from the fit-gap: no object story starts before the spike.</p></div>
+    <div><h4>Overlap, not netted</h4><p>CF-20 point-in-time read and CF-21 audit pages: about 8 days of data access. Different questions; see <a href="ibx-2027-e13-audit-visibility.html">E13</a>.</p></div>
+    <div><h4>Reused, not funded</h4><p>Backfill may run on the existing engine if volume requires it; see <a href="ibx-2027-e06-high-volume.html">E06</a>. The removed QA viewer is a reference for the read, not the write model.</p></div>
+  </div>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">Risks</p>
+  <h2>The size is a floor, the technology is open, and backfill must not invent history</h2>
+  <div class="ve-table"><table>
+    <caption>E12 risks and how the plan handles them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How the plan handles it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">233 days is a lower bound</span></td><td>The plan versions five records; days for any object the fit-gap drops stay inside CF-20 and do not pay for other rows.</td></tr>
+      <tr><td><span class="chip risk">Technology not chosen</span></td><td><a href="#a-s01">A-S01</a> scores each option and escalates if licensing or limits are unknown. <a href="#c-s01">C-S01</a> stops the object stories if the tool cannot be licensed in time.</td></tr>
+      <tr><td><span class="chip warn">Backfill can invent history</span></td><td><a href="#c-s03">C-S03</a> lists records that cannot be keyed instead of guessing; <a href="#c-s04">C-S04</a> blocks cutover of an object with conflicts.</td></tr>
+      <tr><td><span class="chip warn">Backfill volume</span></td><td>About 3.3 million rows across four objects in QA. C-S03 may use the existing engine; production volume is not verified.</td></tr>
+      <tr><td><span class="chip warn">No agreed natural key</span></td><td>That object leaves the first release (<a href="#a-s02">A-S02</a>). The group–location link is most exposed: its home object is not verified in QA.</td></tr>
+      <tr><td><span class="chip warn">Existing version fields</span></td><td>Account and Practice Location already carry an empty “Latest Version” lookup and populated Effective From / To fields. Reusing or replacing them is not decided; the ROM does not mention them.</td></tr>
+      <tr><td><span class="chip warn">The read view has no Lightning days</span></td><td><a href="#c-s02">C-S02</a> is sized as Apex and metadata only; a richer screen needs E13 or new days.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance.</b> July sized full versioning of about 30 objects at 475–490 days; the reconciliation marks CF-20 “possibly under-sized”. 233 covers five records and leaves 242–257 days outside 2027. <b>Lower bound:</b> CF-20 is one of two rows the clarification log calls a lower bound (“more than 5XL” on the sheet); days above 233 are not on the timeline.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">Decisions</p>
+  <h2>D-5 is the one logged decision that names CF-20, and it gates 207 of the 233 days</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. D-5 (product owner and architect, before E12A-S03) names CF-20 and CF-21. D-2 applies to every story and is cited on all 14. The last two are scope questions this page raises; they are not in the log.</p>
+  <div class="asks">
+    <ve-ask id="d5scope" q="D-5 scope: what should versioning mean in 2027?">
+      <ve-opt value="slice">Five-record slice, 233 days</ve-opt>
+      <ve-opt value="full">Full record and hierarchy versioning, about 475–490 days</ve-opt>
+      <ve-opt value="audit">Audit history only; move days elsewhere</ve-opt>
+    </ve-ask>
+    <ve-ask id="d5tech" q="D-5 technology: how should it be chosen?">
+      <ve-opt value="fitgap">Let the fit-gap decide</ve-opt>
+      <ve-opt value="datacloud">Prefer Data Cloud, and re-estimate</ve-opt>
+      <ve-opt value="custom">Prefer a custom effective-dated model</ve-opt>
+    </ve-ask>
+    <ve-ask id="d2" q="D-2 (delivery lead): is business UAT outside the 233 days?">
+      <ve-opt value="out">Yes, UAT is outside the estimate</ve-opt>
+      <ve-opt value="in">No, UAT must be added to E12</ve-opt>
+    </ve-ask>
+    <ve-ask id="objects" multi q="Scope question, not in the log: which records belong in the first release?">
+      <ve-opt value="account">Account</ve-opt>
+      <ve-opt value="practitioner">Practitioner</ve-opt>
+      <ve-opt value="location">Practice Location</ve-opt>
+      <ve-opt value="group-link">Group–location link</ve-opt>
+      <ve-opt value="prac-link">Practitioner–location link</ve-opt>
+    </ve-ask>
+    <ve-ask id="latest" q="What happens to the existing Latest Version and effective-date fields?">
+      <ve-opt value="reuse">Reuse them in the version contract</ve-opt>
+      <ve-opt value="replace">Replace them with the chosen technology</ve-opt>
+      <ve-opt value="fitgap">Let the fit-gap decide</ve-opt>
+    </ve-ask>
+  </div>
+  <div class="means">
+    <div><h3>What we verified, 11 Nov 2026</h3><ul>
+      <li>Field history tracking: Account 40, Practice Location 42, practitioner-location link 21, HealthcareProvider 8 fields.</li>
+      <li>The standard account-to-account relationship object is not in QA.</li>
+      <li>Effective From / To fields exist on all four objects, filled on most Account, Location and link rows.</li>
+      <li>“Latest Version” lookups on Account and Practice Location are set on 0 rows and referenced only by page layouts.</li>
+      <li>The Field Audit Trail archive returns Practice Location rows.</li>
+      <li>Row counts: 3,278,090 across the four objects.</li>
+      <li>The HVP engine’s orchestrator resolves in the org dependency index.</li>
+      <li>The Practice Location viewer was removed from QA on 15 Oct 2026 (change log).</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>Whether Data Cloud is licensed, and Field Audit Trail retention and limits.</li>
+      <li>Which object holds the group–location link.</li>
+      <li>Which practitioner object carries a version, and the required identity data.</li>
+      <li>HealthcareProvider effective-date fill.</li>
+      <li>Production volumes; QA counts may include test data.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_12A_Versioning_Fit_Gap_ROM.md</code>, <code>Epic_12B_Versioning_Core_Objects_ROM.md</code>, <code>Epic_12C_Versioning_Platform_ROM.md</code> (checked 2026-11-11) — stories, personas, acceptance outcomes, work types, days.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> row CF-20 and <code>_rom_lib.py</code> CF-20 entry (checked 2026-11-11) — sheet wording, 5XL size, July 475–490, lower bound, about 8 days of read overlap with CF-21.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11) — speed-ups, work-type split and AI-assisted days per story.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code>, <code>05_Clarification_Log.md</code>, <code>06_Delivery_Timeline.md</code> (checked 2026-11-11) — version-contract foundation, D-2, D-5, overlaps, quarter placement, critical path.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E12.md</code> Queries 1–6 (checked 2026-11-11) — field history counts, missing account-to-account object, effective-date and version fields and their fill, Latest Version references, Field Audit Trail archive. Query 1 reruns Query 4 of <code>requirements/SOQL/2026-11-11_2027FeaturesExplainerGrounding.md</code> (checked 2026-11-11) with identical counts.</p>
+  <p><code>force-app/main/default/objects/HealthcareFacility/fields/PRM_LatestVersionId__c.field-meta.xml</code> and the Account equivalent (checked 2026-11-11) — the “Latest Version” lookup’s description.</p>
+  <p><code>scripts/dependency-graph/sf_deps.py callers HVP_AsyncOrchestrator</code> (checked 2026-11-11) — the engine resolves in the org.</p>
+  <p><code>requirements/PracticeLocationChangeHistory/TDD_PracticeLocationChangeHistory.md</code> (checked 2026-11-11) — Practice Location is <code>HealthcareFacility</code>; Field Audit Trail archive design.</p>
+  <p><code>requirements/PracticeLocation_ChangeHistory_POC_ChangeLog.md</code> line 20 (checked 2026-11-11) — viewer removed from QA on 15 Oct 2026.</p>
+  <p><code>requirements/Provider_Data_Versioning_Estimation.md</code> (checked 2026-11-11) — July input named by A-S02.</p>
+  <p>The Practice Location addresses and dates in Fig. 3 are illustrative. All effort figures are planning numbers. Row counts come from the QA org. Internal draft; not for publication.</p>
+</section>
+</main>
+</body>
+</html>

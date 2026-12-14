@@ -1,0 +1,88 @@
+/* IBX stage layout, opted into with <html data-layout="stage">. scripts/ibx/render-page.mjs inlines this file (and stage.js)
+   after the kit, so these rules override the kit's narrow document column.
+   - A wide container; the title spans it in at most two lines; prose keeps the kit's readable measure.
+   - A hero with a parts strip beside the lead, a dated status line, and a collapsed sources summary.
+   - A story: step text on the left, one figure that stays in view on the right; the step in view lights its parts.
+   Written for IBX; nothing here is copied from another toolkit. */
+:root[data-layout="stage"] { --ibx-wide: 1480px; --ibx-pad: 32px; --ibx-head: 3rem; --ibx-text: 27rem; }
+@media (max-width: 979px) { :root[data-layout="stage"] { --ibx-pad: 18px; } }
+
+[data-layout="stage"] main { max-width: var(--ibx-wide); padding-inline: var(--ibx-pad); }
+[data-layout="stage"] .ve-toc { padding-inline: max(var(--ibx-pad), (100% - var(--ibx-wide)) / 2 + var(--ibx-pad)); }
+
+/* tones key a part to its colour everywhere it appears: parts strip, kicker, stage figure. Risk stays for the bad path. */
+[data-tone="1"] { --tone: var(--info); }
+[data-tone="2"] { --tone: var(--ok); }
+[data-tone="3"] { --tone: var(--warn); }
+[data-tone="4"] { --tone: var(--accent); }
+
+/* hero: the title row spans the container; the lead and status sit beside the parts strip on a wide screen */
+[data-layout="stage"] .hero { display: grid; gap: var(--s-6) var(--s-7); }
+.hero-top, .hero-body { display: grid; gap: var(--s-4); min-width: 0; align-content: start; }
+[data-layout="stage"] .hero h1 { max-width: none; font-size: clamp(1.875rem, 1.2rem + 2.2vw, 2.875rem); line-height: 1.08; }
+[data-layout="stage"] .hero .lead { max-width: 70ch; }
+@media (min-width: 1180px) {
+  [data-layout="stage"] .hero { grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem); }
+  .hero-top { grid-column: 1 / -1; }
+}
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); max-width: 70ch; font-size: var(--t-small); color: var(--text-dim); }
+.parts { list-style: none; padding: 0; display: grid; gap: var(--s-2); align-content: start; }
+.parts li { display: grid; gap: 2px; padding: var(--s-3) var(--s-4); background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--tone, var(--accent)); border-radius: var(--r-2); }
+.parts b { font-weight: 600; }
+.parts span { font-size: var(--t-small); color: var(--text-dim); }
+
+/* sources summary under the hero; the full sources section stays visible at the end */
+.sources-summary ul { margin-top: var(--s-2); }
+
+/* the big picture: one row per part, a plain role beside each */
+.rows { list-style: none; padding: 0; display: grid; max-width: none; }
+.rows li { display: grid; gap: var(--s-1) var(--s-5); padding: var(--s-4) 0; border-top: 1px solid var(--border); }
+.rows li:last-child { border-bottom: 1px solid var(--border); }
+.rows b { color: var(--tone, var(--text)); font-weight: 600; }
+.rows span { color: var(--text-dim); }
+@media (min-width: 52rem) { :not(.story-steps) > [data-step] .rows li, main > .rows li { grid-template-columns: minmax(12rem, 20rem) minmax(0, 1fr); align-items: baseline; } }
+
+/* kickers: "01 · The panel", in the part's tone */
+.kicker { color: var(--tone, var(--accent)); }
+
+/* the story: below 1180px the figure comes first, at its natural size, so its labels stay readable; a stage figure is drawn
+   about 600 units wide, and its frame scrolls sideways on a phone rather than shrinking labels under 12px */
+.story { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+.story-steps { display: grid; gap: var(--s-7); }
+.story [data-step] { scroll-margin-top: 4rem; }
+@media (min-width: 1180px) {
+  .story { grid-template-columns: minmax(20rem, var(--ibx-text)) minmax(0, 1fr); gap: var(--s-7); align-items: start; }
+  .story-stage { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--ibx-head) + var(--s-4)); height: calc(100vh - var(--ibx-head) - var(--s-6)); min-height: 30rem; display: grid; align-content: center; }
+  .story-steps { grid-column: 1; grid-row: 1; gap: 0; }
+  .story-steps > [data-step] { min-height: 72vh; display: grid; align-content: center; }
+}
+.story-steps > [data-step] { padding-left: var(--s-5); border-left: 3px solid var(--border); transition: color var(--med) var(--ease), border-color var(--med) var(--ease); }
+.story-steps > .is-active { border-left-color: var(--tone, var(--accent)); }
+/* inactive steps drop to the dim text colour, never below it, so contrast still passes */
+.js-stage .story-steps > [data-step]:not(.is-active), .js-stage .story-steps > [data-step]:not(.is-active) :is(h2, h3, b) { color: var(--text-dim); }
+
+[data-layout="stage"] .story-stage .ve-svg { min-width: 540px; }
+
+/* the stage figure: parts outside the active step's focus fade; the focused ones take their tone */
+.story-stage [data-part] { transition: opacity var(--med) var(--ease); }
+.story-stage.has-focus g[data-part]:not(.is-on) .sh, .story-stage.has-focus path[data-part]:not(.is-on) { opacity: .25; }
+.story-stage.has-focus g[data-part]:not(.is-on) text { fill: var(--text-dim); }
+.story-stage g[data-part].is-on .sh { stroke: var(--tone, var(--accent)); stroke-width: 2.5; }
+.story-stage path[data-part].is-on { stroke: var(--tone, var(--accent)); }
+
+/* the stage figure fits the screen beside the story; its labels never drop under 12px (look.mjs checks) */
+@media (min-width: 1180px) {
+  .story-stage figure { display: grid; gap: var(--s-3); }
+  .story-stage .ve-svg { min-width: 0; height: min(calc(100vh - 14rem), 40rem); min-height: 26rem; }
+}
+
+/* what to remember: numbered, at the readable measure */
+.remember { display: grid; gap: var(--s-3); max-width: 70ch; padding-left: 1.5rem; font-size: var(--t-lead); }
+.remember li::marker { color: var(--accent); font-weight: 600; }
+
+@media print {
+  .story-stage { position: static; height: auto; min-height: 0; }
+  .story-steps > [data-step] { min-height: 0; }
+  .js-stage .story-steps > [data-step]:not(.is-active), .js-stage .story-steps > [data-step]:not(.is-active) :is(h2, h3, b) { color: inherit; }
+  .story-stage.has-focus [data-part] .sh, .story-stage.has-focus path[data-part] { opacity: 1; }
+}

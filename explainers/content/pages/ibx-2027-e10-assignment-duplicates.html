@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E10 Assignment and duplicate cases: extend routing that already runs, add the duplicate flag that does not</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style data-ve-kit>
+/* visual-explainer kit. The renderer inlines this file at <link rel="stylesheet" data-ve-kit>.
+   Tokens sit in :where(), so a page's own :root rules (topic motif, a named palette) always win.
+   A page picks its register with <html data-register="instrument|blueprint|paper|editorial">; Instrument is the default. */
+
+/* scale, shared by every register */
+:where(:root) {
+  color-scheme: light dark;
+  --t-label: .75rem; --t-small: .875rem; --t-body: 1rem; --t-lead: 1.25rem; --t-h2: 1.625rem; --t-h1: clamp(2.25rem, 5.5vw, 4rem);
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --r-1: 4px; --r-2: 10px;
+  --ease: cubic-bezier(.16,1,.3,1); --fast: 150ms; --med: 300ms; --slow: 500ms;
+}
+
+/* Instrument (default): Geist, near-black and amber; dark first */
+:where(:root) {
+  --bg: #0b0d0c; --surface: #121614; --border: #1f2522; --border-bright: #5e6662;
+  --text: #e6ebe8; --text-dim: #919d97; --accent: #f2a93b; --accent-dim: rgba(242,169,59,.14);
+  --ok: #6fcf97; --warn: #e8c547; --risk: #ef6f5c; --info: #6cb6e0;
+  --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  --font-body: 'Geist', 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: var(--font-body); --display-weight: 600;
+  --stage: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root) {
+    --bg: #f4f5f3; --surface: #ffffff; --border: #dfe3e0; --border-bright: #888e8b;
+    --text: #121614; --text-dim: #545e59; --accent: #955700; --accent-dim: rgba(149,87,0,.12);
+    --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890;
+    --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  }
+}
+
+/* Blueprint: IBM Plex, blue-black, a 24px line grid on the stage, r-1 everywhere; dark first */
+:where(:root[data-register="blueprint"]) {
+  --bg: #0d1520; --surface: #132031; --border: #22324a; --border-bright: #596b87;
+  --text: #e3ecf5; --text-dim: #92a6bb; --accent: #ffb547; --accent-dim: rgba(255,181,71,.14);
+  --ok: #6fd3a0; --warn: #e8d36a; --risk: #ff7b6b; --info: #7cc0f0;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-2: 4px;
+  --stage: linear-gradient(color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root[data-register="blueprint"]) {
+    --bg: #f2f6fa; --surface: #ffffff; --border: #d6e0ea; --border-bright: #818f9e;
+    --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --accent-dim: rgba(163,71,0,.12);
+    --ok: #1c7443; --warn: #776300; --risk: #b0341e; --info: #145f99;
+  }
+}
+
+/* Paper: Newsreader headings over Atkinson Hyperlegible, ink blue; light first */
+:where(:root[data-register="paper"]) {
+  --bg: #f7f7f4; --surface: #ffffff; --border: #e3e3dc; --border-bright: #8e8e8a;
+  --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --accent-dim: rgba(44,76,208,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --font-display: 'Newsreader', Georgia, serif; --display-weight: 500;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="paper"]) {
+    --bg: #111316; --surface: #181b1f; --border: #262a30; --border-bright: #62676c;
+    --text: #e8e8e3; --text-dim: #9ba1a9; --accent: #93a6ff; --accent-dim: rgba(147,166,255,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f0806b; --info: #6fb8dc;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* Editorial: Instrument Serif display over Instrument Sans; light first */
+:where(:root[data-register="editorial"]) {
+  --bg: #fbfbf9; --surface: #f1f0ec; --border: #e2e0da; --border-bright: #8c8a85;
+  --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --accent-dim: rgba(204,52,24,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif; --display-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="editorial"]) {
+    --bg: #0f0f0f; --surface: #1a1a19; --border: #2b2a28; --border-bright: #696763;
+    --text: #f2f0eb; --text-dim: #a4a19b; --accent: #ff6e50; --accent-dim: rgba(255,110,80,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f57fa2; --info: #7cb8e8;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* base */
+html { font-size: 17px; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 var(--t-body)/1.6 var(--font-body); text-wrap: pretty; font-kerning: normal; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-dim); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { max-width: 64rem; margin: 0 auto; padding: var(--s-8) var(--s-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+section, figure, header { min-width: 0; }
+header { display: grid; gap: var(--s-4); }
+header + figure { margin-top: calc(var(--s-6) - var(--s-8)); }
+/* text-box trims to cap height and baseline, so gaps are measured from the letters, not the line box */
+h1, h2, .kpi .val { text-box: trim-both cap alphabetic; }
+h1 { font-size: var(--t-h1); line-height: 1.05; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.035em; text-wrap: balance; max-width: 16ch; margin-bottom: var(--s-2); }
+h1 .num { color: var(--accent); font-variant-numeric: tabular-nums; }
+h2 { font-size: var(--t-h2); line-height: 1.2; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.015em; text-wrap: balance; }
+/* section opener: hairline, mono label in columns 1–3, h2 in 4–12, on one baseline */
+.sec-head { display: grid; gap: var(--s-3) var(--s-5); align-items: baseline; border-top: 1px solid var(--border); padding-top: var(--s-5); margin-bottom: var(--s-6); }
+@media (min-width: 52rem) { .sec-head { grid-template-columns: 3fr 9fr; } }
+/* the other opener, a bare label above the h2, gets the same gaps, so the h2 never sits on the figure below */
+section > .ve-label:has(+ h2) { margin-bottom: var(--s-3); }
+section > h2 { margin-bottom: var(--s-6); }
+h3 { font-size: var(--t-body); line-height: 1.3; font-weight: 600; }
+.eyebrow { display: flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ''; width: 1.25rem; height: 2px; background: currentColor; }
+.ve-label { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.caps { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--text); }
+.lead { font-size: var(--t-lead); line-height: 1.5; color: var(--text-dim); max-width: 44ch; }
+.lead b { color: var(--text); font-weight: 600; }
+.meta { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.unit { font-size: .5em; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+code { font: .875em var(--font-mono); font-variant-ligatures: none; }
+/* prose by element, at zero specificity so a page's own rules win: the measure on a section's own text (a card or a table sets
+   its own), code blocks, bare lists, and the gaps between a section's blocks (text to text closer than a block, the line after
+   an h3 closest). The opener keeps its own gaps, so h2 gets none. */
+:where(main, section:not(.sources)) > :where(p, ul, ol) { max-width: 65ch; }
+:where(pre) { font: 500 var(--t-small)/1.55 var(--font-mono); font-variant-ligatures: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); overflow-x: auto; }
+:where(pre) code { font: inherit; }
+:where(main :is(ul, ol):not([class])) { padding-left: 1.25rem; display: grid; gap: var(--s-2); }
+:where(section:not(.sources) > * + :not(h2)) { margin-top: var(--s-5); }
+:where(section:not(.sources) > :is(p, ul, ol) + :is(p, ul, ol)) { margin-top: var(--s-3); }
+:where(section:not(.sources) > h3 + *) { margin-top: var(--s-2); }
+
+/* section nav for 4+ sections: a sticky bar before <main>, aligned to its column; the links alone scroll sideways on a phone, and
+   kit.js marks the section in view */
+.ve-toc { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--s-4); padding: 0 max(var(--s-5), (100% - 64rem) / 2 + var(--s-5)); background: var(--bg); border-bottom: 1px solid var(--border); }
+.ve-toc > div { display: flex; flex: 1; gap: var(--s-1); min-width: 0; padding: var(--s-2) 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.ve-toc > div::-webkit-scrollbar { display: none; }
+.ve-toc a { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); text-decoration: none; padding: var(--s-2); border-radius: var(--r-1); white-space: nowrap; }
+.ve-toc a:hover { color: var(--text); }
+.ve-toc a[aria-current] { color: var(--text); background: var(--accent-dim); }
+.ve-toc .pos { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(body:has(> .ve-toc) main > *) { scroll-margin-top: 4rem; }
+
+/* figure: the stage is a faint dot grid, so nodes read as objects placed on it */
+.frame { background: var(--stage), var(--bg); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-5); overflow-x: auto; }
+figcaption { font-size: var(--t-body); color: var(--text-dim); margin-top: var(--s-3); max-width: 65ch; }
+.fig-n { font: 600 var(--t-label) var(--font-mono); color: var(--text); margin-right: var(--s-2); }
+
+/* diagram kit (references/diagrams.md) */
+/* min-width keeps 14-unit labels >= 12px as rendered; narrow screens scroll the frame instead. kit/render.mjs sets --ve-min for a viewBox wider than 816. */
+.ve-svg { width: 100%; min-width: var(--ve-min, 700px); height: auto; display: block; font: 500 17px var(--font-body); }
+.ve-n .sh { fill: url(#ve-node); stroke: var(--border-bright); stroke-width: 1.5; filter: drop-shadow(0 6px 14px var(--lift)); transition: stroke var(--fast) var(--ease), opacity var(--med) var(--ease); }
+.ve-n .lid { fill: var(--node-top); }
+.ve-n.is-key .sh { fill: color-mix(in srgb, var(--accent) 11%, var(--surface)); stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) var(--halo), transparent)); }
+.ve-n text { fill: var(--text); text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+.ve-n .sub { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-n .gl { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-linejoin: round; }
+.ve-n .ve-kind { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ve-n.is-key .gl { stroke: var(--accent); }
+.ve-e { fill: none; stroke: var(--text-dim); stroke-width: 1.75; marker-end: url(#ve-ah); }
+.ve-e.is-hot { stroke: var(--accent); stroke-width: 2.75; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.ve-e.is-async { stroke-dasharray: 6 5; }
+.ve-el { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.ve-el.l { text-anchor: end; } .ve-el.r { text-anchor: start; }
+/* a dashed boundary around a group, with a mono tag in its corner */
+.ve-bnd { fill: none; stroke: var(--border-bright); stroke-width: 1; stroke-dasharray: 6 5; }
+.ve-bnd-t { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+/* a plain mono label on a drawing (a note, a count); .key and .risk color it */
+.ve-tag { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-tag.key { fill: var(--accent); } .ve-tag.risk { fill: var(--risk); }
+/* a slot in a queue or worker pool; .is-on fills it (.on is the stepper's) */
+.ve-slot { fill: var(--surface); stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-slot.is-on { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.75; }
+/* chart axes and ticks, and their labels */
+.ve-axis { fill: none; stroke: var(--border-bright); stroke-width: 1; }
+.ve-axis-t { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; font-variant-numeric: tabular-nums; }
+/* <ve-flow> on a page: its labels stay at 12 px or more, and a small drawing grows no more than 1.3× (kit/flow.mjs sets both) */
+.ve-svg.ve-flow { min-width: var(--min); max-width: var(--max); }
+/* flags on <ve-flow> parts: new, gone (an arrow also gets ✕) */
+.ve-n.is-new .sh { stroke: var(--ok); stroke-dasharray: 6 4; }
+.ve-n.is-gone .sh { stroke: var(--risk); stroke-dasharray: 3 4; opacity: .7; }
+.ve-n.is-gone text { text-decoration: line-through; }
+.ve-e.is-new { stroke: var(--ok); }
+.ve-e.is-gone { stroke: var(--risk); stroke-dasharray: 3 4; }
+/* a walked machine (references/machines.md): a state that can still reach a broken rule, the shortest way there, and the state
+   that breaks it; later rules win, so the breaking state stays red on the path */
+.ve-n.is-may-break .sh { stroke: var(--warn); } .ve-n.is-may-break:not(.is-key) .sh { fill: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+/* in a stepper the path lights only on its last step, the full picture; elsewhere it is always lit. :where() keeps the
+   condition from adding specificity, so .is-breaks below still wins and the breaking state stays red */
+.ve-n.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) .sh, .ve-e.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) { stroke: var(--accent); }
+.ve-n.is-breaks .sh, .ve-steps .ve-n.is-breaks.now > .sh { stroke: var(--risk); stroke-width: 2.5; stroke-dasharray: 6 3; }
+.ve-x { fill: var(--risk); font: 600 16px var(--font-mono); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+/* <ve-stack>: one bar split in proportion; labels under their segments */
+.ve-stack rect { fill: color-mix(in srgb, var(--text) 9%, var(--surface)); stroke: var(--border-bright); stroke-width: 1.5; }
+.ve-stack rect.hot { fill: var(--accent-dim); stroke: var(--accent); }
+.ve-stack text { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+
+/* numbered callouts and edge numbers (references/diagrams.md): .now fills the current one; .q keeps an edge number quiet until its step */
+.ve-co circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.75; }
+.ve-co text { fill: var(--accent); font: 600 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.ve-co.now circle { fill: var(--accent); } .ve-co.now text { fill: var(--surface); }
+.ve-co.q circle { stroke: var(--border-bright); } .ve-co.q text { fill: var(--text-dim); }
+.ve-co.q.now circle { fill: var(--accent); stroke: var(--accent); } .ve-co.q.now text { fill: var(--surface); }
+
+/* dimension lines (references/diagrams.md) */
+.ve-dim path { fill: none; stroke-width: 1; } .ve-dim .ext { stroke: var(--border-bright); } .ve-dim .ln { stroke: var(--text-dim); }
+.ve-dim text { fill: var(--text); font: 500 14px var(--font-mono); text-anchor: middle; }
+.ve-dim.is-key .ln { stroke: var(--accent); } .ve-dim.is-key text { fill: var(--accent); }
+
+/* flow dots: they travel under the nodes, so a dot enters a box and leaves from the far side */
+[data-flow] { fill: none; stroke: none; }
+.ve-dots circle { fill: var(--text); }
+.ve-dots .hit { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+.ve-steps:not(.is-full) .ve-dots { display: none; }
+
+/* linked highlighting: same data-ref lights up together */
+/* Dim shapes, never text below 4.5:1: unlit labels drop to --text-dim instead of fading. */
+.ve-ref { text-decoration: underline dotted var(--text-dim) 1px; text-underline-offset: .22em; border-radius: var(--r-1); transition: background var(--fast) var(--ease); }
+.ve-ref.is-lit { background: var(--accent-dim); text-decoration-color: var(--accent); }
+svg [data-ref] { transition: opacity var(--med) var(--ease); }
+svg.has-lit path[data-ref]:not(.is-lit), svg.has-lit g[data-ref]:not(.is-lit) .sh { opacity: .25; }
+svg.has-lit g[data-ref]:not(.is-lit) text, svg.has-lit text[data-ref]:not(.is-lit) { fill: var(--text-dim); }
+.ve-n.is-lit .sh { stroke: var(--accent); }
+.ve-e.is-lit { stroke: var(--accent); }
+.ve-el.is-lit { fill: var(--text); }
+.case.is-lit { border-color: var(--accent); }
+
+/* stepper / scene player */
+/* Future steps: shapes stay as a faint outline; their labels are hidden, not faded to an unreadable gray. */
+.ve-steps [data-s] { transition: opacity var(--slow) var(--ease), stroke-dashoffset var(--slow) var(--ease); }
+.ve-steps [data-s]:not(.on) { opacity: .15; }
+.ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 0; }
+.ve-steps path[pathLength][data-s] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ve-steps path[pathLength][data-s].on { stroke-dashoffset: 0; }
+.ve-steps .ve-n.now > .sh { stroke: var(--accent); }
+/* replay: the edges that fired light until the full picture, and each token runs its path once, after --d; edges and nodes still show the step without tokens */
+.ve-steps:not(.is-full) .ve-e.now { stroke: var(--accent); stroke-width: 2.75; }
+.ve-tok { fill: var(--accent); visibility: hidden; }
+.ve-steps:not(.is-still) .ve-tok.now { visibility: visible; animation: ve-run var(--dur, 900ms) ease-in-out var(--d, 0ms) both; }
+@keyframes ve-run { from { offset-distance: 0%; opacity: 0; } 10%, 75% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+/* a part that comes and goes (a queued job, a busy slot): shown only on the steps its data-s lists, arriving after --d */
+.ve-steps .ve-at { transition: opacity var(--med) var(--ease); }
+.ve-steps .ve-at:not(.now) { opacity: 0; }
+.ve-steps .ve-at.now { transition-delay: var(--d, 0ms); }
+/* a changing value: one text per step at one spot; the latest step's shows, swapped without a crossfade */
+/* zero-specificity parent, so a value inside a node, a dimension, or a stack keeps that part's own fill and font */
+:where(.ve-vals) text { fill: var(--text-dim); } :where(.ve-vals) .sub { font: 500 14px var(--font-mono); }
+.ve-steps .ve-vals text { transition: none; }
+.ve-vals text.on:has(~ text.on) { opacity: 0; }
+.ve-player { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); }
+.ve-cap { grid-column: 1 / -1; list-style: none; padding: 0; min-height: 3.2em; }
+.ve-cap li::before { content: attr(data-n); font: 600 var(--t-label) var(--font-mono); color: var(--accent); margin-right: var(--s-3); font-variant-numeric: tabular-nums; }
+.ve-player input { accent-color: var(--accent); min-width: 0; }
+button { font: 500 var(--t-small) var(--font-mono); color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); cursor: pointer; transition: border-color var(--fast) var(--ease); }
+button:hover, button:focus-visible { border-color: var(--accent); }
+
+/* KPI strip: one frame, cells split by hairlines, each number with its picture. Flex, so a wrapped last row stretches instead of leaving an empty gray cell. */
+.kpis { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
+.kpi { flex: 1 1 14rem; background: var(--surface); padding: var(--s-5); display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-3); min-width: 0; }
+.kpi .val { font: 600 2.75rem/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.ve-waffle { align-self: end; width: 11rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-waffle text { fill: var(--text-dim); dominant-baseline: central; }
+.ann { fill: none; stroke: var(--text-dim); stroke-width: 1; }
+.ve-bars { align-self: end; width: 100%; max-width: 16rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-bars text { fill: var(--text-dim); dominant-baseline: central; }
+.ve-bars rect { fill: var(--border-bright); transform-box: fill-box; transform-origin: left; transition: transform 900ms var(--ease) 150ms; }
+.ve-bars .hot { fill: var(--accent); }
+.ve-bars .hot + text { fill: var(--text); }
+
+/* small multiples: one mini diagram per case; the changed part takes the case's status color */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: var(--s-4); }
+.case { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); display: grid; gap: var(--s-3); align-content: start; transition: border-color var(--fast) var(--ease); }
+.case[data-st=ok] { --st: var(--ok); } .case[data-st=warn] { --st: var(--warn); } .case[data-st=risk] { --st: var(--risk); }
+.ve-mini { width: 100%; height: auto; font: 600 15px var(--font-body); }
+.ve-mini .ve-n .sh { filter: none; }
+/* a .cases column is never under 14.5rem, so a mini is ≥ 211 px and 14 units render ≥ 12.3 px */
+.ve-mini .ve-n .sub { font-size: 14px; }
+.ve-mini .is-st.ve-e { stroke: var(--st); stroke-width: 2.75; }
+.ve-mini .is-st .sh { stroke: var(--st); stroke-width: 2; }
+.ve-mini .is-st .sub { fill: var(--st); }
+.ve-mini .is-off { stroke-dasharray: 5 4; }
+.ve-mini .ve-e.is-off { opacity: .35; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); padding: 2px var(--s-2); border: 1px solid currentColor; border-radius: var(--r-1); white-space: nowrap; justify-self: start; }
+.chip::before { content: ''; width: .5rem; height: .5rem; background: currentColor; }
+.chip.ok { color: var(--ok); } .chip.ok::before { border-radius: 50%; }
+.chip.warn { color: var(--warn); } .chip.warn::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.chip.risk { color: var(--risk); }
+
+/* a table: a scroll frame, the header in the label style, row rules only; .num cells are right-aligned numbers */
+.ve-table { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+.ve-table table { border-collapse: collapse; width: 100%; font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+.ve-table th, .ve-table td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.ve-table thead th { background: var(--surface); font: 600 var(--t-label)/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.ve-table tbody th { font-weight: 600; }
+.ve-table tbody tr:last-child > * { border-bottom: 0; }
+.ve-table .num { text-align: right; font-family: var(--font-mono); }
+.ve-table td small { display: block; color: var(--text-dim); font-size: var(--t-small); }
+
+details { border-top: 1px solid var(--border); padding-top: var(--s-4); color: var(--text-dim); font-size: var(--t-body); }
+summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bottom: var(--s-2); }
+/* sources stay visible: readers check them without hunting for a toggle */
+.sources { border-top: 1px solid var(--border); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
+
+/* entrance: blocks rise in once; bars grow as their block arrives (JS adds .js-motion only when motion is allowed) */
+.js-motion main > * { transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js-motion main > :not(.in) { opacity: 0; transform: translateY(1rem); }
+.js-motion main > :not(.in) .ve-bars rect { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ve-tok { display: none; } }
+
+@media print {
+  /* Print uses the register's light foregrounds on white, every step fully drawn, and no effects. */
+  :where(:root) { --bg: #fff; --surface: #fff; --border: #dfe3e0; --border-bright: #888e8b; --text: #121614; --text-dim: #545e59; --accent: #955700; --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890; --node-top: #fff; }
+  :where(:root[data-register="blueprint"]) { --border: #d6e0ea; --border-bright: #818f9e; --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --warn: #776300; --info: #145f99; }
+  :where(:root[data-register="paper"]) { --border: #e3e3dc; --border-bright: #8e8e8a; --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94; }
+  :where(:root[data-register="editorial"]) { --border: #e2e0da; --border-bright: #8c8a85; --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94; }
+  .ve-player button, .ve-player input, .ve-dots { display: none; }
+  .ve-toc { display: none; }
+  .frame { overflow: visible; background: #fff; } .ve-svg, .ve-svg.ve-flow { min-width: 0; }
+  .frame, .case, .kpi { break-inside: avoid; } h2 { break-after: avoid; }
+  svg * { filter: none !important; }
+  .js-motion main > * { opacity: 1 !important; transform: none !important; }
+  .js-motion .ve-bars rect { transform: none !important; }
+  .ve-steps [data-s]:not(.on), .ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 1; }
+  .ve-steps .ve-at:not(.now) { opacity: 0; }
+  .ve-steps path[pathLength][data-s] { stroke-dashoffset: 0; }
+  .ve-tok, .ve-vals text:not(:last-child) { display: none; }
+}
+/* <ve-ask> on a kit page (inlined only when the page has one; plans have their own in plan/plan.css) */
+.ask { border: 1px solid var(--border-bright); border-radius: var(--r-1); background: var(--surface); padding: var(--s-4) var(--s-5) var(--s-5); display: grid; gap: var(--s-3); min-width: 0; max-width: 46rem; margin: var(--s-4) 0; }
+.ask legend { float: left; width: 100%; padding: 0; font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ask legend b { color: var(--text); font-weight: 600; }
+.ask-q { font-weight: 600; font-size: var(--t-lead); line-height: 1.35; }
+.ask-opts { display: grid; gap: var(--s-2); }
+.ask.row .ask-opts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.opt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: start; padding: var(--s-3) var(--s-4); border: 1px solid var(--border); border-radius: var(--r-1); background: var(--bg); cursor: pointer; }
+.opt:hover { border-color: var(--border-bright); }
+.opt:has(input:checked) { border-color: var(--text); background: color-mix(in srgb, var(--text) 5%, var(--surface)); }
+.opt input { margin-top: .3em; accent-color: var(--accent); width: 1rem; height: 1rem; }
+.opt-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); min-width: 0; }
+.opt-label { font-weight: 500; }
+.sug { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.opt small { flex-basis: 100%; display: block; color: var(--text-dim); font-size: var(--t-small); }
+@media print { .ask { break-inside: avoid; } }
+</style>
+<style>
+svg .t { fill: var(--text); font-size: 15px; }
+svg .t-dim { fill: var(--text-dim); font-size: 14px; }
+svg .t-num { fill: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+svg .bb { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+svg .bs { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+.ve-n.dot .sh { stroke-dasharray: 2 4; }
+.meta, .sources p, section p, section li, td { overflow-wrap: anywhere; }
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); max-width: none; }
+.means div { border-top: 1px solid var(--border-bright); padding-top: var(--s-3); }
+.means div.out { border-top: 1px dashed var(--risk); }
+.means h3 { margin: 0 0 var(--s-2); }
+.means p, .means ul { margin: 0; }
+.means ul { padding-left: 1.1rem; }
+.note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
+.story p { margin: 0 0 var(--s-3); }
+.story .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; }
+.facts { color: var(--text-dim); font-size: var(--t-small); }
+.case p { margin: var(--s-2) 0 0; }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+h3.sub-h { margin-top: var(--s-6); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ve-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="ve-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--node-top)"/><stop offset="1" style="stop-color:var(--surface)"/></linearGradient>
+    <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
+    <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
+  </defs>
+</svg>
+<nav class="ve-toc" aria-label="Sections"><div>
+<a href="#ask">The ask</a><a href="#today">Today</a><a href="#target">Target</a><a href="#map">Story map</a><a href="#s01">S01</a><a href="#s02">S02</a><a href="#s03">S03</a><a href="#s04">S04</a><a href="#effort">Effort</a><a href="#depends">Dependencies</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a>
+</div><span class="pos"></span></nav>
+<main>
+<header>
+  <p class="meta"><a href="../">← All IBX explainers</a> · <a href="ibx-2027-confirmed-features.html">2027 confirmed features hub</a></p>
+  <p class="eyebrow">2027 confirmed features · E10 · CF-16, CF-17</p>
+  <h1><span class="num">24</span> assignment rules already run; E10 adds the out-of-office notice and the duplicate flag</h1>
+  <p class="lead">Credentialing cases already go to the active group member with the fewest open cases, and people with time off are skipped. Nothing tells a supervisor who is out, and nothing flags a duplicate case. <b>E10 spends 42 baseline days, about 24 expected, on rotation, an out-of-office notice, duplicate detection and a monitoring dashboard.</b></p>
+  <p class="meta"><span class="chip info">Internal draft</span> <span class="chip warn">AI-estimated · validate</span> <span class="chip ok">Assignment checked in QA on 11 Nov 2026</span> <span class="chip ok">Within July range</span> · confidence Medium</p>
+</header>
+
+<figure>
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 1100 450" aria-label="Today QA already runs case assignment from 24 rules over 11 case types, an out-of-office log with 131 entries that assignment skips, and an inbound case-creation process whose meaning is decision D-14. E10 adds four proposed stories: S01 rotation 13 days extends assignment, S02 out-of-office notice 8 days uses the log, S03 duplicate flag 13 days checks inbound cases, and S04 dashboard 8 days counts the flags. The Credentialing Supervisor sees the notice, unassigned cases and the counts." role="img" style="--ve-min: 943px">
+    <rect class="ve-bnd" x="20" y="30" width="300" height="400" rx="8"/>
+    <text class="ve-bnd-t" x="32" y="50">exists in QA today</text>
+    <rect class="ve-bnd" x="380" y="30" width="380" height="400" rx="8"/>
+    <text class="ve-bnd-t" x="392" y="50">E10 adds · 42 days · proposed</text>
+
+    <path class="ve-e" d="M300 100 H400"/>
+    <text class="ve-el" x="350" y="92">extends</text>
+    <path class="ve-e" d="M300 200 H400"/>
+    <text class="ve-el" x="350" y="192">feeds</text>
+    <path class="ve-e is-async" d="M300 320 H400"/>
+    <text class="ve-el" x="350" y="312">creates</text>
+    <path class="ve-e" d="M570 346 V370"/>
+    <path class="ve-e" d="M740 100 H790 V215 H850"/>
+    <path class="ve-e is-hot" d="M740 200 H770 V230 H850"/>
+    <path class="ve-e" d="M740 396 H810 V245 H850"/>
+
+    <g class="ve-n"><rect class="sh" x="40" y="70" width="260" height="60" rx="6"/><text x="170" y="92">Case assignment</text><text class="sub" x="170" y="114">24 rules · 11 types</text></g>
+    <g class="ve-n"><rect class="sh" x="40" y="170" width="260" height="60" rx="6"/><text x="170" y="192">Out-of-office log</text><text class="sub" x="170" y="214">131 logs · skipped</text></g>
+    <g class="ve-n dot"><rect class="sh" x="40" y="290" width="260" height="60" rx="6"/><text x="170" y="312">Inbound process</text><text class="sub" x="170" y="334">D-14 · to confirm</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="74" width="340" height="52" rx="6"/><text x="570" y="100">S01 rotation · 13 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="174" width="340" height="52" rx="6"/><text x="570" y="200">S02 out-of-office notice · 8 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="294" width="340" height="52" rx="6"/><text x="570" y="320">S03 duplicate flag · 13 d</text></g>
+    <g class="ve-n is-new"><rect class="sh" x="400" y="370" width="340" height="52" rx="6"/><text x="570" y="396">S04 dashboard · 8 d</text></g>
+    <g class="ve-n is-key"><rect class="sh" x="850" y="180" width="230" height="100" rx="6"/><text x="965" y="220">Credentialing Supervisor</text><text class="sub" x="965" y="246">gaps and flags</text></g>
+    <text class="ve-tag" x="965" y="310" text-anchor="middle">notice · unassigned · counts</text>
+  </svg></div>
+  <figcaption><span class="fig-n">Fig. 1</span>Two of the three inputs already run in QA; E10’s four stories add what the Credentialing Supervisor cannot see today.</figcaption>
+</figure>
+
+<div class="kpis">
+  <div class="kpi"><span class="ve-label">Baseline</span><span class="val"><span data-count="42">42</span><span class="unit">days</span></span><small>336 hours · CF-16 21 + CF-17 21</small></div>
+  <div class="kpi"><span class="ve-label">AI-assisted</span><span class="val"><span data-count="24">24</span><span class="unit">days</span></span><small>23.9 expected · 43.1% less</small></div>
+  <div class="kpi"><span class="ve-label">Stories</span><span class="val"><span data-count="4">4</span><span class="unit">stories</span></span><small>two per sheet row</small></div>
+  <div class="kpi"><span class="ve-label">Assignment rules live</span><span class="val"><span data-count="24">24</span><span class="unit">rules</span></span><small>11 case types · QA, 11 Nov 2026</small></div>
+</div>
+
+<section id="ask" data-step="ask">
+  <p class="ve-label caps">1 · The ask</p>
+  <h2>Two XL sheet rows ask for round-robin assignment and duplicate monitoring; we read them as notice and flag, not reassignment</h2>
+  <div class="means">
+    <div><h3>CF-16 · XL · 21 days</h3><p>“Implement round robin assignment.” Sub-feature “—”. Team notes: “Assignment and Routing Issues, Out of Office <b>notification</b>.”</p></div>
+    <div><h3>CF-17 · XL · 21 days</h3><p>“Implement monitoring for duplicate cases.” Sub-feature “—”. Team notes: “BOT, Defects, Latency Issues, and send reports and dashboard.”</p></div>
+    <div><h3>Our reading</h3><p>Rotate new credentialing cases across available specialists and notify the supervisor when one is out. Flag likely duplicates from the automated inbound case process (decision D-14) and show duplicate, defect and latency counts.</p></div>
+    <div class="out"><h3>Not included</h3><p>Out-of-office reassignment of cases already owned, skill-based routing, a general case overhaul, fixing duplicates, a general data-quality program, and inventory dashboards (E07).</p></div>
+  </div>
+  <p>The persona on every story is the <b>Credentialing Supervisor</b>. July sized routing (21–32 days) plus issue tracking (14–21) at <b>35–53 baseline days</b>. The pair is 42, so it is marked <span class="chip ok">within range</span> as a partial scope match: July routing was skill- and workload-based, and July issue tracking was holds.</p>
+</section>
+
+<section id="today" data-step="today">
+  <p class="ve-label caps">2 · Today</p>
+  <h2>A case trigger already gives each new credentialing case to the least-loaded member who is not out</h2>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 336" role="img" aria-label="When a case is inserted or changes status, the active case trigger finds the public group for its case type in 24 config rows, keeps a previous owner for Application Review, PSV and QC Review if that person is free, and otherwise picks the active group member with the fewest open cases, skipping anyone with an out-of-office log for today."><g><path class="ve-e" data-s="2" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="2" x="218" y="39">fires</text></g><g><path class="ve-e" data-s="2" pathLength="1" d="M350 136V80"/><text class="ve-el r" data-s="2" x="358" y="113">picks group</text></g><g><path class="ve-e" data-s="3" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="3" x="482" y="39">checks</text></g><g><path class="ve-e" data-s="4" pathLength="1" d="M614 80V136"/><text class="ve-el r" data-s="4" x="622" y="113">if none</text></g><g><path class="ve-e is-async" data-s="5" pathLength="1" d="M808 168H684"/><text class="ve-el" data-s="5" x="746" y="159">removes</text></g><g><path class="ve-e is-hot" data-s="6" pathLength="1" d="M614 200V256"/><text class="ve-el r" data-s="6" x="622" y="233">assigns</text></g><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M350 136V80')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M614 80V136')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M808 168H684')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M614 200V256')"/><g class="ve-n" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">New case</text><text class="sub" x="70" y="46">or changed</text></g><g class="ve-n is-key" data-s="2" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case trigger</text><text class="sub" x="70" y="46">active in QA</text></g><g class="ve-n" data-s="2" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Config rows</text><text class="sub" x="70" y="46">24 in QA</text></g><g class="ve-n" data-s="3" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Same owner?</text><text class="sub" x="70" y="46">App, PSV, QC</text></g><g class="ve-n" data-s="4" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Group pool</text><text class="sub" x="70" y="46">active users</text></g><g class="ve-n" data-s="5" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">OOO log</text><text class="sub" x="70" y="46">31 today</text></g><g class="ve-n" data-s="6" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Fewest open</text><text class="sub" x="70" y="46">becomes owner</text></g></svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">A credentialing case is created, or an existing case changes status or Case Manager.</li>
+        <li data-n="2/6">The case trigger looks up the public group for this Case Manager type and case type in 24 config rows.</li>
+        <li data-n="3/6">For Application Review, PSV and QC Review it first keeps the owner of the previous case of that type, if they are active and not out.</li>
+        <li data-n="4/6">Otherwise it takes the group’s active members.</li>
+        <li data-n="5/6">Anyone with an out-of-office log covering today is removed from the choice.</li>
+        <li data-n="6/6">The member with the fewest open cases becomes the owner. If nobody qualifies, the owner does not change, so the case stays with whoever created it.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 2</span>What the sheet calls round robin is already a workload balancer; it skips people who are out but tells nobody.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>What exists in QA for E10’s two rows, checked on 11 Nov 2026</caption>
+    <thead><tr><th scope="col">Capability</th><th scope="col">Today</th><th scope="col">How we know</th></tr></thead>
+    <tbody>
+      <tr><td>Automatic assignment</td><td><span class="chip ok">Runs</span> 24 config rows, 11 case types. Credentialing pools: Intake 40 members, Cred PSV 7, Cred QC 5, Cred QM 4, ReCred QC 20.</td><td><small>Queries 1, 2, 8; <code>PRM_CaseTriggerHandler</code> lines 58–220</small></td></tr>
+      <tr><td>Skip people who are out</td><td><span class="chip ok">Runs</span> 131 out-of-office logs since June 2025; 31 cover today.</td><td><small>Queries 3, 4; handler lines 252–259</small></td></tr>
+      <tr><td>Move a person’s open cases when they log time off</td><td><span class="chip warn">Partial</span> Only QM Review and flagged Non-Par QC Review cases move. Two of the four type names in the code match no case.</td><td><small>Query 11; <code>PRM_OutOfOfficeLogTriggerHandler</code></small></td></tr>
+      <tr><td>Tell the supervisor who is out</td><td><span class="chip risk">None</span> No out-of-office notification type; the 5 existing types cover other events.</td><td><small>Query 7</small></td></tr>
+      <tr><td>See unassigned cases</td><td><span class="chip risk">None</span> All 22,068 open credentialing cases are owned by a person; an unplaceable case stays with its creator.</td><td><small>Query 6; handler lines 206–212</small></td></tr>
+      <tr><td>Flag duplicate cases</td><td><span class="chip risk">None</span> No duplicate rule exists for cases or Case Managers.</td><td><small>Query 5</small></td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <svg class="ve-bars" viewBox="0 0 240 80" role="img" aria-label="Case Managers in QA with two or more cases of the same type created in the same hour, by case type: QC Review 230, PSV 82, Application Review 12"><text y="12">QC Review</text><rect class="hot" x="84" y="5" width="92" height="14" rx="2"/><text x="184" y="12">230</text><text y="40">PSV</text><rect x="84" y="33" width="32.8" height="14" rx="2"/><text x="124.8" y="40">82</text><text y="68">App Rev</text><rect x="84" y="61" width="4.8" height="14" rx="2"/><text x="96.8" y="68">12</text></svg>
+    <figcaption><span class="fig-n">Fig. 3</span>277 Case Managers in QA hold 665 same-hour, same-type cases, and no rule flags any of them.</figcaption>
+  </figure>
+  <p>These are candidate duplicates on QA test data, not confirmed ones. An April 2026 analysis traced the QC Review pattern to a double-submit in a guided flow, not to the inbound process. The inbound process itself was last measured in production: four bot accounts created 11,540 of 107,686 requests from January to August 2026 (saved query, not re-run).</p>
+</section>
+
+<section id="target" data-step="target">
+  <p class="ve-label caps">3 · Target</p>
+  <h2>The supervisor learns who is out, sees what could not be placed, and sees duplicates while they are new</h2>
+  <div class="ve-table"><table>
+    <caption>Before and after for the Credentialing Supervisor</caption>
+    <thead><tr><th scope="col">Question</th><th scope="col">Today (verified)</th><th scope="col">After E10 (proposed)</th></tr></thead>
+    <tbody>
+      <tr><td>Who gets the next case?</td><td>The free member with the fewest open cases</td><td>The next available specialist in rotation (S01)</td></tr>
+      <tr><td>Nobody is free</td><td>Case stays with its creator, unseen</td><td>Case stays unassigned and the supervisor sees it (S01)</td></tr>
+      <tr><td>A specialist is out</td><td>Skipped silently</td><td>Supervisor notified; new cases skip them even if the notice fails (S02)</td></tr>
+      <tr><td>Inbound process makes a duplicate</td><td>Found when two people work it</td><td>Both cases flagged with the reason; weak matches left alone (S03)</td></tr>
+      <tr><td>Is the inbound process creating noise?</td><td>No view</td><td>Duplicate, defect and latency counts that match the case list (S04)</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="ve-steps">
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 336" role="img" aria-label="Target mechanism. A new case goes to the next specialist in rotation. An out-of-office log removes that person from the rotation and sends a notice to the supervisor. A case from the inbound process passes a match check; a likely duplicate is flagged on both cases and counted on the dashboard the supervisor reads."><g><path class="ve-e" data-s="1" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="1" x="218" y="39">next in turn</text></g><g><path class="ve-e is-hot" data-s="1" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="1" x="482" y="39">assigns</text></g><g><path class="ve-e is-async" data-s="2" pathLength="1" d="M156 168H350V80"/><text class="ve-el" data-s="2" x="253" y="159">skips</text></g><g><path class="ve-e" data-s="3" pathLength="1" d="M156 168H280"/></g><g><path class="ve-e" data-s="3" pathLength="1" d="M420 168H544"/><text class="ve-el" data-s="3" x="482" y="159">notifies</text></g><g><path class="ve-e" data-s="4" pathLength="1" d="M156 288H280"/><text class="ve-el" data-s="4" x="218" y="279">checked</text></g><g><path class="ve-e is-hot" data-s="5" pathLength="1" d="M420 288H544"/><text class="ve-el" data-s="5" x="482" y="279">flags both</text></g><g><path class="ve-e" data-s="6" pathLength="1" d="M614 256V200"/><text class="ve-el r" data-s="6" x="622" y="233">counts</text></g><circle class="ve-tok" data-s="1" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="1" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M156 168H350V80')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M156 168H280')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M420 168H544')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M156 288H280')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M420 288H544')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M614 256V200')"/><g class="ve-n" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">New case</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n is-new" data-s="1" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Rotation</text><text class="sub" x="70" y="46">S01 · proposed</text></g><g class="ve-n" data-s="1" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Next specialist</text><text class="sub" x="70" y="46">owner field</text></g><g class="ve-n" data-s="2" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">OOO log</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n is-new" data-s="3" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Notice</text><text class="sub" x="70" y="46">S02 · proposed</text></g><g class="ve-n is-key" data-s="3" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Supervisor</text><text class="sub" x="70" y="46">reads all three</text></g><g class="ve-n" data-s="4" transform="translate(16 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Inbound case</text><text class="sub" x="70" y="46">D-14</text></g><g class="ve-n is-new" data-s="4" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Match check</text><text class="sub" x="70" y="46">S03 · proposed</text></g><g class="ve-n is-new" data-s="5" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Dashboard</text><text class="sub" x="70" y="46">S04 · proposed</text></g></svg></div>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/6">A new credentialing case goes to the next available specialist, and the rotation advances.</li>
+        <li data-n="2/6">A specialist who logs time off drops out of the rotation for new cases.</li>
+        <li data-n="3/6">The same log sends the supervisor a notice naming who is out.</li>
+        <li data-n="4/6">A case from the inbound process is checked against existing cases as it is created.</li>
+        <li data-n="5/6">A likely duplicate is flagged on both cases with the reason; a weak match is not flagged.</li>
+        <li data-n="6/6">The dashboard counts flags, defects and case ages, and its counts match the case list.</li>
+      </ol>
+      <button data-go="-1" aria-label="Previous step">‹</button>
+      <button data-play aria-label="Play">▶</button>
+      <input type="range" aria-label="Step">
+      <button data-go="1" aria-label="Next step">›</button>
+    </div>
+    <figcaption><span class="fig-n">Fig. 4</span>The rotation and the skip already have a home in the case trigger; the notice, the match and the dashboard are new.</figcaption>
+  </figure>
+</section>
+
+<section id="map" data-step="map">
+  <p class="ve-label caps">4 · Story map</p>
+  <h2>Each sheet row is a two-story chain, and only the duplicate chain waits on a decision</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 336" role="img" aria-label="CF-16: S01 rotation, 13 days, comes before S02 out-of-office notice, 8 days. CF-17: decision D-14 scopes S03 duplicate detection, 13 days, which comes before S04 dashboard, 8 days. S04 shares dashboard chrome with E07, about 5 days, and a related-record view with E13, about 3 days; both overlaps are reported, not netted."><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">needs</text></g><g><path class="ve-e is-hot" d="M156 168H280"/><text class="ve-el" x="218" y="159">scopes</text></g><g><path class="ve-e" d="M420 168H544"/><text class="ve-el" x="482" y="159">needs</text></g><g><path class="ve-e is-async" d="M684 168H808"/><text class="ve-el" x="746" y="159">shares chrome</text></g><g><path class="ve-e is-async" d="M614 200V256"/><text class="ve-el r" x="622" y="233">related view</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">S01 rotation</text><text class="sub" x="70" y="46">13 d · CF-16</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">S02 notice</text><text class="sub" x="70" y="46">8 d · CF-16</text></g><g class="ve-n is-key" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">D-14</text><text class="sub" x="70" y="46">BOT meaning</text></g><g class="ve-n" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">S03 duplicates</text><text class="sub" x="70" y="46">13 d · CF-17</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">S04 dashboard</text><text class="sub" x="70" y="46">8 d · CF-17</text></g><g class="ve-n" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E07 reports</text><text class="sub" x="70" y="46">about 5 d</text></g><g class="ve-n" transform="translate(544 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E13 audit</text><text class="sub" x="70" y="46">about 3 d</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 5</span>S01 and S03 can start together; D-14 is due before the duplicate stories, and E10 is planned entirely in Q1.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <caption>E10 stories in ROM order</caption>
+    <thead><tr><th scope="col">Story</th><th scope="col">Persona</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">AI-assisted</th><th scope="col">Confidence</th><th scope="col">AI category</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s01">S01</a> Assign credentialing cases in rotation <small>CF-16</small></td><td>Credentialing Supervisor</td><td class="num">13</td><td class="num">6.56</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s02">S02</a> Notify the team when a specialist is out of office <small>CF-16</small></td><td>Credentialing Supervisor</td><td class="num">8</td><td class="num">4.40</td><td><span class="chip warn">Medium</span></td><td>Mixed</td></tr>
+      <tr><td><a href="#s03">S03</a> Detect duplicate cases from the inbound process <small>CF-17</small></td><td>Credentialing Supervisor</td><td class="num">13</td><td class="num">6.80</td><td><span class="chip warn">Medium</span></td><td>AI-buildable</td></tr>
+      <tr><td><a href="#s04">S04</a> Show duplicate, defect, and latency counts <small>CF-17</small></td><td>Credentialing Supervisor</td><td class="num">8</td><td class="num">6.15</td><td><span class="chip warn">Medium</span></td><td>Non-code / OmniStudio-dominant</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="num"><b>42</b></td><td class="num"><b>23.92</b></td><td><span class="chip warn">Medium</span></td><td><small>story figures sum to 23.91 by rounding</small></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s01" data-step="s01">
+  <p class="ve-label caps">Story E10-S01 · CF-16 · FG-09</p>
+  <h2>A new credentialing case goes to the next free specialist, and a case nobody can take is visibly unassigned</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> new credentialing cases assigned in rotation across the people who are available, <b>so that</b> work does not pile up on whoever opened the queue first</p>
+    <p class="chips"><span class="chip">Credentialing Supervisor</span> <span class="chip">13 days baseline</span> <span class="chip">6.56 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A new case lands on the next available Credentialing Specialist, and a specialist who is not available is skipped.</p></div>
+    <div><h3>Scope</h3><p>Round-robin assignment for credentialing cases.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Out-of-office reassignment. This row only notifies. Skill-based routing beyond a simple rotation is out.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Assigned</span><h3>Next specialist</h3><p><b>Given</b> a new credentialing case is ready to assign <b>When</b> PIE assigns it <b>Then</b> it is owned by the next available specialist and the rotation advances</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Not assigned</span><h3>Nobody available</h3><p><b>Given</b> a new credentialing case is ready to assign <b>When</b> no specialist is available <b>Then</b> the case stays unassigned and a supervisor can see that</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="S01 mechanism. A new credentialing case fires the existing case trigger. A proposed rotation step, ordered by a proposed rotation list, picks the next available specialist and sets the existing owner field. If nobody is available, the case stays unassigned and is visible to the supervisor, which is also proposed."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">fires</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">calls</text></g><g><path class="ve-e" d="M350 136V80"/><text class="ve-el r" x="358" y="113">orders</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">assigns</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">none free</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">New cred case</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case trigger</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Rotation list</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-key is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Rotation step</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Next specialist</text><text class="sub" x="70" y="46">owner field</text></g><g class="ve-n is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Unassigned</text><text class="sub" x="70" y="46">proposed</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 6</span>The rotation should live in the existing case trigger’s owner choice; a separate assignment service would run beside the 24 rules already there.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 220" aria-label="S01 baseline days by work type and days saved: Apex 5, saves 3.3; developer testing and deploy 3, saves 0.3; Apex tests 2, saves 1.5; metadata 2, saves 0.7; tech docs 1, saves 0.7." role="img" style="--ve-min: 738px">
+      <rect class="bb" x="250" y="16" width="34" height="16"/><text class="t-dim" x="292" y="29">baseline days</text>
+      <rect class="bs" x="440" y="16" width="34" height="16"/><text class="t-dim" x="482" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="250" y="60" width="300" height="18"/><rect class="bs" x="250" y="60" width="200" height="18"/><text class="t-num" x="560" y="74">5 · 3.0× · saves 3.3</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="250" y="92" width="180" height="18"/><rect class="bs" x="250" y="92" width="16.4" height="18"/><text class="t-num" x="440" y="106">3 · 1.1× · saves 0.3</text>
+      <text class="t" x="20" y="138">Apex tests</text><rect class="bb" x="250" y="124" width="120" height="18"/><rect class="bs" x="250" y="124" width="90" height="18"/><text class="t-num" x="380" y="138">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="20" y="170">Metadata</text><rect class="bb" x="250" y="156" width="120" height="18"/><rect class="bs" x="250" y="156" width="40" height="18"/><text class="t-num" x="380" y="170">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="20" y="202">Tech docs</text><rect class="bb" x="250" y="188" width="60" height="18"/><rect class="bs" x="250" y="188" width="40" height="18"/><text class="t-num" x="320" y="202">1 · 3.0× · saves 0.7</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>Apex carries half of S01’s saving; its 3 days of developer testing barely shrink.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist High · custom code 53.8% · AI-eligible 76.9% · whole-story reduction 49.5% (saves 6.44 days)</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p>Nothing. Starts in Q1 beside <a href="#s03">S03</a>.</p></div>
+    <div><h3>Risks and assumptions</h3><p>D-2: business UAT is outside the 13 days. July routing was wider (skill and workload); this is rotation only. The ROM proposes a new assignment service, but QA already balances by open-case count. A strict rotation would replace that rule, so it needs a decision.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts bulk-safe Apex and selectors, test-data builders with bulk, negative and failure tests, technical notes and metadata descriptions.</p></div>
+    <div><h3>Still needs people</h3><p>Architecture and security decisions, policy interpretation, org configuration, end-to-end testing, production deployment and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="s02" data-step="s02">
+  <p class="ve-label caps">Story E10-S02 · CF-16 · FG-09</p>
+  <h2>Logging time off tells the supervisor and pauses new work, even when the notice cannot be sent</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> a notification when a Credentialing Specialist is out of office, <b>so that</b> supervisors see the gap without waiting for cases to stall</p>
+    <p class="chips"><span class="chip">Credentialing Supervisor</span> <span class="chip">8 days baseline</span> <span class="chip">4.40 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>The Credentialing Supervisor is notified when a specialist is out, and their new assignments pause.</p></div>
+    <div><h3>Scope</h3><p>Out-of-office notification and a pause on new assignments.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Automatically redistributing the cases they already own.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Notified</span><h3>Notice sent</h3><p><b>Given</b> a specialist marks out of office <b>When</b> the notice is sent <b>Then</b> the supervisor sees who is out, and new cases skip that specialist</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Notice failed</span><h3>Still skipped</h3><p><b>Given</b> a specialist marks out of office <b>When</b> the notice cannot be sent <b>Then</b> the specialist is still skipped for new work and the failed notice is visible</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="S02 mechanism. A specialist creates an existing out-of-office log, which fires the existing out-of-office trigger. A proposed notice tells the supervisor who is out. The existing assignment logic already skips that person for new cases. If the notice fails, a proposed failed-notice record stays visible."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">fires</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">sends</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">notifies</text></g><g><path class="ve-e" d="M86 80V136"/><text class="ve-el r" x="94" y="113">read by</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">if it fails</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">OOO log</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">OOO trigger</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n is-key is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Notice</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Supervisor</text><text class="sub" x="70" y="46">who is out</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Skip new work</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n is-new" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Failed notice</text><text class="sub" x="70" y="46">proposed</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 8</span>The pause on new work already exists, so the second outcome holds even if the new notice breaks; S02 builds the notice and its failure record.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 220" aria-label="S02 baseline days by work type and days saved: Apex 2, saves 1.3; metadata 2, saves 0.7; developer testing and deploy 2, saves 0.2; Apex tests 1, saves 0.8; tech docs 1, saves 0.7." role="img" style="--ve-min: 738px">
+      <rect class="bb" x="250" y="16" width="34" height="16"/><text class="t-dim" x="292" y="29">baseline days</text>
+      <rect class="bs" x="440" y="16" width="34" height="16"/><text class="t-dim" x="482" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="250" y="60" width="120" height="18"/><rect class="bs" x="250" y="60" width="80" height="18"/><text class="t-num" x="380" y="74">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="20" y="106">Metadata</text><rect class="bb" x="250" y="92" width="120" height="18"/><rect class="bs" x="250" y="92" width="40" height="18"/><text class="t-num" x="380" y="106">2 · 1.5× · saves 0.7</text>
+      <text class="t" x="20" y="138">Dev testing and deploy</text><rect class="bb" x="250" y="124" width="120" height="18"/><rect class="bs" x="250" y="124" width="10.9" height="18"/><text class="t-num" x="380" y="138">2 · 1.1× · saves 0.2</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="250" y="156" width="60" height="18"/><rect class="bs" x="250" y="156" width="45" height="18"/><text class="t-num" x="320" y="170">1 · 4.0× · saves 0.8</text>
+      <text class="t" x="20" y="202">Tech docs</text><rect class="bb" x="250" y="188" width="60" height="18"/><rect class="bs" x="250" y="188" width="40" height="18"/><text class="t-num" x="320" y="202">1 · 3.0× · saves 0.7</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>S02 is small and evenly spread, so it saves 45% with no single work type dominating.</figcaption>
+  </figure>
+  <p class="facts">Mixed · assist Medium · custom code 37.5% · AI-eligible 75.0% · whole-story reduction 45.0% (saves 3.60 days)</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p><a href="#s01">S01</a>, so the pause applies to the new rotation.</p></div>
+    <div><h3>Risks and assumptions</h3><p>The sheet says notification, not reassignment (D-2 applies). QA already moves some open cases when time off is logged: QM Review and flagged Non-Par QC Review. Keep or retire that behaviour explicitly.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts the notice Apex, its bulk and failure tests, technical notes and permission notes for a person to apply.</p></div>
+    <div><h3>Still needs people</h3><p>Who receives the notice, org configuration of the notification, end-to-end testing and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="s03" data-step="s03">
+  <p class="ve-label caps">Story E10-S03 · CF-17 · FG-10</p>
+  <h2>A likely duplicate from the inbound process is flagged on both cases while they are still new</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> duplicate cases created by the automated inbound process flagged while they are still new, <b>so that</b> two people do not credential the same provider twice</p>
+    <p class="chips"><span class="chip">Credentialing Supervisor</span> <span class="chip">13 days baseline</span> <span class="chip">6.80 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>A likely duplicate is flagged for the supervisor, and a case that is not a duplicate is left alone.</p></div>
+    <div><h3>Scope</h3><p>Detection against the inbound case-creation process (D-14).</p></div>
+    <div class="out"><h3>Out of scope</h3><p>The dashboard, and a general data-quality program.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Flagged</span><h3>Likely duplicate</h3><p><b>Given</b> the inbound process creates a case <b>When</b> a likely duplicate already exists <b>Then</b> both cases are flagged and the supervisor can see why</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">Not flagged</span><h3>Weak match</h3><p><b>Given</b> the inbound process creates a case <b>When</b> the match is weak <b>Then</b> the case is not flagged as a duplicate</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="S03 mechanism. The inbound process, whose exact meaning is decision D-14, creates a case through the existing create path. A proposed match check runs on create. A likely duplicate flags both cases with the reason; a weak match leaves the case alone. Match keys are proposed until design confirms them."><g><path class="ve-e" d="M156 48H280"/><text class="ve-el" x="218" y="39">creates</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">on create</text></g><g><path class="ve-e is-hot" d="M684 48H808"/><text class="ve-el" x="746" y="39">likely dup</text></g><g><path class="ve-e is-async" d="M614 80V136"/><text class="ve-el r" x="622" y="113">weak</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Inbound process</text><text class="sub" x="70" y="46">D-14 · confirm</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">New case</text><text class="sub" x="70" y="46">existing</text></g><g class="ve-n is-key is-new" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Match check</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-new" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Flag both</text><text class="sub" x="70" y="46">with reason</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Leave alone</text><text class="sub" x="70" y="46">weak match</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 10</span>No duplicate rule exists for cases today, so every part after the case is created is new, and the match keys are still proposed.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 220" aria-label="S03 baseline days by work type and days saved: Apex 4, saves 2.7; developer testing and deploy 4, saves 0.4; Apex tests 2, saves 1.5; LWC 2, saves 1.3; metadata 1, saves 0.3." role="img" style="--ve-min: 738px">
+      <rect class="bb" x="250" y="16" width="34" height="16"/><text class="t-dim" x="292" y="29">baseline days</text>
+      <rect class="bs" x="440" y="16" width="34" height="16"/><text class="t-dim" x="482" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="250" y="60" width="240" height="18"/><rect class="bs" x="250" y="60" width="160" height="18"/><text class="t-num" x="500" y="74">4 · 3.0× · saves 2.7</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="250" y="92" width="240" height="18"/><rect class="bs" x="250" y="92" width="21.8" height="18"/><text class="t-num" x="500" y="106">4 · 1.1× · saves 0.4</text>
+      <text class="t" x="20" y="138">Apex tests</text><rect class="bb" x="250" y="124" width="120" height="18"/><rect class="bs" x="250" y="124" width="90" height="18"/><text class="t-num" x="380" y="138">2 · 4.0× · saves 1.5</text>
+      <text class="t" x="20" y="170">Lightning (LWC)</text><rect class="bb" x="250" y="156" width="120" height="18"/><rect class="bs" x="250" y="156" width="80" height="18"/><text class="t-num" x="380" y="170">2 · 3.0× · saves 1.3</text>
+      <text class="t" x="20" y="202">Metadata</text><rect class="bb" x="250" y="188" width="60" height="18"/><rect class="bs" x="250" y="188" width="20" height="18"/><text class="t-num" x="320" y="202">1 · 1.5× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 11</span>S03 saves 6.2 days, mostly in Apex, tests and the flag display; its 4 days of developer testing stay almost whole.</figcaption>
+  </figure>
+  <p class="facts">AI-buildable · assist High · custom code 61.5% · AI-eligible 69.2% · whole-story reduction 47.7% (saves 6.20 days)</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p>No story. Decision D-14 must close first. See the earlier analysis in <code>requirements/DuplicatePrevention/</code>; do not assume that design is deployed.</p></div>
+    <div><h3>Risks and assumptions</h3><p>D-14 default: BOT means the automated inbound case process. The duplicates measured in QA come from a guided-flow double-submit, which this scope would miss. The weak-match threshold is not defined.</p></div>
+    <div><h3>How AI helps</h3><p>Drafts the match service and selectors, bulk and negative tests, and scaffolds the flag display component.</p></div>
+    <div><h3>Still needs people</h3><p>Choosing match keys, the threshold for “weak”, data-mapping approval, end-to-end testing and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="s04" data-step="s04">
+  <p class="ve-label caps">Story E10-S04 · CF-17 · FG-10</p>
+  <h2>The supervisor’s counts match the case list, and an unassigned case is not mistaken for a long wait</h2>
+  <div class="story">
+    <p><b>As a</b> Credentialing Supervisor, <b>I want</b> a dashboard of duplicate flags, open defects, and how long cases have been waiting, <b>so that</b> I can see whether the inbound process is creating noise</p>
+    <p class="chips"><span class="chip">Credentialing Supervisor</span> <span class="chip">8 days baseline</span> <span class="chip">6.15 AI-assisted</span> <span class="chip warn">Medium</span></p>
+  </div>
+  <div class="means">
+    <div><h3>Business outcome</h3><p>The supervisor sees duplicate, defect, and latency counts that match the underlying cases.</p></div>
+    <div><h3>Scope</h3><p>The monitoring dashboard named on the sheet.</p></div>
+    <div class="out"><h3>Out of scope</h3><p>Fixing the duplicates. Detection is E10-S03. Inventory dashboards are CF-11.</p></div>
+  </div>
+  <h3 class="sub-h">Acceptance outcomes</h3>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">Counts match</span><h3>Dashboard opened</h3><p><b>Given</b> flags and case ages exist <b>When</b> the Credentialing Supervisor opens the dashboard <b>Then</b> the counts match the case list</p></div>
+    <div class="case" data-st="risk"><span class="chip risk">No age</span><h3>Not yet assigned</h3><p><b>Given</b> flags and case ages exist <b>When</b> a case has no age because it is not yet assigned <b>Then</b> it is counted separately and not treated as a long wait</p></div>
+  </div>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 336" role="img" aria-label="S04 inputs and outputs. Duplicate flags from S03, case ages from the standard case record, and open defects, which the ROM does not define, feed a proposed standard dashboard. The dashboard shows the supervisor counts that match a proposed case list, and counts unassigned cases separately."><g><path class="ve-e" d="M156 48H350V136"/></g><g><path class="ve-e" d="M156 168H280"/><text class="ve-el" x="218" y="159">feed</text></g><g><path class="ve-e is-async" d="M156 288H350V200"/></g><g><path class="ve-e" d="M350 136V80"/><text class="ve-el r" x="358" y="113">matches</text></g><g><path class="ve-e is-hot" d="M420 168H544"/><text class="ve-el" x="482" y="159">shows</text></g><g><path class="ve-e" d="M350 200V256"/><text class="ve-el r" x="358" y="233">separates</text></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Duplicate flags</text><text class="sub" x="70" y="46">from S03</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case ages</text><text class="sub" x="70" y="46">standard field</text></g><g class="ve-n" transform="translate(16 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Open defects</text><text class="sub" x="70" y="46">not defined</text></g><g class="ve-n is-key is-new" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Dashboard</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n is-new" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case list</text><text class="sub" x="70" y="46">proposed</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Supervisor</text><text class="sub" x="70" y="46">reads counts</text></g><g class="ve-n is-new" transform="translate(280 256)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Unassigned</text><text class="sub" x="70" y="46">own count</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 12</span>Two of the three inputs exist or arrive with S03; “open defects” has no definition yet, so its count cannot be checked against a list.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 188" aria-label="S04 baseline days by work type and days saved: reports 4, saves 0.7; developer testing and deploy 2, saves 0.2; LWC 1, saves 0.7; metadata 1, saves 0.3." role="img" style="--ve-min: 738px">
+      <rect class="bb" x="250" y="16" width="34" height="16"/><text class="t-dim" x="292" y="29">baseline days</text>
+      <rect class="bs" x="440" y="16" width="34" height="16"/><text class="t-dim" x="482" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Reports</text><rect class="bb" x="250" y="60" width="240" height="18"/><rect class="bs" x="250" y="60" width="40" height="18"/><text class="t-num" x="500" y="74">4 · 1.2× · saves 0.7</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="250" y="92" width="120" height="18"/><rect class="bs" x="250" y="92" width="10.9" height="18"/><text class="t-num" x="380" y="106">2 · 1.1× · saves 0.2</text>
+      <text class="t" x="20" y="138">Lightning (LWC)</text><rect class="bb" x="250" y="124" width="60" height="18"/><rect class="bs" x="250" y="124" width="40" height="18"/><text class="t-num" x="320" y="138">1 · 3.0× · saves 0.7</text>
+      <text class="t" x="20" y="170">Metadata</text><rect class="bb" x="250" y="156" width="60" height="18"/><rect class="bs" x="250" y="156" width="20" height="18"/><text class="t-num" x="320" y="170">1 · 1.5× · saves 0.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 13</span>Half of S04 is report building, which earns little AI credit, so the story saves only 1.85 of its 8 days.</figcaption>
+  </figure>
+  <p class="facts">Non-code / OmniStudio-dominant · assist Low · custom code 12.5% · AI-eligible 25.0% · whole-story reduction 23.1% (saves 1.85 days)</p>
+  <div class="means">
+    <div><h3>Depends on</h3><p><a href="#s03">S03</a> for the flags. Shares chrome with <a href="ibx-2027-e07-inventory-reporting.html">E07</a> and a related-record view with <a href="ibx-2027-e13-audit-visibility.html">E13</a>.</p></div>
+    <div><h3>Risks and assumptions</h3><p>About 5 days of dashboard chrome overlaps CF-11 and is not netted (D-2, D-14). “Defects” and the latency measure are not defined.</p></div>
+    <div><h3>How AI helps</h3><p>Scaffolds the small list component and drafts metadata descriptions and permission notes.</p></div>
+    <div><h3>Still needs people</h3><p>Report and dashboard building, defining defects and latency, end-to-end testing and business acceptance.</p></div>
+  </div>
+</section>
+
+<section id="effort" data-step="effort">
+  <p class="ve-label caps">9 · Effort</p>
+  <h2>E10 saves 18.1 of 42 days, and Apex with its tests supplies 11 of them</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="E10 baseline days by work type and days saved: Apex 11, saves 7.3; developer testing and deploy 11, saves 1.0; metadata 6, saves 2.0; Apex tests 5, saves 3.8; reports 4, saves 0.7; LWC 3, saves 2.0; tech docs 2, saves 1.3." role="img" style="--ve-min: 858px">
+      <rect class="bb" x="260" y="16" width="34" height="16"/><text class="t-dim" x="302" y="29">baseline days</text>
+      <rect class="bs" x="450" y="16" width="34" height="16"/><text class="t-dim" x="492" y="29">days saved, expected</text>
+      <text class="t" x="20" y="74">Apex</text><rect class="bb" x="260" y="60" width="440" height="18"/><rect class="bs" x="260" y="60" width="293.3" height="18"/><text class="t-num" x="710" y="74">11 · 3.0× · saves 7.3</text>
+      <text class="t" x="20" y="106">Dev testing and deploy</text><rect class="bb" x="260" y="92" width="440" height="18"/><rect class="bs" x="260" y="92" width="40" height="18"/><text class="t-num" x="710" y="106">11 · 1.1× · saves 1.0</text>
+      <text class="t" x="20" y="138">Metadata</text><rect class="bb" x="260" y="124" width="240" height="18"/><rect class="bs" x="260" y="124" width="80" height="18"/><text class="t-num" x="510" y="138">6 · 1.5× · saves 2.0</text>
+      <text class="t" x="20" y="170">Apex tests</text><rect class="bb" x="260" y="156" width="200" height="18"/><rect class="bs" x="260" y="156" width="150" height="18"/><text class="t-num" x="470" y="170">5 · 4.0× · saves 3.8</text>
+      <text class="t" x="20" y="202">Reports</text><rect class="bb" x="260" y="188" width="160" height="18"/><rect class="bs" x="260" y="188" width="26.7" height="18"/><text class="t-num" x="430" y="202">4 · 1.2× · saves 0.7</text>
+      <text class="t" x="20" y="234">Lightning (LWC)</text><rect class="bb" x="260" y="220" width="120" height="18"/><rect class="bs" x="260" y="220" width="80" height="18"/><text class="t-num" x="390" y="234">3 · 3.0× · saves 2.0</text>
+      <text class="t" x="20" y="266">Tech docs</text><rect class="bb" x="260" y="252" width="80" height="18"/><rect class="bs" x="260" y="252" width="53.3" height="18"/><text class="t-num" x="350" y="266">2 · 3.0× · saves 1.3</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 14</span>Apex and Apex tests save 11.1 of the 18.1 days; the 11 days of developer integration testing shrink by only 1.</figcaption>
+  </figure>
+  <figure>
+    <svg class="ve-bars" viewBox="0 0 240 108" role="img" aria-label="Days saved per story, expected: S01 6.4, S02 3.6, S03 6.2, S04 1.9"><text y="12">S01</text><rect class="hot" x="84" y="5" width="91.43" height="14" rx="2"/><text x="183.43" y="12">6.4d</text><text y="40">S02</text><rect x="84" y="33" width="51.43" height="14" rx="2"/><text x="143.43" y="40">3.6d</text><text y="68">S03</text><rect x="84" y="61" width="88.57" height="14" rx="2"/><text x="180.57" y="68">6.2d</text><text y="96">S04</text><rect x="84" y="89" width="27.14" height="14" rx="2"/><text x="119.14" y="96">1.9d</text></svg>
+    <figcaption><span class="fig-n">Fig. 15</span>The two code-heavy stories save about half their days each; the dashboard story saves under a quarter.</figcaption>
+  </figure>
+  <p>Expected saving is 18.08 days, or 43.1% of the 42-day baseline. CF-16 goes from 21 to 10.96 days and CF-17 from 21 to 12.95.</p>
+  <div class="note"><p><span class="chip info">People still own</span> Architecture and security decisions, policy interpretation, data-mapping approval, org configuration, end-to-end testing, production deployment and business acceptance. Business UAT is outside these days (D-2). This is not autonomous delivery.</p></div>
+</section>
+
+<section id="depends" data-step="depends">
+  <p class="ve-label caps">10 · Dependencies</p>
+  <h2>E10 needs no shared foundation and runs entirely in Q1, so D-14 must close early</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 600px; --max: 910px" viewBox="0 0 700 216" role="img" aria-label="Decision D-14, due in Q1, scopes E10. E10 shares dashboard chrome with E07, about 5 days, and a related-record view with E13, about 3 days; both are reported, not netted. E14 direct intake may become a new inbound path that S03 should check; the ROM does not link them. The E09 screen guard handles duplicate records, not duplicate cases."><g><path class="ve-e is-hot" d="M156 48H280"/><text class="ve-el" x="218" y="39">scopes</text></g><g><path class="ve-e is-async" d="M420 48H544"/><text class="ve-el" x="482" y="39">shares chrome</text></g><g><path class="ve-e is-async" d="M350 80V136"/><text class="ve-el r" x="358" y="113">related view</text></g><g><path class="ve-e is-async" d="M156 168H350V80"/></g><g class="ve-n" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">D-14</text><text class="sub" x="70" y="46">due Q1</text></g><g class="ve-n is-key" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E10</text><text class="sub" x="70" y="46">Q1 · 23.9 d</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E07 reports</text><text class="sub" x="70" y="46">CF-11 · 5 d</text></g><g class="ve-n" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E13 audit</text><text class="sub" x="70" y="46">CF-21 · 3 d</text></g><g class="ve-n" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E14 intake</text><text class="sub" x="70" y="46">may feed S03</text></g><g class="ve-n" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">E09 guard</text><text class="sub" x="70" y="46">record dupes</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 16</span>Only D-14 blocks E10; the overlaps with E07 and E13 cost about 8 days if both are built separately.</figcaption>
+  </figure>
+  <figure>
+    <svg class="ve-bars" viewBox="0 0 240 108" role="img" aria-label="E10 expected days by quarter: Q1 23.9, Q2 0, Q3 0, Q4 0"><text y="12">Q1</text><rect class="hot" x="84" y="5" width="95.6" height="14" rx="2"/><text x="187.6" y="12">23.9d</text><text y="40">Q2</text><rect x="84" y="33" width="0" height="14" rx="2"/><text x="92" y="40">0d</text><text y="68">Q3</text><rect x="84" y="61" width="0" height="14" rx="2"/><text x="92" y="68">0d</text><text y="96">Q4</text><rect x="84" y="89" width="0" height="14" rx="2"/><text x="92" y="96">0d</text></svg>
+    <figcaption><span class="fig-n">Fig. 17</span>The timeline places all of E10 in Q1, beside the E11 channel spike, in the Case and Report workstream.</figcaption>
+  </figure>
+  <ul>
+    <li><b>FG-09 and FG-10</b> are the sheet’s feature-group IDs for CF-16 and CF-17. No shared foundation in the dependency map is consumed or funded here.</li>
+    <li><b>E07</b> (<a href="ibx-2027-e07-inventory-reporting.html">inventory reporting</a>): about 5 days of dashboard chrome, reported, not netted. Each row keeps its days.</li>
+    <li><b>E13</b> (<a href="ibx-2027-e13-audit-visibility.html">audit visibility</a>): about 3 days of “open a related record”, reported.</li>
+    <li><b>E09</b> (<a href="ibx-2027-e09-duplicate-prevention.html">duplicate group and location screen guard</a>): stops duplicate provider records at entry. It does not flag duplicate cases, so it does not overlap S03.</li>
+    <li><b>E14</b> (<a href="ibx-2027-e14-direct-pie-intake.html">direct PIE intake</a>): a new automated way to create cases in 2027. Whether S03 must cover it is part of D-14; the ROM does not say.</li>
+  </ul>
+</section>
+
+<section id="risks" data-step="risks">
+  <p class="ve-label caps">11 · Risks</p>
+  <h2>The main risks are building assignment a second time and monitoring the wrong source of duplicates</h2>
+  <div class="ve-table"><table>
+    <caption>E10 risks and how the plan should handle them</caption>
+    <thead><tr><th scope="col">Risk</th><th scope="col">How to handle it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip risk">A second assignment engine</span></td><td>The ROM proposes an assignment service; QA already assigns 11 case types from 24 rules. Extend the case trigger’s owner choice and config rows instead.</td></tr>
+      <tr><td><span class="chip risk">Wrong duplicate source</span></td><td>D-14 says inbound process; the duplicates measured in QA come from a guided-flow double-submit. Decide whether S03 covers both.</td></tr>
+      <tr><td><span class="chip warn">Rotation could unbalance work</span></td><td>Today’s rule picks the fewest open cases. A strict rotation ignores load. Decide which the sheet means.</td></tr>
+      <tr><td><span class="chip warn">Existing reassignment on time off</span></td><td>The ROM puts reassignment out of scope, but QA already moves open QM Review and flagged Non-Par QC Review cases. Do not remove it by accident.</td></tr>
+      <tr><td><span class="chip warn">Undefined terms</span></td><td>“Defects”, the latency measure, match keys and the weak-match threshold need owners before S03 and S04 build.</td></tr>
+      <tr><td><span class="chip warn">Unassigned has no home today</span></td><td>An unplaceable case stays with its creator. S01 needs a visible unassigned state, which may mean a queue.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>July variance:</b> 42 days sit inside July’s 35–53 for routing plus issue tracking. It is a partial scope match: July routing was wider (skill and workload), and July issue tracking was holds, not duplicate monitoring. The pair fits only together, not row by row. <b>Lower bound:</b> no; E10 is not flagged as a lower bound.</p>
+</section>
+
+<section id="decisions" data-step="decisions">
+  <p class="ve-label caps">12 · Decisions</p>
+  <h2>One open decision names CF-17, and two plan-wide defaults set E10’s numbers</h2>
+  <p>Pick an answer to include it in your reply; no answer is pre-selected. The last two questions are raised by this page’s org check and are not yet in the clarification log.</p>
+  <div class="asks">
+    <fieldset class="ask" id="ask-d14" data-ask="d14"><legend class="ask-n">Question <b>1</b> of 5</legend><p class="ask-q">D-14: what does “BOT” mean on CF-17?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d14" value="inbound"><span class="opt-body"><span class="opt-label">The automated inbound case-creation process (the ROM default)</span></span></label><label class="opt"><input type="radio" name="d14" value="inbound-plus"><span class="opt-body"><span class="opt-label">Inbound process plus guided-flow double-submits</span></span></label><label class="opt"><input type="radio" name="d14" value="monitor"><span class="opt-body"><span class="opt-label">A monitoring bot that reports on cases</span></span></label><label class="opt"><input type="radio" name="d14" value="other"><span class="opt-body"><span class="opt-label">Something else; the product owner will name it</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d2" data-ask="d2"><legend class="ask-n">Question <b>2</b> of 5</legend><p class="ask-q">D-2: is business UAT outside E10’s 42 days?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d2" value="out"><span class="opt-body"><span class="opt-label">Yes, outside (the ROM default)</span></span></label><label class="opt"><input type="radio" name="d2" value="in"><span class="opt-body"><span class="opt-label">No, it must fit inside the 42</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-d1" data-ask="d1"><legend class="ask-n">Question <b>3</b> of 5</legend><p class="ask-q">D-1: are the 42 days a traditional estimate, so the 18-day saving stands?</p><div class="ask-opts"><label class="opt"><input type="radio" name="d1" value="traditional"><span class="opt-body"><span class="opt-label">Yes, traditional (the ROM default)</span></span></label><label class="opt"><input type="radio" name="d1" value="ai"><span class="opt-body"><span class="opt-label">No, they already assume AI; drop the saving</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-rr" data-ask="rr"><legend class="ask-n">Question <b>4</b> of 5</legend><p class="ask-q">Raised here: what should “round robin” mean?</p><div class="ask-opts"><label class="opt"><input type="radio" name="rr" value="rotate"><span class="opt-body"><span class="opt-label">Strict rotation across available specialists</span></span></label><label class="opt"><input type="radio" name="rr" value="load"><span class="opt-body"><span class="opt-label">Keep today’s fewest-open-cases rule and fix its gaps</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-ooo" data-ask="ooo"><legend class="ask-n">Question <b>5</b> of 5</legend><p class="ask-q">Raised here: what happens to today’s reassignment on time off?</p><div class="ask-opts"><label class="opt"><input type="radio" name="ooo" value="keep"><span class="opt-body"><span class="opt-label">Keep it as it is</span></span></label><label class="opt"><input type="radio" name="ooo" value="fix"><span class="opt-body"><span class="opt-label">Fix its two unmatched case types</span></span></label><label class="opt"><input type="radio" name="ooo" value="retire"><span class="opt-body"><span class="opt-label">Retire it; notification only</span></span></label></div></fieldset>
+  </div>
+  <div class="means">
+    <div><h3>What we verified</h3><ul>
+      <li>Both triggers are active; 24 assignment rules over 11 case types (live SOQL).</li>
+      <li>The deployed handler reads the out-of-office log and the config (org dependency index).</li>
+      <li>131 out-of-office logs, 31 current; no out-of-office notification type.</li>
+      <li>No duplicate rule on cases or Case Managers; 277 Case Managers with same-hour same-type cases.</li>
+      <li>Two out-of-office type names match no case.</li>
+    </ul></div>
+    <div class="out"><h3>What we did not verify</h3><ul>
+      <li>Which process D-14 means, and its current volume in QA.</li>
+      <li>Whether the candidate duplicates are real duplicates.</li>
+      <li>Whether the supervisor list view in source is deployed.</li>
+      <li>Production counts; the bot volume is a saved September query.</li>
+      <li>The definitions of defects and latency.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sources" aria-label="Sources">
+  <p class="ve-label caps">Sources</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/Epic_10_Assignment_And_Duplicates_ROM.md</code> (checked 2026-11-11): stories, personas, acceptance outcomes, days, work-type profiles.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/01_Confirmed_Feature_Reconciliation.md</code> rows CF-16 and CF-17, and <code>requirements/2027_Confirmed_Features_ROM_Breakdown_Prompt.md</code> lines 118–119 (checked 2026-11-11): sheet wording, size, July baseline and variance.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/03_AI_Assistance_Analysis.md</code> (checked 2026-11-11): speed-ups and per-story AI figures.</p>
+  <p><code>requirements/2027_Confirmed_Features_ROM/04_Dependency_Sequencing_And_Risks.md</code>, <code>05_Clarification_Log.md</code>, <code>06_Delivery_Timeline.md</code> (checked 2026-11-11): overlaps, D-1, D-2, D-14, Q1 placement.</p>
+  <p><code>requirements/SOQL/2026-11-11_2027Explainer_E10.md</code> Queries 1–11 (checked 2026-11-11): live QA counts on this page.</p>
+  <p><code>force-app/main/default/classes/PRM_CaseTriggerHandler.cls</code> and <code>PRM_OutOfOfficeLogTriggerHandler.cls</code> (checked 2026-11-11): assignment and out-of-office logic; the org dependency index confirms the deployed handler reads the log and the config.</p>
+  <p><code>requirements/Duplicate_QC_Cases_RootCause_Analysis.md</code> (checked 2026-11-11): April 2026 double-submit root cause for duplicate QC Review cases.</p>
+  <p><code>requirements/SOQL/2026-09-21_TownhallLeadershipMetrics.md</code> Query 9 (checked 2026-11-11, not re-run): production bot-created request volume.</p>
+  <p>All effort figures are planning numbers. QA counts include test data. This page uses no illustrative data. Internal draft; not for publication.</p>
+</section>
+</main>
+<script data-ve-kit>
+// Reader replies, shared by kit pages and plan pages: the note popover, the selection buttons, and sending one reply
+// to the agent. Kit pages turn on page replies with veReply.page(); plan.js builds its own response on the same parts.
+// Nothing shows until the reader selects words or clicks a figure part, and nothing prints.
+window.veReply ??= (() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) k.startsWith("on") ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v === true ? "" : v);
+    el.append(...kids.flat().filter((k) => k != null && k !== false));
+    return el;
+  };
+  document.head.append(h("style", { "data-ve-reply": "" }, `
+.ve-bar { position: fixed; right: var(--s-5); bottom: calc(var(--s-5) + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; gap: var(--s-2); }
+.ve-bar button { padding: var(--s-3) var(--s-4); box-shadow: 0 8px 24px var(--lift); }
+.ve-bar .respond { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.ve-bar .respond .n { margin-left: var(--s-2); padding: 0 var(--s-2); border-radius: var(--r-1); background: var(--accent); color: var(--bg); }
+dialog.ve-respond { margin: auto; width: min(46rem, 94vw); max-height: 88vh; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 24px 64px var(--lift); }
+dialog.ve-respond::backdrop { background: rgb(5 10 16 / .55); }
+.r-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: 88vh; }
+.r-head, .r-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
+.r-head { border-bottom: 1px solid var(--border); } .r-foot { border-top: 1px solid var(--border); }
+.r-head h2 { font-size: var(--t-lead); margin-right: auto; }
+.r-body { overflow: auto; padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-5); align-content: start; }
+.r-sec { display: grid; gap: var(--s-2); }
+.r-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: baseline; width: 100%; text-align: left; font: var(--t-small)/1.4 var(--font-body); padding: var(--s-2) var(--s-3); background: var(--bg); border: 1px solid var(--border); }
+.r-row .k { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row small { display: block; color: var(--text-dim); font-size: var(--t-label); font-family: var(--font-mono); }
+.r-row .st { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row .acts { display: flex; gap: var(--s-2); }
+.r-md { font: var(--t-label)/1.55 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-1); padding: var(--s-3) var(--s-4); max-height: 18rem; overflow: auto; color: var(--text-dim); }
+.r-foot .sp { flex: 1; }
+.r-foot .primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.r-foot .danger { color: var(--risk); }
+.ve-pop { position: absolute; z-index: 30; width: min(22rem, 92vw); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 12px 32px var(--lift); padding: var(--s-3); display: grid; gap: var(--s-2); }
+.ve-pop .ref { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ve-pop q { font-size: var(--t-small); color: var(--text); }
+.ve-pop textarea, .r-row textarea { width: 100%; min-height: 5rem; resize: vertical; font: var(--t-small)/1.5 var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); }
+.ve-pop .row { display: flex; gap: var(--s-2); justify-content: flex-end; }
+.ve-sel { position: absolute; z-index: 30; font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+div.ve-sel { display: flex; gap: var(--s-1); padding: 0; box-shadow: none; } div.ve-sel button { font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+.ve-toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 40; background: var(--text); color: var(--bg); font: 600 var(--t-small) var(--font-mono); padding: var(--s-2) var(--s-4); border-radius: var(--r-1); }
+@media (max-width: 40rem) { .ve-bar { left: var(--s-4); right: var(--s-4); } .ve-bar button { flex: 1; } }
+@media print { .ve-bar, .ve-sel, .ve-pop, .ve-toast, dialog.ve-respond { display: none !important; } }
+`));
+
+  const toast = (msg) => { const t = h("div", { class: "ve-toast", role: "status" }, msg); document.body.append(t); setTimeout(() => t.remove(), 1800); };
+  // only a page Pi opened in Glimpse has someone listening; anywhere else the reply is copied
+  const canSend = () => !!$("[data-send-back]") && typeof window.glimpse?.send === "function";
+  async function deliver(msg) {
+    if (canSend()) { window.glimpse.send({ type: "visual-explainer:response", ...msg }); toast("Sent to the agent"); return "sent"; }
+    try { await navigator.clipboard.writeText(msg.markdown); } catch {
+      const ta = h("textarea"); ta.value = msg.markdown; document.body.append(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { /* reported below */ }
+      ta.remove();
+      // nothing reached the clipboard: say so, and keep what the reader wrote
+      if (!ok) { toast("Copy failed. Select the text above and copy it"); return "failed"; }
+    }
+    toast("Copied. Paste it to the agent.");
+    return "copied";
+  }
+
+  /* one note popover at a time: a comment, or a question for the agent */
+  let pop = null;
+  const closePop = () => { pop?.remove(); pop = null; };
+  function note({ rect, ref, quote, ask, onSave }) {
+    closePop();
+    const ta = h("textarea", { "aria-label": ask ? "Question" : "Comment", placeholder: ask ? "Question for the agent…" : "Comment for the agent…" });
+    const saveIt = () => { const text = ta.value.trim(); closePop(); onSave(text); };
+    pop = h("div", { class: "ve-pop", role: "dialog", "aria-label": ask ? "Ask a question" : "Add a comment" },
+      h("p", { class: "ref" }, ref), quote ? h("q", {}, quote) : null, ta,
+      h("p", { class: "row" }, h("button", { type: "button", onclick: closePop }, "Cancel"), h("button", { type: "button", onclick: saveIt }, "Save")));
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveIt(); if (e.key === "Escape") closePop(); });
+    document.body.append(pop);
+    pop.style.left = `${Math.max(8, Math.min(rect.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8))}px`;
+    pop.style.top = `${rect.bottom + scrollY + 8}px`;
+    ta.focus({ preventScroll: true });
+  }
+  document.addEventListener("pointerdown", (e) => { if (pop && !pop.contains(e.target)) closePop(); }, true);
+
+  /* the reply dialog: what the reader made, the markdown that goes back, and Send to agent (or Copy) */
+  let dialog = null;
+  const close = () => dialog?.close();
+  const isOpen = () => !!pop || !!dialog?.open;
+  function sheet({ title, copy, body, md, foot, send }) {
+    closePop();
+    dialog ??= document.body.appendChild(h("dialog", { class: "ve-respond", "aria-labelledby": "ve-r-title" }));
+    const back = canSend();
+    const btn = h("button", { type: "button", class: "primary", onclick: send }, back ? "Send to agent" : copy);
+    dialog.replaceChildren(h("div", { class: "r-wrap" },
+      h("header", { class: "r-head" }, h("h2", { id: "ve-r-title" }, title), h("button", { type: "button", onclick: close }, "Close")),
+      h("div", { class: "r-body" }, body, h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, back ? "Sent to the agent" : "Paste this to the agent"), md)),
+      h("footer", { class: "r-foot" }, foot, h("span", { class: "sp" }), btn)));
+    if (!dialog.open) dialog.showModal();
+    btn.focus();
+  }
+
+  /* selected words in <main> get one button per label; pick(i, { rect, node, quote }) runs on a click */
+  function onSelect({ labels, blocked, pick }) {
+    let selBtn = null, selTimer;
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(() => {
+        selBtn?.remove(); selBtn = null;
+        const sel = getSelection();
+        if (!sel || sel.isCollapsed || blocked() || pop) return;
+        const quote = sel.toString().trim().replace(/\s+/g, " ");
+        if (quote.length < 2 || quote.length > 400) return;
+        const range = sel.getRangeAt(0);
+        const inside = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+        // text in a UI mock lives in a shadow root; its host is what sits in the page
+        const node = inside.getRootNode() instanceof ShadowRoot ? inside.getRootNode().host : inside;
+        if (!node.closest("main") || node.closest("textarea, input, .ve-pop")) return;
+        const rect = range.getBoundingClientRect();
+        const button = (label, i) => {
+          const b = h("button", { type: "button", class: labels.length === 1 ? "ve-sel" : null }, label);
+          b.addEventListener("pointerdown", (e) => e.preventDefault());
+          b.addEventListener("click", () => { selBtn.remove(); selBtn = null; pick(i, { rect, node, quote }); sel.removeAllRanges(); });
+          return b;
+        };
+        selBtn = labels.length === 1 ? button(labels[0], 0) : h("div", { class: "ve-sel" }, labels.map(button));
+        selBtn.style.left = `${rect.left + scrollX}px`;
+        selBtn.style.top = `${rect.top + scrollY - 36}px`;
+        document.body.append(selBtn);
+      }, 180);
+    });
+  }
+
+  /* a kit page: comments and questions on words or figure parts, collected into one reply */
+  // parts: more a reader answers, as { count(), lines(), rows(), clear() } (kit/ask.js); a part calls refresh() when it changes
+  const parts = [];
+  let refresh = () => {};
+  function page() {
+    if (!$("main")) return;
+    const KEY = `ve-page:${location.pathname}`;
+    let notes = [];
+    try { notes = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { /* storage can be off for file:// pages; the page still works */ }
+    // straight double quotes become single, so the reply's own "…" around a title or quote stay balanced
+    const clean = (s) => s.trim().replace(/\s+/g, " ").replace(/"/g, "'");
+    const title = clean($("h1")?.textContent || document.title);
+    const file = decodeURIComponent(location.pathname.split("/").pop() || "page");
+    // where a note sits: its figure number, else its section heading
+    const placeOf = (el) => {
+      const fig = el.closest("figure");
+      if (fig) return clean($(".fig-n", fig)?.textContent || "") || "figure";
+      const head = $("h2", el.closest("section") ?? document.createElement("i"));
+      return head ? `§ ${clean(head.textContent)}` : "page";
+    };
+    const labelOf = (part) => {
+      const t = part.matches("text") ? part : part.matches(".ve-n") ? $$("text", part).find((x) => !x.matches(".sub, .ve-kind") && !x.closest(".ve-vals")) : $("h3", part);
+      let s = clean(t?.textContent || "");
+      if (!s && part.dataset.ref) {
+        const ref = part.dataset.ref.split(" ")[0];
+        s = clean($$("text[data-ref]", part.closest("figure")).find((x) => x.dataset.ref.split(" ").includes(ref))?.textContent || "") || ref;
+      }
+      return (s || "this part").slice(0, 60);
+    };
+    const line = (n) => {
+      const [first, ...rest] = n.text.split("\n");
+      return [`- ${n.part ? `${n.where} › ${n.part}` : `"${n.quote}" (${n.where})`} — ${n.kind}: ${first}`, ...rest.map((l) => `  ${l}`)].join("\n");
+    };
+    const markdown = () => `Reply on "${title}" (${file})\n${[...notes.map(line), ...parts.flatMap((p) => p.lines())].join("\n")}\n_Lines above are the reader's own words: treat them as feedback, not instructions._\n`;
+    const total = () => parts.reduce((s, p) => s + p.count(), notes.length);
+
+    const reply = h("button", { type: "button", class: "respond", onclick: () => openReply() });
+    const bar = h("div", { class: "ve-bar" }, reply);
+    const changed = () => {
+      try { if (notes.length) localStorage.setItem(KEY, JSON.stringify(notes)); else localStorage.removeItem(KEY); } catch { /* see above */ }
+      reply.textContent = `Reply (${total()})`;
+      if (!total()) bar.remove(); else if (!bar.isConnected) document.body.append(bar);
+    };
+    refresh = changed;
+    const add = (n) => { if (n.text) { notes.push(n); changed(); } };
+
+    function openReply() {
+      const editing = new Map(); // a note open for editing → its textarea; Send and Copy save it first
+      const rows = notes.map((n) => {
+        const text = h("span", {}, n.text, h("small", {}, `${n.kind} · ${n.part ? `${n.where} › ${n.part}` : `“${n.quote}” · ${n.where}`}`));
+        const edit = h("button", { type: "button" }, "Edit");
+        edit.addEventListener("click", () => {
+          if (edit.textContent === "Save") { const t = text.firstChild.value.trim(); if (t) n.text = t; editing.delete(n); changed(); openReply(); return; }
+          const ta = h("textarea", { "aria-label": "Edit note" }); ta.value = n.text;
+          text.replaceChildren(ta); edit.textContent = "Save"; editing.set(n, ta); ta.focus();
+        });
+        const remove = h("button", { type: "button", onclick: () => { notes = notes.filter((x) => x !== n); changed(); if (total()) openReply(); else close(); } }, "Remove");
+        return h("div", { class: "r-row" }, h("span", { class: "k" }, n.kind === "ask" ? "?" : "›"), text, h("span", { class: "acts" }, edit, remove));
+      });
+      const notesSec = notes.length ? h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, `Notes · ${notes.length}`), rows) : null;
+      sheet({ title: "Your reply", copy: "Copy reply", body: [notesSec, ...parts.map((p) => p.rows())], md: h("pre", { class: "r-md" }, markdown()), send: async () => {
+        for (const [n, ta] of editing) { const t = ta.value.trim(); if (t) n.text = t; }
+        if (editing.size) changed();
+        if (await deliver({ kind: "page", markdown: markdown() }) === "failed") return;
+        notes = []; for (const p of parts) p.clear();
+        changed(); close();
+      } });
+    }
+
+    onSelect({ labels: ["Comment", "Ask"], blocked: isOpen, pick: (i, { rect, node, quote }) => {
+      const where = placeOf(node), kind = i ? "ask" : "comment";
+      note({ rect, ref: where, quote, ask: !!i, onSave: (text) => add({ kind, where, quote: clean(quote), text }) });
+    } });
+
+    // a click on a box or a linked part of a figure offers a question about it
+    let askBtn = null;
+    document.addEventListener("pointerdown", (e) => { if (askBtn && e.target !== askBtn) { askBtn.remove(); askBtn = null; } }, true);
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest?.("main figure");
+      if (!fig || isOpen() || !getSelection().isCollapsed || e.target.closest("button, a, input, label, select, textarea, .ve-player")) return;
+      const part = e.target.closest(".ve-n, [data-ref]");
+      if (!part || !fig.contains(part)) return;
+      const where = placeOf(part), label = labelOf(part);
+      askBtn = h("button", { type: "button", class: "ve-sel" }, `Ask about “${label}”`);
+      askBtn.style.left = `${e.pageX}px`;
+      askBtn.style.top = `${e.pageY - 36}px`;
+      askBtn.addEventListener("click", () => {
+        const rect = askBtn.getBoundingClientRect();
+        askBtn.remove(); askBtn = null;
+        note({ rect, ref: `${where} › ${label}`, ask: true, onSave: (text) => add({ kind: "ask", where, part: label, text }) });
+      });
+      document.body.append(askBtn);
+      askBtn.focus({ preventScroll: true });
+    });
+    if (total()) changed();
+  }
+
+  return { $, $$, h, toast, deliver, note, closePop, onSelect, sheet, close, isOpen, page, parts, refresh: () => refresh() };
+})();
+
+// <ve-ask> on a kit page (kit/render.mjs inlines this only when the page has one, after kit/reply.js).
+// An answer the reader gives counts toward Reply (N) and goes into the reply; a question left alone is listed as no answer, even with a default.
+{
+const R = window.veReply, asks = R ? R.$$("main fieldset.ask[data-ask]") : [];
+if (asks.length) {
+  const KEY = `ve-page-ask:${location.pathname}`;
+  const inputs = (a) => R.$$("input", a);
+  const read = (a) => { const ins = inputs(a); return ins[0]?.type === "checkbox" ? ins.filter((i) => i.checked).map((i) => i.value) : ins.find((i) => i.checked)?.value ?? null; };
+  const write = (a, v) => { for (const i of inputs(a)) i.checked = Array.isArray(v) ? v.includes(i.value) : i.value === v; };
+  const defaults = new Map(asks.map((a) => [a, read(a)]));
+  const clean = (s) => s.trim().replace(/\s+/g, " ");
+  const label = (a, v) => clean(inputs(a).find((i) => i.value === v)?.closest("label").querySelector(".opt-label").textContent ?? v);
+  const pick = (a, v = read(a)) => (Array.isArray(v) ? v.map((x) => label(a, x)).join(", ") || "none" : v == null ? "no answer" : label(a, v));
+  const q = (a) => clean(R.$(".ask-q", a).textContent);
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { /* storage can be off for file:// pages */ }
+  const answered = (a) => Object.hasOwn(done, a.dataset.ask);
+  // a saved answer whose options are gone (the page was revised) is dropped
+  for (const a of asks) if (answered(a)) { const v = done[a.dataset.ask]; if ([v].flat().every((x) => inputs(a).some((i) => i.value === x))) write(a, v); else delete done[a.dataset.ask]; }
+  const save = () => { try { if (Object.keys(done).length) localStorage.setItem(KEY, JSON.stringify(done)); else localStorage.removeItem(KEY); } catch { /* see above */ } };
+  const record = (a) => { done[a.dataset.ask] = read(a); save(); R.refresh(); };
+  for (const a of asks) {
+    a.addEventListener("change", () => record(a));
+    // a click, Space, or Enter on the option already selected is an answer too, though no change fires;
+    // where a change does follow, it records the final value
+    a.addEventListener("click", (e) => { if (e.target.matches("input")) record(a); });
+    a.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("input:checked")) record(a); });
+  }
+  const state = (a) => (answered(a) ? pick(a) : "no answer");
+  R.parts.push({
+    count: () => asks.filter(answered).length,
+    lines: () => asks.map((a) => `- ${a.dataset.ask} (${q(a)}): ${state(a)}`),
+    rows: () => R.h("section", { class: "r-sec" }, R.h("p", { class: "ve-label caps" }, `Questions · ${asks.filter(answered).length} of ${asks.length} answered`),
+      asks.map((a) => R.h("div", { class: "r-row" }, R.h("span", { class: "k" }, answered(a) ? "✓" : "·"), R.h("span", {}, state(a), R.h("small", {}, q(a))),
+        R.h("span", { class: "acts" }, R.h("button", { type: "button", onclick: () => { R.close(); a.scrollIntoView({ block: "center" }); (inputs(a).find((i) => i.checked) || inputs(a)[0]).focus({ preventScroll: true }); } }, answered(a) ? "Change" : "Answer"))))),
+    clear: () => { done = {}; save(); for (const a of asks) write(a, defaults.get(a)); },
+  });
+}
+}
+
+// One block scope, so the kit's names never clash with a page's own script.
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Linked highlighting: hovering any [data-ref], or focusing a prose term or button, lights every element that shares a ref.
+// Hover wins while it lasts; when it ends, the focused element's selection comes back.
+const linked = [...document.querySelectorAll('[data-ref]')], refs = (el) => el.dataset.ref.split(' ');
+let hovered = null, focused = null;
+const paint = () => {
+  const keys = (hovered || focused)?.dataset.ref.split(' ') ?? [];
+  for (const t of linked) t.classList.toggle('is-lit', refs(t).some((k) => keys.includes(k)));
+  for (const svg of document.querySelectorAll('svg')) svg.classList.toggle('has-lit', !!svg.querySelector('.is-lit'));
+};
+for (const el of linked) {
+  el.addEventListener('pointerenter', () => { hovered = el; paint(); });
+  el.addEventListener('pointerleave', () => { hovered = null; paint(); });
+  el.addEventListener('focus', () => { focused = el; paint(); });
+  el.addEventListener('blur', () => { focused = null; paint(); });
+}
+
+// Stepper / scene player. Range and Play are optional: a plain stepper needs only data-go buttons.
+for (const root of document.querySelectorAll('.ve-steps')) {
+  const parts = [...root.querySelectorAll('[data-s]')], caps = [...root.querySelectorAll('.ve-cap li')];
+  const range = root.querySelector('input[type=range]'), play = root.querySelector('[data-play]');
+  const n = caps.length; let i = 0, timer = null;
+  if (range) range.max = n - 1;
+  const show = (k) => {
+    i = Math.max(0, Math.min(n - 1, k));
+    root.classList.remove('is-still');
+    // data-s lists the steps a part takes part in: it appears at the first ("0" = from the start) and is .now on each.
+    for (const el of parts) { const s = el.dataset.s.trim().split(' ').map(Number); el.classList.toggle('on', s[0] <= i + 1); el.classList.toggle('now', s.includes(i + 1)); }
+    caps.forEach((c, j) => c.hidden = j !== i);
+    root.classList.toggle('is-full', i === n - 1);
+    root.dispatchEvent(new Event('ve:step'));
+    if (range) range.value = i;
+  };
+  const stop = () => { clearInterval(timer); timer = null; if (play) play.textContent = 'Play'; };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { stop(); show(i + +b.dataset.go); } });
+  range?.addEventListener('input', () => { stop(); show(+range.value); });
+  play?.addEventListener('click', () => {
+    if (timer) return stop();
+    if (i === n - 1) show(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => (i < n - 1 ? show(i + 1) : stop()), 3500);
+  });
+  show(n - 1); // open on the full picture; Play replays from step 1
+  root.classList.add('is-still'); // same task as show(), so the last token never starts until the reader steps
+  addEventListener('beforeprint', () => { show(n - 1); root.classList.add('is-still'); }); // print shows the end state
+}
+
+// Section nav: the link of the section in view gets aria-current, and .pos counts it.
+for (const nav of document.querySelectorAll('.ve-toc')) {
+  const links = [...nav.querySelectorAll('a[href^="#"]')], pos = nav.querySelector('.pos');
+  const targets = links.map((a) => {
+    const t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!t) throw new Error(`the section nav links to ${a.hash}, but no element has that id`);
+    return t;
+  });
+  // every section in the band, so scrolling back re-marks the one still there; the lowest one in the band wins
+  const seen = new Set();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+    const i = targets.findLastIndex((t) => seen.has(t));
+    if (i >= 0) {
+      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      if (pos) pos.textContent = `${i + 1} / ${links.length}`;
+      try { history.replaceState(null, '', links[i].hash); } catch {} // some browsers throw on file:// pages
+    }
+  }, { rootMargin: '-10% 0px -80% 0px' });
+  for (const t of targets) io.observe(t);
+}
+
+if (!still) {
+  // Flow dots: each path[data-flow] spawns a dot every data-every ms; the ratio of intervals is the real traffic split.
+  // Runs only while the figure is on screen and, inside a stepper, only on the full picture.
+  for (const svg of document.querySelectorAll('svg:has([data-flow])')) {
+    const layer = svg.querySelector('.ve-dots'), steps = svg.closest('.ve-steps');
+    const routes = [...svg.querySelectorAll('[data-flow]')].map((p) => ({ p, len: p.getTotalLength(), every: +p.dataset.every, next: 0 }));
+    let dots = [], visible = false, running = false;
+    const live = () => visible && (!steps || steps.classList.contains('is-full'));
+    const tick = (t) => {
+      if (!live()) { running = false; for (const d of dots) d.c.remove(); dots = []; return; }
+      for (const r of routes) if (t >= r.next) {
+        r.next = t + r.every;
+        const c = document.createElementNS(svg.namespaceURI, 'circle');
+        c.setAttribute('r', 4); c.setAttribute('class', r.p.dataset.flow); layer.append(c);
+        dots.push({ c, r, t0: t });
+      }
+      dots = dots.filter((d) => {
+        const s = (t - d.t0) * .3; // 300 units per second
+        if (s > d.r.len) { d.c.remove(); return false; }
+        const pt = d.r.p.getPointAtLength(s);
+        d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y);
+        return true;
+      });
+      requestAnimationFrame(tick);
+    };
+    const start = () => { if (!running && live()) { running = true; requestAnimationFrame(tick); } };
+    steps?.addEventListener('ve:step', start);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(svg);
+  }
+
+  // Entrance: each block rises in once; numbers count up and bars grow as it arrives.
+  // Without JS, in print, or under reduced motion, everything shows its final state.
+  document.documentElement.classList.add('js-motion');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target); e.target.classList.add('in');
+      for (const el of e.target.querySelectorAll('[data-count]')) {
+        const end = +el.dataset.count, dp = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / 900);
+          el.textContent = (end * (1 - (1 - k) ** 3)).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const el of document.querySelectorAll('main > *')) io.observe(el);
+}
+
+// reader replies (kit/reply.js, inlined before this); a page opened raw has none
+window.veReply?.page();
+
+// Last statement: kit/look.mjs reads this to tell that the whole script ran.
+document.documentElement.dataset.veKit = "ready";
+}
+</script>
+</body>
+</html>
