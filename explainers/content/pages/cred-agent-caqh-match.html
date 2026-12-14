@@ -360,7 +360,7 @@ svg .t-dim { fill: var(--text-dim); font-size: 14px; }
 svg .t-st { fill: var(--st, var(--accent)); font-weight: 600; }
 svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, monospace); }
 .ve-mini .t, .ve-mini .t-dim, .ve-mini .t-mono { font-size: 14px; }
-.meta, .sources p, .sources li, section p, section li { overflow-wrap: anywhere; }
+.meta, .sources p, .sources li, section p, section li, td { overflow-wrap: anywhere; }
 .ve-svg .band { fill: none; stroke-width: 6; stroke-linecap: butt; }
 .ve-svg .band-risk { stroke: var(--risk); stroke-dasharray: 3 3; }
 .ve-svg .band-warn { stroke: var(--warn); stroke-dasharray: 10 5; }
@@ -373,7 +373,6 @@ svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, 
 .ve-svg .rule-on { fill: none; stroke: var(--text); stroke-width: 1.75; }
 .ve-svg .rule-off { fill: none; stroke: var(--border-bright); stroke-width: 1.25; stroke-dasharray: 5 4; }
 .ve-svg .rule-hard { fill: none; stroke: var(--risk); stroke-width: 3; }
-.ve-svg .panel { fill: none; stroke: var(--border-bright); stroke-width: 1.25; }
 .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
 .compare > div { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); }
 .compare h3 { margin-top: var(--s-2); }
@@ -381,6 +380,9 @@ svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, 
 .note { padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); max-width: 65ch; }
 .notes { display: grid; gap: var(--s-4); }
 .meta .chip { white-space: normal; max-width: 100%; }
+.sum { padding: var(--s-3) var(--s-4); border-left: 3px solid var(--accent); font-family: var(--font-mono, monospace); font-size: 0.9rem; line-height: 1.7; max-width: 70ch; }
+.appendix { margin-top: var(--s-6); padding: var(--s-4); border: 1px solid var(--border-bright); border-radius: var(--r-2); }
+.appendix > summary { cursor: pointer; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -393,23 +395,23 @@ svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, 
   </defs>
 </svg>
 <nav class="ve-toc" aria-label="Sections"><div>
-<a href="#problem">Problem</a><a href="#demonstrated">Demonstrated</a><a href="#walkthrough">Walkthrough</a><a href="#design">Design</a><a href="#evidence">Evidence</a><a href="#proves">Proves</a><a href="#productize">Path</a><a href="#demo">Demo</a>
+<a href="#problem">Problem</a><a href="#words">Key terms</a><a href="#walkthrough">How it runs</a><a href="#scoring">Scoring</a><a href="#examples">Examples</a><a href="#design">Design</a><a href="#status">Status</a><a href="#next">Next steps</a>
 </div><span class="pos"></span></nav>
 <main>
 <header>
   <p class="meta"><a href="../">← All IBX explainers</a></p>
   <p class="eyebrow">POC 1 · Intake and Application Review · Cred Agent</p>
-  <h1>Cred Agent scores the application against CAQH, and <span class="num">a person</span> still decides</h1>
-  <p class="lead">A deterministic Apex engine compares what the practitioner submitted with what CAQH holds, field by field. Agentforce only collects the Case Number and writes a summary. <b>Any hard flag, missing score, or score under 90 routes the case to a Credentialing Specialist; the agent never approves.</b></p>
-  <p class="meta"><span class="chip warn">Built, not deployed in QA</span> <span class="chip info">Evidence E1: deployed and tested in June 2026; source in repo</span> <span class="chip">Internal draft</span> · checked 2026-11-08</p>
+  <h1>Cred Agent checks the application against CAQH in one click, and <span class="num">a person</span> still decides</h1>
+  <p class="lead">Cred Agent compares what the practitioner wrote on the application with what they attested in CAQH, field by field. It gives each section a recommendation and the whole file a score from 0 to 100. <b>A critical mismatch, missing CAQH data, or a score under 90 sends the file to a Credentialing Specialist. The agent never approves anything.</b></p>
+  <p class="meta"><span class="chip ok">Side panel live in QA for 3 pilot users · 14 Dec 2026</span> <span class="chip warn">Conversational agent waiting on Agentforce in QA</span> <span class="chip">Internal draft</span> · checked 2026-12-14</p>
 </header>
 
 <figure>
-  <div class="frame"><svg class="ve-svg" viewBox="0 0 960 340" aria-label="Routing overview. The specialist gives a Case Number to Cred Agent, which calls deterministic Apex to score the application. A hard flag, no score, or a score under 90 goes to human review. A clean score of 90 or more says data looks good, and a specialist still confirms. The agent has no path to approve." role="img" style="--ve-min: 823px">
+  <div class="frame"><svg class="ve-svg" viewBox="0 0 960 340" aria-label="Routing overview. The specialist starts a review from the Case. Cred Agent runs the steps, and fixed scoring rules produce the score. A critical mismatch, no score, or a score under 90 goes to Credentialing Specialist review. A clean score of 90 or more says data looks good, and a specialist still confirms. There is no path to approval." role="img" style="--ve-min: 823px">
     <path class="ve-e" d="M170 170 H220"/>
     <text class="ve-el" x="195" y="160">asks</text>
     <path class="ve-e" d="M370 170 H420"/>
-    <text class="ve-el" x="395" y="160">calls</text>
+    <text class="ve-el" x="395" y="160">asks</text>
     <path class="ve-e" d="M580 170 H630"/>
     <text class="ve-el" x="605" y="160">score</text>
     <path class="ve-e is-hot" d="M695 140 V70 H775"/>
@@ -419,27 +421,27 @@ svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, 
     <path class="ve-e is-async" d="M295 200 V290 H410"/>
     <text class="ve-x" x="355" y="296">✕</text>
 
-    <g class="ve-n"><rect class="sh" x="20" y="140" width="150" height="60" rx="6"/><text x="95" y="162">Case Number</text><text class="sub" x="95" y="184">from specialist</text></g>
-    <g class="ve-n"><rect class="sh" x="220" y="140" width="150" height="60" rx="6"/><text x="295" y="162">Cred Agent</text><text class="sub" x="295" y="184">Agentforce</text></g>
-    <g class="ve-n"><rect class="sh" x="420" y="140" width="160" height="60" rx="6"/><text x="500" y="162">Apex score</text><text class="sub" x="500" y="184">deterministic</text></g>
+    <g class="ve-n"><rect class="sh" x="20" y="140" width="150" height="60" rx="6"/><text x="95" y="162">App Review Case</text><text class="sub" x="95" y="184">one click</text></g>
+    <g class="ve-n"><rect class="sh" x="220" y="140" width="150" height="60" rx="6"/><text x="295" y="162">Cred Agent</text><text class="sub" x="295" y="184">runs the steps</text></g>
+    <g class="ve-n"><rect class="sh" x="420" y="140" width="160" height="60" rx="6"/><text x="500" y="162">Scoring rules</text><text class="sub" x="500" y="184">repeatable</text></g>
     <g class="ve-n"><rect class="sh" x="630" y="140" width="130" height="60" rx="6"/><text x="695" y="162">Route</text><text class="sub" x="695" y="184">flag · score</text></g>
-    <g class="ve-n is-key"><rect class="sh" x="775" y="40" width="180" height="60" rx="6"/><text x="865" y="62">Human review</text><text class="sub" x="865" y="84">specialist decides</text></g>
-    <g class="ve-n"><rect class="sh" x="775" y="240" width="180" height="60" rx="6"/><text x="865" y="262">Looks good</text><text class="sub" x="865" y="284">specialist confirms</text></g>
+    <g class="ve-n is-key"><rect class="sh" x="775" y="40" width="180" height="60" rx="6"/><text x="865" y="62">Specialist review</text><text class="sub" x="865" y="84">a person decides</text></g>
+    <g class="ve-n"><rect class="sh" x="775" y="240" width="180" height="60" rx="6"/><text x="865" y="262">Data looks good</text><text class="sub" x="865" y="284">specialist confirms</text></g>
     <g class="ve-n is-gone"><rect class="sh" x="410" y="262" width="180" height="56" rx="6"/><text x="500" y="284">Approve</text><text class="sub" x="500" y="304">never, by design</text></g>
   </svg></div>
-  <figcaption><span class="fig-n">Fig. 1</span>Every path ends with a Credentialing Specialist; the language model fills one slot and has no route to approval.</figcaption>
+  <figcaption><span class="fig-n">Fig. 1</span>Every path ends with a Credentialing Specialist. The score comes from fixed rules, and nothing can approve the file automatically.</figcaption>
 </figure>
 
 <div class="kpis">
-  <div class="kpi"><span class="ve-label">Human-review line</span><span class="val"><span data-count="90">90</span><span class="unit">score</span></span><small>below 90, or any hard flag, is routed</small></div>
-  <div class="kpi"><span class="ve-label">Active match rules</span><span class="val"><span data-count="5">5</span><span class="unit">of 11</span></span><small>rule rows in Custom Metadata</small></div>
-  <div class="kpi"><span class="ve-label">June panel tests</span><span class="val"><span data-count="48">48</span><span class="unit">of 48</span></span><small>passed, 12 Jun 2026</small></div>
-  <div class="kpi"><span class="ve-label">QA non-test Apex</span><span class="val">6.03<span class="unit">M chars</span></span><small>over the 6,000,000 limit · 19 Oct</small></div>
+  <div class="kpi"><span class="ve-label">Specialist-review line</span><span class="val"><span data-count="90">90</span><span class="unit">score</span></span><small>below 90, or any critical mismatch</small></div>
+  <div class="kpi"><span class="ve-label">Fields compared today</span><span class="val"><span data-count="5">5</span><span class="unit">of 11</span></span><small>6 more set up, switched off</small></div>
+  <div class="kpi"><span class="ve-label">Pilot users in QA</span><span class="val"><span data-count="3">3</span><span class="unit">users</span></span><small>since 14 Dec 2026</small></div>
+  <div class="kpi"><span class="ve-label">Reviews saved in QA</span><span class="val"><span data-count="2">2</span><span class="unit">runs</span></span><small>14 Dec 2026, 3 sections each</small></div>
 </div>
 
 <section id="problem" data-step="problem">
   <p class="ve-label caps">1 · Business problem</p>
-  <h2>The same CAQH comparison is done by eye three times</h2>
+  <h2>Three teams compare the same CAQH facts by eye</h2>
   <figure>
     <div class="frame"><svg class="ve-svg" viewBox="0 0 960 250" aria-label="Application Review compares the application with CAQH by eye. PSV compares again. QC re-checks when it samples the file. A difference found late sends the case back to Application Review, and the loop restarts." role="img" style="--ve-min: 823px">
       <path class="ve-e" d="M240 100 H390"/>
@@ -454,60 +456,83 @@ svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, 
       <g class="ve-n"><rect class="sh" x="720" y="70" width="180" height="60" rx="6"/><text x="810" y="92">QC</text><text class="sub" x="810" y="114">CAQH by eye</text></g>
       <text class="ve-tag" x="480" y="36" text-anchor="middle">one comparison · three times</text>
     </svg></div>
-    <figcaption><span class="fig-n">Fig. 2</span>Each box performs the same CAQH comparison by eye, and a late difference restarts the loop.</figcaption>
+    <figcaption><span class="fig-n">Fig. 2</span>Each box does the same CAQH comparison by eye, and a late difference restarts the loop.</figcaption>
   </figure>
-  <p>A Credentialing Specialist in Application Review opens CAQH in another window and compares it with the application field by field. PSV repeats the comparison. QC repeats it again when it samples the file.</p>
-  <p>A difference found late sends the case back to Application Review. The cost is re-checking and waiting, not new information.</p>
+  <p>A Credentialing Specialist in Application Review opens CAQH in another window and compares it with the application, one field at a time. PSV (Primary Source Verification, the team that confirms credentials with the issuing board) repeats the comparison. QC repeats it again when it samples the file.</p>
+  <p>Small wording differences take judgement: is “Univ. of Pennsylvania” the same school as “University of Pennsylvania”? Big differences, like a 6-digit license number on the application and a 9-digit one in CAQH, are easy to miss on a busy day. Nobody writes down what they compared, so the next team starts again.</p>
   <details>
     <summary>Where this comes from</summary>
     <p>The flow optimization plan lists CAQH cross-document comparison as friction F-1, repeated three times across Application Review, PSV and QC (<code>requirements/AgenticAI/InitialCred_Recred_FlowOptimization_Plan.md</code> lines 19–20 and 76).</p>
   </details>
 </section>
 
-<section id="demonstrated" data-step="demonstrated">
-  <p class="ve-label caps">2 · What was demonstrated</p>
-  <h2>June proved the engine, the audit trail and the agent in QA</h2>
-  <p>In June 2026 the side panel, scoring engine, audit objects and Agentforce employee agent ran in QA. A specialist could ask the agent to check a Case and see section scores, findings and a routing recommendation.</p>
+<section id="words" data-step="words">
+  <p class="ve-label caps">2 · Key terms</p>
+  <h2>Eight terms explain the whole design</h2>
+  <p>The rest of this page uses these words in exactly this sense.</p>
   <div class="ve-table"><table>
-    <caption>Only the rows marked Running were working code in QA</caption>
-    <thead><tr><th scope="col">Part</th><th scope="col">State in June 2026</th><th scope="col">Note</th></tr></thead>
+    <caption>Business terms used on this page</caption>
+    <thead><tr><th scope="col">Term</th><th scope="col">What it means here</th><th scope="col">Everyday example</th></tr></thead>
     <tbody>
-      <tr><td>Case side panel</td><td><span class="chip ok">Running</span></td><td>Section scores, findings, routing recommendation</td></tr>
-      <tr><td>Scoring engine and 5 active rules</td><td><span class="chip ok">Running</span></td><td>Deterministic Apex</td></tr>
-      <tr><td>Audit rows</td><td><span class="chip ok">Running</span></td><td>One per run, one per section</td></tr>
-      <tr><td>Agentforce agent with NPPES check</td><td><span class="chip ok">Running</span></td><td>Employee agent</td></tr>
-      <tr><td>Showcase CAQH column</td><td><span class="chip warn">Simulated</span></td><td>QA CAQH returned no profiles in October</td></tr>
-      <tr><td>DEA, malpractice and license-expiry checks</td><td><span class="chip risk">Absent</span></td><td>6 rules are inactive</td></tr>
-      <tr><td>Approval</td><td><span class="chip risk">Never</span></td><td>By design</td></tr>
-      <tr><td>Time saving</td><td><span class="chip warn">Not measured</span></td><td>—</td></tr>
+      <tr><td><b>CAQH ProView</b></td><td>The industry database where practitioners keep their credentials and attest that they are true. Cred Agent treats it as the reference.</td><td>Dr. A updates her license in CAQH once, and every health plan can read it.</td></tr>
+      <tr><td><b>CAQH authorization</b></td><td>The practitioner’s permission for IBX to read their CAQH profile. Without it, CAQH sends nothing.</td><td>“Provider has not given authorization” means no data, so there’s no score.</td></tr>
+      <tr><td><b>NPI and NPPES</b></td><td>The NPI is the 10-digit federal ID every US practitioner has. NPPES is the federal registry that issues it. Cred Agent checks that the NPI exists and the name matches.</td><td>NPI belongs to “Jane Smith” in the registry, and the application says Jane Smith.</td></tr>
+      <tr><td><b>Taxonomy code</b></td><td>A standard 10-character code for a specialty. It decides where the practitioner sits in the network, so a mismatch is critical.</td><td><code>208000000X</code> is Pediatrics. <code>207L00000X</code> is Anesthesiology.</td></tr>
+      <tr><td><b>Match score</b></td><td>How closely the application agrees with CAQH, from 0 to 100. It is worked out per field, per section and for the whole file.</td><td>96.6 means nearly everything agrees.</td></tr>
+      <tr><td><b>Critical mismatch</b> (hard flag)</td><td>A difference serious enough that a person must look, whatever the score.</td><td>License number 566922 on the application, 896914808 in CAQH.</td></tr>
+      <tr><td><b>Specialist review</b></td><td>The file goes to a Credentialing Specialist with the reasons attached. It is never called an approval.</td><td>“Credentialing Specialist review required. This is not an approval.”</td></tr>
+      <tr><td><b>Audit record</b></td><td>The saved result of one review: what was compared, both values, the points and the reason.</td><td>Compliance can see in March exactly why a December file was flagged.</td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section id="walkthrough" data-step="walkthrough">
-  <p class="ve-label caps">3 · Guided walkthrough</p>
-  <h2>Six stages turn a Case Number into a routed recommendation</h2>
+  <p class="ve-label caps">3 · How a review runs</p>
+  <h2>Six steps turn a Case into a scored recommendation</h2>
   <figure class="ve-steps">
-    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 843px; --max: 1278px" viewBox="0 0 983 216" role="img" aria-label="The agent takes a Case Number. Apex assembles the application and calls the existing CAQH Integration Procedure. Metadata paths pair each field with its CAQH field. Apex scores the pairs. The NPI check runs against NPPES. Decision rows are written and the case is routed."><g><path class="ve-e" data-s="2" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="2" x="218" y="39">Case No.</text></g><g><path class="ve-e" data-s="2" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="2" x="482" y="39">calls</text></g><g><path class="ve-e" data-s="3" pathLength="1" d="M684 48H808"/><text class="ve-el" data-s="3" x="746" y="39">CAQH data</text></g><g><path class="ve-e is-hot" data-s="4" pathLength="1" d="M878 80V136"/><text class="ve-el r" data-s="4" x="886" y="113">field pairs</text></g><g><path class="ve-e" data-s="5" pathLength="1" d="M808 168H684"/><text class="ve-el" data-s="5" x="746" y="159">then</text></g><g><path class="ve-e" data-s="6" pathLength="1" d="M544 168H420"/><text class="ve-el" data-s="6" x="482" y="159">shown</text></g><g><path class="ve-e" data-s="6" pathLength="1" d="M280 168H156"/><text class="ve-el" data-s="6" x="218" y="159">recommends</text></g><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M684 48H808')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M878 80V136')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M808 168H684')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M544 168H420')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M280 168H156')"/><g class="ve-n" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case Number</text><text class="sub" x="70" y="46">agent slot-fill</text></g><g class="ve-n" data-s="2" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Assemble</text><text class="sub" x="70" y="46">Apex</text></g><g class="ve-n" data-s="2" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">CAQH</text><text class="sub" x="70" y="46">existing IP</text></g><g class="ve-n" data-s="3" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Gather</text><text class="sub" x="70" y="46">metadata paths</text></g><g class="ve-n is-key" data-s="4" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Score</text><text class="sub" x="70" y="46">Apex · weights</text></g><g class="ve-n" data-s="5" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">NPI check</text><text class="sub" x="70" y="46">NPPES</text></g><g class="ve-n" data-s="6" transform="translate(280 136)"><path class="sh" d="M0 8V56A70 8 0 0 0 140 56V8"/><ellipse class="sh lid" cx="70" cy="8" rx="70" ry="8"/><text x="70" y="31">Persist</text><text class="sub" x="70" y="52">audit rows</text></g><g class="ve-n" data-s="6" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Route</text><text class="sub" x="70" y="46">human or good</text></g></svg></div>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 827px; --max: 1253px" viewBox="0 0 964 216" role="img" aria-label="The specialist starts a review on the Case. Cred Agent gathers the application and fetches the CAQH profile. Each application field is paired with its CAQH field. The pairs are scored by fixed rules. The NPI is checked against the federal registry. The result is saved as an audit record and the file is routed."><g><path class="ve-e" data-s="2" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="2" x="218" y="39">gathers</text></g><g><path class="ve-e" data-s="2" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="2" x="482" y="39">fetches</text></g><g><path class="ve-e" data-s="3" pathLength="1" d="M684 48H808"/><text class="ve-el" data-s="3" x="746" y="39">pairs</text></g><g><path class="ve-e is-hot" data-s="4" pathLength="1" d="M878 80V136"/><text class="ve-el r" data-s="4" x="886" y="113">scores</text></g><g><path class="ve-e" data-s="5" pathLength="1" d="M808 168H684"/><text class="ve-el" data-s="5" x="746" y="159">then</text></g><g><path class="ve-e" data-s="6" pathLength="1" d="M544 168H420"/><text class="ve-el" data-s="6" x="482" y="159">saves</text></g><g><path class="ve-e" data-s="6" pathLength="1" d="M280 168H156"/><text class="ve-el" data-s="6" x="218" y="159">routes</text></g><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M684 48H808')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M878 80V136')"/><circle class="ve-tok" data-s="5" r="5" style="offset-path: path('M808 168H684')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M544 168H420')"/><circle class="ve-tok" data-s="6" r="5" style="offset-path: path('M280 168H156')"/><g class="ve-n" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Case</text><text class="sub" x="70" y="46">one click</text></g><g class="ve-n" data-s="2" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Application</text><text class="sub" x="70" y="46">from the Case</text></g><g class="ve-n" data-s="2" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">CAQH</text><text class="sub" x="70" y="46">attested data</text></g><g class="ve-n" data-s="3" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Line up</text><text class="sub" x="70" y="46">field by field</text></g><g class="ve-n is-key" data-s="4" transform="translate(808 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Score</text><text class="sub" x="70" y="46">fixed rules</text></g><g class="ve-n" data-s="5" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">NPI check</text><text class="sub" x="70" y="46">NPPES</text></g><g class="ve-n" data-s="6" transform="translate(280 136)"><path class="sh" d="M0 8V56A70 8 0 0 0 140 56V8"/><ellipse class="sh lid" cx="70" cy="8" rx="70" ry="8"/><text x="70" y="31">Save</text><text class="sub" x="70" y="52">audit record</text></g><g class="ve-n" data-s="6" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Route</text><text class="sub" x="70" y="46">review or good</text></g></svg></div>
     <div class="ve-player">
       <ol class="ve-cap">
-        <li data-n="1/6"><b>Ask.</b> The specialist gives the agent a Case Number. The agent only fills that slot.</li>
-        <li data-n="2/6"><b>Assemble.</b> Apex builds one application record from the Case and calls the existing CAQH Integration Procedure.</li>
-        <li data-n="3/6"><b>Gather.</b> Custom Metadata paths pair each application field with its CAQH field.</li>
-        <li data-n="4/6"><b>Score.</b> Apex normalizes, fuzzy-matches and weights each pair, then applies hard-fail rules.</li>
-        <li data-n="5/6"><b>Check NPI.</b> The existing NPI validation runs against NPPES and is shown alongside.</li>
-        <li data-n="6/6"><b>Persist and route.</b> One decision row and one row per section are written. Hard flag, no score, or under 90 means human review.</li>
+        <li data-n="1/6"><b>Start.</b> The specialist presses <b>Run Cred Agent</b> on the App Review Case, or asks the agent about a Case number.</li>
+        <li data-n="2/6"><b>Gather and fetch.</b> Cred Agent reads the application from the Case: licenses, specialty, education, NPI and CAQH ID. Then it fetches the practitioner’s CAQH profile.</li>
+        <li data-n="3/6"><b>Line up.</b> Each application field is paired with the matching CAQH field, for example license number with license number.</li>
+        <li data-n="4/6"><b>Score.</b> Fixed rules compare each pair and award points. Critical fields can raise a hard flag.</li>
+        <li data-n="5/6"><b>Check the NPI.</b> The NPI and name are checked against NPPES, the federal registry.</li>
+        <li data-n="6/6"><b>Save and route.</b> The result is saved as an audit record. A critical mismatch, no score, or a score under 90 means specialist review.</li>
       </ol>
       <button data-go="-1" aria-label="Previous step">‹</button>
       <button data-play aria-label="Play">▶</button>
       <input type="range" aria-label="Step">
       <button data-go="1" aria-label="Next step">›</button>
     </div>
-    <figcaption><span class="fig-n">Fig. 3</span>The agent starts the run; every number comes from the Apex Score stage.</figcaption>
+    <figcaption><span class="fig-n">Fig. 3</span>Cred Agent runs the steps, but every number comes from the Score step.</figcaption>
   </figure>
+  <p>When the Case is opened again, the panel shows the last saved review, so nobody needs to run it twice. If CAQH sends nothing, Cred Agent stops at step 2, produces no score, and says why.</p>
+</section>
 
+<section id="scoring" data-step="scoring">
+  <p class="ve-label caps">4 · How the score works</p>
+  <h2>Each field earns points, and the points roll up like a report card</h2>
+  <p>Each field gets a grade, fields roll up into a section grade, and sections roll up into one overall grade. A weight says how much each item counts. For example, the license number counts twice as much as the license state.</p>
+  <div class="ve-table"><table>
+    <caption>How each kind of field is compared, with examples checked against the rules</caption>
+    <thead><tr><th scope="col">Kind of field</th><th scope="col">Rule</th><th scope="col">Example</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><td>License or DEA number</td><td>Must be the same once spaces, dashes and capitals are ignored</td><td><code>MD-045122</code> vs <code>md045122</code></td><td><span class="chip ok">Matched · 100</span></td></tr>
+      <tr><td>State or taxonomy code</td><td>Must be exactly the same</td><td><code>207L00000X</code> vs <code>207K00000X</code></td><td><span class="chip risk">Differs · 0</span></td></tr>
+      <tr><td>Names and wording</td><td>Common short forms are expanded (Univ, St, Med, Ctr, Hosp). Then: at least 92% alike is a match, 80–91% is close, and below 80% differs</td><td>“Univ. of Pennsylvania” vs “University of Pennsylvania”</td><td><span class="chip ok">Matched · 100</span></td></tr>
+      <tr><td></td><td></td><td>“Pediatrics” vs “Pediatric” (90% alike)</td><td><span class="chip warn">Close · 70</span></td></tr>
+      <tr><td></td><td></td><td>“Family Medicine” vs “Family Practice” (60% alike)</td><td><span class="chip risk">Differs · 0</span></td></tr>
+      <tr><td>Dates</td><td>Same day matches, and within 1 day is close</td><td>30 Jun 2027 vs 1 Jul 2027</td><td><span class="chip warn">Close · 70</span></td></tr>
+      <tr><td>Only one side has a value</td><td>Missing on the application scores 0. Missing in CAQH gets partial credit, because nothing contradicts it.</td><td>Degree on the application, none in CAQH</td><td><span class="chip warn">Not in CAQH · 30</span></td></tr>
+    </tbody>
+  </table></div>
   <figure>
-    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 190" aria-label="Score scale from 0 to 100. Under 60 is missing information. 60 to 89 is review. 90 or more with no hard flag is data looks good. A hard flag routes the case whatever the score." role="img" style="--ve-min: 823px">
+    <svg class="ve-bars" viewBox="0 0 240 136" role="img" aria-label="Section weights: State license 20, DEA 15 and Malpractice insurance 15 (both switched off today), Specialty 12, Education 12."><text y="12">License</text><rect class="hot" x="84" y="5" width="100" height="14" rx="2"/><text x="192" y="12">20</text><text y="40">DEA</text><rect x="84" y="33" width="75" height="14" rx="2"/><text x="167" y="40">15</text><text y="68">Insurance</text><rect x="84" y="61" width="75" height="14" rx="2"/><text x="167" y="68">15</text><text y="96">Specialty</text><rect x="84" y="89" width="60" height="14" rx="2"/><text x="152" y="96">12</text><text y="124">Education</text><rect x="84" y="117" width="60" height="14" rx="2"/><text x="152" y="124">12</text></svg>
+    <figcaption><span class="fig-n">Fig. 4</span>Section weights. The license counts most. DEA and malpractice insurance are switched off today and count once their data is loaded.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 190" aria-label="Score scale from 0 to 100. Under 60 is missing information. 60 to 89 is review. 90 or more with no critical mismatch is data looks good. A critical mismatch routes the file whatever the score." role="img" style="--ve-min: 823px">
       <path class="band band-risk" d="M60 110 H564"/>
       <path class="band band-warn" d="M564 110 H816"/>
       <path class="band band-ok" d="M816 110 H900"/>
@@ -521,48 +546,78 @@ svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, 
       <text class="t" x="574" y="94">60–89 · review</text>
       <text class="t" x="900" y="44" text-anchor="end">≥ 90 · data looks good</text>
       <path class="ann" d="M860 50 V100"/>
-      <text class="t-dim" x="60" y="178">A hard flag, an inactive identifier, or no CAQH data overrides the scale: routed to a specialist.</text>
+      <text class="t-dim" x="60" y="178">A critical mismatch, or no CAQH data, overrides the scale and goes to a specialist.</text>
     </svg></div>
-    <figcaption><span class="fig-n">Fig. 4</span>Only a clean score of 90 or more avoids routing, and even then a specialist confirms.</figcaption>
+    <figcaption><span class="fig-n">Fig. 5</span>The same lines apply to each section and to the whole file. Only a clean 90 or more avoids specialist review.</figcaption>
   </figure>
+  <p>Two fields are critical today: the <b>license number</b> and the <b>taxonomy code</b>. If either differs, or is in CAQH but missing on the application, the section is marked “Missing information”, whatever its score.</p>
+</section>
 
+<section id="examples" data-step="examples">
+  <p class="ve-label caps">5 · Worked examples</p>
+  <h2>Four files show what the specialist sees and why</h2>
   <div class="cases">
-    <div class="case" data-st="ok"><span class="chip ok">Looks good</span><h3>Score 90+, no flag</h3>
-      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Score 90 or more and no hard flag: result is data looks good, and a specialist still confirms." role="img">
-        <text class="t-dim" x="8" y="22">score</text><text class="t-mono" x="8" y="42">≥ 90 · no hard flag</text>
-        <text class="t t-st" x="8" y="80">“Data looks good”</text><text class="t-dim" x="8" y="108">specialist confirms</text></svg></div>
-    <div class="case" data-st="warn"><span class="chip warn">Low score</span><h3>Score under 90</h3>
-      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Score under 90: 60 to 89 is review, under 60 is missing information. Routed to a specialist." role="img">
-        <text class="t-mono" x="8" y="26">60–89 · review</text><text class="t-mono" x="8" y="50">&lt; 60 · missing info</text>
-        <text class="t t-st" x="8" y="90">→ routed to specialist</text></svg></div>
-    <div class="case" data-st="risk"><span class="chip risk">Hard flag</span><h3>Mismatch on a key field</h3>
-      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="License number or taxonomy code mismatches CAQH: routed whatever the score." role="img">
-        <text class="t-mono" x="8" y="26">license no. <tspan class="t-st">≠</tspan> CAQH</text><text class="t-mono" x="8" y="50">taxonomy <tspan class="t-st">≠</tspan> CAQH</text>
-        <text class="t t-st" x="8" y="90">→ routed, any score</text></svg></div>
-    <div class="case" data-st="risk"><span class="chip risk">No score</span><h3>Inactive identifier</h3>
-      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="CAQH flags the id inactive and returns no profile: no score, routed." role="img">
-        <text class="t-mono" x="8" y="26">CAQH id: <tspan class="t-st">inactive</tspan></text><text class="t-mono" x="8" y="50">profile: none</text>
-        <text class="t t-st" x="8" y="90">→ no score · routed</text></svg></div>
-    <div class="case" data-st="risk"><span class="chip risk">No score</span><h3>CAQH unavailable</h3>
-      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Empty or error response from CAQH: the panel says CAQH returned no data and manual review may be required. No score, routed." role="img">
-        <text class="t-mono" x="8" y="26">empty or error</text><text class="t-dim" x="8" y="50">“CAQH returned no data;</text><text class="t-dim" x="8" y="70">manual review may be</text><text class="t-dim" x="8" y="90">required.”</text>
-        <text class="t t-st" x="8" y="118">→ no score · routed</text></svg></div>
+    <div class="case" data-st="ok"><span class="chip ok">Data looks good</span><h3>A · Clean file, one wording gap</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Example A, illustrative: everything matches except Pediatrics vs Pediatric. Overall 96.6, no critical mismatch, no specialist review needed." role="img">
+        <text class="t-mono" x="8" y="24">license ✓  taxonomy ✓</text><text class="t-mono" x="8" y="46">Pediatrics ≈ Pediatric</text>
+        <text class="t t-st" x="8" y="84">overall 96.6</text><text class="t-dim" x="8" y="108">one item to glance at</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">Specialist review</span><h3>B · Wrong profile linked</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Example B, the real QA run on 14 December 2026: license number, state, taxonomy, specialty and degree all differ. Overall 0 with two critical mismatches. Routed to a specialist." role="img">
+        <text class="t-mono" x="8" y="24">license <tspan class="t-st">≠</tspan>  state <tspan class="t-st">≠</tspan></text><text class="t-mono" x="8" y="46">taxonomy <tspan class="t-st">≠</tspan>  degree <tspan class="t-st">≠</tspan></text>
+        <text class="t t-st" x="8" y="84">overall 0 · 2 flags</text><text class="t-dim" x="8" y="108">real QA run, 14 Dec</text></svg></div>
+    <div class="case" data-st="risk"><span class="chip risk">No score</span><h3>C · CAQH not authorized</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Example C, illustrative: the practitioner has not authorized IBX in CAQH. No profile, no score. Routed with a next step." role="img">
+        <text class="t-mono" x="8" y="24">CAQH: not authorized</text><text class="t-mono" x="8" y="46">NPI check: still runs</text>
+        <text class="t t-st" x="8" y="84">no score · routed</text><text class="t-dim" x="8" y="108">ask to authorize, re-run</text></svg></div>
+    <div class="case" data-st="warn"><span class="chip warn">Once switched on</span><h3>D · Expired license</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Example D, illustrative and future: a license that expired on 31 October 2026 will raise a critical mismatch once the expiry rule is switched on." role="img">
+        <text class="t-mono" x="8" y="24">expired 31 Oct 2026</text><text class="t-mono" x="8" y="46">rule: switched off today</text>
+        <text class="t t-st" x="8" y="84">future: critical</text><text class="t-dim" x="8" y="108">needs expiry data loaded</text></svg></div>
   </div>
-  <p>Three of five paths end with a specialist and no score. Score ranges in these cards are illustrative ranges, not QA results.</p>
+
+  <h3>Example A, step by step (illustrative)</h3>
+  <p>Dr. A applies as a pediatrician in Pennsylvania. CAQH holds the same license and taxonomy code. Only the specialty wording differs.</p>
+  <div class="ve-table"><table>
+    <caption>Illustrative file: how the 96.6 is built</caption>
+    <thead><tr><th scope="col">Section (weight)</th><th scope="col">Field (weight)</th><th scope="col">Application</th><th scope="col">CAQH</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><td>License (20)</td><td>License number (30)</td><td><code>MD045122</code></td><td><code>MD-045122</code></td><td><span class="chip ok">Matched · 100</span></td></tr>
+      <tr><td>License (20)</td><td>License state (15)</td><td>PA</td><td>PA</td><td><span class="chip ok">Matched · 100</span></td></tr>
+      <tr><td>Specialty (12)</td><td>Taxonomy code (50)</td><td><code>208000000X</code></td><td><code>208000000X</code></td><td><span class="chip ok">Matched · 100</span></td></tr>
+      <tr><td>Specialty (12)</td><td>Specialty name (35)</td><td>Pediatrics</td><td>Pediatric</td><td><span class="chip warn">Close · 70</span></td></tr>
+      <tr><td>Education (12)</td><td>Degree (35)</td><td>Doctor of Medicine</td><td>Doctor of Medicine</td><td><span class="chip ok">Matched · 100</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="sum">License    = (100×30 + 100×15) ÷ 45 = 100 → data looks good<br>Specialty  = (100×50 + 70×35) ÷ 85 = 87.6 → review<br>Education  = 100 → data looks good<br>Overall    = (100×20 + 87.6×12 + 100×12) ÷ 44 = 96.6</p>
+  <p>Overall 96.6 with no critical mismatch, so no specialist review is required. The specialist glances at the Specialty section, agrees the two names mean the same thing, and marks it reviewed. That’s one check instead of twelve.</p>
+
+  <h3>Example B, the real QA run (Case 00312293, 14 Dec 2026)</h3>
+  <div class="ve-table"><table>
+    <caption>Values and reasons as saved in the QA audit record</caption>
+    <thead><tr><th scope="col">Field</th><th scope="col">Application</th><th scope="col">CAQH</th><th scope="col">Reason saved</th></tr></thead>
+    <tbody>
+      <tr><td>License number</td><td><code>566922</code></td><td><code>896914808</code></td><td><span class="chip risk">Critical</span> Identifiers differ.</td></tr>
+      <tr><td>License state</td><td>PA</td><td>NY</td><td>Codes differ.</td></tr>
+      <tr><td>Taxonomy code</td><td><code>207L00000X</code></td><td><code>207K00000X</code></td><td><span class="chip risk">Critical</span> Codes differ.</td></tr>
+      <tr><td>Specialty name</td><td>Anesthesiology Physician</td><td>Allergy &amp; Immunology</td><td>Values differ (17% alike).</td></tr>
+      <tr><td>Degree</td><td>Fellowship</td><td>Bachelor of Medicine (MB)</td><td>Values differ (17% alike).</td></tr>
+    </tbody>
+  </table></div>
+  <p>Everything differs, so the score is 0 and two critical mismatches route the file to a specialist. In real work, this pattern usually means the wrong CAQH ID is linked to the application. Here it’s because the QA test CAQH profile belongs to a different test practitioner. The specialist sees the cause at once, without opening CAQH.</p>
 </section>
 
 <section id="design" data-step="design">
-  <p class="ve-label caps">4 · Salesforce solution design</p>
-  <h2>Agentforce orchestrates; Apex decides the score</h2>
+  <p class="ve-label caps">6 · Solution design</p>
+  <h2>Fixed rules decide the score, and the agent only runs the steps and explains</h2>
   <figure>
-    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 360" aria-label="The Credentialing Specialist gives a Case Number to Cred Agent. The agent calls four Apex actions in order: Assemble, which reuses the CAQH Integration Procedure; Score, with rule metadata; the existing NPI check against NPPES; and Persist, which writes audit objects and recommends human review or looks good. The agent also writes a plain summary. Only Score produces numbers." role="img" style="--ve-min: 823px">
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 360" aria-label="The Credentialing Specialist starts a review with Cred Agent. The agent runs four steps in order: gather the application, which reuses the existing CAQH connection; score, using the rulebook; check the NPI against NPPES; and save the audit record, which routes to specialist review or data looks good. The agent also writes a plain summary. Only the score step produces numbers." role="img" style="--ve-min: 823px">
       <path class="ve-e" d="M150 180 H220"/>
       <text class="ve-el" x="185" y="170">asks</text>
       <path class="ve-e" d="M390 180 H430 V48 H470"/>
       <path class="ve-e is-hot" d="M390 180 H430 V128 H470"/>
       <path class="ve-e" d="M390 180 H430 V208 H470"/>
       <path class="ve-e" d="M390 180 H430 V288 H470"/>
-      <text class="ve-el l" x="424" y="100">calls</text>
+      <text class="ve-el l" x="424" y="100">runs</text>
       <path class="ve-e" d="M305 210 V280"/>
       <text class="ve-el r" x="313" y="250">writes</text>
       <path class="ve-e" d="M660 48 H720"/>
@@ -573,145 +628,133 @@ svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, 
       <text class="ve-el" x="690" y="278">routes</text>
 
       <g class="ve-n"><rect class="sh" x="10" y="150" width="140" height="60" rx="6"/><text x="80" y="172">Credentialing</text><text x="80" y="192">Specialist</text></g>
-      <g class="ve-n"><rect class="sh" x="220" y="150" width="170" height="60" rx="6"/><text x="305" y="172">Cred Agent</text><text class="sub" x="305" y="194">Agentforce</text></g>
-      <g class="ve-n"><rect class="sh" x="220" y="280" width="170" height="56" rx="6"/><text x="305" y="302">Plain summary</text><text class="sub" x="305" y="322">no numbers</text></g>
-      <g class="ve-n"><rect class="sh" x="470" y="20" width="190" height="56" rx="6"/><text x="565" y="42">Assemble</text><text class="sub" x="565" y="62">Apex</text></g>
-      <g class="ve-n is-key"><rect class="sh" x="470" y="100" width="190" height="56" rx="6"/><text x="565" y="122">Score</text><text class="sub" x="565" y="142">Apex + rule metadata</text></g>
-      <g class="ve-n"><rect class="sh" x="470" y="180" width="190" height="56" rx="6"/><text x="565" y="202">NPI check</text><text class="sub" x="565" y="222">existing Apex</text></g>
-      <g class="ve-n"><rect class="sh" x="470" y="260" width="190" height="56" rx="6"/><text x="565" y="282">Persist</text><text class="sub" x="565" y="302">audit objects</text></g>
-      <g class="ve-n"><rect class="sh" x="720" y="20" width="220" height="56" rx="6"/><text x="830" y="42">CAQH Integration</text><text class="sub" x="830" y="62">Procedure · reused</text></g>
-      <g class="ve-n"><rect class="sh" x="720" y="180" width="220" height="56" rx="6"/><text x="830" y="202">NPPES</text><text class="sub" x="830" y="222">external · reused</text></g>
-      <g class="ve-n"><rect class="sh" x="720" y="260" width="220" height="56" rx="6"/><text x="830" y="282">Human review</text><text class="sub" x="830" y="302">or looks good</text></g>
+      <g class="ve-n"><rect class="sh" x="220" y="150" width="170" height="60" rx="6"/><text x="305" y="172">Cred Agent</text><text class="sub" x="305" y="194">panel or chat</text></g>
+      <g class="ve-n"><rect class="sh" x="220" y="280" width="170" height="56" rx="6"/><text x="305" y="302">Plain summary</text><text class="sub" x="305" y="322">quotes the numbers</text></g>
+      <g class="ve-n"><rect class="sh" x="470" y="20" width="190" height="56" rx="6"/><text x="565" y="42">Gather</text><text class="sub" x="565" y="62">application + CAQH</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="470" y="100" width="190" height="56" rx="6"/><text x="565" y="122">Score</text><text class="sub" x="565" y="142">rulebook</text></g>
+      <g class="ve-n"><rect class="sh" x="470" y="180" width="190" height="56" rx="6"/><text x="565" y="202">NPI check</text><text class="sub" x="565" y="222">existing check</text></g>
+      <g class="ve-n"><rect class="sh" x="470" y="260" width="190" height="56" rx="6"/><text x="565" y="282">Save</text><text class="sub" x="565" y="302">audit record</text></g>
+      <g class="ve-n"><rect class="sh" x="720" y="20" width="220" height="56" rx="6"/><text x="830" y="42">CAQH connection</text><text class="sub" x="830" y="62">already in place</text></g>
+      <g class="ve-n"><rect class="sh" x="720" y="180" width="220" height="56" rx="6"/><text x="830" y="202">NPPES registry</text><text class="sub" x="830" y="222">federal · reused</text></g>
+      <g class="ve-n"><rect class="sh" x="720" y="260" width="220" height="56" rx="6"/><text x="830" y="282">Specialist review</text><text class="sub" x="830" y="302">or data looks good</text></g>
     </svg></div>
-    <figcaption><span class="fig-n">Fig. 5</span>The agent calls actions; only the Score box produces numbers, so the same input always gives the same score.</figcaption>
+    <figcaption><span class="fig-n">Fig. 6</span>Only the Score box produces numbers, so the same file always gets the same score.</figcaption>
   </figure>
-  <p>The language model never scores. It collects the Case Number, calls invocable Apex actions in order, and writes a plain summary of the scorecard. Every number comes from deterministic Apex.</p>
+  <div class="compare">
+    <div><span class="chip info">Why fixed rules, not AI, for the score</span><p>A credentialing decision must be explainable to an auditor. Fixed rules give the same answer every time, and the reasons are saved. The AI part only starts the steps, answers questions like “why did License score 0?”, and quotes the rules’ numbers. It never re-estimates them.</p></div>
+    <div><span class="chip info">Why a rulebook</span><p>Every compared field is one row in a rulebook that admins can change: its weight, whether it’s critical, and whether it’s switched on. Adding a field needs no code, but the application side must already hold that data.</p></div>
+    <div><span class="chip info">Why it never approves</span><p>Accountability for credentialing stays with IBX staff. Cred Agent writes only its own audit record. It never edits the application and never sets the App Review decision.</p></div>
+  </div>
+  <div class="note">
+    <p><span class="chip ok">Access today</span> A pilot permission set gives three named users access in QA, and the panel only shows for them. Users can create and read audit records, but not edit or delete them.</p>
+  </div>
+</section>
+
+<section id="status" data-step="status">
+  <p class="ve-label caps">7 · Status and evidence</p>
+  <h2>The panel is back in QA, and the chat agent waits for Agentforce</h2>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 260" aria-label="Timeline. 12 June 2026: panel deployed with 48 of 48 tests passing. 21 June: agent published and active. 7 August: QA refresh removed every part. 19 October: redeploy rejected at the Apex size limit. 14 December: panel redeployed, pilot access granted, first reviews saved; agent still waits for Agentforce to be enabled." role="img" style="--ve-min: 823px">
+      <path class="band band-ok" d="M80 120 H280"/>
+      <path class="band band-gone" d="M280 120 H690"/>
+      <path class="band band-ok" d="M690 120 H880"/>
+      <text class="t-dim" x="180" y="100" text-anchor="middle">running in QA</text>
+      <text class="t-dim" x="485" y="100" text-anchor="middle">removed by the QA refresh</text>
+      <text class="t-dim" x="785" y="100" text-anchor="middle">panel back</text>
+      <circle class="pt" cx="80" cy="120" r="8"/>
+      <circle class="pt" cx="280" cy="120" r="8"/>
+      <circle class="pt-x" cx="485" cy="120" r="8"/>
+      <circle class="pt-x" cx="690" cy="120" r="8"/>
+      <circle class="pt" cx="880" cy="120" r="8"/>
+      <text class="t t-st" x="80" y="60" text-anchor="middle" style="--st: var(--ok)">12 Jun</text>
+      <text class="t t-st" x="280" y="60" text-anchor="middle" style="--st: var(--ok)">21 Jun</text>
+      <text class="t t-st" x="485" y="60" text-anchor="middle" style="--st: var(--risk)">7 Aug</text>
+      <text class="t t-st" x="690" y="60" text-anchor="middle" style="--st: var(--risk)">19 Oct</text>
+      <text class="t t-st" x="880" y="60" text-anchor="middle" style="--st: var(--ok)">14 Dec</text>
+      <text class="t-dim" x="80" y="156" text-anchor="middle">Panel live</text>
+      <text class="t-dim" x="80" y="176" text-anchor="middle">48 / 48 tests</text>
+      <text class="t-dim" x="280" y="156" text-anchor="middle">Chat agent</text>
+      <text class="t-dim" x="280" y="176" text-anchor="middle">published</text>
+      <text class="t-dim" x="485" y="156" text-anchor="middle">QA refresh</text>
+      <text class="t-dim" x="485" y="176" text-anchor="middle">removed all</text>
+      <text class="t-dim" x="690" y="156" text-anchor="middle">Redeploy blocked</text>
+      <text class="t-dim" x="690" y="176" text-anchor="middle">code-size limit</text>
+      <text class="t-dim" x="880" y="156" text-anchor="middle">Panel redeployed</text>
+      <text class="t-dim" x="880" y="176" text-anchor="middle">3 pilot users</text>
+      <text class="t-dim" x="880" y="204" text-anchor="middle">agent waits</text>
+    </svg></div>
+    <figcaption><span class="fig-n">Fig. 7</span>The panel is running in QA again. The chat agent can’t return until Agentforce is switched on in QA.</figcaption>
+  </figure>
   <div class="ve-table"><table>
-    <caption>Built for the POC unless marked reused</caption>
-    <thead><tr><th scope="col">Component</th><th scope="col">Type</th><th scope="col">Responsibility</th></tr></thead>
+    <caption>What runs in QA on 14 Dec 2026</caption>
+    <thead><tr><th scope="col">Part</th><th scope="col">State</th><th scope="col">Note</th></tr></thead>
     <tbody>
-      <tr><td><code>PRM_App_Review_CAQH_Match</code> (label “Cred Agent”)</td><td><span class="chip info">Agentforce</span></td><td>Employee agent: slot-fill, call actions, summarize</td></tr>
-      <tr><td><code>PRM_AppReviewAssembleAction</code>, <code>PRM_CAQHMatchScoreAction</code>, <code>PRM_AppReviewGatherAction</code>, <code>PRM_AppReviewPersistDecisionAction</code>, <code>PRM_NpiNppesCheckAction</code></td><td><span class="chip">Apex</span></td><td>Invocable agent actions</td></tr>
-      <tr><td><code>PRM_AppReviewCaseAssembler</code></td><td><span class="chip">Apex</span></td><td>Builds the application JSON server-side and fetches CAQH</td></tr>
-      <tr><td><code>PRM_CAQHMatchScoreService</code></td><td><span class="chip">Apex</span></td><td>Normalization, Levenshtein fuzzy match, weights, hard-fail rules</td></tr>
-      <tr><td><code>PRM_CAQHMatchWeight__mdt</code></td><td><span class="chip">Config</span></td><td>11 rules (5 active): field paths, weights, hard-fail rule</td></tr>
-      <tr><td><code>PRM_AgentDecision__c</code>, <code>PRM_AgentDecisionStep__c</code></td><td><span class="chip">Config</span></td><td>Audit trail: 22 and 15 custom fields</td></tr>
-      <tr><td><code>prmAppReviewCaqhMatch</code> + <code>PRM_AppReviewMatchController</code></td><td><span class="chip">LWC</span> <span class="chip">Apex</span></td><td>Case side panel</td></tr>
-      <tr><td>CAQH Integration Procedure <code>PRM_ValidateCAQHAppReviewParent</code></td><td><span class="chip">OmniStudio</span> <span class="chip">External</span></td><td>Reused; version 2 active in QA on 2026-11-08</td></tr>
-      <tr><td><code>PRM_NpiValidationService</code> → <code>PRM_ValidateNPIContainer</code></td><td><span class="chip">Apex</span> <span class="chip">OmniStudio</span></td><td>Reused NPPES check; live in QA</td></tr>
+      <tr><td>Case side panel</td><td><span class="chip ok">Running</span></td><td>New look matching the POC showcase. Shows for 3 pilot users.</td></tr>
+      <tr><td>Scoring rules (5 fields switched on)</td><td><span class="chip ok">Running</span></td><td>License number and state, taxonomy code, specialty name, degree</td></tr>
+      <tr><td>Audit records</td><td><span class="chip ok">Running</span></td><td>2 reviews saved on 14 Dec, with 3 sections each</td></tr>
+      <tr><td>Chat agent (“why did License score 0?”)</td><td><span class="chip warn">Waiting</span></td><td>Agentforce isn’t switched on in QA since the August refresh</td></tr>
+      <tr><td>DEA, malpractice, license expiry and status</td><td><span class="chip warn">Switched off</span></td><td>6 rules are set up, waiting for the application-side data</td></tr>
+      <tr><td>Approval</td><td><span class="chip risk">Never</span></td><td>By design</td></tr>
+      <tr><td>Time saving</td><td><span class="chip warn">Not measured</span></td><td>Measure during the pilot</td></tr>
     </tbody>
   </table></div>
-  <div class="note">
-    <p><span class="chip warn">Security and access</span></p>
-    <ul>
-      <li>The Cred Agent classes are declared <code>with sharing</code>, but none of their queries use <code>WITH USER_MODE</code>. At API 66.0 and earlier, Apex defaults to system mode, so field-level security is not enforced by the query itself (Salesforce access-mode guide).</li>
-      <li>No permission set in source grants access to these classes or objects.</li>
-      <li>The agent writes audit rows; it never updates the Case Manager status.</li>
-    </ul>
-  </div>
-</section>
-
-<section id="evidence" data-step="evidence">
-  <p class="ve-label caps">5 · Evidence and provenance</p>
-  <h2>The June results are documented; the repo now holds more tests than were run</h2>
   <figure>
-    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 260" aria-label="Timeline. 12 June 2026: panel set deployed with 48 of 48 tests passing, and rule records loaded through the Apex Metadata API. 21 June: agent published and active, documented as v5. 7 August: QA refresh removed every June component. 19 October: redeploy rejected because QA Apex is at the 6 million character limit. 8 November: live check finds no Cred Agent class or LWC in QA." role="img" style="--ve-min: 823px">
-      <path class="band band-ok" d="M100 120 H500"/>
-      <path class="band band-gone" d="M500 120 H870"/>
-      <text class="t-dim" x="300" y="100" text-anchor="middle">running in QA</text>
-      <text class="t-dim" x="685" y="100" text-anchor="middle">removed · cannot demo live</text>
-      <circle class="pt" cx="100" cy="120" r="8"/>
-      <circle class="pt" cx="300" cy="120" r="8"/>
-      <circle class="pt-x" cx="500" cy="120" r="8"/>
-      <circle class="pt-x" cx="685" cy="120" r="8"/>
-      <circle class="pt-x" cx="870" cy="120" r="8"/>
-      <text class="t t-st" x="100" y="60" text-anchor="middle" style="--st: var(--ok)">12 Jun 2026</text>
-      <text class="t t-st" x="300" y="60" text-anchor="middle" style="--st: var(--ok)">21 Jun 2026</text>
-      <text class="t t-st" x="500" y="60" text-anchor="middle" style="--st: var(--risk)">7 Aug 2026</text>
-      <text class="t t-st" x="685" y="60" text-anchor="middle" style="--st: var(--risk)">19 Oct 2026</text>
-      <text class="t t-st" x="870" y="60" text-anchor="middle" style="--st: var(--risk)">8 Nov 2026</text>
-      <text class="t-dim" x="100" y="156" text-anchor="middle">Panel deployed</text>
-      <text class="t-dim" x="100" y="176" text-anchor="middle">48 / 48 tests pass</text>
-      <text class="t-dim" x="100" y="204" text-anchor="middle">Rules loaded via</text>
-      <text class="t-dim" x="100" y="224" text-anchor="middle">Apex Metadata API</text>
-      <text class="t-dim" x="300" y="156" text-anchor="middle">Agent published</text>
-      <text class="t-dim" x="300" y="176" text-anchor="middle">documented as v5</text>
-      <text class="t-dim" x="500" y="156" text-anchor="middle">QA refresh removed</text>
-      <text class="t-dim" x="500" y="176" text-anchor="middle">every June part</text>
-      <text class="t-dim" x="685" y="156" text-anchor="middle">Redeploy rejected</text>
-      <text class="t-dim" x="685" y="176" text-anchor="middle">Apex at 6M limit</text>
-      <text class="t-dim" x="870" y="156" text-anchor="middle">Live check: no</text>
-      <text class="t-dim" x="870" y="176" text-anchor="middle">class or LWC in QA</text>
-    </svg></div>
-    <figcaption><span class="fig-n">Fig. 6</span>Solid green marks past successes; the dashed red span is why it cannot be demoed live today.</figcaption>
-  </figure>
-  <p>The tracker records the panel deployed on 12 Jun 2026 with 48 of 48 tests passing, the rule records loaded the same day, and the agent published on 21 Jun. Source today has 58 test methods across six test classes.</p>
-  <div class="notes">
-    <div class="note"><p><span class="chip warn">Unverified</span> The showcase calls it “agent v5”. The repo holds bot versions 1–4 and planner bundles 1–4, and the audit row records version “1.0.0”. Treat v5 as documented, not proven.</p></div>
-    <div class="note"><p><span class="chip risk">Not covered by tests</span> The assemble and score invocable actions have no test classes, and the side panel LWC has no Jest tests.</p></div>
-  </div>
-  <p>File-based deploys of the rule records failed with a server error in this org, so the records went in through the Apex Metadata API. Deploy IDs exist in the tracker and are omitted here.</p>
-</section>
-
-<section id="proves" data-step="proves">
-  <p class="ve-label caps">6 · What it proves and does not prove</p>
-  <h2>It proves the comparison can be deterministic and auditable</h2>
-  <figure>
-    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 380" aria-label="Rule inventory from 11 metadata rows. License: Number, active with hard fail; State, active; Expiry date and Status, inactive. Specialty: Taxonomy code, active with hard fail; Name, active. Education: Institution, active. DEA: Number and Expiry date, inactive. Malpractice: Carrier and Coverage per occurrence, inactive." role="img" style="--ve-min: 823px">
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 380" aria-label="The 11 rules. License: Number, on and critical; State, on; Expiry date and Status, off. Specialty: Taxonomy code, on and critical; Name, on. Education: Degree, on. DEA: Number and Expiry date, off. Malpractice: Carrier and Coverage per occurrence, off." role="img" style="--ve-min: 823px">
       <text class="t" x="20" y="70">License</text>
       <text class="t" x="20" y="132">Specialty</text>
       <text class="t" x="20" y="194">Education</text>
       <text class="t" x="20" y="256">DEA</text>
       <text class="t" x="20" y="318">Malpractice</text>
-
-      <rect class="rule-hard" x="180" y="40" width="175" height="48" rx="4"/><text class="t" x="196" y="62">Number</text><text class="ve-tag risk" x="196" y="80">hard fail</text>
+      <rect class="rule-hard" x="180" y="40" width="175" height="48" rx="4"/><text class="t" x="196" y="62">Number</text><text class="ve-tag risk" x="196" y="80">critical</text>
       <rect class="rule-on" x="370" y="40" width="175" height="48" rx="4"/><text class="t" x="386" y="70">State</text>
       <rect class="rule-off" x="560" y="40" width="175" height="48" rx="4"/><text class="t-dim" x="576" y="70">Expiry date</text>
       <rect class="rule-off" x="750" y="40" width="175" height="48" rx="4"/><text class="t-dim" x="766" y="70">Status</text>
-
-      <rect class="rule-hard" x="180" y="102" width="175" height="48" rx="4"/><text class="t" x="196" y="124">Taxonomy code</text><text class="ve-tag risk" x="196" y="142">hard fail</text>
+      <rect class="rule-hard" x="180" y="102" width="175" height="48" rx="4"/><text class="t" x="196" y="124">Taxonomy code</text><text class="ve-tag risk" x="196" y="142">critical</text>
       <rect class="rule-on" x="370" y="102" width="175" height="48" rx="4"/><text class="t" x="386" y="132">Name</text>
-
-      <rect class="rule-on" x="180" y="164" width="175" height="48" rx="4"/><text class="t" x="196" y="194">Institution</text>
-
+      <rect class="rule-on" x="180" y="164" width="175" height="48" rx="4"/><text class="t" x="196" y="194">Degree</text>
       <rect class="rule-off" x="180" y="226" width="175" height="48" rx="4"/><text class="t-dim" x="196" y="256">Number</text>
       <rect class="rule-off" x="370" y="226" width="175" height="48" rx="4"/><text class="t-dim" x="386" y="256">Expiry date</text>
-
       <rect class="rule-off" x="180" y="288" width="175" height="48" rx="4"/><text class="t-dim" x="196" y="318">Carrier</text>
       <rect class="rule-off" x="370" y="288" width="175" height="48" rx="4"/><text class="t-dim" x="386" y="310">Coverage per</text><text class="t-dim" x="386" y="328">occurrence</text>
-
-      <rect class="rule-on" x="180" y="352" width="22" height="16" rx="3"/><text class="t-dim" x="210" y="365">active (5)</text>
-      <rect class="rule-off" x="330" y="352" width="22" height="16" rx="3"/><text class="t-dim" x="360" y="365">inactive (6)</text>
-      <rect class="rule-hard" x="490" y="352" width="22" height="16" rx="3"/><text class="t-dim" x="520" y="365">active, can raise a hard flag (2)</text>
+      <rect class="rule-on" x="180" y="352" width="22" height="16" rx="3"/><text class="t-dim" x="210" y="365">on (5)</text>
+      <rect class="rule-off" x="300" y="352" width="22" height="16" rx="3"/><text class="t-dim" x="330" y="365">off (6)</text>
+      <rect class="rule-hard" x="420" y="352" width="22" height="16" rx="3"/><text class="t-dim" x="450" y="365">on and critical (2)</text>
     </svg></div>
-    <figcaption><span class="fig-n">Fig. 7</span>Five of the 11 rule rows are active, and two of them can raise a hard flag.</figcaption>
+    <figcaption><span class="fig-n">Fig. 8</span>Five of the 11 rules are on, and two of them can raise a critical mismatch.</figcaption>
   </figure>
   <div class="compare">
-    <div>
-      <span class="chip ok">Proven in June</span>
-      <ul>
-        <li>Field-by-field scoring from configuration, not code</li>
-        <li>One audit row per run and per section</li>
-        <li>An agent that routes but never approves</li>
-        <li>Clear “no data, no score” behaviour</li>
-      </ul>
-    </div>
-    <div>
-      <span class="chip warn">Not proven</span>
-      <ul>
-        <li>DEA, malpractice, license expiry and status checks</li>
-        <li>Agreement with specialists at scale</li>
-        <li>Time saved per file</li>
-        <li>NPPES affecting the score (it is shown only)</li>
-      </ul>
-    </div>
+    <div><span class="chip ok">Proven</span><ul><li>Field-by-field scoring driven by the rulebook</li><li>One audit record per review, with one entry per section</li><li>A design that routes but never approves</li><li>Clear “no data, no score” behaviour</li><li>The panel running again in QA (14 Dec)</li></ul></div>
+    <div><span class="chip warn">Not proven yet</span><ul><li>DEA, malpractice, license expiry and status checks</li><li>Agreement with specialists across many files</li><li>Time saved per file</li><li>NPPES affecting the score (today it’s shown only)</li></ul></div>
   </div>
+  <div class="notes">
+    <div class="note"><p><span class="chip warn">Unverified</span> The showcase calls the chat agent “v5”. The repo holds versions 1–4, and the audit record stores version “1.0.0”. Treat v5 as documented, not proven.</p></div>
+  </div>
+</section>
+
+<section id="next" data-step="next">
+  <p class="ve-label caps">8 · Next steps and discussion</p>
+  <h2>One switch, two data loads and three decisions stand before production</h2>
   <figure>
-    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 200" aria-label="The agent reads the CAQH id from the PAR form, while the CAQH Viewer reads the Identifier record. The 19 October live check found the two differed in every sampled case." role="img" style="--ve-min: 823px">
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 1053px; --max: 1596px" viewBox="0 0 1228 96" role="img" aria-label="Path to production: switch on Agentforce in QA, which brings back the chat agent. Load DEA, malpractice and license-expiry data, which lets the six rules be switched on. Evaluate with specialists, then sign off the threshold and the critical list."><g><path class="ve-e is-hot" d="M156 48H280"/><text class="ve-el" x="218" y="39">then</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">enables</text></g><g><path class="ve-e" d="M684 48H808"/><text class="ve-el" x="746" y="39">feeds</text></g><g><path class="ve-e" d="M948 48H1072"/><text class="ve-el" x="1010" y="39">informs</text></g><g class="ve-n is-key" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Agentforce on</text><text class="sub" x="70" y="46">admin task</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="32">Load data</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="32">Rules on</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="32">Evaluate</text></g><g class="ve-n" transform="translate(1072 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="32">Sign off</text></g></svg></div>
+    <figcaption><span class="fig-n">Fig. 9</span>The first box is an admin switch in QA, not a design task.</figcaption>
+  </figure>
+  <div class="ve-table"><table>
+    <thead><tr><th scope="col">Area</th><th scope="col">Work before production</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip">Data</span></td><td>Load the application-side DEA, malpractice and license dates. Then switch on the 6 rules.</td></tr>
+      <tr><td><span class="chip">Access</span></td><td>Move from 3 named pilot users to the Credentialing User permission set.</td></tr>
+      <tr><td><span class="chip">Quality</span></td><td>A test set of real files that specialists have already decided, to measure agreement.</td></tr>
+      <tr><td><span class="chip">Operations</span></td><td>CAQH test profiles that match QA applications, so demos don’t show Example B every time.</td></tr>
+      <tr><td><span class="chip">Business</span></td><td>Sign off the 90 line and the critical list, and choose which CAQH ID is the trusted one.</td></tr>
+      <tr><td><span class="chip">Rules</span></td><td>Fix one wording rule: “&amp;” isn’t treated as “and”, so “Obstetrics &amp; Gynecology” vs “Obstetrics and Gynecology” scores 84% (close) instead of a match.</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 960 200" aria-label="The agent reads the CAQH ID from the PAR form, while the CAQH Viewer reads the Identifier record. The 19 October live check found the two differed in every sampled case." role="img" style="--ve-min: 823px">
       <path class="ve-e" d="M260 60 H420"/>
-      <text class="ve-el" x="340" y="50">CAQH id</text>
+      <text class="ve-el" x="340" y="50">CAQH ID</text>
       <path class="ve-e" d="M260 150 H420"/>
-      <text class="ve-el" x="340" y="140">CAQH id</text>
+      <text class="ve-el" x="340" y="140">CAQH ID</text>
       <g class="ve-n"><rect class="sh" x="40" y="30" width="220" height="60" rx="6"/><text x="150" y="52">PAR form</text><text class="sub" x="150" y="74">source A</text></g>
       <g class="ve-n"><rect class="sh" x="40" y="120" width="220" height="60" rx="6"/><text x="150" y="142">Identifier record</text><text class="sub" x="150" y="164">source B</text></g>
       <g class="ve-n"><rect class="sh" x="420" y="30" width="200" height="60" rx="6"/><text x="520" y="60">Cred Agent</text></g>
@@ -719,100 +762,86 @@ svg .t-mono { fill: var(--text); font-size: 14px; font-family: var(--font-mono, 
       <text class="ve-tag risk" x="640" y="100">≠ in every sampled case</text>
       <text class="t-dim" x="640" y="122">live check · 19 Oct 2026</text>
     </svg></div>
-    <figcaption><span class="fig-n">Fig. 8</span>Risk to resolve: the agent and the CAQH Viewer read different CAQH ids, and they differed in every sampled case.</figcaption>
+    <figcaption><span class="fig-n">Fig. 10</span>A risk to resolve: Cred Agent and the CAQH Viewer read the CAQH ID from different places, and the two differed in every sampled case.</figcaption>
   </figure>
-</section>
 
-<section id="productize" data-step="productize">
-  <p class="ve-label caps">7 · Productization path</p>
-  <h2>Redeployment is blocked before any production work can start</h2>
-  <figure>
-    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 1053px; --max: 1596px" viewBox="0 0 1228 96" role="img" aria-label="Path to production: free Apex space, which unblocks redeploy, which enables wiring the rules, which feeds evaluation, which informs sign-off."><g><path class="ve-e is-hot" d="M156 48H280"/><text class="ve-el" x="218" y="39">unblocks</text></g><g><path class="ve-e" d="M420 48H544"/><text class="ve-el" x="482" y="39">enables</text></g><g><path class="ve-e" d="M684 48H808"/><text class="ve-el" x="746" y="39">feeds</text></g><g><path class="ve-e" d="M948 48H1072"/><text class="ve-el" x="1010" y="39">informs</text></g><g class="ve-n is-key" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Free Apex space</text><text class="sub" x="70" y="46">org constraint</text></g><g class="ve-n" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="32">Redeploy</text></g><g class="ve-n" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="32">Wire rules</text></g><g class="ve-n" transform="translate(808 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="32">Evaluate</text></g><g class="ve-n" transform="translate(1072 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="32">Sign off</text></g></svg></div>
-    <figcaption><span class="fig-n">Fig. 9</span>The first box is an org constraint, not a design task.</figcaption>
-  </figure>
-  <figure>
-    <svg class="ve-bars" viewBox="0 0 240 52" role="img" aria-label="QA non-test Apex used about 6.03 million characters on 19 October 2026, against a 6 million character limit."><text y="12">limit</text><rect x="84" y="5" width="98.36" height="14" rx="2"/><text x="190.36" y="12">6M</text><text y="40">used</text><rect class="hot" x="84" y="33" width="98.85" height="14" rx="2"/><text x="190.85" y="40">6.03M</text></svg>
-    <figcaption><span class="fig-n">Fig. 10</span>QA non-test Apex is at about 6.03M characters, over the 6,000,000-character limit, so the classes cannot be redeployed until space is freed.</figcaption>
-  </figure>
-  <p>After space is freed, production needs data wiring, access, evaluation and agreed thresholds.</p>
-  <div class="ve-table"><table>
-    <thead><tr><th scope="col">Area</th><th scope="col">Work before production</th></tr></thead>
-    <tbody>
-      <tr><td><span class="chip">Data</span></td><td>Extend the assembler for DEA, malpractice and license dates; then enable the 6 inactive rules (4 DEA or malpractice, 2 license).</td></tr>
-      <tr><td><span class="chip">Access</span></td><td>A permission set; <code>WITH USER_MODE</code> on reads.</td></tr>
-      <tr><td><span class="chip">Quality</span></td><td>An agent evaluation suite; tests for the two untested actions and the panel.</td></tr>
-      <tr><td><span class="chip">Operations</span></td><td>CAQH test data that returns profiles; monitoring of failed runs.</td></tr>
-      <tr><td><span class="chip">Business</span></td><td>Sign off the 90 threshold and the hard-flag list; choose the authoritative CAQH id.</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<section id="demo" data-step="demo">
-  <p class="ve-label caps">8 · Demo and discussion guide</p>
-  <h2>Lead with the safety behaviour, then show the score</h2>
+  <h3>How to demo it</h3>
   <ol>
-    <li>Open with the three-times comparison problem.</li>
-    <li>Show the walkthrough, stopping at “Score” to say the model never scores.</li>
-    <li>Show the five outcomes, ending with “CAQH unavailable”.</li>
-    <li>Close with the redeploy blocker and the open decisions.</li>
+    <li>Open with the three-teams problem.</li>
+    <li>Run the review on an App Review Case in QA, and pause at “Score” to say the AI never scores.</li>
+    <li>Walk through Example A, then show Example B live and explain what the specialist would do.</li>
+    <li>Close with the next steps and the open decisions.</li>
   </ol>
   <div class="ve-table"><table>
     <caption>One question for each team</caption>
     <thead><tr><th scope="col">Team</th><th scope="col">Question</th></tr></thead>
     <tbody>
-      <tr><td>Product</td><td>Is 90 the right line, and which flags are non-negotiable?</td></tr>
-      <tr><td>Operations</td><td>Which CAQH id should the agent trust?</td></tr>
-      <tr><td>Architecture</td><td>Where should NPPES results affect routing?</td></tr>
-      <tr><td>Development</td><td>How do we free Apex space for redeploy?</td></tr>
-      <tr><td>QA</td><td>What evaluation set proves agreement with specialists?</td></tr>
+      <tr><td>Credentialing leadership</td><td>Is 90 the right line, and which fields must always be critical?</td></tr>
+      <tr><td>Credentialing Specialists</td><td>Which CAQH ID should the agent trust?</td></tr>
+      <tr><td>Compliance</td><td>Is the audit record enough to explain a decision to an auditor?</td></tr>
+      <tr><td>Architecture</td><td>Should the NPPES result change the routing?</td></tr>
+      <tr><td>Salesforce admins</td><td>When can Agentforce be switched on in QA?</td></tr>
     </tbody>
   </table></div>
 
-  <h3>Open facts that need an owner</h3>
+  <h3>Open decisions</h3>
   <p>No answer is recommended yet. Pick an answer to include it in your reply.</p>
   <div class="asks">
-    <fieldset class="ask" id="ask-v5" data-ask="v5"><legend class="ask-n">Question <b>1</b> of 4</legend><p class="ask-q">Does agent version 5 exist outside the repo?</p><div class="ask-opts"><label class="opt"><input type="radio" name="v5" value="yes"><span class="opt-body"><span class="opt-label">Yes, outside the repo</span></span></label><label class="opt"><input type="radio" name="v5" value="no"><span class="opt-body"><span class="opt-label">No, versions 1–4 are all</span></span></label></div></fieldset>
-    <fieldset class="ask row" id="ask-threshold" data-ask="threshold"><legend class="ask-n">Question <b>2</b> of 4</legend><p class="ask-q">Credentialing: keep 90 as the human-review line?</p><div class="ask-opts"><label class="opt"><input type="radio" name="threshold" value="keep"><span class="opt-body"><span class="opt-label">Keep 90</span></span></label><label class="opt"><input type="radio" name="threshold" value="change"><span class="opt-body"><span class="opt-label">Change the line</span></span></label></div></fieldset>
-    <fieldset class="ask" id="ask-flags" data-ask="flags"><legend class="ask-n">Question <b>3</b> of 4</legend><p class="ask-q">Credentialing: is the hard-flag list complete?</p><div class="ask-opts"><label class="opt"><input type="radio" name="flags" value="as-is"><span class="opt-body"><span class="opt-label">License number and taxonomy code only</span></span></label><label class="opt"><input type="radio" name="flags" value="extend"><span class="opt-body"><span class="opt-label">Add more hard flags</span></span></label></div></fieldset>
-    <fieldset class="ask" id="ask-caqhid" data-ask="caqhid"><legend class="ask-n">Question <b>4</b> of 4</legend><p class="ask-q">Which CAQH id is authoritative?</p><div class="ask-opts"><label class="opt"><input type="radio" name="caqhid" value="par"><span class="opt-body"><span class="opt-label">PAR form id (agent reads)</span></span></label><label class="opt"><input type="radio" name="caqhid" value="identifier"><span class="opt-body"><span class="opt-label">Identifier record (CAQH Viewer reads)</span></span></label></div></fieldset>
-  </div>
-
-  <h3>What it means</h3>
-  <div class="compare">
-    <div><span class="chip ok">Trust the score, check the person</span><p>The engine is repeatable; the decision stays with a Credentialing Specialist.</p></div>
-    <div><span class="chip info">Rules are configuration</span><p>A new compared field is a metadata row, but each row needs the assembler to load its data.</p></div>
-    <div><span class="chip risk">Fix the blocker first</span><p>Nothing can be demoed live until QA has room to redeploy the Apex.</p></div>
+    <fieldset class="ask row" id="ask-threshold" data-ask="threshold"><legend class="ask-n">Question <b>1</b> of 4</legend><p class="ask-q">Credentialing: keep 90 as the specialist-review line?</p><div class="ask-opts"><label class="opt"><input type="radio" name="threshold" value="keep"><span class="opt-body"><span class="opt-label">Keep 90</span></span></label><label class="opt"><input type="radio" name="threshold" value="change"><span class="opt-body"><span class="opt-label">Change the line</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-flags" data-ask="flags"><legend class="ask-n">Question <b>2</b> of 4</legend><p class="ask-q">Credentialing: is the critical list complete?</p><div class="ask-opts"><label class="opt"><input type="radio" name="flags" value="as-is"><span class="opt-body"><span class="opt-label">License number and taxonomy code only</span></span></label><label class="opt"><input type="radio" name="flags" value="extend"><span class="opt-body"><span class="opt-label">Add expiry, status and coverage</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-caqhid" data-ask="caqhid"><legend class="ask-n">Question <b>3</b> of 4</legend><p class="ask-q">Which CAQH ID is the trusted one?</p><div class="ask-opts"><label class="opt"><input type="radio" name="caqhid" value="par"><span class="opt-body"><span class="opt-label">PAR form (Cred Agent reads)</span></span></label><label class="opt"><input type="radio" name="caqhid" value="identifier"><span class="opt-body"><span class="opt-label">Identifier record (CAQH Viewer reads)</span></span></label></div></fieldset>
+    <fieldset class="ask" id="ask-v5" data-ask="v5"><legend class="ask-n">Question <b>4</b> of 4</legend><p class="ask-q">Does chat agent version 5 exist outside the repo?</p><div class="ask-opts"><label class="opt"><input type="radio" name="v5" value="yes"><span class="opt-body"><span class="opt-label">Yes, outside the repo</span></span></label><label class="opt"><input type="radio" name="v5" value="no"><span class="opt-body"><span class="opt-label">No, versions 1–4 are all</span></span></label></div></fieldset>
   </div>
 
   <h3>Three things people get wrong</h3>
   <div class="ve-table"><table>
     <thead><tr><th scope="col">What people say</th><th scope="col">What is true</th></tr></thead>
     <tbody>
-      <tr><td><span class="chip risk">Wrong</span> “The AI approves files”</td><td>It cannot. It only recommends review or “looks good”.</td></tr>
-      <tr><td><span class="chip risk">Wrong</span> “The AI calculates the score”</td><td>Apex calculates it. The model fills one slot and writes the summary.</td></tr>
-      <tr><td><span class="chip risk">Wrong</span> “It is running in QA”</td><td>It was, in June. The 7 Aug refresh removed it.</td></tr>
+      <tr><td><span class="chip risk">Wrong</span> “The AI approves files”</td><td>It can’t. It only recommends specialist review or “data looks good”.</td></tr>
+      <tr><td><span class="chip risk">Wrong</span> “The AI calculates the score”</td><td>Fixed rules calculate it. The AI starts the steps and explains the result.</td></tr>
+      <tr><td><span class="chip risk">Wrong</span> “It isn’t in QA any more”</td><td>The panel is back in QA since 14 Dec 2026 for 3 pilot users. Only the chat agent is waiting.</td></tr>
     </tbody>
   </table></div>
+
+  <details class="appendix">
+    <summary>Technical appendix: components behind each step</summary>
+    <div class="ve-table"><table>
+      <caption>Built for the POC unless marked reused</caption>
+      <thead><tr><th scope="col">Business step</th><th scope="col">Component</th><th scope="col">Type</th></tr></thead>
+      <tbody>
+        <tr><td>Case side panel</td><td><code>prmAppReviewCaqhMatch</code> + <code>PRM_AppReviewMatchController</code></td><td><span class="chip">LWC</span> <span class="chip">Apex</span></td></tr>
+        <tr><td>Chat agent</td><td><code>PRM_App_Review_CAQH_Match</code> (label “Cred Agent”), Agent Script bundle</td><td><span class="chip info">Agentforce</span></td></tr>
+        <tr><td>Gather application</td><td><code>PRM_AppReviewCaseAssembler</code>, <code>PRM_AppReviewAssembleAction</code></td><td><span class="chip">Apex</span></td></tr>
+        <tr><td>Fetch CAQH (reused)</td><td><code>PRM_FetchParDetails</code>, <code>PRM_ValidateCAQHAppReviewParent</code>, <code>PRMCAQHReviewTransform</code></td><td><span class="chip">OmniStudio</span></td></tr>
+        <tr><td>Line up fields</td><td><code>PRM_AppReviewGatherAction</code></td><td><span class="chip">Apex</span></td></tr>
+        <tr><td>Score</td><td><code>PRM_CAQHMatchScoreService</code>, <code>PRM_CAQHMatchScoreAction</code> (normalization, Levenshtein similarity, weights, hard-fail rules)</td><td><span class="chip">Apex</span></td></tr>
+        <tr><td>Rulebook</td><td><code>PRM_CAQHMatchWeight__mdt</code>: 11 rows, 5 active</td><td><span class="chip">Custom metadata</span></td></tr>
+        <tr><td>NPI check (reused)</td><td><code>PRM_NpiNppesCheckAction</code> → <code>PRM_NpiValidationService</code> → <code>PRM_ValidateNPIContainer</code></td><td><span class="chip">Apex</span> <span class="chip">OmniStudio</span></td></tr>
+        <tr><td>Save</td><td><code>PRM_AppReviewPersistDecisionAction</code> → <code>PRM_AgentDecision__c</code>, <code>PRM_AgentDecisionStep__c</code></td><td><span class="chip">Apex</span> <span class="chip">Objects</span></td></tr>
+        <tr><td>Access</td><td>Permission set <code>PRM_CredAgentUser</code> (Cred Agent Pilot User) and a pilot user list in the panel</td><td><span class="chip">Security</span></td></tr>
+      </tbody>
+    </table></div>
+    <p>Why the panel runs in two transactions: Salesforce blocks an outside callout after the same transaction has saved data. Assembling the application can save working data, so step 1 assembles and step 2 calls CAQH first, then scores and saves.</p>
+    <p>Security: the classes are declared <code>with sharing</code>, but their queries don’t use <code>WITH USER_MODE</code>, so field-level security isn’t enforced by the queries (Salesforce access-mode guide). Audit inserts run in system mode, which is why read-only field access is enough for pilot users.</p>
+    <p>Scoring constants: data looks good at 90 or above, review from 60, specialist review below 90 overall. Name match at 92% similarity and close match at 80%. Close match earns 70 points and “not in CAQH” earns 30.</p>
+  </details>
 </section>
 
 <section class="sources" aria-label="Sources">
   <p class="ve-label caps">Sources</p>
-  <p><code>requirements/AgenticAI/PRM_AppReviewCAQHMatch_ComponentTracker.md</code> — component list and June deploy record. Checked 2026-11-08.</p>
-  <p><code>requirements/AgenticAI/PRM_AppReviewCAQHMatch-AgentSpec.md</code> — agent design (still says “not yet deployed”; stale). Checked 2026-11-08.</p>
-  <p><code>requirements/AgenticAI/ideas/Idea10_App_Review_CAQH_Match_Agent.md</code> — original idea and the 90 threshold. Checked 2026-11-08.</p>
-  <p><code>requirements/AgenticAI/CredAgent_LiveCAQH_Check_2026-10-19.md</code> line 12 — the 7 Aug 2026 refresh removed every June component; line 17 — redeploy rejected because QA non-test Apex is at the 6,000,000-character limit (about 6.03M used on 2026-10-19). Checked 2026-11-08.</p>
-  <p><code>requirements/AgenticAI/InitialCred_Recred_FlowOptimization_Plan.md</code> lines 19–20 and 76 — friction F-1. Checked 2026-11-08.</p>
-  <p><code>force-app/main/default/classes/PRM_CAQHMatchScoreService.cls</code> lines 30–46 (rules and thresholds), 140–175 (overall score), 226–240 (section recommendation). Checked 2026-11-08.</p>
-  <p><code>force-app/main/default/classes/PRM_AppReviewPersistDecisionAction.cls</code> lines 28 and 105–115 — human-review rule. Checked 2026-11-08.</p>
-  <p><code>force-app/main/default/classes/PRM_AppReviewCaseAssembler.cls</code> lines 146–160 — CAQH-unavailable message. Checked 2026-11-08.</p>
-  <p><code>force-app/main/default/customMetadata/PRM_CAQHMatchWeight.*.md-meta.xml</code> — 11 rule rows, 5 active. Checked 2026-11-08.</p>
-  <p><code>force-app/main/default/bots/PRM_App_Review_CAQH_Match/</code> — bot versions 1–4 only. Checked 2026-11-08.</p>
-  <p><code>scripts/remove_appreview_caqh_match.sh</code> — teardown script (does not remove bot or planner folders).</p>
-  <p>Live Tooling API check of the QA org, 2026-11-08 — no Cred Agent Apex class or LWC present; archived in <code>requirements/SOQL/2026-11-08_POCExplainerDeploymentCheck.md</code>.</p>
-  <p><a href="https://developer.salesforce.com/docs/einstein/genai/guide/get-started-actions.html">Salesforce: Build and Enhance Agentforce Actions</a> — invocable Apex can be an agent action; checked 2026-11-08.</p>
-  <p><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm">Salesforce: Set an Access Mode for Database Operations</a> — <code>WITH USER_MODE</code>; API 66.0 and earlier default to system mode; checked 2026-11-08.</p>
-  <p><b>Open, owner needed:</b> whether agent version 5 exists outside the repo; the 90 threshold and hard-flag list (Credentialing); which CAQH id is authoritative (the agent and the CAQH Viewer read different ones).</p>
-  <p>Score ranges in the outcome cards are illustrative. Component names, rule rows, thresholds and dates come from the cited repository files and a live QA check on 8 Nov 2026. No practitioner data appears on this page. Internal draft; not for publication.</p>
+  <p><code>requirements/AgenticAI/PRM_AppReviewCAQHMatch_ComponentTracker.md</code>: component list, the June deploy record and the 14 Dec 2026 redeploy, restyle and pilot access. Checked 2026-12-14.</p>
+  <p><code>requirements/AgenticAI/PRM_AppReviewCAQHMatch-AgentSpec.md</code>: agent design, topics and guardrails. Checked 2026-12-14.</p>
+  <p><code>requirements/AgenticAI/ideas/Idea10_App_Review_CAQH_Match_Agent.md</code>: original idea and the 90 threshold. Checked 2026-11-08.</p>
+  <p><code>requirements/AgenticAI/CredAgent_LiveCAQH_Check_2026-10-19.md</code>: the August refresh removal and the October redeploy blocker. Checked 2026-11-08.</p>
+  <p><code>requirements/AgenticAI/InitialCred_Recred_FlowOptimization_Plan.md</code> lines 19–20 and 76: friction F-1. Checked 2026-11-08.</p>
+  <p><code>force-app/main/default/classes/PRM_CAQHMatchScoreService.cls</code>: comparison rules, similarity thresholds, points, roll-ups and hard-fail rules. Example similarities on this page were recomputed with the same formula. Checked against the QA copy on 2026-12-14.</p>
+  <p><code>force-app/main/default/classes/PRM_AppReviewPersistDecisionAction.cls</code>: the specialist-review rule (below 90 or any hard flag). Checked 2026-12-14.</p>
+  <p><code>force-app/main/default/customMetadata/PRM_CAQHMatchWeight.*.md-meta.xml</code>: 11 rule rows, 5 active, and their weights. Checked against QA on 2026-12-14.</p>
+  <p>Live QA check, 2026-12-14: Cred Agent classes, objects, rulebook and panel present. The panel is on the Case record page. Two audit records exist, and the values in Example B come from the 18:17 UTC run on Case 00312293. Agentforce metadata types are absent.</p>
+  <p><a href="https://developer.salesforce.com/docs/einstein/genai/guide/get-started-actions.html">Salesforce: Build and Enhance Agentforce Actions</a>: invocable Apex can be an agent action. Checked 2026-11-08.</p>
+  <p><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm">Salesforce: Set an Access Mode for Database Operations</a>: <code>WITH USER_MODE</code>, and API 66.0 and earlier default to system mode. Checked 2026-11-08.</p>
+  <p><b>Open, owner needed:</b> the 90 threshold and critical list (Credentialing); which CAQH ID is the trusted one; whether chat agent version 5 exists outside the repo; when Agentforce is switched on in QA.</p>
+  <p>Examples A, C and D, including Dr. A, the license number MD045122 and the 96.6 score, are illustrative. Example B uses QA test data from 14 Dec 2026. No real practitioner data appears on this page. Internal draft; not for publication.</p>
 </section>
 </main>
 <script data-ve-kit>

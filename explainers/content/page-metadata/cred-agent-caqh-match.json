@@ -2,12 +2,12 @@
   "title": "Cred Agent: CAQH Match for Application Review",
   "slug": "cred-agent-caqh-match",
   "file": "cred-agent-caqh-match.html",
-  "summary": "How a deterministic Apex engine scores the application against CAQH, why Agentforce only orchestrates, and why every doubtful case still goes to a Credentialing Specialist.",
+  "summary": "In plain business terms: how Cred Agent checks an application against CAQH in one click, how the 0–100 score is built (with worked examples), why fixed rules and not AI produce the score, and why every doubtful file still goes to a Credentialing Specialist.",
   "eyebrow": "POC 1 · Intake and Application Review",
   "group": "PRM credentialing POCs",
   "level": 201,
   "order": 11,
-  "updated": "2026-11-08",
+  "updated": "2026-12-14",
   "draft": true,
   "classification": "internal",
   "mode": "published",
@@ -15,24 +15,24 @@
   "illustrative": true,
   "steps": [
     "problem",
-    "demonstrated",
+    "words",
     "walkthrough",
+    "scoring",
+    "examples",
     "design",
-    "evidence",
-    "proves",
-    "productize",
-    "demo"
+    "status",
+    "next"
   ],
   "sources": [
     {
       "label": "Cred Agent component tracker",
       "path": "requirements/AgenticAI/PRM_AppReviewCAQHMatch_ComponentTracker.md",
-      "checked": "2026-11-08"
+      "checked": "2026-12-14"
     },
     {
-      "label": "Cred Agent spec (stale deploy status)",
+      "label": "Cred Agent spec",
       "path": "requirements/AgenticAI/PRM_AppReviewCAQHMatch-AgentSpec.md",
-      "checked": "2026-11-08"
+      "checked": "2026-12-14"
     },
     {
       "label": "Idea 10: App Review CAQH Match agent",
@@ -52,12 +52,12 @@
     {
       "label": "Match score service",
       "path": "force-app/main/default/classes/PRM_CAQHMatchScoreService.cls",
-      "checked": "2026-11-08"
+      "checked": "2026-12-14"
     },
     {
       "label": "Persist decision action",
       "path": "force-app/main/default/classes/PRM_AppReviewPersistDecisionAction.cls",
-      "checked": "2026-11-08"
+      "checked": "2026-12-14"
     },
     {
       "label": "Case assembler",
@@ -67,7 +67,7 @@
     {
       "label": "CAQH match weight rules",
       "path": "force-app/main/default/customMetadata",
-      "checked": "2026-11-08"
+      "checked": "2026-12-14"
     },
     {
       "label": "Agent bot versions",
@@ -88,6 +88,11 @@
       "label": "Salesforce: Set an Access Mode for Database Operations",
       "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm",
       "checked": "2026-11-08"
+    },
+    {
+      "label": "Live QA check: redeploy, pilot access and audit records",
+      "path": "requirements/AgenticAI/PRM_AppReviewCAQHMatch_ComponentTracker.md",
+      "checked": "2026-12-14"
     }
   ]
 }
